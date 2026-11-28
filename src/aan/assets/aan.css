@@ -66,7 +66,6 @@ p { margin: 0 0 1em; }
 .nav-inner { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 20px; }
 .brand img { width: 32px; height: 32px; }
-.brand span[lang] { font-weight: 500; color: var(--ink-2); }
 .nav-links { display: flex; align-items: center; gap: 22px; font-size: 15.5px; font-weight: 420; }
 .nav-links a { color: var(--ink-2); text-decoration: none; }
 .nav-links a:hover { color: var(--ink); }
@@ -74,7 +73,7 @@ p { margin: 0 0 1em; }
 .nav-get { padding: 7px 16px; border-radius: 999px; background: var(--link); color: #FFFFFF !important; font-weight: 500; }
 .nav-get:hover { filter: brightness(1.08); }
 @media (max-width: 820px) { .nav-links .nav-section { display: none; } .nav-lang { border: 0; padding: 0; } }
-@media (max-width: 420px) { .brand span[lang] { display: none; } .nav-links { gap: 14px; } }
+@media (max-width: 420px) { .nav-links { gap: 14px; } }
 
 /* ---------- A screenshot: the screen alone, its own corners, no device around it ---------- */
 .shot { display: block; width: 100%; background: var(--band); box-shadow: 0 0 0 1px var(--hair), var(--shadow); }
