@@ -113,6 +113,7 @@
     "status": "soon",
     "accent": "#1F6FE5",
     "accentDark": "#8DBBFF",
-    "tint": "linear-gradient(160deg, #0B4CC2 0%, #1F6FE5 55%, #6DB1FF 100%)"
+    "tint": "linear-gradient(160deg, #0B4CC2 0%, #1F6FE5 55%, #6DB1FF 100%)",
+    "privacy": "/aan/privacy/"
   }
 ]
