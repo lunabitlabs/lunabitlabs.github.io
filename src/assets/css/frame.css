@@ -1,4 +1,4 @@
-/* The studio's frame on the apps' own pages (Miqat, Tiqan and Thaqib, in both languages): the strip
+/* The studio's frame on the apps' own pages (Miqat, Tiqan, Thaqib and Aan, in both languages): the strip
    above each app's bar, the help line under its closing words, and the studio footer. Each page keeps
    its own palette and type; the strip is the studio's (navy, cream, amber, JetBrains Mono), the footer
    borrows the page's colours. Brand: ~/Developer/lunabit-logo-kit/BRAND.md. */
@@ -36,6 +36,9 @@ html[lang="ar"] .lb-foot { font-family: -apple-system, BlinkMacSystemFont, "SF A
 .lb-foot--miqat { --lb-fg: #F4F6FF; --lb-muted: #AEB7D2; --lb-line: rgba(255, 255, 255, 0.09); --lb-bg: transparent; --lb-accent: #F0B386; }
 .lb-foot--tiqan { --lb-fg: #F5F7FB; --lb-muted: #AEB6C6; --lb-line: rgba(255, 255, 255, 0.09); --lb-bg: transparent; --lb-accent: #8FA6FF; }
 .lb-foot--thaqib { --lb-fg: #F3F1FF; --lb-muted: #A9A3CC; --lb-line: rgba(255, 255, 255, 0.12); --lb-bg: rgba(16, 12, 52, 0.5); --lb-accent: #FFC83D; }
+/* Aan's page is light by day, so its footer is the icon's deepest blue in both modes. */
+.lb-foot--aan { --lb-fg: #EAF4FB; --lb-muted: #A9C3D8; --lb-line: rgba(255, 255, 255, 0.12); --lb-bg: #07335A; --lb-accent: #F1C05D; }
+@media (prefers-color-scheme: dark) { .lb-foot--aan { --lb-bg: #041D33; } }
 /* Tiqan's closing card is a box of its own, so its footer keeps a clear gap above. */
 .lb-foot--tiqan { margin-top: 70px; }
 .lb-foot-inner { max-width: 1160px; margin: 0 auto; padding: 48px 26px 44px; }

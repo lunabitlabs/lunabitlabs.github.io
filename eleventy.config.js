@@ -11,6 +11,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/miqat/assets");
   eleventyConfig.addPassthroughCopy("src/thaqib/assets");
   eleventyConfig.addPassthroughCopy("src/thaqib/img");
+  // Aan's page: its styles, its sample day, and Readex Pro (OFL), the type it's set in.
+  eleventyConfig.addPassthroughCopy("src/aan/assets");
   eleventyConfig.addPassthroughCopy({ "node_modules/adhan/lib/bundles/adhan.umd.min.js": "miqat/assets/adhan.min.js" });
   eleventyConfig.addPassthroughCopy("src/site.webmanifest");
 

@@ -1,127 +1,242 @@
 ---
-layout: layouts/app.njk
-appSlug: aan
+title: "آن: التذكيرات والمهام"
 lang: ar
 permalink: /ar/aan/
-title: "آن: التذكيرات والمهام"
-ogImage: /assets/apps/aan-384.png
-description: آن هو تطبيق التذكيرات من Apple، مصمَّمًا لتنجز يومك. اليوم أولًا، ومواعيدك تمنحه سياقه، وما لا تلحق به تنقله بلمسة. لـ iPhone وiPad وMac وApple Watch، بالعربية والإنجليزية. قريبًا على App Store.
-translations:
-  en: /aan/
-  ar: /ar/aan/
+# Aan's page in Arabic, right to left: the same page as src/aan/index.njk (change both together), with
+# the same styles (aan.css) and sample day (aan.js, which writes Arabic, with Arabic-Indic digits, on a
+# page with lang="ar"). The words follow the App Store's Arabic (Aan's App Store Connect page, 28 Nov)
+# and the app's own.
 ---
-{#- The same page in English is src/aan/index.njk: change both together. Its words follow the App Store's Arabic (Aan's App Store Connect page, 28 Nov) and the app's own. #}
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">آن، أي الآن</p>
-      <h2>مصمَّم لتنجز يومك.</h2>
-      <p>آن هو تذكيراتك من تطبيق التذكيرات: اليوم أولًا، ومواعيدك تمنحه سياقه، وما لا تلحق به تنقله بلمسة.</p>
+{%- set app = apps | appBySlug("aan") -%}
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>آن: التذكيرات والمهام</title>
+  <meta name="description" content="آن هو تطبيق التذكيرات من Apple، مصمَّمًا لتنجز يومك. اليوم أولًا، ومواعيدك تمنحه سياقه، وما لا تلحق به تنقله بلمسة. لـ iPhone وiPad وMac وApple Watch، بالعربية والإنجليزية. قريبًا على App Store.">
+  <link rel="canonical" href="{{ site.url }}/ar/aan/">
+  <link rel="alternate" hreflang="en" href="{{ site.url }}/aan/">
+  <link rel="alternate" hreflang="ar" href="{{ site.url }}/ar/aan/">
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}/aan/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_BH">
+  <meta property="og:title" content="آن: تذكيراتك، مصمَّمة لتنجز يومك">
+  <meta property="og:description" content="اليوم أولًا، ومواعيدك تمنحه سياقه، وما لا تلحق به تنقله بلمسة.">
+  <meta property="og:url" content="{{ site.url }}/ar/aan/">
+  <meta property="og:image" content="{{ site.url }}/aan/img/og-ar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F2F8FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#061626" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/apps/aan-256.png">
+  <link rel="apple-touch-icon" href="/assets/apps/aan-256.png">
+  <link rel="preload" href="/aan/assets/fonts/readex-pro-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/aan/assets/aan.css?v={{ build.version }}">
+  <link rel="stylesheet" href="/assets/css/frame.css?v={{ build.version }}">
+  <script defer src="/aan/assets/aan.js?v={{ build.version }}"></script>
+</head>
+<body>
+  <a class="skip" href="#main">انتقل إلى الصفحة</a>
+  {% include "partials/lb-strip.njk" %}
+  <nav class="nav" aria-label="آن">
+    <div class="nav-inner">
+      <a class="brand" href="/ar/aan/"><img src="/assets/apps/aan-256.png" alt="" width="34" height="34">آن<span lang="en">Aan</span></a>
+      <div class="nav-links">
+        <a class="nav-section" href="#today">اليوم</a>
+        <a class="nav-section" href="#reminders">تذكيراتك</a>
+        <a class="nav-section" href="/aan/privacy/#privacy-ar">الخصوصية</a>
+        <a class="nav-section" href="#support">الدعم</a>
+        <a class="nav-lang" href="/aan/" lang="en" hreflang="en">English</a>
+        <a class="nav-soon" href="#soon"><span class="orb-dot" aria-hidden="true"></span>قريبًا</a>
+      </div>
     </div>
-    <div class="features">
-      <div class="feature">
-        <h3>اليوم أولًا</h3>
-        <p>المتأخر أولًا، ثم بقية اليوم حسب الوقت. جمّعه حسب الصباح وبعد الظهر والمساء، أو حسب أوقات الصلاة، أو اتركه قائمة واحدة. مواعيد تقويمك مع تذكيراتك لتعرف شكل يومك، دون أن يغيب عنك ما عليك إنجازه.</p>
-      </div>
-      <div class="feature">
-        <h3>انقله بلمسة</h3>
-        <p>حين يحين موعد تذكير، أجّله ربع ساعة أو ساعة أو إلى الغد من سطره مباشرة. اسحب تذكيرًا إلى يوم آخر في «القادم»، أو انقل كل ما تأخر إلى اليوم دفعة واحدة.</p>
-      </div>
-      <div class="feature">
-        <h3>تذكير لا يتركك</h3>
-        <p>يمكن أن تتكرر التنبيهات حتى تنجز التذكير، بالوتيرة التي تختارها. وما تجعله «عاجلًا» يرنّ في وقته كالمنبه.</p>
-      </div>
-    </div>
-  </div>
-</section>
+  </nav>
 
-<section class="section" style="padding-top: 0;">
-  <div class="wrap split">
-    <div class="note-card">
-      <h2>تذكيراتك، لا نظام جديد</h2>
-      <p>يقرأ آن تذكيراتك ويعدّلها في تطبيق التذكيرات من Apple مباشرة، فتبقى متوافقة مع Siri وأجهزتك الأخرى والقوائم التي تشاركها. لا حساب جديد، ولا شيء تنقله.</p>
-      <p style="margin: 0;">لا يحتفظ «آن» بنسخة من تذكيراتك: فما تفعله في «آن» تجده في التذكيرات، والعكس كذلك.</p>
-    </div>
-    <div class="note-card">
-      <h2>خصوصية في الأساس</h2>
-      <ul style="margin: 0 0 1em; padding-inline-start: 1.1em;">
-        <li>لا إعلانات، ولا تحليلات، ولا خوادم خاصة به.</li>
-        <li>ما يضيفه آن، مثل إعداداته وعلامات «عاجل» والصور، يُزامَن عبر iCloud الخاص بك.</li>
-        <li>مع «حماية البيانات المتقدمة»، تذكيراتك في iCloud وكل ما يحفظه آن هناك مشفّرة تشفيرًا تامًّا بين الطرفين.</li>
-        <li>الموقع، إن سمحت به، يبقى على جهازك.</li>
-        <li>لا يستطيع مطوّرو آن رؤية تذكيراتك أو مواعيدك أو صورك.</li>
-      </ul>
-      <p style="margin: 0;"><a href="/aan/privacy/#privacy-ar">اقرأ سياسة الخصوصية ←</a></p>
-    </div>
-  </div>
-</section>
+  <main id="main">
+    <header class="hero">
+      <div class="wrap">
+        <h1>آن، أي الآن.</h1>
+        <div class="hero-grid">
+          <div class="hero-text">
+            <p class="lede">آن هو تذكيراتك من تطبيق التذكيرات من Apple، مصمَّمًا لتنجز يومك. اليوم أولًا، ومواعيدك تمنحه سياقه، وما لا تلحق به تنقله بلمسة.</p>
+            <p class="soon"><span class="orb-dot" aria-hidden="true"></span>قريبًا على App Store</p>
+            <p class="small">لـ iPhone وiPad وMac وApple Watch، بالعربية والإنجليزية. جرّبه مجانًا لشهر، ثم اشتراك سنوي واحد يشمل كل أجهزتك.</p>
+          </div>
+          <div class="hero-day">
+            <div class="tile is-intro" data-day>
+              <div class="now">
+                <span class="orb" aria-hidden="true"></span>
+                <p><time class="clock" data-clock>٩:٤١ ص</time><span class="date" data-date></span></p>
+              </div>
+              <ol class="day" data-list aria-label="يوم للتجربة">
+                {#- What shows without JavaScript; aan.js replaces it with the day at the reader's own time. #}
+                <li class="row is-late"><span class="ring" aria-hidden="true"></span><span class="bar"><span class="t">ادفع فاتورة الكهرباء</span><span class="when">أمس</span></span></li>
+                <li class="part"><span>صباحًا</span></li>
+                <li class="row is-due"><span class="ring" aria-hidden="true"></span><span class="bar"><span class="t">اتصل بالبنك</span><span class="when">٩:٣٥ ص</span></span></li>
+                <li class="row is-event"><span class="dot" aria-hidden="true"></span><span class="bar"><span class="t">طبيب الأسنان</span><span class="when">١١:٠٠–١١:٤٥ ص</span></span></li>
+                <li class="part"><span>بعد الظهر</span></li>
+                <li class="row"><span class="ring" aria-hidden="true"></span><span class="bar"><span class="t">استلم الملابس من المصبغة</span><span class="when">١٢:١٥ م</span></span></li>
+                <li class="row"><span class="ring" aria-hidden="true"></span><span class="bar"><span class="t">اسقِ النباتات</span><span class="when">٢:١٥ م</span></span></li>
+              </ol>
+              <p class="status" role="status" data-status></p>
+            </div>
+          </div>
+          <div class="try">
+            <p><b>جرّبه.</b> هذا يوم للتجربة، على توقيت ساعتك. المس الدائرة حين تنجز التذكير، أو أجّل التذكير المتوهّج.</p>
+            <button class="again" type="button" data-again hidden>ابدأ من جديد</button>
+          </div>
+        </div>
+      </div>
+    </header>
 
-<section class="section" style="padding-top: 0;">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>وبقية يومك.</h2>
-    </div>
-    <div class="features">
-      <div class="feature">
-        <h3>مجموعات تتبع وضع التركيز</h3>
-        <p>تُظهر المجموعة القوائم والتقويمات التي تختارها فقط، مثل العمل أو العائلة، في «اليوم» و«القادم» والأدوات وشارة التطبيق. اربط مجموعة بتركيز العمل، فيتبدّل آن معه.</p>
+    <section id="today">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>مصمَّم لتنجز يومك.</h2>
+        </div>
+        <div class="three">
+          <div>
+            <svg class="mini" viewBox="0 0 76 76" aria-hidden="true">
+              <path d="M22 18V76" stroke="#094E84" stroke-width="5"/>
+              <circle cx="22" cy="20" r="6" fill="#0E5F9E" stroke="#fff" stroke-width="3"/>
+              <rect x="35" y="16" width="29" height="8" rx="4" fill="#EAF7FE"/><circle cx="59" cy="20" r="2.5" fill="#D70015"/>
+              <circle cx="22" cy="39" r="7.5" fill="#F1C05D" stroke="#FEEBBE" stroke-width="2.5"/>
+              <rect x="35" y="35" width="25" height="8" rx="4" fill="#EAF7FE"/>
+              <circle cx="22" cy="58" r="6" fill="#0E5F9E" stroke="#fff" stroke-width="3"/>
+              <rect x="35" y="54" width="21" height="8" rx="4" fill="#8FCFEF"/>
+            </svg>
+            <h3>اليوم أولًا</h3>
+            <p>المتأخر أولًا، ثم بقية اليوم حسب الوقت. جمّعه حسب الصباح وبعد الظهر والمساء، أو حسب أوقات الصلاة، أو اتركه قائمة واحدة. مواعيد تقويمك مع تذكيراتك لتعرف شكل يومك، دون أن يغيب عنك ما عليك إنجازه.</p>
+          </div>
+          <div>
+            <svg class="mini" viewBox="0 0 76 76" aria-hidden="true">
+              <path d="M22 0V76" stroke="#094E84" stroke-width="5"/>
+              <circle cx="22" cy="22" r="6" fill="#0E5F9E" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 3"/>
+              <rect x="35" y="18" width="27" height="8" rx="4" fill="none" stroke="#EAF7FE" stroke-width="2" stroke-dasharray="4 3"/>
+              <path d="M55 30c7 5 7 13 0 18" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M50 44l5 4.5-6 2.5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="22" cy="56" r="6" fill="#0E5F9E" stroke="#fff" stroke-width="3"/>
+              <rect x="35" y="52" width="27" height="8" rx="4" fill="#EAF7FE"/>
+            </svg>
+            <h3>انقله بلمسة</h3>
+            <p>حين يحين موعد تذكير، أجّله ربع ساعة أو ساعة أو إلى الغد من سطره مباشرة. اسحب تذكيرًا إلى يوم آخر في «القادم»، أو انقل كل ما تأخر إلى اليوم دفعة واحدة.</p>
+          </div>
+          <div>
+            <svg class="mini" viewBox="0 0 76 76" aria-hidden="true">
+              <circle cx="38" cy="38" r="27" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2.5"/>
+              <circle cx="38" cy="38" r="19" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.5"/>
+              <circle cx="38" cy="38" r="10" fill="#F1C05D" stroke="#FEEBBE" stroke-width="3"/>
+            </svg>
+            <h3>تذكير لا يتركك</h3>
+            <p>يمكن أن تتكرر التنبيهات حتى تنجز التذكير، بالوتيرة التي تختارها. وما تجعله «عاجلًا» يرنّ في وقته كالمنبه.</p>
+          </div>
+        </div>
       </div>
-      <div class="feature">
-        <h3>أدوات لكل قائمة</h3>
-        <p>ضع «اليوم» أو «القادم» أو أي قائمة أو قائمة ذكية على شاشتك الرئيسية، وأنجز منها مباشرة. أداة «التالي» تعرض ما يأتي بعده. وهناك أدوات لشاشة القفل وأزرار لمركز التحكم أيضًا.</p>
-      </div>
-      <div class="feature">
-        <h3>اكتبه كما تقوله</h3>
-        <p>اكتب «اتصل بأمي بعد المغرب»، ويضبط آن الوقت وأنت تكتب.</p>
-      </div>
-      <div class="feature">
-        <h3>نظّم بطريقتك</h3>
-        <ul>
-          <li>قوائم ذكية بقواعدك أنت</li>
-          <li>صور على التذكيرات</li>
-          <li>روابط في الملاحظات تفتحها بلمسة</li>
-          <li>بحث في التذكيرات والمواعيد</li>
-          <li>Siri والاختصارات</li>
-        </ul>
-      </div>
-      <div class="feature">
-        <h3>iPhone وiPad وMac وApple Watch</h3>
-        <p>على iPad، اجعل «القادم» بجانب «اليوم». وعلى Mac تطبيق أصيل: يومك في شريط القوائم، وإضافة سريعة من أي تطبيق باختصار. وعلى Apple Watch، اعرف ما التالي وأنجزه، أو أضف تذكيرًا بصوتك.</p>
-      </div>
-      <div class="feature">
-        <h3>بالعربية والإنجليزية</h3>
-        <p>بالكامل في اللغتين، ومن اليمين إلى اليسار بالعربية، مع أوقات الصلاة في يومك متى شئت.</p>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section class="section faq" style="padding-top: 0;">
-  <div class="wrap narrow">
-    <div class="section-head">
-      <h2>ما يشاركه تطبيق التذكيرات من Apple مع التطبيقات</h2>
-      <p>يعمل آن بما يتيحه تطبيق التذكيرات من Apple للتطبيقات، فيعمل في كل مكان تعمل فيه تذكيراتك.</p>
-    </div>
-    <h3>ما يعرضه آن ويغيّره</h3>
-    <p>عنوان التذكير وملاحظاته وقائمته وتاريخه ووقته وتنبيهاته وتكراره وأولويته ومكانه.</p>
-    <h3>ما تحتفظ به Apple لنفسها</h3>
-    <p>المهام الفرعية والوسوم والعلامات وصور التذكيرات نفسها والأقسام ومجموعات القوائم والقوائم الذكية: لا يستطيع أي تطبيق غير تطبيق Apple أن يراها أو يغيّرها. ولا يضيع شيء: يغيّر «آن» التذكير الذي تتعامل معه فقط.</p>
-    <h3>لماذا ليس في «آن» مهام فرعية أو وسوم خاصة به</h3>
-    <p>لن توجد إلا فيه. ففي التذكيرات وعلى ساعتك ومع Siri تصبح المهمة الفرعية تذكيرًا آخر ويختفي الوسم. يلتزم «آن» بما يعمل في كل مكان تعمل فيه تذكيراتك.</p>
-  </div>
-</section>
+    <section id="reminders" class="band">
+      <div class="wrap split">
+        <div>
+          <h2>تذكيراتك، لا نظام جديد</h2>
+          <p class="lead">يقرأ آن تذكيراتك ويعدّلها في تطبيق التذكيرات من Apple مباشرة، فتبقى متوافقة مع Siri وأجهزتك الأخرى والقوائم التي تشاركها. لا حساب جديد، ولا شيء تنقله.</p>
+          <p>لا يحتفظ «آن» بنسخة من تذكيراتك: فما تفعله في «آن» تجده في التذكيرات، والعكس كذلك.</p>
+        </div>
+        <div>
+          <h2>خصوصية في الأساس</h2>
+          <ul class="facts">
+            <li>لا إعلانات، ولا تحليلات، ولا خوادم خاصة به.</li>
+            <li>ما يضيفه آن، مثل إعداداته وعلامات «عاجل» والصور، يُزامَن عبر iCloud الخاص بك.</li>
+            <li>مع «حماية البيانات المتقدمة»، تذكيراتك في iCloud وكل ما يحفظه آن هناك مشفّرة تشفيرًا تامًّا بين الطرفين.</li>
+            <li>الموقع، إن سمحت به، يبقى على جهازك.</li>
+            <li>لا يستطيع مطوّرو آن رؤية تذكيراتك أو مواعيدك أو صورك.</li>
+          </ul>
+          <p><a href="/aan/privacy/#privacy-ar">اقرأ سياسة الخصوصية</a></p>
+        </div>
+      </div>
+    </section>
 
-<section class="section" id="support" style="padding-top: 0;">
-  <div class="wrap split">
-    <div class="note-card">
-      <h2>قريبًا</h2>
-      <p>آن في طريقه إلى App Store، لـ iPhone وiPad وMac وApple Watch. جرّبه مجانًا لشهر، ثم اشتراك سنوي واحد يشمل كل أجهزتك.</p>
-      <p style="margin: 0;">تريد أن تعرف حين يصدر؟ راسلنا على <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
-    </div>
-    <div class="note-card">
-      <h2>الدعم</h2>
-      <p>لديك سؤال عن آن؟ راسلنا على <a href="mailto:{{ site.email }}">{{ site.email }}</a>. وفي التطبيق، يضيف «الإعدادات ← التواصل مع الدعم» إصدار آن وجهازك إلى الرسالة.</p>
-      <p style="margin: 0;"><a href="/aan/privacy/#privacy-ar">سياسة الخصوصية</a></p>
-    </div>
-  </div>
-</section>
+    <section id="more">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>وبقية يومك.</h2>
+        </div>
+        <div class="grid">
+          <div>
+            <h3>مجموعات تتبع وضع التركيز</h3>
+            <p>تُظهر المجموعة القوائم والتقويمات التي تختارها فقط، مثل العمل أو العائلة، في «اليوم» و«القادم» والأدوات وشارة التطبيق. اربط مجموعة بتركيز العمل، فيتبدّل آن معه.</p>
+          </div>
+          <div>
+            <h3>أدوات لكل قائمة</h3>
+            <p>ضع «اليوم» أو «القادم» أو أي قائمة أو قائمة ذكية على شاشتك الرئيسية، وأنجز منها مباشرة. أداة «التالي» تعرض ما يأتي بعده. وهناك أدوات لشاشة القفل وأزرار لمركز التحكم أيضًا.</p>
+          </div>
+          <div>
+            <h3>اكتبه كما تقوله</h3>
+            <p>اكتب «اتصل بأمي بعد المغرب»، ويضبط آن الوقت وأنت تكتب.</p>
+          </div>
+          <div>
+            <h3>نظّم بطريقتك</h3>
+            <ul>
+              <li>قوائم ذكية بقواعدك أنت</li>
+              <li>صور على التذكيرات</li>
+              <li>روابط في الملاحظات تفتحها بلمسة</li>
+              <li>بحث في التذكيرات والمواعيد</li>
+              <li>Siri والاختصارات</li>
+            </ul>
+          </div>
+          <div>
+            <h3>iPhone وiPad وMac وApple Watch</h3>
+            <p>على iPad، اجعل «القادم» بجانب «اليوم». وعلى Mac تطبيق أصيل: يومك في شريط القوائم، وإضافة سريعة من أي تطبيق باختصار. وعلى Apple Watch، اعرف ما التالي وأنجزه، أو أضف تذكيرًا بصوتك.</p>
+          </div>
+          <div>
+            <h3>بالعربية والإنجليزية</h3>
+            <p>بالكامل في اللغتين، ومن اليمين إلى اليسار بالعربية، مع أوقات الصلاة في يومك متى شئت.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="apple" class="band">
+      <div class="wrap narrow">
+        <div class="section-head">
+          <h2>ما يشاركه تطبيق التذكيرات من Apple مع التطبيقات</h2>
+          <p>يعمل آن بما يتيحه تطبيق التذكيرات من Apple للتطبيقات، فيعمل في كل مكان تعمل فيه تذكيراتك.</p>
+        </div>
+        <div class="qa">
+          <div>
+            <h3>ما يعرضه آن ويغيّره</h3>
+            <p>عنوان التذكير وملاحظاته وقائمته وتاريخه ووقته وتنبيهاته وتكراره وأولويته ومكانه.</p>
+          </div>
+          <div>
+            <h3>ما تحتفظ به Apple لنفسها</h3>
+            <p>المهام الفرعية والوسوم والعلامات وصور التذكيرات نفسها والأقسام ومجموعات القوائم والقوائم الذكية: لا يستطيع أي تطبيق غير تطبيق Apple أن يراها أو يغيّرها. ولا يضيع شيء: يغيّر «آن» التذكير الذي تتعامل معه فقط.</p>
+          </div>
+          <div>
+            <h3>لماذا ليس في «آن» مهام فرعية أو وسوم خاصة به</h3>
+            <p>لن توجد إلا فيه. ففي التذكيرات وعلى ساعتك ومع Siri تصبح المهمة الفرعية تذكيرًا آخر ويختفي الوسم. يلتزم «آن» بما يعمل في كل مكان تعمل فيه تذكيراتك.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final" id="support">
+      <div class="wrap">
+        <div class="split">
+          <div id="soon">
+            <h2><span class="orb-dot" aria-hidden="true"></span>قريبًا</h2>
+            <p>آن في طريقه إلى App Store، لـ iPhone وiPad وMac وApple Watch. جرّبه مجانًا لشهر، ثم اشتراك سنوي واحد يشمل كل أجهزتك.</p>
+            <p>تريد أن تعرف حين يصدر؟ راسلنا على <a href="mailto:{{ site.email }}" dir="ltr">{{ site.email }}</a>.</p>
+          </div>
+          <div>
+            <h2>الدعم</h2>
+            <p>لديك سؤال عن آن؟ راسلنا على <a href="mailto:{{ site.email }}" dir="ltr">{{ site.email }}</a>. وفي التطبيق، يضيف «الإعدادات ← التواصل مع الدعم» إصدار آن وجهازك إلى الرسالة.</p>
+            <p><a href="/aan/privacy/#privacy-ar">سياسة الخصوصية</a></p>
+          </div>
+        </div>
+        {% include "partials/lb-help.njk" %}
+      </div>
+    </section>
+  </main>
+
+  {% include "partials/lb-footer.njk" %}
+</body>
+</html>
