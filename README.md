@@ -86,15 +86,17 @@ published and the live site stays as it was.
   from `StarRules.swift`/`StarProgress.swift`, and `img/glyphs.svg` holds the
   app's star outline and prayer glyphs. Its `<head>` keeps the script that sends
   the App Store's old `#terms`/`#privacy` links on. Nothing moves with Reduce Motion.
-- **Aan** has its own page too: `src/aan/index.njk`, with
-  `src/aan/assets/aan.css` and `aan.js`, in Readex Pro (OFL, in
-  `src/aan/assets/fonts/`, one family for English and Arabic). The page is the
-  app's icon unrolled: one line for the day, the gold orb for now, rings and pale
-  bars. The tile at the top is a sample day set to the reader's clock: tick a
-  circle and it's done, or snooze the glowing reminder and it moves, in the app's
-  own words (`Localizable.xcstrings`). It's the one page in daylight, and it
-  follows light and dark mode. `img/og.jpg` and `img/og-ar.jpg` are its link
-  previews. With Reduce Motion on, nothing animates.
+- **Aan** has its own page too: `src/aan/index.njk` (and `src/ar/aan.njk`), with
+  `src/aan/assets/aan.css`, in Readex Pro (OFL, in `src/aan/assets/fonts/`, one
+  family for English and Arabic) and the app's own colours, light or dark. The
+  app's screenshots carry it, each with the words that explain it, in
+  `src/aan/img/<en|ar>/<iphone|ipad|mac|watch>/`: made from the App Store set
+  (`APP_STORE_SCREENSHOTS_1.0.md` in the Aan design package), at 680 px wide for
+  the iPhone's. Until they come, those files are gray placeholders: replace them
+  before the page goes live. It's published on release day, with Aan's
+  `appStoreId` and `"status": "live"` in `apps.json` (its App Store links fall
+  back to the App Store's home until then). `img/og.jpg` and `img/og-ar.jpg` are
+  its link previews.
 - **Policies** were moved from the old one-page sites word for word. When an
   app's policy changes, change it here and in the app (Thaqib also shows its
   terms and policy inside the app, in `LegalDocuments.swift`).
