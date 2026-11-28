@@ -19,6 +19,7 @@ export default {
       lab: "in the lab",
       soon: "in development",
       worksOn: "Works on",
+      comingSoon: "Coming soon to the App Store",
       download: "Download {app} on the App Store",
       englishOnly: "",
     },
@@ -66,6 +67,7 @@ export default {
       lab: "في المختبر",
       soon: "قيد التطوير",
       worksOn: "يعمل على",
+      comingSoon: "قريبًا على App Store",
       download: "حمّل {app} من App Store",
       // Shown under apps that are in English only, so no one is surprised.
       englishOnly: "التطبيق بالإنجليزية فقط.",

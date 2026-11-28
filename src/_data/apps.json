@@ -98,22 +98,25 @@
     "slug": "aan",
     "name": "Aan",
     "arabicName": "آن",
-    "storeName": "Aan",
-    "subtitle": "Reminders that know your day",
-    "summary": "Your reminders and your calendar in one calm place. Aan works with the lists and calendars you already have in Apple's Reminders and Calendar.",
+    "storeName": "Aan: Reminders & To-Do",
+    "subtitle": "Today first, snooze in a tap",
+    "summary": "Aan means now: your Apple Reminders with today first, your events beside it, and one tap to move anything that has to wait.",
     "ar": {
-      "subtitle": "تذكيرات تعرف يومك",
-      "summary": "تذكيراتك وتقويمك في مكان هادئ واحد. يعمل آن مع القوائم والتقويمات الموجودة لديك في تطبيقَي التذكيرات والتقويم من Apple."
+      "subtitle": "اليوم أولًا، وأجّل بلمسة",
+      "summary": "آن، أي الآن: تذكيراتك من تطبيق التذكيرات واليوم أولًا، ومواعيدك بجانبه، ولمسة واحدة تنقل ما يمكنه الانتظار."
     },
     "platforms": [
       "iPhone",
-      "iPad"
+      "iPad",
+      "Mac",
+      "Apple Watch"
     ],
     "languages": "English and Arabic",
     "status": "soon",
-    "accent": "#1F6FE5",
-    "accentDark": "#8DBBFF",
-    "tint": "linear-gradient(160deg, #0B4CC2 0%, #1F6FE5 55%, #6DB1FF 100%)",
-    "privacy": "/aan/privacy/"
+    "accent": "#1470AD",
+    "accentDark": "#6FC3F0",
+    "tint": "linear-gradient(160deg, #0A6AAE 0%, #2A8AD0 55%, #4EC3F2 100%)",
+    "privacy": "/aan/privacy/",
+    "arPage": "/ar/aan/"
   }
 ]

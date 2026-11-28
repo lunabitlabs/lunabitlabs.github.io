@@ -23,6 +23,7 @@ published and the live site stays as it was.
 | `/` | `src/index.njk` |
 | `/ar/` | `src/ar/index.njk`, the home page in Arabic, right to left |
 | `/ar/miqat/`, `/ar/thaqib/` | `src/ar/miqat.njk`, `src/ar/thaqib.njk`: Miqat's and Thaqib's pages in Arabic |
+| `/ar/aan/` | `src/ar/aan.njk`: Aan's page in Arabic, on the shared app layout (`lang: ar` gives it the app's Arabic subtitle and summary from `apps.json`, and the frame's words) |
 | `/apps/` | forwards to the home page's list (`/#apps`); each app is listed once there: `"status": "live"` apps as cards under "on the App Store" (`src/_includes/partials/app-card.njk`), `"soon"` apps as rows under "in the lab" (`app-row.njk`) |
 | `/<app>/` | `src/<app>/index.njk` |
 | `/<app>/privacy/` | `src/<app>/privacy.njk` |
