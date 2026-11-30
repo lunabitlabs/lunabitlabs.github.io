@@ -65,7 +65,7 @@ p { margin: 0 0 1em; }
   -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px); border-bottom: 1px solid var(--hair); }
 .nav-inner { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 20px; }
-.brand img { width: 32px; height: 32px; }
+.brand img { width: 32px; height: 32px; border-radius: 22.4%; box-shadow: 0 0 0 1px var(--hair); }
 .nav-links { display: flex; align-items: center; gap: 22px; font-size: 15.5px; font-weight: 420; }
 .nav-links a { color: var(--ink-2); text-decoration: none; }
 .nav-links a:hover { color: var(--ink); }
@@ -157,7 +157,7 @@ h3 { font-size: 21px; font-weight: 560; letter-spacing: -0.01em; margin-bottom: 
 
 /* The close. */
 .final { padding: clamp(72px, 10vw, 128px) 0; text-align: center; }
-.final img.icon { width: 96px; height: 96px; margin: 0 auto 28px; }
+.final img.icon { width: 96px; height: 96px; margin: 0 auto 28px; border-radius: 22.4%; box-shadow: 0 0 0 1px var(--hair); }
 .final h2 { font-size: clamp(32px, 4.4vw, 52px); margin-bottom: 16px; }
 .final p { color: var(--ink-2); max-width: 34em; margin-inline: auto; }
 .final .get { justify-content: center; margin: 30px 0 0; }
