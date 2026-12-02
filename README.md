@@ -89,13 +89,18 @@ published and the live site stays as it was.
   the App Store's old `#terms`/`#privacy` links on. Nothing moves with Reduce Motion.
 - **Aan** has its own page too: `src/aan/index.njk` (and `src/ar/aan.njk`), with
   `src/aan/assets/aan.css`, in Readex Pro (OFL, in `src/aan/assets/fonts/`, one
-  family for English and Arabic) and the app's own colours, light or dark. The
-  app's screenshots carry it, each with the words that explain it, in
-  `src/aan/img/<en|ar>/<iphone|ipad|mac|watch>/`: made from the App Store set
-  (`APP_STORE_SCREENSHOTS_1.0.md` in the Aan design package), at 680 px wide for
-  the iPhone's. Until they come, those files are gray placeholders: replace them
-  before the page goes live. It's published on release day, with Aan's
-  `appStoreId` and `"status": "live"` in `apps.json` (its App Store links fall
+  family for English and Arabic) and the app's own colours, light or dark. Its
+  layout is "Pieces" (lab X147 in the Aan design package): enlarged pieces of the
+  App Store screenshots straight on the page, each with the words that explain
+  it, in `src/aan/img/<en|ar>/` as WebP. A part of a page (Today, Upcoming, the
+  lists, a Set, prayer times) is one rounded card (`.pc`); something with its own
+  shape (the Snooze menu, the alert, the opened card, New Reminder's title and
+  its date) is cut out on its own edge with a transparent ground (`.co`), so the
+  page draws nothing around it. The devices section uses the whole iPhone, iPad
+  and Watch shots. Still to come before it goes live: the widgets' screenshot
+  (a dashed placeholder under "And the rest of your day") and the Mac's. It's
+  published on release day, with Aan's `appStoreId` and `"status": "live"` in
+  `apps.json` (its App Store links fall
   back to the App Store's home until then). `img/og.jpg` and `img/og-ar.jpg` are
   its link previews.
 - **Policies** were moved from the old one-page sites word for word. When an
