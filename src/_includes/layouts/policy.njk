@@ -5,7 +5,7 @@ layout: layouts/base.njk
 <div class="app-page" style="--app-accent: {{ app.accent }}; --app-accent-dark: {{ app.accentDark }};">
   <article class="doc narrow">
     <header class="doc-head">
-      <a href="/{{ app.slug }}/"><img src="/assets/apps/{{ app.slug }}-256.png" alt="{{ app.name }}" width="64" height="64"></a>
+      <a href="/{{ app.slug }}/"><img src="/assets/apps/{{ app.slug }}-256.png?v={{ build.version }}" alt="{{ app.name }}" width="64" height="64"></a>
       <div>
         <p class="app-name"><a href="/{{ app.slug }}/">{{ app.name }}</a></p>
         <h1>{{ docTitle }}</h1>
