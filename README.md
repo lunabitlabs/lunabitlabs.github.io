@@ -95,10 +95,10 @@ published and the live site stays as it was.
   it, in `src/aan/img/<en|ar>/` as WebP. A part of a page (Today, Upcoming, the
   lists, a Set, prayer times) is one rounded card (`.pc`); something with its own
   shape (the Snooze menu, the alert, the opened card, New Reminder's title and
-  its date) is cut out on its own edge with a transparent ground (`.co`), so the
-  page draws nothing around it. The devices section uses the whole iPhone, iPad
-  and Watch shots. Still to come before it goes live: the widgets' screenshot
-  (a dashed placeholder under "And the rest of your day") and the Mac's. It's
+  its date, the widgets, the Mac's menu bar panel and Quick Add) is cut out on
+  its own edge with a transparent ground (`.co`), so the page draws nothing
+  around it. The devices section puts the Mac's window behind the whole iPad,
+  iPhone and Watch shots. It's
   published on release day, with Aan's `appStoreId` and `"status": "live"` in
   `apps.json` (its App Store links fall
   back to the App Store's home until then). `img/og.jpg` and `img/og-ar.jpg` are
