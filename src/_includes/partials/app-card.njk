@@ -3,7 +3,7 @@
 {%- set copy = app.ar if inArabic and app.ar else app %}
 {%- set displayName = (app.arabicName or app.name) if inArabic else app.name %}
 <li class="app-item" style="--tint: {{ app.tint }};">
-  <img src="/assets/apps/{{ app.slug }}-256.png" alt="" width="72" height="72">
+  <img src="/assets/apps/{{ app.slug }}-256.png?v={{ build.version }}" alt="" width="72" height="72">
   <div class="title">
     {%- if inArabic %}
     <h4><a href="{{ app | appUrl(lang) }}">{{ displayName }}</a></h4>

@@ -15,17 +15,16 @@ export default {
     // The other language, offered in the menu.
     other: { lang: "ar", label: "العربية", href: "/ar/" },
     apps: {
-      live: "on the App Store",
-      lab: "almost here",
       soon: "coming to the App Store",
       worksOn: "Works on",
       comingSoon: "Coming soon to the App Store",
       download: "Download {app} on the App Store",
       englishOnly: "",
     },
-    // The three phones at the top of the home page.
+    // The four phones at the top of the home page.
     shots: {
       miqat: "Miqat: the day's prayers on a sky that follows the sun",
+      aan: "Aan: Today, with what's late, what's due and the day's events",
       tiqan: "Tiqan: today's full-body workout and the muscles it trains",
       thaqib: "Thaqib: a kid's next star and the five prayers",
     },
@@ -63,8 +62,6 @@ export default {
     nav: { label: "القائمة الرئيسية", apps: "التطبيقات", blog: "المدونة", contact: "تواصل" },
     other: { lang: "en", label: "English", href: "/" },
     apps: {
-      live: "على App Store",
-      lab: "على وشك الصدور",
       soon: "قريبًا على App Store",
       worksOn: "يعمل على",
       comingSoon: "قريبًا على App Store",
@@ -74,6 +71,7 @@ export default {
     },
     shots: {
       miqat: "ميقات: صلوات اليوم على سماء تتبع الشمس",
+      aan: "آن: «اليوم»، بالمتأخر وما حان موعده ومواعيد اليوم",
       tiqan: "Tiqan: تمرين اليوم لكامل الجسم والعضلات التي يعمل عليها",
       thaqib: "ثاقب: نجمة الطفل القادمة والصلوات الخمس",
     },

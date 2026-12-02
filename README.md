@@ -23,7 +23,7 @@ published and the live site stays as it was.
 | `/` | `src/index.njk` |
 | `/ar/` | `src/ar/index.njk`, the home page in Arabic, right to left |
 | `/ar/miqat/`, `/ar/thaqib/`, `/ar/aan/` | `src/ar/miqat.njk`, `src/ar/thaqib.njk`, `src/ar/aan.njk`: Miqat's, Thaqib's and Aan's pages in Arabic |
-| `/apps/` | forwards to the home page's list (`/#apps`); each app is listed once there, as a card (`src/_includes/partials/app-card.njk`): `"status": "live"` apps under "on the App Store", with the App Store badge, then `"soon"` apps under "almost here" |
+| `/apps/` | forwards to the home page's list (`/#apps`); each app is listed once there, as a card (`src/_includes/partials/app-card.njk`), two across: `"status": "live"` apps first, with the App Store badge, then `"soon"` apps, with "coming to the App Store" in its place. The four phones above them are `partials/hero-shots.njk` (Aan's in `src/assets/home/`) |
 | `/<app>/` | `src/<app>/index.njk` |
 | `/<app>/privacy/` | `src/<app>/privacy.njk` |
 | `/thaqib/terms/` | `src/thaqib/terms.njk` |

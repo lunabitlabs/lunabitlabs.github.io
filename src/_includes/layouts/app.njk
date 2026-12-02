@@ -10,7 +10,7 @@ smartBanner: true
   <section class="app-hero">
     <div class="wrap">
       <div>
-        <img class="icon" src="/assets/apps/{{ app.slug }}-384.png" alt="" width="132" height="132">
+        <img class="icon" src="/assets/apps/{{ app.slug }}-384.png?v={{ build.version }}" alt="" width="132" height="132">
         {%- if inArabic %}
         <h1>{{ app.arabicName or app.name }} <span class="ar" lang="en" dir="ltr">{{ app.name }}</span></h1>
         {%- else %}

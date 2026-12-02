@@ -1,8 +1,9 @@
-{#- The shipped apps, as they look: Tiqan's dark screen sits between Miqat's and Thaqib's light ones. Alt text is in src/_data/i18n.js.
-    In Arabic, Miqat and Thaqib as they look in Arabic (img/ar/); Tiqan is in English only. #}
+{#- The apps, as they look: Miqat and Thaqib at the ends, Aan and Tiqan's dark screen in the middle. Alt text is in src/_data/i18n.js.
+    In Arabic, Miqat, Thaqib and Aan as they look in Arabic; Tiqan is in English only. #}
 {%- set shots = "img/ar/" if lang == "ar" else "img/" %}
 <div class="hero-shots">
-  <a class="phone phone--left" href="{{ apps | appBySlug("miqat") | appUrl(lang) }}"><img src="/miqat/{{ shots }}today-dubai.jpg" alt="{{ t.shots.miqat }}" width="598" height="1300"></a>
-  <a class="phone phone--center" href="{{ apps | appBySlug("tiqan") | appUrl(lang) }}"><img src="/assets/home/tiqan-today.jpg" alt="{{ t.shots.tiqan }}" width="598" height="1300"></a>
-  <a class="phone phone--right" href="{{ apps | appBySlug("thaqib") | appUrl(lang) }}"><img src="/thaqib/{{ shots }}kid.jpg" alt="{{ t.shots.thaqib }}" width="598" height="1300"></a>
+  <a class="phone phone--l2" href="{{ apps | appBySlug("miqat") | appUrl(lang) }}"><img src="/miqat/{{ shots }}today-dubai.jpg" alt="{{ t.shots.miqat }}" width="598" height="1300"></a>
+  <a class="phone phone--l1" href="{{ apps | appBySlug("aan") | appUrl(lang) }}"><img src="/assets/home/aan-today{{ "-ar" if lang == "ar" else "" }}.jpg" alt="{{ t.shots.aan }}" width="598" height="1300"></a>
+  <a class="phone phone--r1" href="{{ apps | appBySlug("tiqan") | appUrl(lang) }}"><img src="/assets/home/tiqan-today.jpg" alt="{{ t.shots.tiqan }}" width="598" height="1300"></a>
+  <a class="phone phone--r2" href="{{ apps | appBySlug("thaqib") | appUrl(lang) }}"><img src="/thaqib/{{ shots }}kid.jpg" alt="{{ t.shots.thaqib }}" width="598" height="1300"></a>
 </div>

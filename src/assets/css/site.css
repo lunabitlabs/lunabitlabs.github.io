@@ -166,10 +166,10 @@ html[lang="ar"] .chip.soon { font-size: 13.5px; }
 .hero .lead { font-size: clamp(17px, 2vw, 19px); color: var(--muted); max-width: 46ch; margin: 20px auto 0; }
 .hero .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
 
-/* Three shipped apps as phones, fanned and fading into the page. --pw is one phone's width.
-   Always laid out left to right, so the fan looks the same on the Arabic page. */
+/* The apps as phones, four in a fan, fading into the page: the middle two forward, the outer two turned out and
+   lower. --pw is one phone's width. Always laid out left to right, so the fan looks the same on the Arabic page. */
 .hero-shots {
-  --pw: clamp(112px, 29vw, 228px); direction: ltr;
+  --pw: clamp(92px, 23vw, 214px); direction: ltr;
   display: flex; justify-content: center; align-items: flex-start;
   height: calc(var(--pw) * 1.78); margin: 52px auto 0; padding-top: calc(var(--pw) * 0.14);
   overflow: hidden;
@@ -183,12 +183,14 @@ html[lang="ar"] .chip.soon { font-size: 13.5px; }
   transition: translate .25s ease;
 }
 .hero-shots .phone img { width: 100%; border-radius: calc(var(--pw) * 0.135); }
-.hero-shots .phone--left { rotate: -6deg; translate: 14% 12%; }
-.hero-shots .phone--right { rotate: 6deg; translate: -14% 12%; }
-.hero-shots .phone--center { position: relative; z-index: 1; }
-.hero-shots .phone--left:hover { translate: 14% 9%; }
-.hero-shots .phone--right:hover { translate: -14% 9%; }
-.hero-shots .phone--center:hover { translate: 0 -3%; }
+.hero-shots .phone--l2 { rotate: -8deg; translate: 24% 15%; }
+.hero-shots .phone--l1 { rotate: -2deg; translate: 6% 2%; position: relative; z-index: 1; }
+.hero-shots .phone--r1 { rotate: 2deg; translate: -6% 2%; position: relative; z-index: 1; }
+.hero-shots .phone--r2 { rotate: 8deg; translate: -24% 15%; }
+.hero-shots .phone--l2:hover { translate: 24% 12%; }
+.hero-shots .phone--l1:hover { translate: 6% -1%; }
+.hero-shots .phone--r1:hover { translate: -6% -1%; }
+.hero-shots .phone--r2:hover { translate: -24% 12%; }
 @media (prefers-reduced-motion: reduce) { .hero-shots .phone { transition: none; } }
 .section { padding: 72px 0; }
 .section-head { margin-bottom: 34px; }
@@ -201,7 +203,7 @@ html[lang="ar"] .chip.soon { font-size: 13.5px; }
 .app-list + .group-label { margin-top: 44px; }
 .app-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 820px) { .app-list { grid-template-columns: 1fr; } }
-.app-list--live { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.app-list--live { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .app-list--live .app-item { grid-template-rows: auto 1fr auto; align-items: start; }
 .app-list--live .app-item > img, .app-list--live .app-item .title { align-self: center; }
 .app-list--live .app-item .foot { flex-direction: column; align-items: flex-start; }
