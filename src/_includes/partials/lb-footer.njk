@@ -24,7 +24,7 @@
       <div>
         <h2>{{ t.footer.apps }}</h2>
         <ul>
-          {%- for a in apps %}
+          {%- for a in apps | alphabetical(lang) %}
           <li><a href="{{ a | appUrl(lang) }}"{% if a.slug == app.slug %} aria-current="page"{% endif %}>{{ (a.arabicName or a.name) if inArabic else a.name }}</a></li>
           {%- endfor %}
         </ul>
