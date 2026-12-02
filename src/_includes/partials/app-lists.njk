@@ -1,19 +1,10 @@
-{#- The home page's apps, in the page's language: "live" apps (on the App Store), then "soon" apps (about to be), each as a full card. #}
-{%- set liveApps = apps | byStatus("live") %}
-{%- set labApps = apps | byStatus("soon") %}
-{%- if liveApps.length %}
-<h3 class="group-label">{{ t.apps.live }}</h3>
+{#- The home page's apps, in the page's language: every app as a card, those on the App Store first; one that's
+    about to be says "coming to the App Store" where the others have the App Store's badge. #}
 <ul class="app-list app-list--live">
-  {%- for app in liveApps %}
+  {%- for app in apps | byStatus("live") %}
+  {% include "partials/app-card.njk" %}
+  {%- endfor %}
+  {%- for app in apps | byStatus("soon") %}
   {% include "partials/app-card.njk" %}
   {%- endfor %}
 </ul>
-{%- endif %}
-{%- if labApps.length %}
-<h3 class="group-label">{{ t.apps.lab }}</h3>
-<ul class="app-list app-list--live app-list--soon">
-  {%- for app in labApps %}
-  {% include "partials/app-card.njk" %}
-  {%- endfor %}
-</ul>
-{%- endif %}
