@@ -23,7 +23,7 @@ published and the live site stays as it was.
 | `/` | `src/index.njk` |
 | `/ar/` | `src/ar/index.njk`, the home page in Arabic, right to left |
 | `/ar/miqat/`, `/ar/thaqib/`, `/ar/aan/` | `src/ar/miqat.njk`, `src/ar/thaqib.njk`, `src/ar/aan.njk`: Miqat's, Thaqib's and Aan's pages in Arabic |
-| `/apps/` | forwards to the home page's list (`/#apps`); each app is listed once there: `"status": "live"` apps as cards under "on the App Store" (`src/_includes/partials/app-card.njk`), `"soon"` apps as rows under "in the lab" (`app-row.njk`) |
+| `/apps/` | forwards to the home page's list (`/#apps`); each app is listed once there, as a card (`src/_includes/partials/app-card.njk`): `"status": "live"` apps under "on the App Store", with the App Store badge, then `"soon"` apps under "almost here" |
 | `/<app>/` | `src/<app>/index.njk` |
 | `/<app>/privacy/` | `src/<app>/privacy.njk` |
 | `/thaqib/terms/` | `src/thaqib/terms.njk` |
@@ -32,7 +32,8 @@ published and the live site stays as it was.
 | `/monday/` | `src/monday/index.njk`, «لقاء الاثنين»: a one-off page for friends, in Arabic, with its styles and script inline. Nothing links to it and it is left out of the sitemap |
 
 - **Every app's name, subtitle, platforms, App Store ID and colours** are in
-  `src/_data/apps.json`. The home page's list and the footer read it.
+  `src/_data/apps.json`. The home page's list and the footers read it; the
+  footers list the apps alphabetically, by the name shown in the page's language.
   Add an app there, then give it a folder like `src/miqat/`. Each app's Arabic
   subtitle and summary are its `"ar"`; the Arabic page shows its `arabicName`
   (or its Latin name if it has none).
@@ -119,9 +120,9 @@ deploy (`scripts/check.mjs`):
   pages.
 - `lunabitlabs.github.io/<anything>` forwards to `lunabitlabs.com/<anything>`
   (GitHub does this).
-- `/Miqat/` and `/Miqdar/` (the old sites; addresses are case-sensitive) are
-  forwarded to `/miqat/privacy/` and `/miqdar/privacy/`, by the old repos while
-  they're published, and by `src/404.njk` after.
+- `/Miqat/` (the old site; addresses are case-sensitive) is forwarded to
+  `/miqat/privacy/`, by the old repo while it's published, and by `src/404.njk`
+  after.
 - `tiqan.app` and `www.tiqan.app`, including `/privacy` and `/privacy.html`,
   forward to `/tiqan/` from the `lunabitlabs/tiqan.app` repo. Keep the
   tiqan.app domain renewed: the Tiqan app links to it.

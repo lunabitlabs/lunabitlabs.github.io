@@ -59,7 +59,6 @@ const kept = [
   "/tiqan/", "/tiqan/privacy/",
   "/miqat/", "/miqat/privacy/",
   "/thaqib/", "/thaqib/terms/", "/thaqib/privacy/",
-  "/miqdar/", "/miqdar/privacy/",
   "/404.html", "/sitemap.xml", "/robots.txt",
 ];
 for (const path of kept) if (!target(path)) problems.push(`missing ${path}`);

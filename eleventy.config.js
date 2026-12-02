@@ -51,6 +51,13 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("appUrl", (app, lang) => (lang === "ar" && app.arPage) || `/${app.slug}/`);
   // The home page lists "live" apps (on the App Store) apart from "soon" ones (in the lab).
   eleventyConfig.addFilter("byStatus", (apps, status) => apps.filter((app) => app.status === status));
+  // The footers list the apps alphabetically, by the name the reader sees: the Latin name in English, the
+  // Arabic name (or the Latin one if the app has none) in Arabic, in each language's own order.
+  eleventyConfig.addFilter("alphabetical", (apps, lang) => {
+    const name = (app) => (lang === "ar" && app.arabicName) || app.name;
+    const order = new Intl.Collator(lang === "ar" ? "ar" : "en");
+    return [...apps].sort((a, b) => order.compare(name(a), name(b)));
+  });
 
   return {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },

@@ -74,27 +74,6 @@
     "terms": "/thaqib/terms/"
   },
   {
-    "slug": "miqdar",
-    "name": "Miqdar",
-    "arabicName": "مقدار",
-    "storeName": "Miqdar",
-    "subtitle": "A private food and nutrition coach",
-    "summary": "No account to create and no server of ours: your food log stays on your device and in your own iCloud.",
-    "ar": {
-      "subtitle": "مدرّب طعام وتغذية يحفظ خصوصيتك",
-      "summary": "لا حساب تنشئه ولا خادم لنا: سجلّ طعامك يبقى على جهازك وفي حسابك على iCloud."
-    },
-    "platforms": [
-      "iPhone"
-    ],
-    "languages": "English",
-    "status": "soon",
-    "accent": "#B4233C",
-    "accentDark": "#F28A9B",
-    "tint": "linear-gradient(160deg, #3F5A3A 0%, #8E2A3C 60%, #B4233C 100%)",
-    "privacy": "/miqdar/privacy/"
-  },
-  {
     "slug": "aan",
     "name": "Aan",
     "arabicName": "آن",

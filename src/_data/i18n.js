@@ -16,8 +16,8 @@ export default {
     other: { lang: "ar", label: "العربية", href: "/ar/" },
     apps: {
       live: "on the App Store",
-      lab: "in the lab",
-      soon: "in development",
+      lab: "almost here",
+      soon: "coming to the App Store",
       worksOn: "Works on",
       comingSoon: "Coming soon to the App Store",
       download: "Download {app} on the App Store",
@@ -64,8 +64,8 @@ export default {
     other: { lang: "en", label: "English", href: "/" },
     apps: {
       live: "على App Store",
-      lab: "في المختبر",
-      soon: "قيد التطوير",
+      lab: "على وشك الصدور",
+      soon: "قريبًا على App Store",
       worksOn: "يعمل على",
       comingSoon: "قريبًا على App Store",
       download: "حمّل {app} من App Store",

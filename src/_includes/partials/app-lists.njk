@@ -1,4 +1,4 @@
-{#- The home page's apps, in the page's language: "live" apps as cards, "soon" apps as rows. #}
+{#- The home page's apps, in the page's language: "live" apps (on the App Store), then "soon" apps (about to be), each as a full card. #}
 {%- set liveApps = apps | byStatus("live") %}
 {%- set labApps = apps | byStatus("soon") %}
 {%- if liveApps.length %}
@@ -11,9 +11,9 @@
 {%- endif %}
 {%- if labApps.length %}
 <h3 class="group-label">{{ t.apps.lab }}</h3>
-<ul class="app-list app-list--lab">
+<ul class="app-list app-list--live app-list--soon">
   {%- for app in labApps %}
-  {% include "partials/app-row.njk" %}
+  {% include "partials/app-card.njk" %}
   {%- endfor %}
 </ul>
 {%- endif %}
