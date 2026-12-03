@@ -168,17 +168,10 @@ h3 { font-size: 21px; font-weight: 560; letter-spacing: -0.01em; margin-bottom: 
 :root { --ring: #1A6DAE; --pale: #E7EFF8; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ring: #1593D1; --pale: rgba(21, 147, 209, 0.14); } }
 :root[data-theme="dark"] { --ring: #1593D1; --pale: rgba(21, 147, 209, 0.14); }
-/* A part of a page: one rounded card. A thing with its own shape (a menu, an alert, a card): its own edge and shadow. */
-.pc { display: block; border-radius: 26px; background: #FFFFFF; box-shadow: 0 0 0 1px var(--hair), 0 24px 48px -24px rgba(20, 40, 70, 0.28); }
+/* A thing with its own shape (the Mac's panels, its window): its own edge and shadow. */
 .co { display: block; filter: drop-shadow(0 0 0.5px rgba(0, 0, 0, 0.16)) drop-shadow(0 18px 30px rgba(20, 40, 70, 0.16)); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .co { filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.6)); } }
 :root[data-theme="dark"] .co { filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.6)); }
-/* Section marks: App Icon 2.0's ring on its halo */
-.gl { display: block; margin-bottom: 18px; }
-.gl .gh { fill: var(--pale); }
-.gl .gr { fill: var(--page); stroke: var(--ring); stroke-width: 3; }
-.gl .gs { fill: none; stroke: var(--ring); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.gl .gs-f { fill: var(--ring); }
 /* The top (X149, 3 Dec): the words, and Today's whole screen in an iPhone beside them; the points under Download. */
 .p-top { padding: clamp(32px, 3.6vw, 52px) 0 clamp(48px, 6vw, 80px); }
 .p-top-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; grid-template-areas: "text ph" "pts ph"; column-gap: clamp(40px, 7vw, 104px); align-items: center; }
@@ -194,22 +187,41 @@ h3 { font-size: 21px; font-weight: 560; letter-spacing: -0.01em; margin-bottom: 
 .ip-fr { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ip { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.7)); } }
 :root[data-theme="dark"] .ip { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.7)); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .p-scr-row .ip { filter: none; } }
-:root[data-theme="dark"] .p-scr-row .ip { filter: none; }
-/* See it on iPhone: five whole screens in a row; on a phone, one at a time to swipe. */
-.p-screens { padding: clamp(24px, 4vw, 48px) 0 clamp(16px, 3vw, 40px); }
-.p-screens h2 { font-size: clamp(28px, 3.4vw, 40px); margin: 0 0 6px; }
-.p-screens .wrap > p { color: var(--ink-2); margin: 0 0 10px; font-size: 17px; }
-.p-scr-row { display: flex; gap: 26px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-  padding: 28px max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))) 56px; }
-.p-scr-row .ip { filter: drop-shadow(0 14px 18px rgba(20, 40, 70, 0.20)); }   /* small enough for the row's edge not to cut it */
-.p-scr-row::-webkit-scrollbar { display: none; }
-.p-scr-row:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
-.p-scr-row figure { margin: 0; flex: 1 1 0; min-width: 0; scroll-snap-align: center; }
-.p-scr-row figcaption { margin-top: 16px; font-size: 15px; color: var(--ink-2); text-align: center; }
-@media (max-width: 960px) { .p-scr-row figure { flex: 0 0 38vw; } }
-@media (max-width: 600px) { .p-scr-row figure { flex-basis: 64vw; } }
-.p-feat { padding: clamp(40px, 6vw, 72px) 0; }
+/* Blue (X150, 3 Dec): the top and the close in Aan's App Store blue, as the App Store screenshots are, white type on it;
+   the features white and pale blue by turns. In dark mode the blue goes deeper and the pale bands go navy. */
+:root { --aan-blue: linear-gradient(180deg, #1470AD 0%, #0F5F96 100%); --alt: #F1F6FB; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --aan-blue: linear-gradient(180deg, #0F5F96 0%, #0A3F66 100%); --alt: #0B1824; } }
+:root[data-theme="dark"] { --aan-blue: linear-gradient(180deg, #0F5F96 0%, #0A3F66 100%); --alt: #0B1824; }
+.p-top, .final { background: var(--aan-blue); color: #FFFFFF; }
+.p-top { padding-bottom: clamp(56px, 7vw, 96px); }
+.p-top h1, .final h2 { color: #FFFFFF; }
+.p-top .lede, .p-top .get span, .final p { color: rgba(255, 255, 255, 0.82); }
+.final .lb-note { color: rgba(255, 255, 255, 0.92); }   /* frame.css dims it to 0.75 */
+.final .lb-help { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.3); color: #FFFFFF; }
+.p-top .p-icon, .final img.icon { box-shadow: 0 18px 40px -16px rgba(0, 20, 40, 0.55); }
+.p-top .ip { filter: drop-shadow(0 34px 40px rgba(0, 22, 44, 0.45)); }
+.p-top .points { border-top-color: rgba(255, 255, 255, 0.22); }
+.p-top .points li { color: #FFFFFF; }
+.p-top .points .late::before { border-color: #FF9C94; }
+.p-top .points .due::before { border-color: #FFFFFF; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.22), 0 0 10px 4px rgba(255, 255, 255, 0.28); }
+.p-top .points .event::before { background: #E2B5FF; }
+.p-top .points .part::before { background: rgba(255, 255, 255, 0.7); }
+.p-feat:nth-child(even) { background: var(--alt); }
+/* The features (X150, 3 Dec): whole screens, one or two to a feature, two a little over each other (Miqat's and Tiqan's way). */
+.p-eye { display: block; margin-bottom: 14px; font-size: 13px; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ring); }
+html[lang="ar"] .p-eye { font-size: 15px; letter-spacing: 0; text-transform: none; }
+.p-duo, .p-one { position: relative; width: 100%; display: grid; place-items: center; padding: 44px 0; isolation: isolate; }
+.p-duo::before, .p-one::before { content: ""; position: absolute; inset: 8% 12%; z-index: -1; filter: blur(40px);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ring) 20%, transparent), transparent); }
+.p-duo .ip { grid-area: 1 / 1; width: min(56%, 268px); }
+/* The one behind leans out on the side its text starts from (left in English, right in Arabic), so its words show. */
+.p-duo .back { transform: translate(-38%, -7%) rotate(-5deg) scale(0.9); }
+.p-duo .front { transform: translate(27%, 6%) rotate(3deg); z-index: 2; }
+html[dir="rtl"] .p-duo .back { transform: translate(38%, -7%) rotate(5deg) scale(0.9); }
+html[dir="rtl"] .p-duo .front { transform: translate(-27%, 6%) rotate(-3deg); }
+.p-one .ip { width: min(66%, 290px); }
+.p-text b { color: var(--ink); font-weight: 600; }
+.p-feat { padding: clamp(56px, 7vw, 96px) 0; }
 .p-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(36px, 7vw, 96px); align-items: center; }
 .p-row.flip .p-text { order: 2; }
 .p-text { max-width: 30em; }
@@ -218,15 +230,6 @@ h3 { font-size: 21px; font-weight: 560; letter-spacing: -0.01em; margin-bottom: 
 .p-text p:last-child { margin-bottom: 0; }
 .p-pic { display: flex; justify-content: center; }
 .p-pic img { max-width: 100%; height: auto; }
-.p-w-snooze { width: 272px; } .p-w-alerts { width: 470px; } .p-w-upcoming { width: 420px; }
-.p-w-card { width: 520px; } .p-w-new { width: 500px; } .p-w-lists { width: 330px; }
-.p-more { padding: clamp(56px, 8vw, 104px) 0; border-top: 1px solid var(--hair); margin-top: clamp(24px, 4vw, 48px); }
-.p-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); }
-.p-pic3 { height: 440px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 30px; }
-.p-pic3 img { width: auto; max-width: 100%; max-height: 100%; }
-.p-pic3 .pc[src$="/prayer.webp"] { background: #000000; }
-.p-item h3 { margin-bottom: 8px; }
-.p-item p { color: var(--ink-2); margin: 0; }
 /* Every device (2 Dec): the Mac's window behind, the iPad, the iPhone and the watch in front of it. */
 .p-dev { position: relative; max-width: 1080px; aspect-ratio: 1080 / 720; margin: 0 auto; }
 .p-dev img { position: absolute; height: auto; }
@@ -246,10 +249,6 @@ h3 { font-size: 21px; font-weight: 560; letter-spacing: -0.01em; margin-bottom: 
   .p-top-ph { width: min(290px, 76vw); margin: 0 auto 36px; }
   .p-row { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .p-row.flip .p-text { order: 0; }
-  .p-w-snooze { width: 230px; } .p-w-lists { width: 280px; } .p-w-upcoming { width: 320px; }
-  .p-grid3 { grid-template-columns: minmax(0, 1fr); max-width: 30em; }
-  .p-pic3 { height: auto; max-height: 420px; }
-  .p-pic3 img { max-height: 420px; }
 }
 @media (max-width: 600px) {
   .p-top .p-icon { display: none; }   /* the bar above already has it, and the phone comes up into the first screen */

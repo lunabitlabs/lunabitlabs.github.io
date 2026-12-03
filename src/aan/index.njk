@@ -3,11 +3,10 @@ title: "Aan: Reminders & To-Do"
 permalink: /aan/
 # Aan's own page, outside the studio layout, like Miqat's, Tiqan's and Thaqib's: the app's screenshots,
 # each with the words that explain it, in the app's own colours and Readex Pro. Styles in assets/aan.css.
-# The pictures are pieces of the App Store screenshots, in img/en/ (img/ar/ for the Arabic page): parts of a
-# page as one rounded card (.pc), and the Snooze menu, the alert, the opened card, New Reminder's title, the widgets and the Mac's panels cut out
-# on their own edges (.co). The Pieces layout, lab X147 (~/Developer/Design/Aan-Final/APP_STORE_SCREENSHOTS_1.0.md). The top and the row
-# under it (lab X149, 3 Dec) are whole iPhone screens (img/<lang>/iphone-*.webp) in an iPhone 18 Pro's frame (.ip, img/iphone-18-pro.svg,
-# drawn over the screenshot; the screen's place in it is in aan.css). The same page in Arabic is
+# The pictures are whole iPhone screens (img/en/iphone-*.webp; img/ar/ for the Arabic page) in an iPhone 18 Pro's frame (.ip,
+# img/iphone-18-pro.svg, drawn over the screenshot; the screen's place in it is in aan.css): Today at the top (lab X149), then
+# one or two to a feature, two a little over each other (.p-duo, lab X150, Miqat's and Tiqan's way). The Mac keeps its own
+# pieces (.co). The top and the close are in Aan's App Store blue (X150 "Blue"). The same page in Arabic is
 # src/ar/aan.njk: change both together. Published on release day, with Aan's appStoreId in apps.json.
 ---
 {%- set app = apps | appBySlug("aan") -%}
@@ -81,90 +80,64 @@ permalink: /aan/
     </ul>
   </div>
 </header>
-<section class="p-screens" aria-labelledby="screens">
-  <div class="wrap">
-    <h2 id="screens">See it on iPhone.</h2>
-    <p>Whole screens, as they are in the app.</p>
-  </div>
-  <div class="p-scr-row" tabindex="0" role="region" aria-label="Aan's screens on iPhone">
-    {%- for s in [
-      ["upcoming", "Upcoming", "Upcoming: the next days, each with its events and reminders."],
-      ["snooze", "Snooze", "Snooze's menu, open from a reminder that's due on Today."],
-      ["new-reminder", "New Reminder", "New Reminder with “Call the bank tomorrow at 9” typed, and Aan's suggestion for the date and time."],
-      ["widgets", "Widgets", "Aan's widgets on the Home Screen: Today's list, and what's next."],
-      ["prayer", "By prayer times, in dark", "Today in dark, its reminders under Duha, Dhuhr, Asr and Isha."]
-    ] %}
-    <figure><div class="ip"><img class="ip-scr" src="{{ img }}/iphone-{{ s[0] }}.webp" width="603" height="1311" loading="lazy" alt="{{ s[2] }}"><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><figcaption>{{ s[1] }}</figcaption></figure>
-    {%- endfor %}
-  </div>
-</section>
 <div id="features">
-  <section class="p-feat">
+  <section class="p-feat" id="snooze">
     <div class="wrap p-row">
-      <div class="p-text"><svg class="gl" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle class="gh" cx="22" cy="22" r="21"/><circle class="gr" cx="22" cy="22" r="12.5"/><path class="gs" d="M22 16.5V22l3.6 2.4"/></svg><h2>Move it in one tap</h2>
-            <p>When a reminder is due, snooze it right from the row: for 15 minutes or an hour, until after your next meeting or prayer, or until tomorrow.</p>
-            <p>Drag a reminder to another day in Upcoming, or bring everything overdue to today at once.</p></div>
-      <div class="p-pic"><img class="co p-w-snooze" src="{{ img }}/snooze.webp" width="741" height="1379" loading="lazy" alt="Snooze's menu, open from a reminder that's due on Today."></div>
+      <div class="p-text"><span class="p-eye">Snooze</span><h2>Move it in one tap</h2>
+        <p>When a reminder is due, snooze it right from the row: for 15 minutes or an hour, until after your next meeting or prayer, or until tomorrow.</p>
+        <p>Drag a reminder to another day in Upcoming, or bring everything overdue to today at once.</p>
+        <p>Upcoming lays out the next days, each with its events and reminders, so you can see what's coming before it's today.</p></div>
+      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-upcoming.webp" width="603" height="1311" loading="lazy" alt="Upcoming: the next days, each with its events and reminders."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-snooze.webp" width="603" height="1311" loading="lazy" alt="Snooze's menu, open from a reminder that's due on Today."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
     </div>
   </section>
-  <section class="p-feat">
+  <section class="p-feat" id="alerts">
     <div class="wrap p-row flip">
-      <div class="p-text"><svg class="gl" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle class="gh" cx="22" cy="22" r="21"/><circle class="gr" cx="22" cy="22" r="12.5"/><path class="gs" d="M17.5 23.5a4.6 4.6 0 0 0 8.6 1.6M26.5 20.5a4.6 4.6 0 0 0-8.6-1.6"/><path class="gs" d="M26.6 26.6l-.5-1.5-1.5.4M17.4 17.4l.5 1.5 1.5-.4"/></svg><h2>Reminders that don't let go</h2>
-            <p>Turn on Repeat Until Done and an alert keeps coming back, as often and for as long as you choose, until you complete or snooze the reminder. You can do either right from the alert.</p>
-            <p>Mark something Urgent and Aan rings like an alarm at its time.</p></div>
-      <div class="p-pic"><img class="co p-w-alerts" src="{{ img }}/alerts.webp" width="900" height="716" loading="lazy" alt="Aan's Alerts settings, with Repeat Until Done turned on."></div>
+      <div class="p-text"><span class="p-eye">Alerts</span><h2>Reminders that don't let go</h2>
+        <p>Turn on Repeat Until Done and an alert keeps coming back, as often and for as long as you choose, until you complete or snooze the reminder. You can do either right from the alert.</p>
+        <p>Mark something Urgent and Aan rings like an alarm at its time.</p></div>
+      <div class="p-pic"><div class="p-one"><div class="ip"><img class="ip-scr" src="{{ img }}/iphone-alerts.webp" width="603" height="1311" loading="lazy" alt="Aan's Alerts settings, with Repeat Until Done turned on."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
     </div>
   </section>
-  <section class="p-feat">
+  <section class="p-feat" id="typing">
     <div class="wrap p-row">
-      <div class="p-text"><svg class="gl" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle class="gh" cx="22" cy="22" r="21"/><circle class="gr" cx="22" cy="22" r="12.5"/><path class="gs" d="M16.5 19h11M16.5 22.5h11M16.5 26h7"/></svg><h2>The days ahead</h2>
-            <p>Upcoming lays out the next days, each with its events and reminders, so you can see what's coming before it's today.</p></div>
-      <div class="p-pic"><img class="pc p-w-upcoming" src="{{ img }}/upcoming.webp" width="900" height="1381" loading="lazy" alt="Upcoming: today and the next days, each with its events and reminders."></div>
+      <div class="p-text"><span class="p-eye">Adding and editing</span><h2>Type it the way you say it</h2>
+        <p><q>Call the bank tomorrow at 9</q>, <q>Water the plants every Friday</q>, <q>Call Mama after Maghrib</q>. Aan reads the date, time and repeat as you type.</p>
+        <p>Tap a reminder and it opens right in the list: its date, list, priority and Urgent, a note with links you can tap, and images.</p></div>
+      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-card.webp" width="603" height="1311" loading="lazy" alt="A reminder opened in place on Today, with its date, list, Urgent and priority, a note with a link, and an image."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-new-reminder.webp" width="603" height="1311" loading="lazy" alt="New Reminder with “Call the bank tomorrow at 9” typed, and Aan's suggestion for the date and time."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
     </div>
   </section>
-  <section class="p-feat">
+  <section class="p-feat" id="reminders">
     <div class="wrap p-row flip">
-      <div class="p-text"><svg class="gl" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle class="gh" cx="22" cy="22" r="21"/><circle class="gr" cx="22" cy="22" r="12.5"/><path class="gs" d="M16.5 19.5h11M16.5 24h7"/></svg><h2>Everything about a reminder, where it is</h2>
-            <p>Tap a reminder and it opens right in the list: its date, list, priority and Urgent, a note with links you can tap, and images.</p></div>
-      <div class="p-pic"><img class="co p-w-card" src="{{ img }}/card.webp" width="900" height="500" loading="lazy" alt="A reminder opened in place on Today, with its date, list, Urgent and priority, a note with a link, and an image."></div>
+      <div class="p-text"><span class="p-eye">Apple’s Reminders</span><h2>Your reminders, not a new system</h2>
+        <p>Aan reads and changes your reminders right in Apple's Reminders, so they stay in step with Siri, your other devices and the lists you share. No new account, nothing to move.</p>
+        <p>Aan doesn't keep a copy of your reminders. What you do in Aan is in Reminders, and the other way round.</p>
+        <p><b>Sets that follow your Focus.</b> A Set shows only the lists and calendars you choose, like Work or Family, on Today, Upcoming, your widgets and the app's badge. Link a Set to your Work Focus and Aan switches with it.</p></div>
+      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-set.webp" width="603" height="1311" loading="lazy" alt="Today with the Work Set on: only the lists and calendars chosen for work."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-lists.webp" width="603" height="1311" loading="lazy" alt="Aan's drawer: Today, Upcoming, the smart lists, and your lists from Apple's Reminders."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
     </div>
   </section>
-  <section class="p-feat">
+  <section class="p-feat" id="widgets">
     <div class="wrap p-row">
-      <div class="p-text"><svg class="gl" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle class="gh" cx="22" cy="22" r="21"/><circle class="gr" cx="22" cy="22" r="12.5"/><path class="gs" d="M22 16v12M19.5 16h5M19.5 28h5"/></svg><h2>Type it the way you say it</h2>
-            <p><q>Call the bank tomorrow at 9</q>, <q>Water the plants every Friday</q>, <q>Call Mama after Maghrib</q>. Aan reads the date, time and repeat as you type.</p></div>
-      <div class="p-pic"><img class="co p-w-new" src="{{ img }}/new-reminder.webp" width="900" height="393" loading="lazy" alt="New Reminder with “Call the bank tomorrow at 9” typed, and Aan's suggestion for the date and time."></div>
+      <div class="p-text"><span class="p-eye">Widgets</span><h2>Widgets for every list</h2>
+        <p>Put Today, Upcoming, any list or smart list on your Home Screen and tick things off from the widget. Up Next shows the one thing that's next. Lock Screen widgets and Control Center controls too.</p></div>
+      <div class="p-pic"><div class="p-one"><div class="ip"><img class="ip-scr" src="{{ img }}/iphone-widgets.webp" width="603" height="1311" loading="lazy" alt="Aan's widgets: Today, with the day's events and its five reminders, and Up Next, with the bill that's late and the call after it."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
     </div>
   </section>
-  <section class="p-feat">
+  <section class="p-feat" id="prayer">
     <div class="wrap p-row flip">
-      <div class="p-text"><svg class="gl" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle class="gh" cx="22" cy="22" r="21"/><circle class="gr" cx="22" cy="22" r="12.5"/><circle class="gs-f" cx="17.5" cy="22" r="1.9"/><circle class="gs-f" cx="22" cy="22" r="1.9"/><circle class="gs-f" cx="26.5" cy="22" r="1.9"/></svg><h2>Your reminders, not a new system</h2>
-            <p>Aan reads and changes your reminders right in Apple's Reminders, so they stay in step with Siri, your other devices and the lists you share. No new account, nothing to move.</p>
-            <p>Aan doesn't keep a copy of your reminders. What you do in Aan is in Reminders, and the other way round.</p></div>
-      <div class="p-pic"><img class="pc p-w-lists" src="{{ img }}/lists.webp" width="900" height="1955" loading="lazy" alt="Aan's drawer: Today, Upcoming, the smart lists, and your lists from Apple's Reminders."></div>
+      <div class="p-text"><span class="p-eye">Prayer times</span><h2>Your day by prayer times</h2>
+        <p>Group Today by prayer instead of morning, afternoon and evening, worked out on your device for where you are. Light or dark, as your iPhone is.</p></div>
+      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-today.webp" width="603" height="1311" loading="lazy" alt="Today in Aan at 9:41 AM, on iPhone: the day's events at the top, a late reminder in red, a reminder that's due with its glow and Snooze, and the rest of the morning, afternoon and evening."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-prayer.webp" width="603" height="1311" loading="lazy" alt="Today grouped by prayer times, in dark mode."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
     </div>
   </section>
-  <section class="p-feat">
+  <section class="p-feat" id="mac">
     <div class="wrap p-row">
-      <div class="p-text"><svg class="gl" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle class="gh" cx="22" cy="22" r="21"/><circle class="gr" cx="22" cy="22" r="12.5"/><path class="gs" d="M16 17.5h12v8H16zM14.5 28h15"/></svg><h2>Your day in the Mac's menu bar</h2>
-            <p>Aan's menu bar item opens today: tick things off, snooze them, or type a new reminder.</p>
-            <p>Quick Add opens over any app with a keyboard shortcut, and reads the date and time as you type.</p></div>
+      <div class="p-text"><span class="p-eye">Mac</span><h2>Your day in the Mac's menu bar</h2>
+        <p>Aan's menu bar item opens today: tick things off, snooze them, or type a new reminder.</p>
+        <p>Quick Add opens over any app with a keyboard shortcut, and reads the date and time as you type.</p></div>
       <div class="p-pic"><div class="p-mac"><img class="co p-mac-bar" src="{{ img }}/menu-bar.webp" width="780" height="708" loading="lazy" alt="Aan's menu bar panel: a field for a new reminder, today's events and reminders, Open Aan and Settings."><img class="co p-mac-qa" src="{{ img }}/quick-add.webp" width="1236" height="278" loading="lazy" alt="Quick Add with “Call the bank tomorrow at 9” typed: Call the bank, Thursday, 3 Dec, 9:00 AM, Personal."></div></div>
     </div>
   </section>
 </div>
-<section class="p-more">
-  <div class="wrap">
-    <div class="section-head">
-          <h2>And the rest of your day.</h2>
-        </div>
-    <div class="p-grid3">
-      <div class="p-item"><div class="p-pic3"><img class="pc " src="{{ img }}/set.webp" width="900" height="1025" loading="lazy" alt="Today with the Work Set on: only the lists and calendars chosen for work."></div><svg class="gl" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle class="gh" cx="22" cy="22" r="21"/><circle class="gr" cx="22" cy="22" r="12.5"/><path class="gs" d="m22 16.5 5.5 2.8-5.5 2.8-5.5-2.8z"/><path class="gs" d="m16.5 23.2 5.5 2.8 5.5-2.8"/></svg><h3>Sets that follow your Focus</h3><p>A Set shows only the lists and calendars you choose, like Work or Family, on Today, Upcoming, your widgets and the app's badge. Link a Set to your Work Focus and Aan switches with it.</p></div>
-      <div class="p-item"><div class="p-pic3"><img class="co" src="{{ img }}/widgets.webp" width="900" height="1402" loading="lazy" alt="Aan's widgets: Today, with the day's events and its five reminders, and Up Next, with the bill that's late and the call after it."></div><svg class="gl" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle class="gh" cx="22" cy="22" r="21"/><circle class="gr" cx="22" cy="22" r="12.5"/><path class="gs" d="M16.8 16.8h4v4h-4zM23.2 16.8h4v4h-4zM16.8 23.2h4v4h-4zM23.2 23.2h4v4h-4z"/></svg><h3>Widgets for every list</h3><p>Put Today, Upcoming, any list or smart list on your Home Screen and tick things off from the widget. Up Next shows the one thing that's next. Lock Screen widgets and Control Center controls too.</p></div>
-      <div class="p-item"><div class="p-pic3"><img class="pc " src="{{ img }}/prayer.webp" width="900" height="1249" loading="lazy" alt="Today grouped by prayer times, in dark mode."></div><svg class="gl" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle class="gh" cx="22" cy="22" r="21"/><circle class="gr" cx="22" cy="22" r="12.5"/><path class="gs" d="M25.5 26.4a5.6 5.6 0 0 1-5.9-9.6 5.6 5.6 0 1 0 5.9 9.6z"/></svg><h3>Your day by prayer times</h3><p>Group Today by prayer instead of morning, afternoon and evening, worked out on your device for where you are. Light or dark, as your iPhone is.</p></div>
-    </div>
-  </div>
-</section>
 <section class="devices" id="devices">
   <div class="wrap">
     <div class="section-head">
