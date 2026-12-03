@@ -1,4 +1,4 @@
-/* The studio's frame on the apps' own pages (Miqat, Tiqan and Thaqib, in both languages): the strip
+/* The studio's frame on the apps' own pages (Miqat, Tiqan, Thaqib and Aan, in both languages): the strip
    above each app's bar, the help line under its closing words, and the studio footer. Each page keeps
    its own palette and type; the strip is the studio's (navy, cream, amber, JetBrains Mono), the footer
    borrows the page's colours. Brand: ~/Developer/lunabit-logo-kit/BRAND.md. */
@@ -36,6 +36,10 @@ html[lang="ar"] .lb-foot { font-family: -apple-system, BlinkMacSystemFont, "SF A
 .lb-foot--miqat { --lb-fg: #F4F6FF; --lb-muted: #AEB7D2; --lb-line: rgba(255, 255, 255, 0.09); --lb-bg: transparent; --lb-accent: #F0B386; }
 .lb-foot--tiqan { --lb-fg: #F5F7FB; --lb-muted: #AEB6C6; --lb-line: rgba(255, 255, 255, 0.09); --lb-bg: transparent; --lb-accent: #8FA6FF; }
 .lb-foot--thaqib { --lb-fg: #F3F1FF; --lb-muted: #A9A3CC; --lb-line: rgba(255, 255, 255, 0.12); --lb-bg: rgba(16, 12, 52, 0.5); --lb-accent: #FFC83D; }
+/* Aan's page follows light and dark mode, in the app's own grays, so its footer does too (the lockup
+   on light in light mode: the page sets `lightFoot`). */
+.lb-foot--aan { --lb-fg: #1C1C1E; --lb-muted: #6B6B70; --lb-line: rgba(60, 60, 67, 0.16); --lb-bg: #F2F2F7; --lb-accent: #1470AD; }
+@media (prefers-color-scheme: dark) { .lb-foot--aan { --lb-fg: #F2F2F7; --lb-muted: #98989D; --lb-line: rgba(235, 235, 245, 0.16); --lb-bg: #1C1C1E; --lb-accent: #1593D1; } }
 /* Tiqan's closing card is a box of its own, so its footer keeps a clear gap above. */
 .lb-foot--tiqan { margin-top: 70px; }
 .lb-foot-inner { max-width: 1160px; margin: 0 auto; padding: 48px 26px 44px; }

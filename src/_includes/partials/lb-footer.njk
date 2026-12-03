@@ -1,5 +1,6 @@
 {#- The studio's footer on an app's own page, with the same columns as every other page's (layouts/base.njk),
-    in the app's colours (src/assets/css/frame.css). Needs `app` and `store`; in Arabic with `lang: ar`. #}
+    in the app's colours (src/assets/css/frame.css). Needs `app`, and `store` once the app is on the App Store; in Arabic with `lang: ar`; `lightFoot`
+    on a page that is light in light mode (Aan's), for the lockup on light. #}
 {%- set t = i18n[lang] or i18n.en %}
 {%- set inArabic = lang == "ar" %}
 {%- set appName = (app.arabicName or app.name) if inArabic else app.name %}
@@ -7,13 +8,19 @@
   <div class="lb-foot-inner">
     <div class="lb-foot-cols">
       <div class="lb-about">
+        {%- if lightFoot %}
+        <a href="{{ t.home }}"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/brand/lunabit-lockup-on-dark.svg"><img class="lb-lockup-img" src="/assets/brand/lunabit-lockup-on-light.svg" alt="Lunabit Labs" width="383" height="50"></picture></a>
+        {%- else %}
         <a href="{{ t.home }}"><img class="lb-lockup-img" src="/assets/brand/lunabit-lockup-on-dark.svg" alt="Lunabit Labs" width="383" height="50"></a>
+        {%- endif %}
         <p>{{ t.frame.about | replace("{app}", appName) }}</p>
       </div>
       <div>
         <h2>{{ appName if inArabic else (app.name | lower) }}</h2>
         <ul>
+          {%- if app.appStoreId %}
           <li><a href="{{ store }}">{{ t.frame.appStore }}</a></li>
+          {%- endif %}
           <li><a href="{{ app.privacy }}{{ t.frame.policyAnchor.privacy }}">{{ t.frame.privacy }}</a></li>
           {%- if app.terms %}
           <li><a href="{{ app.terms }}{{ t.frame.policyAnchor.terms }}">{{ t.frame.terms }}</a></li>

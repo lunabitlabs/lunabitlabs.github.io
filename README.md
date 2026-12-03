@@ -22,7 +22,7 @@ published and the live site stays as it was.
 |---|---|
 | `/` | `src/index.njk` |
 | `/ar/` | `src/ar/index.njk`, the home page in Arabic, right to left |
-| `/ar/miqat/`, `/ar/thaqib/` | `src/ar/miqat.njk`, `src/ar/thaqib.njk`: Miqat's and Thaqib's pages in Arabic |
+| `/ar/miqat/`, `/ar/thaqib/`, `/ar/aan/` | `src/ar/miqat.njk`, `src/ar/thaqib.njk`, `src/ar/aan.njk`: Miqat's, Thaqib's and Aan's pages in Arabic |
 | `/apps/` | forwards to the home page's list (`/#apps`); each app is listed once there, as a card (`src/_includes/partials/app-card.njk`), two across: `"status": "live"` apps first, with the App Store badge, then `"soon"` apps, with "coming to the App Store" in its place. The four phones above them are `partials/hero-shots.njk` (Aan's in `src/assets/home/`) |
 | `/<app>/` | `src/<app>/index.njk` |
 | `/<app>/privacy/` | `src/<app>/privacy.njk` |
@@ -61,14 +61,14 @@ published and the live site stays as it was.
 - **Shared look:** `src/assets/css/site.css`, and the layouts in
   `src/_includes/layouts/` (`base` for every page, `app` for an app's page,
   `policy` for privacy and terms, `post` for the blog).
-- **The studio's frame on the apps' own pages.** Miqat's, Tiqan's and Thaqib's
+- **The studio's frame on the apps' own pages.** Miqat's, Tiqan's, Thaqib's and Aan's
   pages (and the Arabic ones) keep their own bar, colours and type, inside the
   studio's frame: a thin strip above the app's bar with the lunabit.labs_ lockup,
-  "all apps" and "contact" (`partials/lb-strip.njk`; navy in both modes, as these
-  pages are dark in both, and it scrolls away while the app's bar stays), the same help line under
+  "all apps" and "contact" (`partials/lb-strip.njk`; navy in both modes, as the
+  other three pages are dark in both, and it scrolls away while the app's bar stays), the same help line under
   each page's closing words (`partials/lb-help.njk`), and the studio footer with
   the same columns as every other page, in the app's colours
-  (`partials/lb-footer.njk`). Styles in `src/assets/css/frame.css`, words in
+  (`partials/lb-footer.njk`; its App Store link shows once the app has an `appStoreId`). Styles in `src/assets/css/frame.css`, words in
   `src/_data/i18n.js` (`frame`). An Arabic page says `lang: ar` in its front
   matter, so the frame is in Arabic there.
 - **Tiqan** keeps its own hand-made page (`src/tiqan/index.njk`, the app's
@@ -87,6 +87,22 @@ published and the live site stays as it was.
   from `StarRules.swift`/`StarProgress.swift`, and `img/glyphs.svg` holds the
   app's star outline and prayer glyphs. Its `<head>` keeps the script that sends
   the App Store's old `#terms`/`#privacy` links on. Nothing moves with Reduce Motion.
+- **Aan** has its own page too: `src/aan/index.njk` (and `src/ar/aan.njk`), with
+  `src/aan/assets/aan.css`, in Readex Pro (OFL, in `src/aan/assets/fonts/`, one
+  family for English and Arabic) and the app's own colours, light or dark. Its
+  layout is "Pieces" (lab X147 in the Aan design package): enlarged pieces of the
+  App Store screenshots straight on the page, each with the words that explain
+  it, in `src/aan/img/<en|ar>/` as WebP. A part of a page (Today, Upcoming, the
+  lists, a Set, prayer times) is one rounded card (`.pc`); something with its own
+  shape (the Snooze menu, the alert, the opened card, New Reminder's title and
+  its date, the widgets, the Mac's menu bar panel and Quick Add) is cut out on
+  its own edge with a transparent ground (`.co`), so the page draws nothing
+  around it. The devices section puts the Mac's window behind the whole iPad,
+  iPhone and Watch shots. It's
+  published on release day, with Aan's `appStoreId` and `"status": "live"` in
+  `apps.json` (its App Store links fall
+  back to the App Store's home until then). `img/og.jpg` and `img/og-ar.jpg` are
+  its link previews.
 - **Policies** were moved from the old one-page sites word for word. When an
   app's policy changes, change it here and in the app (Thaqib also shows its
   terms and policy inside the app, in `LegalDocuments.swift`).

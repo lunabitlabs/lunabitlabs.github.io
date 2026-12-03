@@ -1,21 +1,217 @@
 ---
-layout: layouts/app.njk
-appSlug: aan
-title: Aan
-ogImage: /assets/apps/aan-384.png
-description: "Aan: your Apple Reminders with today first, for iPhone, iPad, Mac and Apple Watch, in English and Arabic. Coming soon to the App Store."
+title: "Aan: Reminders & To-Do"
+permalink: /aan/
+# Aan's own page, outside the studio layout, like Miqat's, Tiqan's and Thaqib's: the app's screenshots,
+# each with the words that explain it, in the app's own colours and Readex Pro. Styles in assets/aan.css.
+# The pictures are pieces of the App Store screenshots, in img/en/ (img/ar/ for the Arabic page): parts of a
+# page as one rounded card (.pc), and the Snooze menu, the alert, the opened card, New Reminder's title, the widgets and the Mac's panels cut out
+# on their own edges (.co). The Pieces layout, lab X147 (~/Developer/Design/Aan-Final/APP_STORE_SCREENSHOTS_1.0.md). The same page in Arabic is
+# src/ar/aan.njk: change both together. Published on release day, with Aan's appStoreId in apps.json.
 ---
-<section class="section" id="support">
-  <div class="wrap split">
-    <div class="note-card">
-      <h2>Coming soon</h2>
-      <p>Aan means now: your Apple Reminders with today first, your events beside it, and one tap to move anything that has to wait.</p>
-      <p style="margin: 0;">Want to hear when it's out? Write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+{%- set app = apps | appBySlug("aan") -%}
+{%- set lang = "en" -%}
+{%- set lightFoot = true -%}
+{%- set store = ("https://apps.apple.com/app/id" + app.appStoreId) if app.appStoreId else "https://apps.apple.com/" -%}
+{%- set img = "/aan/img/en" -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aan: Reminders &amp; To-Do</title>
+  <meta name="description" content="Aan is your Apple Reminders, made for getting through today. Today comes first, your events give it context, and anything you can't get to moves in one tap. For iPhone, iPad, Mac and Apple Watch, in English and Arabic.">
+  <link rel="canonical" href="{{ site.url }}/aan/">
+  <link rel="alternate" hreflang="en" href="{{ site.url }}/aan/">
+  <link rel="alternate" hreflang="ar" href="{{ site.url }}/ar/aan/">
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}/aan/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aan: your reminders, made for getting through today">
+  <meta property="og:description" content="Today comes first, your events give it context, and anything you can't get to moves in one tap.">
+  <meta property="og:url" content="{{ site.url }}/aan/">
+  <meta property="og:image" content="{{ site.url }}/aan/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  {%- if app.appStoreId %}
+  <meta name="apple-itunes-app" content="app-id={{ app.appStoreId }}">
+  {%- endif %}
+  <link rel="icon" href="/assets/apps/aan-256.png">
+  <link rel="apple-touch-icon" href="/assets/apps/aan-256.png">
+  <link rel="preload" href="/aan/assets/fonts/readex-pro-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/aan/assets/aan.css?v={{ build.version }}">
+  <link rel="stylesheet" href="/assets/css/frame.css?v={{ build.version }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  {% include "partials/lb-strip.njk" %}
+  <nav class="nav" aria-label="Aan">
+    <div class="nav-inner">
+      <a class="brand" href="/aan/"><img src="/assets/apps/aan-256.png" alt="" width="32" height="32">Aan</a>
+      <div class="nav-links">
+        <a class="nav-section" href="#features">Features</a>
+        <a class="nav-section" href="#devices">Devices</a>
+        <a class="nav-section" href="/aan/privacy/">Privacy</a>
+        <a class="nav-section" href="#support">Support</a>
+        <a class="nav-lang" href="/ar/aan/" lang="ar" hreflang="ar">العربية</a>
+        <a class="nav-get" href="{{ store }}">Download</a>
+      </div>
     </div>
-    <div class="note-card">
-      <h2>Works with what you have</h2>
-      <p>Aan uses the lists and calendars you already keep in Apple's Reminders and Calendar, so there's nothing to move and nothing new to sign up for.</p>
-      <p style="margin: 0;">For iPhone, iPad, Mac and Apple Watch, in English and Arabic.</p>
+  </nav>
+
+  <main id="main">
+    <header class="hero p-hero">
+  <div class="wrap p-head">
+    <img class="p-icon" src="/assets/apps/aan-256.png" alt="" width="88" height="88">
+    <h1>Your reminders, made for getting through today.</h1>
+    <p class="lede">Aan is your Apple Reminders with today first. Your events give the day its context, and anything you can't get to moves in one tap.</p>
+    <div class="get c">
+            <a href="{{ store }}"><img src="/assets/img/app-store-badge.svg" alt="Download Aan on the App Store" width="162" height="54"></a>
+            <span>Free for a month, then yearly.</span>
+          </div>
+  </div>
+  <div class="wrap">
+    <div class="p-stage">
+      <img class="co p-alr" src="{{ img }}/alerts.webp" width="900" height="716" alt="">
+      <img class="pc p-today" src="{{ img }}/today.webp" width="900" height="906" alt="Today in Aan at 9:41 AM: the day's events at the top, a late reminder in red, a reminder that's due with its glow and Snooze, and the rest of the morning and afternoon.">
+      <img class="co p-snz" src="{{ img }}/snooze.webp" width="741" height="1379" alt="">
+    </div>
+    <ul class="points p-points">
+            <li class="late">What's late comes first, in red.</li>
+            <li class="due">The reminder that's due glows, with Snooze beside it.</li>
+            <li class="event">Your events sit on a line above, as context.</li>
+            <li class="part">The rest of the day falls under morning, afternoon and evening.</li>
+          </ul>
+  </div>
+</header>
+<div id="features">
+  <section class="p-feat">
+    <div class="wrap p-row">
+      <div class="p-text"><svg class="gl" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle class="gh" cx="22" cy="22" r="21"/><circle class="gr" cx="22" cy="22" r="12.5"/><path class="gs" d="M22 16.5V22l3.6 2.4"/></svg><h2>Move it in one tap</h2>
+            <p>When a reminder is due, snooze it right from the row: for 15 minutes or an hour, until after your next meeting or prayer, or until tomorrow.</p>
+            <p>Drag a reminder to another day in Upcoming, or bring everything overdue to today at once.</p></div>
+      <div class="p-pic"><img class="co p-w-snooze" src="{{ img }}/snooze.webp" width="741" height="1379" loading="lazy" alt="Snooze's menu, open from a reminder that's due on Today."></div>
+    </div>
+  </section>
+  <section class="p-feat">
+    <div class="wrap p-row flip">
+      <div class="p-text"><svg class="gl" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle class="gh" cx="22" cy="22" r="21"/><circle class="gr" cx="22" cy="22" r="12.5"/><path class="gs" d="M17.5 23.5a4.6 4.6 0 0 0 8.6 1.6M26.5 20.5a4.6 4.6 0 0 0-8.6-1.6"/><path class="gs" d="M26.6 26.6l-.5-1.5-1.5.4M17.4 17.4l.5 1.5 1.5-.4"/></svg><h2>Reminders that don't let go</h2>
+            <p>Turn on Repeat Until Done and an alert keeps coming back, as often and for as long as you choose, until you complete or snooze the reminder. You can do either right from the alert.</p>
+            <p>Mark something Urgent and Aan rings like an alarm at its time.</p></div>
+      <div class="p-pic"><img class="co p-w-alerts" src="{{ img }}/alerts.webp" width="900" height="716" loading="lazy" alt="Aan's Alerts settings, with Repeat Until Done turned on."></div>
+    </div>
+  </section>
+  <section class="p-feat">
+    <div class="wrap p-row">
+      <div class="p-text"><svg class="gl" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle class="gh" cx="22" cy="22" r="21"/><circle class="gr" cx="22" cy="22" r="12.5"/><path class="gs" d="M16.5 19h11M16.5 22.5h11M16.5 26h7"/></svg><h2>The days ahead</h2>
+            <p>Upcoming lays out the next days, each with its events and reminders, so you can see what's coming before it's today.</p></div>
+      <div class="p-pic"><img class="pc p-w-upcoming" src="{{ img }}/upcoming.webp" width="900" height="1381" loading="lazy" alt="Upcoming: today and the next days, each with its events and reminders."></div>
+    </div>
+  </section>
+  <section class="p-feat">
+    <div class="wrap p-row flip">
+      <div class="p-text"><svg class="gl" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle class="gh" cx="22" cy="22" r="21"/><circle class="gr" cx="22" cy="22" r="12.5"/><path class="gs" d="M16.5 19.5h11M16.5 24h7"/></svg><h2>Everything about a reminder, where it is</h2>
+            <p>Tap a reminder and it opens right in the list: its date, list, priority and Urgent, a note with links you can tap, and images.</p></div>
+      <div class="p-pic"><img class="co p-w-card" src="{{ img }}/card.webp" width="900" height="500" loading="lazy" alt="A reminder opened in place on Today, with its date, list, Urgent and priority, a note with a link, and an image."></div>
+    </div>
+  </section>
+  <section class="p-feat">
+    <div class="wrap p-row">
+      <div class="p-text"><svg class="gl" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle class="gh" cx="22" cy="22" r="21"/><circle class="gr" cx="22" cy="22" r="12.5"/><path class="gs" d="M22 16v12M19.5 16h5M19.5 28h5"/></svg><h2>Type it the way you say it</h2>
+            <p><q>Call the bank tomorrow at 9</q>, <q>Water the plants every Friday</q>, <q>Call Mama after Maghrib</q>. Aan reads the date, time and repeat as you type.</p></div>
+      <div class="p-pic"><img class="co p-w-new" src="{{ img }}/new-reminder.webp" width="900" height="393" loading="lazy" alt="New Reminder with “Call the bank tomorrow at 9” typed, and Aan's suggestion for the date and time."></div>
+    </div>
+  </section>
+  <section class="p-feat">
+    <div class="wrap p-row flip">
+      <div class="p-text"><svg class="gl" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle class="gh" cx="22" cy="22" r="21"/><circle class="gr" cx="22" cy="22" r="12.5"/><circle class="gs-f" cx="17.5" cy="22" r="1.9"/><circle class="gs-f" cx="22" cy="22" r="1.9"/><circle class="gs-f" cx="26.5" cy="22" r="1.9"/></svg><h2>Your reminders, not a new system</h2>
+            <p>Aan reads and changes your reminders right in Apple's Reminders, so they stay in step with Siri, your other devices and the lists you share. No new account, nothing to move.</p>
+            <p>Aan doesn't keep a copy of your reminders. What you do in Aan is in Reminders, and the other way round.</p></div>
+      <div class="p-pic"><img class="pc p-w-lists" src="{{ img }}/lists.webp" width="900" height="1955" loading="lazy" alt="Aan's drawer: Today, Upcoming, the smart lists, and your lists from Apple's Reminders."></div>
+    </div>
+  </section>
+  <section class="p-feat">
+    <div class="wrap p-row">
+      <div class="p-text"><svg class="gl" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle class="gh" cx="22" cy="22" r="21"/><circle class="gr" cx="22" cy="22" r="12.5"/><path class="gs" d="M16 17.5h12v8H16zM14.5 28h15"/></svg><h2>Your day in the Mac's menu bar</h2>
+            <p>Aan's menu bar item opens today: tick things off, snooze them, or type a new reminder.</p>
+            <p>Quick Add opens over any app with a keyboard shortcut, and reads the date and time as you type.</p></div>
+      <div class="p-pic"><div class="p-mac"><img class="co p-mac-bar" src="{{ img }}/menu-bar.webp" width="780" height="708" loading="lazy" alt="Aan's menu bar panel: a field for a new reminder, today's events and reminders, Open Aan and Settings."><img class="co p-mac-qa" src="{{ img }}/quick-add.webp" width="1236" height="278" loading="lazy" alt="Quick Add with “Call the bank tomorrow at 9” typed: Call the bank, Thursday, 3 Dec, 9:00 AM, Personal."></div></div>
+    </div>
+  </section>
+</div>
+<section class="p-more">
+  <div class="wrap">
+    <div class="section-head">
+          <h2>And the rest of your day.</h2>
+        </div>
+    <div class="p-grid3">
+      <div class="p-item"><div class="p-pic3"><img class="pc " src="{{ img }}/set.webp" width="900" height="1025" loading="lazy" alt="Today with the Work Set on: only the lists and calendars chosen for work."></div><svg class="gl" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle class="gh" cx="22" cy="22" r="21"/><circle class="gr" cx="22" cy="22" r="12.5"/><path class="gs" d="m22 16.5 5.5 2.8-5.5 2.8-5.5-2.8z"/><path class="gs" d="m16.5 23.2 5.5 2.8 5.5-2.8"/></svg><h3>Sets that follow your Focus</h3><p>A Set shows only the lists and calendars you choose, like Work or Family, on Today, Upcoming, your widgets and the app's badge. Link a Set to your Work Focus and Aan switches with it.</p></div>
+      <div class="p-item"><div class="p-pic3"><img class="co" src="{{ img }}/widgets.webp" width="900" height="1402" loading="lazy" alt="Aan's widgets: Today, with the day's events and its five reminders, and Up Next, with the bill that's late and the call after it."></div><svg class="gl" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle class="gh" cx="22" cy="22" r="21"/><circle class="gr" cx="22" cy="22" r="12.5"/><path class="gs" d="M16.8 16.8h4v4h-4zM23.2 16.8h4v4h-4zM16.8 23.2h4v4h-4zM23.2 23.2h4v4h-4z"/></svg><h3>Widgets for every list</h3><p>Put Today, Upcoming, any list or smart list on your Home Screen and tick things off from the widget. Up Next shows the one thing that's next. Lock Screen widgets and Control Center controls too.</p></div>
+      <div class="p-item"><div class="p-pic3"><img class="pc " src="{{ img }}/prayer.webp" width="900" height="1249" loading="lazy" alt="Today grouped by prayer times, in dark mode."></div><svg class="gl" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle class="gh" cx="22" cy="22" r="21"/><circle class="gr" cx="22" cy="22" r="12.5"/><path class="gs" d="M25.5 26.4a5.6 5.6 0 0 1-5.9-9.6 5.6 5.6 0 1 0 5.9 9.6z"/></svg><h3>Your day by prayer times</h3><p>Group Today by prayer instead of morning, afternoon and evening, worked out on your device for where you are. Light or dark, as your iPhone is.</p></div>
     </div>
   </div>
 </section>
+<section class="devices" id="devices">
+  <div class="wrap">
+    <div class="section-head">
+          <h2>On iPhone, iPad, Mac and Apple Watch.</h2>
+          <p>In English and Arabic, right to left in Arabic. One subscription covers them all.</p>
+        </div>
+    <div class="p-dev">
+      <img class="co p-dv-mac" src="{{ img }}/mac-window.webp" width="1600" height="948" loading="lazy" alt="Aan on the Mac: your lists in the sidebar, Today, and Send the weekly report open beside it.">
+      <img class="shot ipad p-dv-ipad" src="{{ img }}/ipad-today-upcoming.webp" width="1376" height="1032" loading="lazy" alt="Aan on iPad: Today with Upcoming beside it.">
+      <img class="shot phone p-dv-phone" src="{{ img }}/iphone-today.webp" width="603" height="1311" loading="lazy" alt="Today in Aan at 9:41 AM: the day's events at the top, a late reminder in red, a reminder that's due with its glow and Snooze, and the rest of the morning and afternoon.">
+      <img class="shot watch p-dv-watch" src="{{ img }}/watch-today.webp" width="416" height="496" loading="lazy" alt="Aan on Apple Watch: what's next today.">
+    </div>
+    <div class="p-caps"><p><b>iPad</b>Keep Upcoming beside Today.</p><p><b>Mac</b>A Mac app of its own: your lists in the sidebar, the day in the middle, a reminder's details beside it.</p><p><b>Apple Watch</b>See what's next and tick it off, or add a reminder by voice.</p></div>
+  </div>
+</section>
+<section class="band">
+      <div class="wrap split">
+        <div>
+          <h2>Private by design</h2>
+          <ul class="facts">
+            <li>No ads, no analytics, and no server of its own.</li>
+            <li>What Aan adds, like its settings, Urgent marks and images, syncs through your own iCloud.</li>
+            <li>With Advanced Data Protection on, your iCloud reminders and everything Aan keeps there are end-to-end encrypted.</li>
+            <li>Location, if you allow it, is never sent to us. Aan uses it on your device, and Apple Maps uses it for the drive to an event.</li>
+            <li>Aan's developers can't see your reminders, events or images.</li>
+          </ul>
+          <p><a href="/aan/privacy/">Read the privacy policy</a></p>
+        </div>
+        <div>
+          <h2>What Apple's Reminders shares with apps</h2>
+          <div class="qa">
+            <div>
+              <h3>What Aan shows and changes</h3>
+              <p>A reminder's title, notes, list, date and time, alerts, repeat, priority and location.</p>
+            </div>
+            <div>
+              <h3>What Apple keeps to itself</h3>
+              <p>Subtasks, tags, flags, Reminders' own images, sections, list groups and smart lists: no app but Apple's can see or change them. Nothing is lost: Aan changes only the reminder you act on.</p>
+            </div>
+            <div>
+              <h3>Why Aan has no subtasks or tags of its own</h3>
+              <p>They would exist only in Aan. In Reminders, on your watch and with Siri, a subtask would be one more reminder and a tag would be gone. Aan stays with what works everywhere your reminders do.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final" id="support">
+      <div class="wrap">
+        <img class="icon" src="/assets/apps/aan-256.png" alt="" width="96" height="96">
+        <h2>Try Aan free for a month.</h2>
+        <p>Then one yearly subscription covers Aan on your iPhone, iPad, Mac and Apple Watch, and your family's with Family Sharing. Aan is Arabic for “now”: it's made for the day you're in.</p>
+        <div class="get">
+          <a href="{{ store }}"><img src="/assets/img/app-store-badge.svg" alt="Download Aan on the App Store" width="162" height="54"></a>
+        </div>
+        {% include "partials/lb-help.njk" %}
+        <p class="lb-note">In Aan, Settings › Contact Support adds Aan's version and your device to your message. To manage or cancel the subscription, open the Settings app, tap your name, then Subscriptions.</p>
+      </div>
+    </section>
+  </main>
+
+  {% include "partials/lb-footer.njk" %}
+</body>
+</html>

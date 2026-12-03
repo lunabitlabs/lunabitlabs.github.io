@@ -17,6 +17,7 @@ export default {
     apps: {
       soon: "coming to the App Store",
       worksOn: "Works on",
+      comingSoon: "Coming soon to the App Store",
       download: "Download {app} on the App Store",
       englishOnly: "",
     },
@@ -63,6 +64,7 @@ export default {
     apps: {
       soon: "قريبًا على App Store",
       worksOn: "يعمل على",
+      comingSoon: "قريبًا على App Store",
       download: "حمّل {app} من App Store",
       // Shown under apps that are in English only, so no one is surprised.
       englishOnly: "التطبيق بالإنجليزية فقط.",
