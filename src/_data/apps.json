@@ -91,7 +91,8 @@
       "Apple Watch"
     ],
     "languages": "English and Arabic",
-    "status": "soon",
+    "appStoreId": "6832163327",
+    "status": "live",
     "accent": "#1470AD",
     "accentDark": "#6FC3F0",
     "tint": "linear-gradient(160deg, #0A6AAE 0%, #2A8AD0 55%, #4EC3F2 100%)",
