@@ -194,21 +194,20 @@ h3 { font-size: 21px; font-weight: 560; letter-spacing: -0.01em; margin-bottom: 
 .ip-fr { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ip { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.7)); } }
 :root[data-theme="dark"] .ip { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.7)); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .p-scr-row .ip { filter: none; } }
-:root[data-theme="dark"] .p-scr-row .ip { filter: none; }
-/* See it on iPhone: five whole screens in a row; on a phone, one at a time to swipe. */
-.p-screens { padding: clamp(24px, 4vw, 48px) 0 clamp(16px, 3vw, 40px); }
-.p-screens h2 { font-size: clamp(28px, 3.4vw, 40px); margin: 0 0 6px; }
-.p-screens .wrap > p { color: var(--ink-2); margin: 0 0 10px; font-size: 17px; }
-.p-scr-row { display: flex; gap: 26px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-  padding: 28px max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))) 56px; }
-.p-scr-row .ip { filter: drop-shadow(0 14px 18px rgba(20, 40, 70, 0.20)); }   /* small enough for the row's edge not to cut it */
-.p-scr-row::-webkit-scrollbar { display: none; }
-.p-scr-row:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
-.p-scr-row figure { margin: 0; flex: 1 1 0; min-width: 0; scroll-snap-align: center; }
-.p-scr-row figcaption { margin-top: 16px; font-size: 15px; color: var(--ink-2); text-align: center; }
-@media (max-width: 960px) { .p-scr-row figure { flex: 0 0 38vw; } }
-@media (max-width: 600px) { .p-scr-row figure { flex-basis: 64vw; } }
+/* The features (X150, 3 Dec): whole screens, one or two to a feature, two a little over each other (Miqat's and Tiqan's way). */
+.p-eye { display: block; margin-bottom: 14px; font-size: 13px; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ring); }
+html[lang="ar"] .p-eye { font-size: 15px; letter-spacing: 0; text-transform: none; }
+.p-duo, .p-one { position: relative; width: 100%; display: grid; place-items: center; padding: 44px 0; isolation: isolate; }
+.p-duo::before, .p-one::before { content: ""; position: absolute; inset: 8% 12%; z-index: -1; filter: blur(40px);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ring) 20%, transparent), transparent); }
+.p-duo .ip { grid-area: 1 / 1; width: min(56%, 268px); }
+/* The one behind leans out on the side its text starts from (left in English, right in Arabic), so its words show. */
+.p-duo .back { transform: translate(-38%, -7%) rotate(-5deg) scale(0.9); }
+.p-duo .front { transform: translate(27%, 6%) rotate(3deg); z-index: 2; }
+html[dir="rtl"] .p-duo .back { transform: translate(38%, -7%) rotate(5deg) scale(0.9); }
+html[dir="rtl"] .p-duo .front { transform: translate(-27%, 6%) rotate(-3deg); }
+.p-one .ip { width: min(66%, 290px); }
+.p-text b { color: var(--ink); font-weight: 600; }
 .p-feat { padding: clamp(40px, 6vw, 72px) 0; }
 .p-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(36px, 7vw, 96px); align-items: center; }
 .p-row.flip .p-text { order: 2; }
