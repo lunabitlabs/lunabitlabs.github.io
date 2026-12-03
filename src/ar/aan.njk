@@ -57,30 +57,43 @@ permalink: /ar/aan/
   </nav>
 
   <main id="main">
-    <header class="hero p-hero">
-  <div class="wrap p-head">
-    <img class="p-icon" src="/assets/apps/aan-256.png" alt="" width="88" height="88">
-    <h1>تذكيراتك، مصمَّمة لتنجز يومك.</h1>
-    <p class="lede">يعرض «آن» تذكيراتك من تطبيق التذكيرات، واليوم أولًا. مواعيدك تمنح يومك سياقه، وما لا تلحق به تنقله بلمسة.</p>
-    <div class="get c">
-            <a href="{{ store }}"><img src="/assets/img/app-store-badge.svg" alt="حمّل «آن» من App Store" width="162" height="54"></a>
-            <span>مجاني لشهر، ثم اشتراك سنوي.</span>
-          </div>
-  </div>
-  <div class="wrap">
-    <div class="p-stage">
-      <img class="co p-alr" src="{{ img }}/alerts.webp" width="900" height="688" alt="">
-      <img class="pc p-today" src="{{ img }}/today.webp" width="900" height="906" alt="«اليوم» في «آن» الساعة ٩:٤١ صباحًا: مواعيد اليوم في الأعلى، وتذكير متأخر بالأحمر، وتذكير حان موعده يتوهّج وبجانبه التأجيل، وبقية الصباح وبعد الظهر.">
-      <img class="co p-snz" src="{{ img }}/snooze.webp" width="742" height="1453" alt="">
+    <header class="hero p-top">
+  <div class="wrap p-top-grid">
+    <div class="p-top-text">
+      <img class="p-icon" src="/assets/apps/aan-256.png" alt="" width="88" height="88">
+      <h1>تذكيراتك، مصمَّمة لتنجز يومك.</h1>
+      <p class="lede">يعرض «آن» تذكيراتك من تطبيق التذكيرات، واليوم أولًا. مواعيدك تمنح يومك سياقه، وما لا تلحق به تنقله بلمسة.</p>
+      <div class="get">
+        <a href="{{ store }}"><img src="/assets/img/app-store-badge.svg" alt="حمّل «آن» من App Store" width="162" height="54"></a>
+        <span>مجاني لشهر، ثم اشتراك سنوي.</span>
+      </div>
     </div>
-    <ul class="points p-points">
-            <li class="late">المتأخر أولًا، بالأحمر.</li>
-            <li class="due">التذكير الذي حان موعده يتوهّج، وبجانبه التأجيل.</li>
-            <li class="event">مواعيدك في الأعلى، تمنح اليوم سياقه.</li>
-            <li class="part">وبقية اليوم تحت الصباح وبعد الظهر والمساء.</li>
-          </ul>
+    <figure class="ip p-top-ph"><img class="ip-scr" src="{{ img }}/iphone-today.webp" width="603" height="1311" alt="«اليوم» في «آن» الساعة ٩:٤١ صباحًا، على iPhone: مواعيد اليوم في الأعلى، وتذكير متأخر بالأحمر، وتذكير حان موعده يتوهّج وبجانبه التأجيل، وبقية الصباح وبعد الظهر والمساء."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></figure>
+    <ul class="points">
+      <li class="late">المتأخر أولًا، بالأحمر.</li>
+      <li class="due">التذكير الذي حان موعده يتوهّج، وبجانبه التأجيل.</li>
+      <li class="event">مواعيدك في الأعلى، تمنح اليوم سياقه.</li>
+      <li class="part">وبقية اليوم تحت الصباح وبعد الظهر والمساء.</li>
+    </ul>
   </div>
 </header>
+<section class="p-screens" aria-labelledby="screens">
+  <div class="wrap">
+    <h2 id="screens">شاهده على iPhone.</h2>
+    <p>شاشات كاملة، كما هي في التطبيق.</p>
+  </div>
+  <div class="p-scr-row" tabindex="0" role="region" aria-label="شاشات «آن» على iPhone">
+    {%- for s in [
+      ["upcoming", "القادم", "«القادم»: الأيام التالية، كل يوم بمواعيده وتذكيراته."],
+      ["snooze", "التأجيل", "قائمة التأجيل، مفتوحة من تذكير حان موعده في «اليوم»."],
+      ["new-reminder", "تذكير جديد", "تذكير جديد كُتب فيه «الاتصال بالبنك غدًا الساعة ٩»، واقتراح «آن» للتاريخ والوقت."],
+      ["widgets", "الأدوات", "أدوات «آن» على الشاشة الرئيسية: قائمة اليوم، وما التالي."],
+      ["prayer", "حسب أوقات الصلاة، داكن", "«اليوم» بالمظهر الداكن، وتذكيراته تحت الضحى والظهر والعصر والعشاء."]
+    ] %}
+    <figure><div class="ip"><img class="ip-scr" src="{{ img }}/iphone-{{ s[0] }}.webp" width="603" height="1311" loading="lazy" alt="{{ s[2] }}"><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><figcaption>{{ s[1] }}</figcaption></figure>
+    {%- endfor %}
+  </div>
+</section>
 <div id="features">
   <section class="p-feat">
     <div class="wrap p-row">

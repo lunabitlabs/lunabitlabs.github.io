@@ -5,7 +5,9 @@ permalink: /aan/
 # each with the words that explain it, in the app's own colours and Readex Pro. Styles in assets/aan.css.
 # The pictures are pieces of the App Store screenshots, in img/en/ (img/ar/ for the Arabic page): parts of a
 # page as one rounded card (.pc), and the Snooze menu, the alert, the opened card, New Reminder's title, the widgets and the Mac's panels cut out
-# on their own edges (.co). The Pieces layout, lab X147 (~/Developer/Design/Aan-Final/APP_STORE_SCREENSHOTS_1.0.md). The same page in Arabic is
+# on their own edges (.co). The Pieces layout, lab X147 (~/Developer/Design/Aan-Final/APP_STORE_SCREENSHOTS_1.0.md). The top and the row
+# under it (lab X149, 3 Dec) are whole iPhone screens (img/<lang>/iphone-*.webp) in an iPhone 18 Pro's frame (.ip, img/iphone-18-pro.svg,
+# drawn over the screenshot; the screen's place in it is in aan.css). The same page in Arabic is
 # src/ar/aan.njk: change both together. Published on release day, with Aan's appStoreId in apps.json.
 ---
 {%- set app = apps | appBySlug("aan") -%}
@@ -59,30 +61,43 @@ permalink: /aan/
   </nav>
 
   <main id="main">
-    <header class="hero p-hero">
-  <div class="wrap p-head">
-    <img class="p-icon" src="/assets/apps/aan-256.png" alt="" width="88" height="88">
-    <h1>Your reminders, made for getting through today.</h1>
-    <p class="lede">Aan is your Apple Reminders with today first. Your events give the day its context, and anything you can't get to moves in one tap.</p>
-    <div class="get c">
-            <a href="{{ store }}"><img src="/assets/img/app-store-badge.svg" alt="Download Aan on the App Store" width="162" height="54"></a>
-            <span>Free for a month, then yearly.</span>
-          </div>
-  </div>
-  <div class="wrap">
-    <div class="p-stage">
-      <img class="co p-alr" src="{{ img }}/alerts.webp" width="900" height="716" alt="">
-      <img class="pc p-today" src="{{ img }}/today.webp" width="900" height="906" alt="Today in Aan at 9:41 AM: the day's events at the top, a late reminder in red, a reminder that's due with its glow and Snooze, and the rest of the morning and afternoon.">
-      <img class="co p-snz" src="{{ img }}/snooze.webp" width="741" height="1379" alt="">
+    <header class="hero p-top">
+  <div class="wrap p-top-grid">
+    <div class="p-top-text">
+      <img class="p-icon" src="/assets/apps/aan-256.png" alt="" width="88" height="88">
+      <h1>Your reminders, made for getting through today.</h1>
+      <p class="lede">Aan is your Apple Reminders with today first. Your events give the day its context, and anything you can't get to moves in one tap.</p>
+      <div class="get">
+        <a href="{{ store }}"><img src="/assets/img/app-store-badge.svg" alt="Download Aan on the App Store" width="162" height="54"></a>
+        <span>Free for a month, then yearly.</span>
+      </div>
     </div>
-    <ul class="points p-points">
-            <li class="late">What's late comes first, in red.</li>
-            <li class="due">The reminder that's due glows, with Snooze beside it.</li>
-            <li class="event">Your events sit on a line above, as context.</li>
-            <li class="part">The rest of the day falls under morning, afternoon and evening.</li>
-          </ul>
+    <figure class="ip p-top-ph"><img class="ip-scr" src="{{ img }}/iphone-today.webp" width="603" height="1311" alt="Today in Aan at 9:41 AM, on iPhone: the day's events at the top, a late reminder in red, a reminder that's due with its glow and Snooze, and the rest of the morning, afternoon and evening."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></figure>
+    <ul class="points">
+      <li class="late">What's late comes first, in red.</li>
+      <li class="due">The reminder that's due glows, with Snooze beside it.</li>
+      <li class="event">Your events sit on a line above, as context.</li>
+      <li class="part">The rest of the day falls under morning, afternoon and evening.</li>
+    </ul>
   </div>
 </header>
+<section class="p-screens" aria-labelledby="screens">
+  <div class="wrap">
+    <h2 id="screens">See it on iPhone.</h2>
+    <p>Whole screens, as they are in the app.</p>
+  </div>
+  <div class="p-scr-row" tabindex="0" role="region" aria-label="Aan's screens on iPhone">
+    {%- for s in [
+      ["upcoming", "Upcoming", "Upcoming: the next days, each with its events and reminders."],
+      ["snooze", "Snooze", "Snooze's menu, open from a reminder that's due on Today."],
+      ["new-reminder", "New Reminder", "New Reminder with “Call the bank tomorrow at 9” typed, and Aan's suggestion for the date and time."],
+      ["widgets", "Widgets", "Aan's widgets on the Home Screen: Today's list, and what's next."],
+      ["prayer", "By prayer times, in dark", "Today in dark, its reminders under Duha, Dhuhr, Asr and Isha."]
+    ] %}
+    <figure><div class="ip"><img class="ip-scr" src="{{ img }}/iphone-{{ s[0] }}.webp" width="603" height="1311" loading="lazy" alt="{{ s[2] }}"><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><figcaption>{{ s[1] }}</figcaption></figure>
+    {%- endfor %}
+  </div>
+</section>
 <div id="features">
   <section class="p-feat">
     <div class="wrap p-row">

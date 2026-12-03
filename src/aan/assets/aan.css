@@ -179,18 +179,36 @@ h3 { font-size: 21px; font-weight: 560; letter-spacing: -0.01em; margin-bottom: 
 .gl .gr { fill: var(--page); stroke: var(--ring); stroke-width: 3; }
 .gl .gs { fill: none; stroke: var(--ring); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .gl .gs-f { fill: var(--ring); }
-.p-hero { padding: clamp(48px, 6vw, 80px) 0 clamp(48px, 7vw, 88px); }
-.p-head { text-align: center; display: flex; flex-direction: column; align-items: center; }
-.p-icon { width: 88px; height: 88px; border-radius: 22.4%; box-shadow: 0 0 0 1px var(--hair), 0 18px 40px -18px rgba(20, 40, 70, 0.35); margin-bottom: 28px; }
-.p-hero h1 { max-width: 13em; }
-.p-hero .lede { margin-inline: auto; }
-.get.c { justify-content: center; }
-.p-stage { position: relative; height: 600px; margin-top: 16px; }
-.p-today { position: absolute; width: 460px; inset-inline-start: calc(50% - 230px); top: 10px; z-index: 2; }
-.p-snz { position: absolute; width: 248px; inset-inline-start: calc(50% + 160px); top: 118px; z-index: 3; }
-.p-alr { position: absolute; width: 300px; inset-inline-start: calc(50% - 545px); top: 250px; z-index: 3; }
-.p-points { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; gap: 18px 28px; margin-top: 44px; border-top: 0; padding-top: 0; }
-.p-points li { font-size: 16px; line-height: 1.45; }
+/* The top (X149, 3 Dec): the words, and Today's whole screen in an iPhone beside them; the points under Download. */
+.p-top { padding: clamp(32px, 3.6vw, 52px) 0 clamp(48px, 6vw, 80px); }
+.p-top-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; grid-template-areas: "text ph" "pts ph"; column-gap: clamp(40px, 7vw, 104px); align-items: center; }
+.p-top-text { grid-area: text; align-self: end; }
+.p-top-ph { grid-area: ph; }
+.p-top .points { grid-area: pts; align-self: start; max-width: 30em; gap: 12px; margin-top: 8px; }
+.p-top h1 { max-width: 11em; }
+.p-top .lede { max-width: 28em; }
+.p-icon { width: 88px; height: 88px; border-radius: 22.4%; box-shadow: 0 0 0 1px var(--hair), 0 18px 40px -18px rgba(20, 40, 70, 0.35); margin-bottom: 22px; }
+/* An iPhone 18 Pro: the screenshot (1206 × 2622 at @3x, here half that) under the frame, which leaves the screen open. */
+.ip { position: relative; margin: 0; aspect-ratio: 1296 / 2694; filter: drop-shadow(0 30px 36px rgba(20, 40, 70, 0.26)); }
+.ip-scr { position: absolute; left: 3.472%; top: 1.336%; width: 93.056%; height: 97.327%; border-radius: 13.6% / 6.26%; background: var(--band); }
+.ip-fr { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ip { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.7)); } }
+:root[data-theme="dark"] .ip { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.7)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .p-scr-row .ip { filter: none; } }
+:root[data-theme="dark"] .p-scr-row .ip { filter: none; }
+/* See it on iPhone: five whole screens in a row; on a phone, one at a time to swipe. */
+.p-screens { padding: clamp(24px, 4vw, 48px) 0 clamp(16px, 3vw, 40px); }
+.p-screens h2 { font-size: clamp(28px, 3.4vw, 40px); margin: 0 0 6px; }
+.p-screens .wrap > p { color: var(--ink-2); margin: 0 0 10px; font-size: 17px; }
+.p-scr-row { display: flex; gap: 26px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: 28px max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))) 56px; }
+.p-scr-row .ip { filter: drop-shadow(0 14px 18px rgba(20, 40, 70, 0.20)); }   /* small enough for the row's edge not to cut it */
+.p-scr-row::-webkit-scrollbar { display: none; }
+.p-scr-row:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.p-scr-row figure { margin: 0; flex: 1 1 0; min-width: 0; scroll-snap-align: center; }
+.p-scr-row figcaption { margin-top: 16px; font-size: 15px; color: var(--ink-2); text-align: center; }
+@media (max-width: 960px) { .p-scr-row figure { flex: 0 0 38vw; } }
+@media (max-width: 600px) { .p-scr-row figure { flex-basis: 64vw; } }
 .p-feat { padding: clamp(40px, 6vw, 72px) 0; }
 .p-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(36px, 7vw, 96px); align-items: center; }
 .p-row.flip .p-text { order: 2; }
@@ -224,16 +242,19 @@ h3 { font-size: 21px; font-weight: 560; letter-spacing: -0.01em; margin-bottom: 
 .p-caps p { margin: 0; color: var(--ink-2); font-size: 16.5px; }
 .p-caps b { display: block; color: var(--ink); font-weight: 560; font-size: 18px; margin-bottom: 4px; }
 @media (max-width: 860px) {
-  .p-stage { height: 400px; }
-  .p-today { width: 300px; inset-inline-start: calc(50% - 172px); top: 0; }
-  .p-snz { width: 150px; inset-inline-start: calc(50% + 40px); top: 104px; }
-  .p-alr { display: none; }
-  .p-points { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 28px; }
+  .p-top-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "ph" "pts"; }
+  .p-top-ph { width: min(290px, 76vw); margin: 0 auto 36px; }
   .p-row { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .p-row.flip .p-text { order: 0; }
   .p-w-snooze { width: 230px; } .p-w-lists { width: 280px; } .p-w-upcoming { width: 320px; }
   .p-grid3 { grid-template-columns: minmax(0, 1fr); max-width: 30em; }
   .p-pic3 { height: auto; max-height: 420px; }
   .p-pic3 img { max-height: 420px; }
+}
+@media (max-width: 600px) {
+  .p-top .p-icon { display: none; }   /* the bar above already has it, and the phone comes up into the first screen */
+  .p-top { padding-top: 28px; }
+  .p-top .get { margin-bottom: 24px; }
+  .p-top h1 { margin-bottom: 16px; }
 }
 @media (max-width: 600px) { .p-caps { grid-template-columns: minmax(0, 1fr); gap: 18px; } }

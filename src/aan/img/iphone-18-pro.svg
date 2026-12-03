@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1296 2694" width="1296" height="2694">
+<defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9BDC3"/><stop offset="0.18" stop-color="#F4F5F7"/><stop offset="0.5" stop-color="#D2D5DA"/><stop offset="0.82" stop-color="#FAFBFC"/><stop offset="1" stop-color="#AEB2B8"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A9AEB5"/><stop offset="0.5" stop-color="#E6E8EB"/><stop offset="1" stop-color="#B4B8BE"/></linearGradient>
+<radialGradient id="l" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#26324A"/><stop offset=".55" stop-color="#0B0E15"/><stop offset="1" stop-color="#000"/></radialGradient></defs>
+<rect x="0" y="449" width="17" height="126" rx="8.5" fill="url(#b)"/><rect x="0" y="709" width="17" height="207" rx="8.5" fill="url(#b)"/><rect x="0" y="970" width="17" height="207" rx="8.5" fill="url(#b)"/><rect x="1279" y="718" width="17" height="323" rx="8.5" fill="url(#b)"/><rect x="1281" y="1742" width="11" height="224" rx="5.5" fill="#2A2C30"/>
+<path d="M209 0H1087A200 200 0 0 1 1287 200V2494A200 200 0 0 1 1087 2694H209A200 200 0 0 1 9 2494V200A200 200 0 0 1 209 0Z M209 13H1087A187 187 0 0 1 1274 200V2494A187 187 0 0 1 1087 2681H209A187 187 0 0 1 22 2494V200A187 187 0 0 1 209 13Z" fill="url(#m)" fill-rule="evenodd"/>
+<path d="M209 0H1087A200 200 0 0 1 1287 200V2494A200 200 0 0 1 1087 2694H209A200 200 0 0 1 9 2494V200A200 200 0 0 1 209 0Z" fill="none" stroke="rgba(40,46,56,.42)" stroke-width="2"/>
+<path d="M209 3H1087A197 197 0 0 1 1284 200V2494A197 197 0 0 1 1087 2691H209A197 197 0 0 1 12 2494V200A197 197 0 0 1 209 3Z" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.5"/>
+<path d="M209 13H1087A187 187 0 0 1 1274 200V2494A187 187 0 0 1 1087 2681H209A187 187 0 0 1 22 2494V200A187 187 0 0 1 209 13Z M209 38H1087A162 162 0 0 1 1249 200V2494A162 162 0 0 1 1087 2656H209A162 162 0 0 1 47 2494V200A162 162 0 0 1 209 38Z" fill="#030304" fill-rule="evenodd"/>
+<path d="M209 13H1087A187 187 0 0 1 1274 200V2494A187 187 0 0 1 1087 2681H209A187 187 0 0 1 22 2494V200A187 187 0 0 1 209 13Z" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="2"/>
+<rect x="526.0" y="70" width="244" height="108" rx="54.0" fill="#000"/>
+<circle cx="716.0" cy="124.0" r="17" fill="url(#l)"/>
+</svg>
