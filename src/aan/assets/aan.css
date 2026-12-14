@@ -1,9 +1,15 @@
 /* Aan's own page (src/aan/index.njk, and src/ar/aan.njk right to left).
    The app's screenshots carry the page, and the words beside each say what it shows. The page is as
    plain as the app: its white and grays, its interface blue for links, light or dark as the reader's
-   device is. Type: Readex Pro, one family for English and Arabic.
+   device is. Type: the English page in TeX Gyre Heros, a free Helvetica look-alike (GUST Font License);
+   Heros has 400 and 700, so the lighter weights read as 400 and 560 and up as 700. The Arabic page in
+   Readex Pro, Arabic and Latin both, as before (Helvetica has no Arabic).
    Screenshots: img/en/ and img/ar/, made from the App Store set (APP_STORE_SCREENSHOTS_1.0.md). */
 
+@font-face { font-family: "TeX Gyre Heros"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/aan/assets/fonts/texgyreheros-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "TeX Gyre Heros"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("/aan/assets/fonts/texgyreheros-700-normal.woff2") format("woff2"); }
 @font-face { font-family: "Readex Pro"; font-style: normal; font-weight: 160 700; font-display: swap;
   src: url("/aan/assets/fonts/readex-pro-latin-wght-normal.woff2") format("woff2-variations"),
        url("/aan/assets/fonts/readex-pro-latin-wght-normal.woff2") format("woff2");
@@ -28,8 +34,9 @@
   --shadow: 0 30px 60px -30px rgba(20, 40, 70, 0.35);
   --wrap: 1160px;   /* the studio strip's width, so the bars line up */
   --gutter: 26px;
-  --font: "Readex Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "TeX Gyre Heros", "Readex Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
+html[lang="ar"] { --font: "Readex Pro", system-ui, -apple-system, "Segoe UI", sans-serif; }
 @media (prefers-color-scheme: dark) {
   :root {
     --page: #000000;
