@@ -113,7 +113,7 @@ Statuses: **posted** (gone out), **ready** (text and picture done, not posted), 
 
 ## Day 6 · Catching up
 
-**Status:** ready
+**Status:** posted on X, Bluesky, Mastodon and Threads (12 Dec)
 
 **Picture:** https://raw.githubusercontent.com/lunabitlabs/lunabitlabs.github.io/social/src/social/aan/day-6.png
 
@@ -129,7 +129,7 @@ Statuses: **posted** (gone out), **ready** (text and picture done, not posted), 
 
 ## Day 7 · Type it as you say it
 
-**Status:** ready
+**Status:** posted on X, Bluesky, Mastodon and Threads (13 Dec)
 
 **Picture:** https://raw.githubusercontent.com/lunabitlabs/lunabitlabs.github.io/social/src/social/aan/day-7.png
 
@@ -148,7 +148,7 @@ Statuses: **posted** (gone out), **ready** (text and picture done, not posted), 
 
 ## Day 8 · The Mac menu bar
 
-**Status:** ready
+**Status:** posted on X, Bluesky, Mastodon and Threads (14 Dec)
 
 **Picture:** https://raw.githubusercontent.com/lunabitlabs/lunabitlabs.github.io/social/src/social/aan/day-8.png
 
@@ -191,3 +191,19 @@ Statuses: **posted** (gone out), **ready** (text and picture done, not posted), 
 > What's late sits on top in red. What's due right now glows.
 
 **Alt text:** Your day, in parts: morning, afternoon, evening; what's late on top in red; what's due now, glowing. Beside it, Aan's Today on an iPhone.
+
+---
+
+## Day 11 · Sets and Focus
+
+**Status:** posted on Bluesky, Mastodon and Threads (15 Dec). X: drafted in Typefully, not yet posted.
+
+**Picture:** https://raw.githubusercontent.com/lunabitlabs/lunabitlabs.github.io/social/src/social/aan/day-11.png
+
+**Text:**
+
+> Sets show only the lists and calendars you choose, like Work or Family, on Today, Upcoming, your widgets and the app's badge.
+>
+> Link a Set to a Focus and Aan switches with it.
+
+**Alt text:** Just the lists you need now: Sets show only the lists and calendars you choose, and switch with your Focus. Beside it, Aan's Today with the Work Set on: Team meeting, Send the weekly report and Review the budget draft.
