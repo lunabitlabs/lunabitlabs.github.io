@@ -1,0 +1,263 @@
+---
+title: "Doodle Steps"
+permalink: /draw/
+noindex: true
+eleventyExcludeFromCollections: true
+# A one-off page for Bader's kids: step-by-step drawing lessons to copy onto paper.
+# A whole HTML document with its styles and script inline, outside the studio
+# layout. Nothing on the site links to it, and it is left out of the sitemap.
+---
+{% raw %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doodle Steps</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffcf33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Doodle Steps">
+<meta property="og:title" content="Doodle Steps">
+<meta property="og:description" content="Step-by-step drawing lessons for kids.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8e1,#12163a);--band:light-dark(#ffcf33,#2747d6);--bandink:light-dark(#1b1b2f,#fff);--ink:light-dark(#1b1b2f,#eef0ff);--soft:light-dark(#5a5a72,#b9bde6);--card:light-dark(#fff,#1c2252);--line:light-dark(#f0e2b0,#2c3470);--btn:#2747d6;--hot:#ff5a5f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Baloo Bhaijaan 2',ui-rounded,system-ui,sans-serif;overflow-x:clip}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--band);color:var(--bandink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:22px}
+.top{max-width:1240px;margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0;font-weight:800}
+.sub{margin:6px 0 0;font-size:18px;opacity:.85}
+.grow{flex:1}
+button{font:inherit;font-weight:700;border:0;border-radius:18px;min-height:48px;padding:0 20px;cursor:pointer;background:var(--card);color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+button[disabled]{opacity:.4;cursor:default}
+.lang{background:rgba(255,255,255,.6);color:#1b1b2f}
+main{max-width:1240px;margin:auto;padding-block:28px 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:18px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--card);border-radius:24px;padding:12px;box-shadow:0 4px 0 var(--line);transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.paper{background:#fff;border-radius:18px;display:block;width:100%;aspect-ratio:1;border:2px solid #f1ebd8}
+.card h2{margin:10px 4px 0;font-size:22px;line-height:1.1}
+.meta{margin:2px 4px 0;color:var(--soft);font-size:15px;display:flex;gap:8px;align-items:center}
+.dots{color:var(--hot);letter-spacing:2px}
+.note{color:var(--soft);font-size:15px;margin-top:22px}
+#lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:28px;align-items:start}
+@media(max-width:820px){#lesson{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;width:min(100%,72vh);margin-inline:auto}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;border-radius:18px}
+.stage canvas[data-on="0"]{pointer-events:none}
+.side{display:flex;flex-direction:column;gap:16px}
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+.steps i{width:16px;height:16px;border-radius:50%;background:var(--line)}
+.steps i.on{background:var(--btn)}.steps i.now{background:var(--hot);transform:scale(1.25)}
+.stepno{font-weight:700;color:var(--soft);font-size:16px}
+.cap{font-size:clamp(24px,3.2vw,32px);line-height:1.2;font-weight:800;margin:0}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap}
+.ctrl button{flex:1 1 auto}
+.next{background:var(--btn);color:#fff;font-size:20px}
+.yay{background:var(--hot);color:#fff;border-radius:18px;padding:10px 16px;font-weight:800;font-size:22px;text-align:center}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tools button{min-height:44px;font-size:15px}
+.tools button[aria-pressed=true]{background:var(--hot);color:#fff}
+.back{background:rgba(255,255,255,.6);color:#1b1b2f}
+</style>
+
+</head>
+<body>
+<header class="pad"><div class="top">
+  <div class="grow"><h1 id="title">Doodle Steps</h1><p class="sub" id="sub"></p></div>
+  <button class="back" id="home" hidden></button>
+  <button class="lang" id="lang">عربي</button>
+</div></header>
+
+<main class="pad">
+  <section id="list"><div class="grid" id="grid"></div><p class="note" id="note"></p></section>
+  <section id="lesson" hidden>
+    <div class="stage">
+      <svg class="paper" id="svg" viewBox="0 0 200 200" role="img"></svg>
+      <canvas id="cv" data-on="0"></canvas>
+    </div>
+    <div class="side">
+      <div class="steps" id="dots"></div>
+      <div class="stepno" id="stepno"></div>
+      <p class="cap" id="cap"></p>
+      <div class="yay" id="yay" hidden></div>
+      <div class="ctrl">
+        <button id="prev"></button>
+        <button id="again"></button>
+        <button class="next" id="next"></button>
+      </div>
+      <div class="tools">
+        <button id="trace" aria-pressed="false"></button>
+        <button id="clear" hidden></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+const C=(x,y,r)=>`M${x-r},${y}a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0`;
+const E=(x,y,a,b)=>`M${x-a},${y}a${a},${b} 0 1,0 ${2*a},0a${a},${b} 0 1,0 ${-2*a},0`;
+const scallop=(cx,cy,r,n,b)=>{let d='';for(let i=0;i<n;i++){const a0=i/n*2*Math.PI,a1=(i+1)/n*2*Math.PI,am=(a0+a1)/2,R=r+b;
+ const p=(a,rr)=>`${(cx+rr*Math.cos(a)).toFixed(1)},${(cy+rr*Math.sin(a)).toFixed(1)}`;
+ d+=(i?'':'M'+p(a0,r))+'Q'+p(am,R)+' '+p(a1,r)}return d+'Z'};
+const rays=(cx,cy,r1,r2,n)=>{let d='';for(let i=0;i<n;i++){const a=i/n*2*Math.PI;d+=`M${(cx+r1*Math.cos(a)).toFixed(1)},${(cy+r1*Math.sin(a)).toFixed(1)}L${(cx+r2*Math.cos(a)).toFixed(1)},${(cy+r2*Math.sin(a)).toFixed(1)}`}return d};
+
+const L=[
+{id:'rocket',n:{en:'Rocket',ar:'صاروخ'},lv:1,s:[
+ {t:{en:"Draw the rocket's body, pointy at the top.",ar:'ارسم جسم الصاروخ مدببًا من الأعلى.'},p:[{d:'M100,25C125,45 130,90 125,140L75,140C70,90 75,45 100,25Z',f:'#e8ecf6',l:0}]},
+ {t:{en:'Add a round window.',ar:'أضف نافذة دائرية.'},p:[{d:C(100,78,15),f:'#2747d6',l:1},{d:C(100,78,9),f:'#9fd3ff',l:2}]},
+ {t:{en:'Draw the fins at the bottom.',ar:'ارسم الزعانف في الأسفل.'},p:[{d:'M76,108L52,150L76,140',f:'#ff5a5f',l:-1},{d:'M124,108L148,150L124,140',f:'#ff5a5f',l:-1},{d:'M96,120h8v28h-8Z',f:'#ff5a5f',l:3}]},
+ {t:{en:'Add a stripe near the top.',ar:'أضف خطًّا قرب الأعلى.'},p:[{d:'M84,50Q100,58 116,50'}]},
+ {t:{en:'Draw the fire coming out!',ar:'ارسم النار وهي تخرج!'},p:[{d:'M80,141C80,165 94,170 100,186C106,170 120,165 120,141',f:'#ff9f1c',l:-2},{d:'M91,141C91,158 98,162 100,172C102,162 109,158 109,141',f:'#ffe066',l:-1.5}]},
+ {t:{en:'Add some sparkly stars.',ar:'أضف بعض النجوم اللامعة.'},p:[{d:'M40,30v16M32,38h16'},{d:'M162,58v12M156,64h12'},{d:'M152,166v10M147,171h10'},{d:'M44,150v10M39,155h10'}]}]},
+{id:'fish',n:{en:'Fish',ar:'سمكة'},lv:1,s:[
+ {t:{en:'Draw an oval body and a tail.',ar:'ارسم جسمًا بيضاويًّا وذيلًا.'},p:[{d:'M55,100C80,58 140,60 165,100C140,140 80,142 55,100Z',f:'#4fc3f7',l:1},{d:'M57,100L22,70L32,100L22,130Z',f:'#0288d1',l:0}]},
+ {t:{en:'Add an eye and a little mouth.',ar:'أضف عينًا وفمًا صغيرًا.'},p:[{d:C(138,92,8),f:'#fff',l:2},{d:C(140,92,3.5),k:1},{d:'M163,103q-6,4 -11,1'}]},
+ {t:{en:'Draw a curved line for the gills.',ar:'ارسم خطًّا منحنيًا للخياشيم.'},p:[{d:'M120,72C109,88 109,112 120,128'}]},
+ {t:{en:'Add fins on the top and bottom.',ar:'أضف زعانف في الأعلى والأسفل.'},p:[{d:'M82,70C90,44 118,44 126,66',f:'#0288d1',l:0},{d:'M92,134C98,152 114,152 118,136',f:'#0288d1',l:0}]},
+ {t:{en:'Draw some scales.',ar:'ارسم بعض القشور.'},p:[{d:'M78,92q7,8 0,16M94,80q7,8 0,16M94,104q7,8 0,16M104,92q7,8 0,16'}]},
+ {t:{en:'Blow some bubbles!',ar:'انفخ بعض الفقاعات!'},p:[{d:C(178,74,6),f:'#e1f5fe',l:2},{d:C(184,54,4.5),f:'#e1f5fe',l:2},{d:C(178,38,3.5),f:'#e1f5fe',l:2}]}]},
+{id:'house',n:{en:'House',ar:'بيت'},lv:1,s:[
+ {t:{en:'Draw a square for the walls.',ar:'ارسم مربعًا للجدران.'},p:[{d:'M50,96H150V175H50Z',f:'#ffe0b2',l:1}]},
+ {t:{en:'Add a triangle roof.',ar:'أضف سقفًا مثلثًا.'},p:[{d:'M38,100L100,45L162,100Z',f:'#e53935',l:2}]},
+ {t:{en:'Draw a door with a knob.',ar:'ارسم بابًا ومقبضًا.'},p:[{d:'M88,175V140a12,12 0 0,1 24,0V175',f:'#8d6e63',l:3},{d:C(106,158,2.5),k:1}]},
+ {t:{en:'Add two windows.',ar:'أضف نافذتين.'},p:[{d:'M58,112H80V134H58ZM69,112V134M58,123H80',f:'#bbdefb',l:3},{d:'M120,112H142V134H120ZM131,112V134M120,123H142',f:'#bbdefb',l:3}]},
+ {t:{en:'Draw a chimney with smoke.',ar:'ارسم مدخنة يخرج منها الدخان.'},p:[{d:'M128,70V50H142V82',f:'#b71c1c',l:0},{d:'M135,42c-8,-6 4,-12 -4,-18c-6,-5 2,-10 -2,-14'}]},
+ {t:{en:'Add the sun and the ground.',ar:'أضف الشمس والأرض.'},p:[{d:C(38,36,13),f:'#ffd54f',l:0},{d:rays(38,36,18,26,8)},{d:'M18,175H182'}]}]},
+{id:'cat',n:{en:'Cat',ar:'قطة'},lv:2,s:[
+ {t:{en:'Draw a big circle for the head.',ar:'ارسم دائرة كبيرة للرأس.'},p:[{d:C(100,80,40),f:'#ffb347',l:1}]},
+ {t:{en:'Add two pointy ears on top.',ar:'أضف أذنين مدببتين في الأعلى.'},p:[{d:'M68,58L66,28L92,44',f:'#ffb347',l:0},{d:'M132,58L134,28L108,44',f:'#ffb347',l:0}]},
+ {t:{en:'Draw the eyes, a little nose and a smile.',ar:'ارسم العينين وأنفًا صغيرًا وابتسامة.'},p:[{d:C(85,76,6),k:1},{d:C(115,76,6),k:1},{d:'M94,90L106,90L100,97Z',f:'#ff7aa2',l:2},{d:'M100,97q-6,9 -13,2M100,97q6,9 13,2'}]},
+ {t:{en:'Draw the body under the head.',ar:'ارسم الجسم تحت الرأس.'},p:[{d:'M72,112C55,140 55,175 70,182L130,182C145,175 145,140 128,112',f:'#ffb347',l:0}]},
+ {t:{en:'Add the paws and a curly tail.',ar:'أضف الكفّين وذيلًا ملتفًّا.'},p:[{d:'M80,182v-15a7,7 0 0,1 14,0v15',f:'#ffd08a',l:2},{d:'M106,182v-15a7,7 0 0,1 14,0v15',f:'#ffd08a',l:2},{d:'M138,172C170,172 175,132 152,122'}]},
+ {t:{en:'Finish with whiskers!',ar:'أكمل بالشوارب!'},p:[{d:'M58,86L80,90M58,98L80,95M142,86L120,90M142,98L120,95'}]}]},
+{id:'owl',n:{en:'Owl',ar:'بومة'},lv:2,s:[
+ {t:{en:'Draw a tall, round body like an egg.',ar:'ارسم جسمًا طويلًا مستديرًا مثل البيضة.'},p:[{d:'M100,40C145,40 150,100 145,140C140,172 60,172 55,140C50,100 55,40 100,40Z',f:'#8d6e63',l:0}]},
+ {t:{en:'Add two little ear tufts.',ar:'أضف خصلتي ريش صغيرتين للأذنين.'},p:[{d:'M70,52L62,28L86,43',f:'#6d4c41',l:-1},{d:'M130,52L138,28L114,43',f:'#6d4c41',l:-1}]},
+ {t:{en:'Draw two big eyes with dots inside.',ar:'ارسم عينين كبيرتين بداخلهما نقطتان.'},p:[{d:C(80,80,18),f:'#fff3c4',l:2},{d:C(120,80,18),f:'#fff3c4',l:2},{d:C(83,82,7),k:1},{d:C(117,82,7),k:1}]},
+ {t:{en:'Add a small pointy beak.',ar:'أضف منقارًا صغيرًا مدببًا.'},p:[{d:'M93,96L107,96L100,110Z',f:'#ffb300',l:3}]},
+ {t:{en:'Draw the wings and wavy feathers.',ar:'ارسم الجناحين والريش المتموّج.'},p:[{d:'M58,100C40,120 45,150 66,160'},{d:'M142,100C160,120 155,150 134,160'},{d:E(100,136,30,25),f:'#efe3d6',l:1},{d:'M80,127q5,7 10,0q5,7 10,0q5,7 10,0q5,7 10,0M85,143q5,7 10,0q5,7 10,0q5,7 10,0'}]},
+ {t:{en:'Put your owl on a branch.',ar:'ضع البومة على غصن.'},p:[{d:'M22,170H178V182H22Z',f:'#6d4c41',l:-2},{d:'M84,163v10M90,163v10M110,163v10M116,163v10'}]}]},
+{id:'lion',n:{en:'Lion',ar:'أسد'},lv:2,s:[
+ {t:{en:'Draw a circle for the face.',ar:'ارسم دائرة للوجه.'},p:[{d:C(100,100,38),f:'#ffcc80',l:1}]},
+ {t:{en:'Draw a bumpy mane all around.',ar:'ارسم لبدة متموّجة حول الوجه.'},p:[{d:scallop(100,100,54,12,16),f:'#e07a1f',l:0}]},
+ {t:{en:'Add two eyes.',ar:'أضف عينين.'},p:[{d:C(86,90,5),k:1},{d:C(114,90,5),k:1}]},
+ {t:{en:'Draw the snout and a triangle nose.',ar:'ارسم الخطم وأنفًا مثلثًا.'},p:[{d:E(100,113,16,12),f:'#fff3e0',l:2},{d:'M92,104L108,104L100,113Z',f:'#5d4037',l:3}]},
+ {t:{en:'Add the mouth and whisker dots.',ar:'أضف الفم ونقاط الشوارب.'},p:[{d:'M100,113V120M100,120q-7,6 -13,0M100,120q7,6 13,0'},{d:C(90,113,1.8),k:1},{d:C(110,113,1.8),k:1},{d:C(92,118,1.8),k:1},{d:C(108,118,1.8),k:1}]}]}
+];
+
+const T={en:{title:'Doodle Steps',pick:'Pick a drawing. Grab paper and a pencil, then copy each step.',all:'All drawings',next:'Next',done:'Draw another',prev:'Back',again:'Replay',step:(a,b)=>`Step ${a} of ${b}`,colour:'Now colour it in your own way!',ctime:'Colouring time',yay:'Great job! ⭐',trace:'Trace on screen',clear:'Clear',steps:n=>`${n} steps`,note:'Tip: on iPad, tap Share then “Add to Home Screen” to open this like an app.',lang:'عربي'},
+ar:{title:'خطوة بخطوة',pick:'اختر رسمة. أحضر ورقة وقلم رصاص، ثم انسخ كل خطوة.',all:'كل الرسومات',next:'التالي',done:'رسمة أخرى',prev:'السابق',again:'إعادة',step:(a,b)=>`الخطوة ${a} من ${b}`,colour:'الآن لوّنها بطريقتك!',ctime:'وقت التلوين',yay:'أحسنت! ⭐',trace:'ارسم على الشاشة',clear:'امسح',steps:n=>`${n} خطوات`,note:'نصيحة: على الآيباد، اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية» لفتحه مثل التطبيق.',lang:'English'}};
+
+let lang='en';try{lang=localStorage.getItem('ds-lang')||'en'}catch(e){}
+let cur=null,step=0,tracing=false;
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const INK='#1b1b2f',GREY='#c9cbd8';
+
+function art(les,i){
+ const N=les.s.length,all=les.s.flatMap((s,j)=>s.p.map(p=>({...p,j})));
+ if(i>=N){
+  const fills=all.filter(p=>p.f).sort((a,b)=>(a.l||0)-(b.l||0)).map(p=>`<path d="${p.d}" fill="${p.f}" stroke="none"/>`).join('');
+  const lines=all.map(p=>`<path d="${p.d}" fill="${p.k?INK:'none'}" stroke="${INK}" stroke-width="3.5"/>`).join('');
+  return `<g class="fills">${fills}</g>${lines}`;
+ }
+ return all.filter(p=>p.j<=i).map(p=>{const now=p.j===i,c=now?INK:GREY;
+  return `<path class="${now?'cur':''}" ${p.k?'data-k="1"':''} d="${p.d}" fill="${p.k?c:'none'}" stroke="${c}" stroke-width="${now?4:3}"/>`}).join('');
+}
+const svgOpen='stroke-linecap="round" stroke-linejoin="round"';
+
+function renderList(){
+ $('grid').innerHTML=L.map(l=>`<a class="card"><svg class="paper" viewBox="0 0 200 200" ${svgOpen} aria-hidden="true">${art(l,99)}</svg><h2></h2><div class="meta"><span class="dots">${'●'.repeat(l.lv)}${'○'.repeat(3-l.lv)}</span><span class="cnt"></span></div></a>`).join('');
+ [...$('grid').children].forEach((a,i)=>{a.href='#'+L[i].id;a.querySelector('h2').textContent=L[i].n[lang];a.querySelector('.cnt').textContent=T[lang].steps(L[i].s.length)});
+}
+
+function play(){
+ if(reduce)return;let t=0;
+ $('svg').querySelectorAll('.cur').forEach(p=>{
+  const len=p.getTotalLength(),d=Math.max(500,len*7);
+  p.style.strokeDasharray=len+1;
+  p.animate([{strokeDashoffset:len+1},{strokeDashoffset:0}],{duration:d,delay:t,fill:'both',easing:'ease-in-out'});
+  t+=d+150;
+  if(p.dataset.k)p.animate([{fillOpacity:0},{fillOpacity:1}],{duration:300,delay:t-150,fill:'both'});
+ });
+ const f=$('svg').querySelector('.fills');
+ if(f)f.animate([{opacity:0},{opacity:1}],{duration:900,fill:'both'});
+}
+
+function renderLesson(){
+ const t=T[lang],N=cur.s.length,col=step>=N;
+ $('svg').setAttribute('stroke-linecap','round');$('svg').setAttribute('stroke-linejoin','round');
+ $('svg').innerHTML=art(cur,step);
+ $('svg').setAttribute('aria-label',cur.n[lang]);
+ $('title').textContent=cur.n[lang];
+ $('dots').innerHTML=Array.from({length:N+1},(_,k)=>`<i class="${k<step?'on':k===step?'now':''}"></i>`).join('');
+ $('stepno').textContent=col?t.ctime:t.step(step+1,N);
+ $('cap').textContent=col?t.colour:cur.s[step].t[lang];
+ $('yay').hidden=!col;$('yay').textContent=t.yay;
+ $('prev').textContent=t.prev;$('prev').disabled=step===0;
+ $('again').textContent=t.again;
+ $('next').textContent=col?t.done:t.next;
+ play();
+}
+
+function texts(){
+ const t=T[lang];
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ $('lang').textContent=t.lang;$('sub').textContent=t.pick;$('note').textContent=t.note;
+ $('home').textContent=t.all;$('trace').textContent=t.trace;$('clear').textContent=t.clear;
+}
+
+function route(){
+ const id=location.hash.slice(1),les=L.find(l=>l.id===id);
+ texts();
+ if(les){if(cur!==les){cur=les;step=0;clearCv()}
+  $('list').hidden=true;$('lesson').hidden=false;$('home').hidden=false;$('sub').hidden=true;
+  sizeCv();renderLesson();
+ }else{cur=null;$('list').hidden=false;$('lesson').hidden=true;$('home').hidden=true;$('sub').hidden=false;
+  $('title').textContent=T[lang].title;renderList()}
+ scrollTo(0,0);
+}
+
+$('next').onclick=()=>{if(step>=cur.s.length){location.hash='';return}step++;renderLesson()};
+$('prev').onclick=()=>{if(step>0){step--;renderLesson()}};
+$('again').onclick=()=>renderLesson();
+$('home').onclick=()=>{location.hash=''};
+$('lang').onclick=()=>{lang=lang==='en'?'ar':'en';try{localStorage.setItem('ds-lang',lang)}catch(e){}route()};
+addEventListener('keydown',e=>{if(!cur)return;
+ const fw=lang==='ar'?'ArrowLeft':'ArrowRight',bw=lang==='ar'?'ArrowRight':'ArrowLeft';
+ if(e.key===fw&&step<cur.s.length){step++;renderLesson()}
+ if(e.key===bw&&step>0){step--;renderLesson()}});
+
+/* trace on screen */
+const cv=$('cv'),ctx=cv.getContext('2d');let drawing=false,last=null;
+function sizeCv(){const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;
+ if(!r.width)return;const w=Math.round(r.width*dpr);if(cv.width===w)return;
+ const keep=cv.width?ctx.getImageData(0,0,cv.width,cv.height):null;
+ cv.width=w;cv.height=w;if(keep)ctx.putImageData(keep,0,0)}
+function clearCv(){ctx.clearRect(0,0,cv.width,cv.height)}
+const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+cv.addEventListener('pointerdown',e=>{if(!tracing)return;drawing=true;last=pt(e);cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pt(e);
+ ctx.strokeStyle='#ff5a5f';ctx.lineWidth=cv.width/90*(e.pressure&&e.pointerType==='pen'?0.5+e.pressure:1);ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(...last);ctx.lineTo(...p);ctx.stroke();last=p});
+['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>drawing=false));
+$('trace').onclick=()=>{tracing=!tracing;cv.dataset.on=tracing?1:0;$('trace').setAttribute('aria-pressed',tracing);$('clear').hidden=!tracing;sizeCv()};
+$('clear').onclick=clearCv;
+const ro=new ResizeObserver(sizeCv);ro.observe(cv);
+
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>{% endraw %}
