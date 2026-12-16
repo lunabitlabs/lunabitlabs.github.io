@@ -114,6 +114,11 @@ const scallop=(cx,cy,r,n,b)=>{let d='';for(let i=0;i<n;i++){const a0=i/n*2*Math.
  const p=(a,rr)=>`${(cx+rr*Math.cos(a)).toFixed(1)},${(cy+rr*Math.sin(a)).toFixed(1)}`;
  d+=(i?'':'M'+p(a0,r))+'Q'+p(am,R)+' '+p(a1,r)}return d+'Z'};
 const cren=(x0,x1,y,h,n)=>{const w=(x1-x0)/n;let d=`M${x0},180V${y-h}`;for(let i=0;i<n;i++){const x=(x0+w*(i+1)).toFixed(1),up=i%2===0;d+=`H${x}`+(i<n-1?`V${up?y:y-h}`:'')}return d+'V180Z'};
+const bz=(P,t)=>{const u=1-t;return[u*u*u*P[0]+3*u*u*t*P[2]+3*u*t*t*P[4]+t*t*t*P[6],u*u*u*P[1]+3*u*u*t*P[3]+3*u*t*t*P[5]+t*t*t*P[7]]};
+const lash=(P,t0,t1,n,len,up)=>{let d='';for(let k=0;k<n;k++){const t=t0+(t1-t0)*k/(n-1),a=bz(P,t),b=bz(P,Math.min(t+.01,1)),c=t+.01>1?bz(P,t-.01):a;let tx=t+.01>1?a[0]-c[0]:b[0]-a[0],ty=t+.01>1?a[1]-c[1]:b[1]-a[1];const m=Math.hypot(tx,ty);tx/=m;ty/=m;let nx=ty,ny=-tx;if(up?ny>0:ny<0){nx=-nx;ny=-ny}const L=len*(.6+.4*Math.sin(Math.PI*k/(n-1)));
+ d+=`M${a[0].toFixed(1)},${a[1].toFixed(1)}Q${(a[0]+nx*L*.6).toFixed(1)},${(a[1]+ny*L*.6).toFixed(1)} ${(a[0]+nx*L+tx*L*.45).toFixed(1)},${(a[1]+ny*L+ty*L*.45).toFixed(1)}`}return d};
+const rad=(cx,cy,r1,r2,n)=>{let d='';for(let i=0;i<n;i++){const a=i/n*2*Math.PI,q=r1+(i%2?2:0);d+=`M${(cx+q*Math.cos(a)).toFixed(1)},${(cy+q*Math.sin(a)).toFixed(1)}L${(cx+r2*Math.cos(a)).toFixed(1)},${(cy+r2*Math.sin(a)).toFixed(1)}`}return d};
+const zig=(x0,x1,y,h,w)=>{let d=`M${x0},${y}`;for(let x=x0;x<x1;x+=w)d+=`l${w/2},${-h}l${w/2},${h}`;return d};
 const rays=(cx,cy,r1,r2,n)=>{let d='';for(let i=0;i<n;i++){const a=i/n*2*Math.PI;d+=`M${(cx+r1*Math.cos(a)).toFixed(1)},${(cy+r1*Math.sin(a)).toFixed(1)}L${(cx+r2*Math.cos(a)).toFixed(1)},${(cy+r2*Math.sin(a)).toFixed(1)}`}return d};
 
 const L=[
@@ -199,7 +204,7 @@ const L=[
  {t:{en:'Draw the body.',ar:'ارسم الجسم.'},p:[{d:'M74,114C58,140 62,176 80,182H120C138,176 142,140 126,114',f:'#e8dff0',l:0}]},
  {t:{en:'Add the feet and a fluffy tail.',ar:'أضف القدمين وذيلًا منفوشًا.'},p:[{d:E(84,182,14,7),f:'#e8dff0',l:2},{d:E(116,182,14,7),f:'#e8dff0',l:2},{d:C(138,166,10),f:'#fff',l:-1}]},
  {t:{en:'Give your bunny a carrot!',ar:'أعطِ الأرنب جزرة!'},p:[{d:'M160,138L180,138L170,186Z',f:'#ff9f1c',l:3},{d:'M164,138L158,122M170,138V118M176,138L182,122'},{d:'M164,150h6M167,164h5'}]}]},
-{id:'elephant',n:{en:'Elephant',ar:'فيل'},lv:2,s:[
+{id:'elephant',n:{en:'Elephant',ar:'فيل'},lv:1,s:[
  {t:{en:'Draw a big circle for the head.',ar:'ارسم دائرة كبيرة للرأس.'},p:[{d:C(62,88,30),f:'#a8b4c4',l:2}]},
  {t:{en:'Draw the big body behind the head.',ar:'ارسم الجسم الكبير خلف الرأس.'},p:[{d:'M88,73C110,60 152,62 166,90C176,112 170,140 158,146H84C80,136 80,120 84,108',f:'#a8b4c4',l:1}]},
  {t:{en:'Add a big floppy ear.',ar:'أضف أذنًا كبيرة متدلّية.'},p:[{d:'M70,70C96,62 104,96 92,112C86,120 74,118 70,110',f:'#8e9bb0',l:3}]},
@@ -207,7 +212,7 @@ const L=[
  {t:{en:'Draw four strong legs.',ar:'ارسم أربع أرجل قوية.'},p:[{d:'M86,146V176H102V146',f:'#a8b4c4',l:0},{d:'M140,146V176H156V146',f:'#a8b4c4',l:0},{d:'M106,146V172H120V146',f:'#8e9bb0',l:-1},{d:'M122,146V172H136V146',f:'#8e9bb0',l:-1}]},
  {t:{en:'Add the eye, a tusk and the tail.',ar:'أضف العين والناب والذيل.'},p:[{d:C(54,80,3.5),k:1},{d:'M46,110C44,120 36,124 28,120C36,116 40,110 40,104',f:'#fffdf5',l:3},{d:'M167,96C178,104 180,116 176,126M176,126l-4,8M176,126l2,8'}]},
  {t:{en:'Finish with toenails, trunk lines and the ground.',ar:'أكمل بالأظافر وخطوط الخرطوم والأرض.'},p:[{d:'M88,176q3,-5 6,0M95,176q3,-5 6,0M142,176q3,-5 6,0M149,176q3,-5 6,0'},{d:'M34,132h9M35,142h9'},{d:'M14,176H84M158,176H186'}]}]},
-{id:'penguin',n:{en:'Penguin',ar:'بطريق'},lv:2,s:[
+{id:'penguin',n:{en:'Penguin',ar:'بطريق'},lv:1,s:[
  {t:{en:'Draw a tall, round body.',ar:'ارسم جسمًا طويلًا مستديرًا.'},p:[{d:'M100,30C140,30 150,90 148,130C146,168 130,182 100,182C70,182 54,168 52,130C50,90 60,30 100,30Z',f:'#263238',l:0}]},
  {t:{en:'Draw the white tummy inside.',ar:'ارسم البطن الأبيض في الداخل.'},p:[{d:'M100,58C128,58 134,100 132,130C130,160 120,172 100,172C80,172 70,160 68,130C66,100 72,58 100,58Z',f:'#fff',l:1}]},
  {t:{en:'Add two eyes.',ar:'أضف عينين.'},p:[{d:C(88,80,5),k:1},{d:C(112,80,5),k:1}]},
@@ -215,7 +220,7 @@ const L=[
  {t:{en:'Add the flippers on each side.',ar:'أضف الزعنفتين على الجانبين.'},p:[{d:'M56,98C38,116 34,140 44,152C50,142 54,128 56,116',f:'#263238',l:-1},{d:'M144,98C162,116 166,140 156,152C150,142 146,128 144,116',f:'#263238',l:-1}]},
  {t:{en:'Draw the feet.',ar:'ارسم القدمين.'},p:[{d:E(84,184,14,6),f:'#ff9f1c',l:2},{d:E(116,184,14,6),f:'#ff9f1c',l:2}]},
  {t:{en:'Give your penguin a cosy scarf!',ar:'ألبس البطريق وشاحًا دافئًا!'},p:[{d:'M66,106C88,116 112,116 134,106L136,118C112,128 88,128 64,118Z',f:'#e53935',l:3},{d:'M118,122L126,148L136,144L130,120',f:'#e53935',l:3},{d:'M123,132l9,-3M126,140l8,-3'}]}]},
-{id:'dinosaur',n:{en:'Dinosaur',ar:'ديناصور'},lv:2,s:[
+{id:'dinosaur',n:{en:'Dinosaur',ar:'ديناصور'},lv:1,s:[
  {t:{en:'Draw a big oval body.',ar:'ارسم جسمًا بيضاويًّا كبيرًا.'},p:[{d:E(100,120,50,30),f:'#7cb342',l:1}]},
  {t:{en:'Draw a long neck and a small head.',ar:'ارسم رقبة طويلة ورأسًا صغيرًا.'},p:[{d:'M128,96C140,78 146,56 150,44C152,34 166,30 174,36C182,42 178,52 168,52C162,52 160,58 158,66C154,84 150,100 148,112',f:'#7cb342',l:0}]},
  {t:{en:'Add the tail.',ar:'أضف الذيل.'},p:[{d:'M54,110C34,112 20,120 10,140C30,134 42,133 56,133',f:'#7cb342',l:0}]},
@@ -223,7 +228,7 @@ const L=[
  {t:{en:'Add spots on the body.',ar:'أضف بقعًا على الجسم.'},p:[{d:C(88,110,6),f:'#558b2f',l:2},{d:C(110,103,5),f:'#558b2f',l:2},{d:C(124,120,6),f:'#558b2f',l:2},{d:C(74,126,5),f:'#558b2f',l:2}]},
  {t:{en:'Draw the eye and a smile.',ar:'ارسم العين وابتسامة.'},p:[{d:C(166,40,2.5),k:1},{d:'M168,48q5,2 9,-2'}]},
  {t:{en:'Add the ground and a plant.',ar:'أضف الأرض ونبتة.'},p:[{d:'M10,176H190'},{d:'M178,176C176,160 172,150 164,144M178,176C180,160 186,152 194,148M178,176V150'}]}]},
-{id:'camel',n:{en:'Camel',ar:'جمل'},lv:2,s:[
+{id:'camel',n:{en:'Camel',ar:'جمل'},lv:1,s:[
  {t:{en:'Draw the body with a big hump.',ar:'ارسم الجسم بسنام كبير.'},p:[{d:'M50,110C50,86 70,78 84,84C94,60 120,60 128,84C140,82 146,92 146,104C148,116 146,126 138,130H58C50,128 48,120 50,110Z',f:'#d9a066',l:1}]},
  {t:{en:'Draw the long neck.',ar:'ارسم الرقبة الطويلة.'},p:[{d:'M140,96C150,84 152,66 156,52H170C166,70 160,92 146,118',f:'#d9a066',l:0}]},
  {t:{en:'Add the head and a small ear.',ar:'أضف الرأس وأذنًا صغيرة.'},p:[{d:'M152,56C152,40 168,36 180,42C190,46 192,56 186,60C180,64 170,62 164,62',f:'#d9a066',l:2},{d:'M158,44L154,34L164,40',f:'#c98a4e',l:1.5}]},
@@ -232,7 +237,7 @@ const L=[
  {t:{en:'Draw the tail.',ar:'ارسم الذيل.'},p:[{d:'M50,104C40,110 40,124 44,134M44,134l-3,6M44,134l3,6'}]},
  {t:{en:'Add a blanket with fringes.',ar:'أضف بطانية مع أهداب.'},p:[{d:'M86,90C94,74 118,74 126,90V110H86Z',f:'#e53935',l:2},{d:'M86,100H126'},{d:'M90,110v6M98,110v6M106,110v6M114,110v6M122,110v6'}]},
  {t:{en:'Draw the sand dunes and the sun.',ar:'ارسم الكثبان الرملية والشمس.'},p:[{d:'M10,180C50,170 90,172 120,180C150,172 175,174 192,178'},{d:C(36,40,12),f:'#ffd54f',l:0}]}]},
-{id:'castle',n:{en:'Castle',ar:'قلعة'},lv:2,s:[
+{id:'castle',n:{en:'Castle',ar:'قلعة'},lv:1,s:[
  {t:{en:'Draw the wall with bumps on top.',ar:'ارسم السور مع نتوءات في الأعلى.'},p:[{d:cren(60,140,100,12,9),f:'#d7ccc8',l:1}]},
  {t:{en:'Add a tall tower on each side.',ar:'أضف برجًا طويلًا على كل جانب.'},p:[{d:'M30,70H60V180H30Z',f:'#bcaaa4',l:2},{d:'M140,70H170V180H140Z',f:'#bcaaa4',l:2}]},
  {t:{en:'Draw pointy roofs on the towers.',ar:'ارسم سقوفًا مدببة على البرجين.'},p:[{d:'M24,70L45,32L66,70Z',f:'#5c6bc0',l:3},{d:'M134,70L155,32L176,70Z',f:'#5c6bc0',l:3}]},
@@ -241,7 +246,7 @@ const L=[
  {t:{en:'Add bars to the gate.',ar:'أضف قضبانًا للبوابة.'},p:[{d:'M92,180V128M100,180V124M108,180V128M84,150H116'}]},
  {t:{en:'Draw the windows.',ar:'ارسم النوافذ.'},p:[{d:'M41,90h8v14h-8Z',f:'#ffe082',l:3},{d:'M151,90h8v14h-8Z',f:'#ffe082',l:3},{d:'M66,122v-8a5,5 0 0,1 10,0v8Z',f:'#ffe082',l:3},{d:'M124,122v-8a5,5 0 0,1 10,0v8Z',f:'#ffe082',l:3}]},
  {t:{en:'Add bricks and the ground.',ar:'أضف الطوب والأرض.'},p:[{d:'M64,160h12M68,170h12M124,160h12M120,170h12M34,140h10M46,150h10M146,140h10M156,150h10'},{d:'M10,180H190'}]}]},
-{id:'sailboat',n:{en:'Sailboat',ar:'قارب شراعي'},lv:2,s:[
+{id:'sailboat',n:{en:'Sailboat',ar:'قارب شراعي'},lv:1,s:[
  {t:{en:'Draw the boat.',ar:'ارسم القارب.'},p:[{d:'M40,130H170L150,158H58Z',f:'#8d6e63',l:2}]},
  {t:{en:'Draw a tall mast.',ar:'ارسم صاريًا طويلًا.'},p:[{d:'M104,130V18'}]},
  {t:{en:'Add the big sail.',ar:'أضف الشراع الكبير.'},p:[{d:'M108,36C140,60 154,100 150,124H108Z',f:'#e3f2fd',l:1}]},
@@ -249,7 +254,61 @@ const L=[
  {t:{en:'Draw a flag on top.',ar:'ارسم راية في الأعلى.'},p:[{d:'M104,18L122,24L104,30',f:'#e53935',l:1}]},
  {t:{en:'Add a stripe and round windows.',ar:'أضف خطًّا ونوافذ دائرية.'},p:[{d:'M47,140H162'},{d:C(80,149,4),f:'#bbdefb',l:3},{d:C(100,149,4),f:'#bbdefb',l:3},{d:C(120,149,4),f:'#bbdefb',l:3}]},
  {t:{en:'Draw the waves.',ar:'ارسم الأمواج.'},p:[{d:'M10,160q10,-8 20,0'+'t20,0'.repeat(8)},{d:'M20,176q10,-8 20,0'+'t20,0'.repeat(7)}]},
- {t:{en:'Add the sun and some birds.',ar:'أضف الشمس وبعض الطيور.'},p:[{d:C(162,44,12),f:'#ffd54f',l:0},{d:'M36,50q6,-6 12,0q6,-6 12,0M58,70q5,-5 10,0q5,-5 10,0'}]}]}
+ {t:{en:'Add the sun and some birds.',ar:'أضف الشمس وبعض الطيور.'},p:[{d:C(162,44,12),f:'#ffd54f',l:0},{d:'M36,50q6,-6 12,0q6,-6 12,0M58,70q5,-5 10,0q5,-5 10,0'}]}]},
+{id:'eye',n:{en:'Eye',ar:'عين'},lv:2,sw:2.6,s:[
+ {t:{en:'Draw two light guide lines that cross in the middle.',ar:'ارسم خطّين إرشاديين خفيفين يتقاطعان في الوسط.'},p:[{d:'M24,98H176M100,30V160',g:1}]},
+ {t:{en:'Draw the almond shape: a curved top lid and a flatter bottom lid.',ar:'ارسم شكل اللوزة: جفن علوي منحنٍ وجفن سفلي أكثر استواءً.'},p:[{d:'M40,104C62,74 92,66 118,70C138,74 152,86 162,100',w:1.5},{d:'M48,108C76,126 120,126 162,100'},{d:'M40,104c3,4 6,5 9,4'}]},
+ {t:{en:'Draw the iris. Its top hides just under the lid.',ar:'ارسم القزحية. يختفي أعلاها تحت الجفن مباشرة.'},p:[{d:C(100,94,24),f:'#5b8f7b',l:1}]},
+ {t:{en:'Add the pupil and leave a small white shine.',ar:'أضف البؤبؤ واترك لمعة بيضاء صغيرة.'},p:[{d:C(100,94,9),k:1},{d:C(108,86,4.5),wh:1}]},
+ {t:{en:'Draw thin lines from the pupil out to the edge of the iris.',ar:'ارسم خطوطًا رفيعة من البؤبؤ إلى حافة القزحية.'},p:[{d:rad(100,94,11,22,28),w:.55}]},
+ {t:{en:'Add the crease above the eye and the eyelashes.',ar:'أضف ثنية الجفن فوق العين والرموش.'},p:[{d:'M46,90C70,58 122,52 160,84',w:.8},{d:lash([40, 104, 62, 74, 92, 66, 118, 70],.3,1,6,15,true)+lash([118, 70, 138, 74, 152, 86, 162, 100],.05,.9,6,17,true),w:.8},{d:lash([48, 108, 76, 126, 120, 126, 162, 100],.4,.92,6,6,false),w:.6}]},
+ {t:{en:'Draw the eyebrow, thicker at the start.',ar:'ارسم الحاجب، أعرض من بدايته.'},p:[{d:'M36,64C66,36 128,28 170,50C168,54 164,56 160,54C126,40 74,44 40,68Z',f:'#6d4c41',l:2}]},
+ {t:{en:'Erase the guide lines, then shade under the top lid and inside the iris.',ar:'امسح الخطوط الإرشادية، ثم ظلّل تحت الجفن العلوي وداخل القزحية.'},x:1,p:[{d:'M44,104C64,80 92,72 118,74C140,78 152,90 160,100C150,92 136,86 116,82C92,80 66,88 44,104Z',sh:1,l:3},{d:'M76,94A24,24 0 0,1 124,94C116,86 108,83 100,83C92,83 84,86 76,94Z',sh:1,l:3},{d:'M60,80C84,62 124,60 158,86C150,78 128,68 100,68C80,68 68,72 60,80Z',sh:1,l:3}]}]},
+{id:'rose',n:{en:'Rose',ar:'وردة جورية'},lv:2,sw:2.6,s:[
+ {t:{en:'Draw a light circle for the flower and a line for the stem.',ar:'ارسم دائرة خفيفة للزهرة وخطًّا للساق.'},p:[{d:C(102,68,44)+'M100,112V192',g:1}]},
+ {t:{en:'Start in the middle with a tight little spiral bud.',ar:'ابدأ من الوسط ببرعم حلزوني صغير.'},p:[{d:'M100,58C96,54 98,48 104,49C110,50 112,58 106,62C98,68 88,60 90,50C92,42 102,38 110,42',f:'#b3203a',l:4}]},
+ {t:{en:'Wrap a cup-shaped petal around the bud.',ar:'لُفّ بتلة على شكل كوب حول البرعم.'},p:[{d:'M86,44C78,60 84,78 102,78C118,78 124,60 118,44',f:'#d93550',l:3}]},
+ {t:{en:'Add two petals on the sides that curl open at the top.',ar:'أضف بتلتين على الجانبين تنفتحان من الأعلى.'},p:[{d:'M62,54C62,78 78,92 101,94C124,92 142,78 142,54C130,40 74,40 62,54Z',f:'#e14a62',l:1.5,fo:1},{d:'M84,46C76,34 62,38 62,54C62,78 78,92 100,94',f:'#e14a62',l:2},{d:'M120,46C128,34 142,38 142,54C142,78 126,92 102,94',f:'#e14a62',l:2},{d:'M70,42C72,48 76,50 80,48M134,42C132,48 128,50 124,48',w:.7}]},
+ {t:{en:'Draw the big outer petals underneath.',ar:'ارسم البتلات الخارجية الكبيرة في الأسفل.'},p:[{d:'M50,78C58,98 80,108 101,108C124,108 146,98 154,78C130,70 70,70 50,78Z',f:'#c62a43',l:0.5,fo:1},{d:'M64,50C50,48 44,62 50,78C58,98 80,108 100,108',f:'#c62a43',l:1},{d:'M140,50C154,48 160,62 154,78C146,98 124,108 102,108',f:'#c62a43',l:1},{d:'M52,64C56,66 60,66 63,64M152,64C148,66 144,66 141,64',w:.7}]},
+ {t:{en:'Add the pointy leaves under the flower and a thick stem.',ar:'أضف الأوراق المدببة تحت الزهرة وساقًا سميكة.'},p:[{d:'M88,104L74,120L96,110L101,126L106,110L128,120L114,104',f:'#3f7d32',l:0},{d:'M98,112C96,140 98,162 96,192H103C105,162 103,140 105,112',f:'#4c8c3a',l:-1}]},
+ {t:{en:'Draw two leaves with a middle vein, and a few thorns.',ar:'ارسم ورقتين بعرق في الوسط، وبعض الأشواك.'},p:[{d:'M97,154C80,142 62,144 50,154C64,164 84,164 97,158',f:'#5a9e45',l:0},{d:'M104,138C118,124 140,124 152,132C140,144 118,146 104,142',f:'#5a9e45',l:0},{d:'M96,156C80,152 64,152 52,154M105,140C120,134 136,132 150,132',w:.7},{d:'M60,153l-3,-4M70,155l-2,-5M80,156l-2,-5M118,135l1,-5M130,133l1,-5M140,132l2,-4',w:.5},{d:'M97,176l-8,-2l8,-4M104,124l8,-3l-7,7',f:'#3f7d32',l:0}]},
+ {t:{en:'Erase the guide lines, then shade inside the petals where they fold.',ar:'امسح الخطوط الإرشادية، ثم ظلّل داخل البتلات حيث تنثني.'},x:1,p:[{d:'M88,48C84,58 88,70 100,72C110,72 116,62 116,48C110,56 96,58 88,48Z',sh:1,l:5},{d:'M64,62C66,78 80,90 98,94C84,88 74,78 70,64Z',sh:1,l:5},{d:'M140,62C138,78 124,90 104,94C118,88 128,78 134,64Z',sh:1,l:5},{d:'M52,78C60,96 80,106 98,108C82,100 66,92 58,76Z',sh:1,l:5},{d:'M96,156C80,152 64,152 52,154C64,162 84,162 96,158Z',sh:1,l:5}]}]},
+{id:'chair',n:{en:'Chair',ar:'كرسي'},lv:2,sw:2.6,s:[
+ {t:{en:'Draw the seat as a slanted box top: four corners, not a rectangle.',ar:'ارسم سطح المقعد مائلًا: أربع زوايا، وليس مستطيلًا.'},p:[{d:'M60,120L130,128L152,108L84,102Z',f:'#c98a4e',l:3}]},
+ {t:{en:'Give the seat some thickness on the front and side.',ar:'أعطِ المقعد سماكة من الأمام والجانب.'},p:[{d:'M60,120V128L130,136V128Z',f:'#9c6330',l:3},{d:'M130,136L152,116V108L130,128Z',f:'#87542a',l:3}]},
+ {t:{en:'Draw the legs. The back ones are shorter because they are further away.',ar:'ارسم الأرجل. الخلفية أقصر لأنها أبعد.'},p:[{d:'M62,128V186H69V129',f:'#a86b33',l:1},{d:'M123,135V192H130V136',f:'#a86b33',l:1},{d:'M145,118V172H152V116',f:'#8f5a2b',l:0},{d:'M86,131V168H92V132',f:'#8f5a2b',l:0}]},
+ {t:{en:'Add the bars that join the legs.',ar:'أضف العوارض التي تربط الأرجل.'},p:[{d:'M69,166L123,173V178L69,171Z',f:'#9c6330',l:2},{d:'M130,176L145,162V167L130,181Z',f:'#87542a',l:2}]},
+ {t:{en:'Draw the two tall back posts.',ar:'ارسم العمودين الخلفيين الطويلين.'},p:[{d:'M84,102V40H91V103',f:'#a86b33',l:2},{d:'M146,108V46H153V108',f:'#a86b33',l:2}]},
+ {t:{en:'Add the top rail and three upright slats.',ar:'أضف العارضة العليا وثلاثة ألواح قائمة.'},p:[{d:'M91,44L146,50V60L91,54Z',f:'#c98a4e',l:2},{d:'M104,56V104H110V57Z',f:'#b5783e',l:2},{d:'M116,58V105H122V59Z',f:'#b5783e',l:2},{d:'M128,59V106H134V60Z',f:'#b5783e',l:2}]},
+ {t:{en:'Draw curved lines on the seat for the wood grain.',ar:'ارسم خطوطًا منحنية على المقعد لعروق الخشب.'},p:[{d:'M72,120C90,119 110,123 126,126M82,114C100,113 120,117 140,117M92,108C110,107 128,110 144,111',w:.6}]},
+ {t:{en:'Shade the dark sides and the shadow on the floor.',ar:'ظلّل الجوانب الداكنة والظل على الأرض.'},p:[{d:'M130,136L152,116V108L130,128Z',sh:1,l:4},{d:'M66,129V186H69V129Z',sh:1,l:4},{d:'M127,136V192H130V136Z',sh:1,l:4},{d:'M149,117V172H152V116Z',sh:1,l:4},{d:'M88,52V102H91V54Z',sh:1,l:4},{d:'M58,188C70,198 150,200 164,178C150,172 110,176 90,178C74,180 62,182 58,188Z',sh:1,l:-2}]}]},
+{id:'fountain',n:{en:'Fountain',ar:'نافورة'},lv:2,sw:2.6,s:[
+ {t:{en:'Draw a light line down the middle. Everything is the same on both sides.',ar:'ارسم خطًّا خفيفًا في المنتصف. كل شيء متماثل على الجانبين.'},p:[{d:'M100,20V186',g:1}]},
+ {t:{en:'Draw the big basin: a wide oval on top and a curved front.',ar:'ارسم الحوض الكبير: شكل بيضاوي عريض في الأعلى وواجهة منحنية.'},p:[{d:'M30,150V168C42,182 158,182 170,168V150',f:'#cfc6b8',l:0},{d:E(100,150,70,14),f:'#9fd3ff',l:1},{d:'M40,150C46,158 154,158 160,150',w:.7}]},
+ {t:{en:'Draw the thick column rising from the water.',ar:'ارسم العمود السميك الصاعد من الماء.'},p:[{d:'M94,150V110H106V150',f:'#cfc6b8',l:1.5},{d:'M90,150C92,146 94,144 94,140M110,150C108,146 106,144 106,140',w:.8}]},
+ {t:{en:'Add the middle bowl with its round bottom.',ar:'أضف الوعاء الأوسط بقاعه المستدير.'},p:[{d:'M62,104C66,122 134,122 138,104',f:'#cfc6b8',l:2},{d:E(100,104,38,8),f:'#9fd3ff',l:3},{d:'M97,104V72H103V104',f:'#cfc6b8',l:3.5}]},
+ {t:{en:'Draw the small top bowl and the round top.',ar:'ارسم الوعاء العلوي الصغير والقمة المستديرة.'},p:[{d:'M82,70C86,80 114,80 118,70',f:'#cfc6b8',l:4.5},{d:E(100,70,18,4),f:'#9fd3ff',l:5},{d:C(100,58,5),f:'#cfc6b8',l:6},{d:'M100,53V47'}]},
+ {t:{en:'Draw the water spraying up and pouring over each edge.',ar:'ارسم الماء يندفع للأعلى وينسكب من كل حافة.'},p:[{d:'M100,47V26M100,26C86,20 76,40 84,66M100,26C114,20 124,40 116,66',c:'#3a8fd6',w:.8},{d:C(78,40,1.6)+C(122,40,1.6)+C(90,18,1.6)+C(110,18,1.6),c:'#3a8fd6',w:.6},{d:'M82,72C78,82 78,92 80,100M118,72C122,82 122,92 120,100',c:'#3a8fd6',w:.8},{d:'M62,106C54,120 52,134 54,146M138,106C146,120 148,134 146,146M68,112C62,124 60,136 62,146M132,112C138,124 140,136 138,146',c:'#3a8fd6',w:.8}]},
+ {t:{en:'Add ripples and splashes where the water lands.',ar:'أضف التموجات والرذاذ حيث يسقط الماء.'},p:[{d:'M60,150C68,155 80,155 88,152M112,152C120,155 132,155 140,150M78,104C86,107 114,107 122,104',c:'#3a8fd6',w:.6},{d:'M52,146l-5,-6M57,144l-1,-7M148,146l5,-6M143,144l1,-7',c:'#3a8fd6',w:.6}]},
+ {t:{en:'Erase the guide line, then shade the stone on one side and add the ground.',ar:'امسح الخط الإرشادي، ثم ظلّل الحجر على جانب واحد وأضف الأرض.'},x:1,p:[{d:'M30,150V168C42,182 158,182 170,168V150C158,162 42,162 30,150Z',sh:1,l:0.5},{d:'M62,104C66,122 134,122 138,104C120,110 80,110 62,104Z',sh:1,l:2.5},{d:'M101,150V110H106V150Z',sh:1,l:2.6},{d:'M10,184H190'}]}]},
+{id:'mosque',n:{en:'Mosque',ar:'مسجد'},lv:2,sw:2.6,s:[
+ {t:{en:'Draw a light line down the middle and one for the ground.',ar:'ارسم خطًّا خفيفًا في المنتصف وآخر للأرض.'},p:[{d:'M100,14V180M10,180H190',g:1}]},
+ {t:{en:'Draw the main building and the drum that holds the dome.',ar:'ارسم المبنى الرئيسي والقاعدة التي تحمل القبة.'},p:[{d:'M50,180V120H150V180',f:'#f3e3c3',l:1},{d:'M70,120V100H130V120',f:'#e9d3a6',l:1.5}]},
+ {t:{en:'Draw the onion-shaped dome: wide in the middle, pointy on top.',ar:'ارسم القبة البصلية: عريضة في الوسط ومدببة في الأعلى.'},p:[{d:'M72,100C60,84 80,66 100,44C120,66 140,84 128,100Z',f:'#2f9e8f',l:2}]},
+ {t:{en:'Add the spike and a crescent moon on top.',ar:'أضف العمود والهلال في الأعلى.'},p:[{d:'M100,44V34'},{d:'M104,16C92,16 90,32 104,32C96,28 96,20 104,16Z',f:'#ffd54f',l:3}]},
+ {t:{en:'Draw two tall minarets with balconies and pointed roofs.',ar:'ارسم مئذنتين طويلتين بشرفات وأسقف مدببة.'},p:[{d:'M158,180V70H174V180',f:'#f3e3c3',l:1},{d:'M26,180V70H42V180',f:'#f3e3c3',l:1},{d:'M154,96H178V102H154Z',f:'#e9d3a6',l:2},{d:'M22,96H46V102H22Z',f:'#e9d3a6',l:2},{d:'M156,70L166,40L176,70Z',f:'#2f9e8f',l:2},{d:'M24,70L34,40L44,70Z',f:'#2f9e8f',l:2},{d:'M166,40V32M34,40V32'}]},
+ {t:{en:'Add the pointed arch door and the windows.',ar:'أضف الباب المقوّس المدبب والنوافذ.'},p:[{d:'M88,180V150Q88,138 100,130Q112,138 112,150V180',f:'#6d4c41',l:3},{d:'M60,162V148Q60,142 66,138Q72,142 72,148V162Z',f:'#2b5d8a',l:3},{d:'M128,162V148Q128,142 134,138Q140,142 140,148V162Z',f:'#2b5d8a',l:3},{d:'M83,116V108Q83,104 86,102Q89,104 89,108V116ZM97,116V108Q97,104 100,102Q103,104 103,108V116ZM111,116V108Q111,104 114,102Q117,104 117,108V116Z',f:'#2b5d8a',l:3},{d:'M166,116v10M166,140v10M34,116v10M34,140v10',w:1.2}]},
+ {t:{en:'Decorate: a zigzag along the roof, a band, ribs on the dome and a frame round the door.',ar:'زيّن: خط متعرّج على السطح، وشريط، وخطوط على القبة، وإطار حول الباب.'},p:[{d:zig(50,150,120,6,10),w:.8},{d:'M50,128H150',w:.8},{d:'M100,46C95,64 91,82 92,100M100,46C105,64 109,82 108,100',w:.7},{d:'M84,180V148Q84,134 100,124Q116,134 116,148V180',w:.8}]},
+ {t:{en:'Erase the guide lines, shade one side of the dome and minarets, and draw the ground.',ar:'امسح الخطوط الإرشادية، وظلّل جانبًا من القبة والمئذنتين، وارسم الأرض.'},x:1,p:[{d:'M100,44C120,66 140,84 128,100H108C109,82 105,62 100,44Z',sh:1,l:4},{d:'M168,180V70H174V180Z',sh:1,l:4},{d:'M36,180V70H42V180Z',sh:1,l:4},{d:'M132,180V120H150V180Z',sh:1,l:4},{d:'M10,180H190'}]}]},
+{id:'teacup',n:{en:'Teacup',ar:'فنجان شاي'},lv:2,sw:2.6,s:[
+ {t:{en:'Draw a wide oval for the top of the cup.',ar:'ارسم شكلًا بيضاويًّا عريضًا لفوهة الفنجان.'},p:[{d:E(96,90,40,10),f:'#fbf7f0',l:2}]},
+ {t:{en:'Draw the round body of the cup.',ar:'ارسم جسم الفنجان المستدير.'},p:[{d:'M56,90C58,120 72,140 96,140C120,140 134,120 136,90',f:'#fbf7f0',l:1}]},
+ {t:{en:'Add the tea inside, a little below the rim.',ar:'أضف الشاي في الداخل، أسفل الحافة بقليل.'},p:[{d:E(96,93,34,6),f:'#b5652d',l:3}]},
+ {t:{en:'Draw the handle with an inside line.',ar:'ارسم المقبض مع خط داخلي.'},p:[{d:'M134,100C154,94 158,120 130,126',f:'#fbf7f0',l:0},{d:'M133,107C146,104 148,116 131,119'}]},
+ {t:{en:'Draw the saucer around the bottom of the cup.',ar:'ارسم الصحن حول أسفل الفنجان.'},p:[{d:'M34,142C34,158 158,158 158,142C158,136 142,132 128,131M64,131C50,132 34,136 34,142',f:'#fbf7f0',l:-1},{d:'M44,148C60,152 132,152 148,148',w:.6}]},
+ {t:{en:'Decorate the cup with a band and small flowers.',ar:'زيّن الفنجان بشريط وزهور صغيرة.'},p:[{d:'M58,100C76,108 116,108 134,100M60,108C78,116 114,116 132,108',w:.7},{d:C(76,124,3)+C(96,128,3)+C(116,124,3),f:'#5b8bd6',l:2,w:.7}]},
+ {t:{en:'Draw wavy steam rising from the tea.',ar:'ارسم البخار المتموّج يتصاعد من الشاي.'},p:[{d:'M84,76C78,66 90,60 84,48M98,72C92,62 104,56 98,42M112,76C106,66 118,60 112,50',w:.8,c:'#9aa3b5'}]},
+ {t:{en:'Shade the right side of the cup and the shadow on the saucer.',ar:'ظلّل الجانب الأيمن من الفنجان والظل على الصحن.'},p:[{d:'M136,90C134,120 120,140 96,140C112,134 124,116 126,92Z',sh:1,l:2.5},{d:'M66,140C76,148 120,148 128,140C120,144 74,144 66,140Z',sh:1,l:0.5},{d:'M62,93A34,6 0 0,1 130,93C120,90 72,90 62,93Z',sh:1,l:3.5}]}]}
 ];
 L.sort((a,b)=>a.lv-b.lv);
 
@@ -263,13 +322,17 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const INK='#1b1b2f',GREY='#c9cbd8';
 
 function art(les,i){
- const N=les.s.length,all=les.s.flatMap((s,j)=>s.p.map(p=>({...p,j})));
+ const N=les.s.length,W=les.sw||4,all=les.s.flatMap((s,j)=>s.p.map(p=>({...p,j})));
+ let xs=les.s.findIndex(s=>s.x);if(xs<0)xs=Infinity;
  if(i>=N){
-  const z=p=>p.f?(p.l||0):99;
-  return `<g class="fills">${[...all].sort((a,b)=>z(a)-z(b)).map(p=>`<path d="${p.d}" fill="${p.k?INK:p.f||'none'}" stroke="${INK}" stroke-width="3.5"/>`).join('')}</g>`;
+  const z=p=>(p.f||p.sh||p.wh)?(p.l||0):99;
+  return `<g class="fills">${all.filter(p=>!p.g).sort((a,b)=>z(a)-z(b)).map(p=>p.sh?`<path d="${p.d}" fill="rgba(30,30,50,.2)" stroke="none"/>`:p.fo?`<path d="${p.d}" fill="${p.f}" stroke="none"/>`:`<path d="${p.d}" fill="${p.k?INK:p.wh?'#fff':p.f||'none'}" stroke="${p.c||INK}" stroke-width="${W*.88*(p.w||1)}"/>`).join('')}</g>`;
  }
- return all.filter(p=>p.j<=i).map(p=>{const now=p.j===i,c=now?INK:GREY;
-  return `<path class="${now?'cur':''}" ${p.k?'data-k="1"':''} d="${p.d}" fill="${p.k?c:'none'}" stroke="${c}" stroke-width="${now?4:3}"/>`}).join('');
+ return all.filter(p=>p.j<=i&&!p.fo&&!(p.g&&i>=xs)).map(p=>{const now=p.j===i,cl=now?'cur':'';
+  if(p.g)return `<path class="${cl}" data-fade="1" d="${p.d}" fill="none" stroke="#8fb8ff" stroke-width="1.6" stroke-dasharray="5 5"/>`;
+  if(p.sh)return `<path class="${cl}" data-fade="1" d="${p.d}" fill="rgba(30,30,50,${now?.26:.12})" stroke="none"/>`;
+  const c=now?INK:GREY;
+  return `<path class="${cl}" ${p.k||p.wh?'data-k="1"':''} d="${p.d}" fill="${p.k?c:p.wh?'#fff':'none'}" stroke="${c}" stroke-width="${(now?W:W*.75)*(p.w||1)}"/>`}).join('');
 }
 const svgOpen='stroke-linecap="round" stroke-linejoin="round"';
 
@@ -281,7 +344,8 @@ function renderList(){
 function play(){
  if(reduce)return;let t=0;
  $('svg').querySelectorAll('.cur').forEach(p=>{
-  const len=p.getTotalLength(),d=Math.max(500,len*7);
+  if(p.dataset.fade){p.animate([{opacity:0},{opacity:1}],{duration:700,delay:t,fill:'both'});t+=550;return}
+  const len=p.getTotalLength(),d=Math.min(2600,Math.max(500,len*7));
   p.style.strokeDasharray=len+1;
   p.animate([{strokeDashoffset:len+1},{strokeDashoffset:0}],{duration:d,delay:t,fill:'both',easing:'ease-in-out'});
   t+=d+150;
