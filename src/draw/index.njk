@@ -155,8 +155,50 @@ const L=[
  {t:{en:'Draw a bumpy mane all around.',ar:'ارسم لبدة متموّجة حول الوجه.'},p:[{d:scallop(100,100,54,12,16),f:'#e07a1f',l:0}]},
  {t:{en:'Add two eyes.',ar:'أضف عينين.'},p:[{d:C(86,90,5),k:1},{d:C(114,90,5),k:1}]},
  {t:{en:'Draw the snout and a triangle nose.',ar:'ارسم الخطم وأنفًا مثلثًا.'},p:[{d:E(100,113,16,12),f:'#fff3e0',l:2},{d:'M92,104L108,104L100,113Z',f:'#5d4037',l:3}]},
- {t:{en:'Add the mouth and whisker dots.',ar:'أضف الفم ونقاط الشوارب.'},p:[{d:'M100,113V120M100,120q-7,6 -13,0M100,120q7,6 13,0'},{d:C(90,113,1.8),k:1},{d:C(110,113,1.8),k:1},{d:C(92,118,1.8),k:1},{d:C(108,118,1.8),k:1}]}]}
+ {t:{en:'Add the mouth and whisker dots.',ar:'أضف الفم ونقاط الشوارب.'},p:[{d:'M100,113V120M100,120q-7,6 -13,0M100,120q7,6 13,0'},{d:C(90,113,1.8),k:1},{d:C(110,113,1.8),k:1},{d:C(92,118,1.8),k:1},{d:C(108,118,1.8),k:1}]}]},
+{id:'butterfly',n:{en:'Butterfly',ar:'فراشة'},lv:1,s:[
+ {t:{en:'Draw a long, thin body.',ar:'ارسم جسمًا طويلًا ونحيفًا.'},p:[{d:E(100,105,7,38),f:'#5d4037',l:3}]},
+ {t:{en:'Add two big wings on top.',ar:'أضف جناحين كبيرين في الأعلى.'},p:[{d:'M94,90C70,40 30,50 40,85C46,105 80,105 94,98Z',f:'#ff7aa2',l:1},{d:'M106,90C130,40 170,50 160,85C154,105 120,105 106,98Z',f:'#ff7aa2',l:1}]},
+ {t:{en:'Add two smaller wings below.',ar:'أضف جناحين أصغر في الأسفل.'},p:[{d:'M94,108C70,112 46,130 58,150C70,168 90,145 95,120Z',f:'#ffb347',l:0},{d:'M106,108C130,112 154,130 142,150C130,168 110,145 105,120Z',f:'#ffb347',l:0}]},
+ {t:{en:'Draw the head and two antennae.',ar:'ارسم الرأس وقرنَي الاستشعار.'},p:[{d:C(100,62,9),f:'#5d4037',l:3},{d:'M96,55C90,40 84,34 78,32M104,55C110,40 116,34 122,32'},{d:C(78,32,3),k:1},{d:C(122,32,3),k:1}]},
+ {t:{en:'Decorate the wings with spots.',ar:'زيّن الأجنحة بالنقاط.'},p:[{d:C(62,76,9),f:'#fff3c4',l:2},{d:C(138,76,9),f:'#fff3c4',l:2},{d:C(74,138,6),f:'#fff3c4',l:2},{d:C(126,138,6),f:'#fff3c4',l:2}]}]},
+{id:'turtle',n:{en:'Turtle',ar:'سلحفاة'},lv:1,s:[
+ {t:{en:'Draw a round shell like a hill.',ar:'ارسم صدفة مستديرة مثل التلّة.'},p:[{d:'M45,130C45,70 155,70 155,130Z',f:'#66bb6a',l:1}]},
+ {t:{en:'Add the head with an eye and a smile.',ar:'أضف الرأس مع عين وابتسامة.'},p:[{d:'M155,118C165,100 190,102 190,118C190,132 168,134 155,128',f:'#a5d6a7',l:0},{d:C(178,114,3),k:1},{d:'M174,124q7,4 12,-2'}]},
+ {t:{en:'Draw the legs and a little tail.',ar:'ارسم الأرجل وذيلًا صغيرًا.'},p:[{d:'M62,130v18a8,8 0 0,0 16,0v-18',f:'#a5d6a7',l:0},{d:'M122,130v18a8,8 0 0,0 16,0v-18',f:'#a5d6a7',l:0},{d:'M46,124L30,132L46,134',f:'#a5d6a7',l:0}]},
+ {t:{en:'Add a band along the bottom of the shell.',ar:'أضف شريطًا أسفل الصدفة.'},p:[{d:'M40,126H160V136H40Z',f:'#388e3c',l:2}]},
+ {t:{en:'Draw the pattern on the shell.',ar:'ارسم النقوش على الصدفة.'},p:[{d:'M88,96L112,96L120,110L112,124L88,124L80,110Z',f:'#81c784',l:2},{d:'M88,96L80,90M112,96L120,90M80,110L54,114M120,110L146,114'}]},
+ {t:{en:'Add the grass.',ar:'أضف العشب.'},p:[{d:'M16,156H184'},{d:'M30,156l4,-10l4,10M160,156l4,-10l4,10'}]}]},
+{id:'flower',n:{en:'Flower',ar:'زهرة'},lv:1,s:[
+ {t:{en:'Draw a circle for the middle.',ar:'ارسم دائرة للوسط.'},p:[{d:C(100,70,14),f:'#ffd54f',l:2}]},
+ {t:{en:'Add five round petals.',ar:'أضف خمس بتلات مستديرة.'},p:[0,1,2,3,4].map(i=>{const a=(-90+72*i)*Math.PI/180;return{d:C(+(100+26*Math.cos(a)).toFixed(1),+(70+26*Math.sin(a)).toFixed(1),16),f:'#ff7aa2',l:1}})},
+ {t:{en:'Draw a long, wavy stem.',ar:'ارسم ساقًا طويلة متموّجة.'},p:[{d:'M100,98C96,125 104,145 100,166'}]},
+ {t:{en:'Add two leaves.',ar:'أضف ورقتين.'},p:[{d:'M100,134C80,114 62,122 60,134C72,144 88,142 100,134Z',f:'#66bb6a',l:0},{d:'M101,150C120,130 138,138 140,150C128,160 112,158 101,150Z',f:'#66bb6a',l:0}]},
+ {t:{en:'Draw a flower pot.',ar:'ارسم أصيصًا للزهرة.'},p:[{d:'M74,170H126L120,192H80Z',f:'#bf6f3f',l:3},{d:'M70,164H130V172H70Z',f:'#d98a55',l:4}]},
+ {t:{en:'Give your flower a happy face!',ar:'ارسم للزهرة وجهًا سعيدًا!'},p:[{d:C(95,67,2),k:1},{d:C(105,67,2),k:1},{d:'M94,74q6,5 12,0'}]}]},
+{id:'car',n:{en:'Car',ar:'سيارة'},lv:2,s:[
+ {t:{en:"Draw the car's body.",ar:'ارسم جسم السيارة.'},p:[{d:'M30,130V110C30,100 38,96 48,96H60L78,70H132L150,96H164C172,96 176,102 176,110V130Z',f:'#e53935',l:1}]},
+ {t:{en:'Add two windows.',ar:'أضف نافذتين.'},p:[{d:'M84,76H102V96H70Z',f:'#bbdefb',l:2},{d:'M110,76H128L144,96H110Z',f:'#bbdefb',l:2}]},
+ {t:{en:'Draw two wheels.',ar:'ارسم عجلتين.'},p:[{d:C(62,132,16),f:'#37474f',l:3},{d:C(144,132,16),f:'#37474f',l:3},{d:C(62,132,6),f:'#cfd8dc',l:4},{d:C(144,132,6),f:'#cfd8dc',l:4}]},
+ {t:{en:'Add a door and a handle.',ar:'أضف بابًا ومقبضًا.'},p:[{d:'M106,100V126M112,108h8'}]},
+ {t:{en:'Draw the lights.',ar:'ارسم الأضواء.'},p:[{d:C(168,110,4),f:'#ffe066',l:2},{d:'M31,106h6v8h-6Z',f:'#ff9f1c',l:2}]},
+ {t:{en:'Add the road and make it zoom!',ar:'أضف الطريق واجعلها تنطلق!'},p:[{d:'M14,148H190'},{d:'M6,104h14M2,116h16M8,128h10'}]}]},
+{id:'whale',n:{en:'Whale',ar:'حوت'},lv:2,s:[
+ {t:{en:'Draw a big round body.',ar:'ارسم جسمًا كبيرًا مستديرًا.'},p:[{d:'M30,110C30,70 80,60 120,72C150,80 160,100 160,112C160,135 120,145 80,142C45,140 30,130 30,110Z',f:'#4f83cc',l:1}]},
+ {t:{en:'Add the tail.',ar:'أضف الذيل.'},p:[{d:'M156,100C165,90 170,78 182,72C180,86 176,94 170,100C180,100 188,106 192,114C178,114 166,110 158,112',f:'#4f83cc',l:0}]},
+ {t:{en:'Draw the belly.',ar:'ارسم البطن.'},p:[{d:'M36,118C60,136 112,140 154,120C130,140 70,146 36,118Z',f:'#cfe3ff',l:2}]},
+ {t:{en:'Add an eye and a smile.',ar:'أضف عينًا وابتسامة.'},p:[{d:C(60,100,5),k:1},{d:'M34,110q12,8 26,4'}]},
+ {t:{en:'Draw a flipper.',ar:'ارسم الزعنفة.'},p:[{d:'M90,122C96,140 110,146 118,140C112,132 104,126 94,120Z',f:'#3a6bb0',l:3}]},
+ {t:{en:'Make a splash on top!',ar:'اجعل الماء يرشّ من الأعلى!'},p:[{d:'M86,66V32M86,36C78,24 66,24 62,32M86,36C94,24 106,24 110,32'},{d:C(60,42,3),f:'#9fd3ff',l:2},{d:C(112,42,3),f:'#9fd3ff',l:2}]}]},
+{id:'bunny',n:{en:'Bunny',ar:'أرنب'},lv:2,s:[
+ {t:{en:'Draw a circle for the head.',ar:'ارسم دائرة للرأس.'},p:[{d:C(100,90,32),f:'#e8dff0',l:1}]},
+ {t:{en:'Add two long ears.',ar:'أضف أذنين طويلتين.'},p:[{d:'M84,62C74,20 92,14 96,58',f:'#e8dff0',l:0},{d:'M116,62C126,20 108,14 104,58',f:'#e8dff0',l:0},{d:'M87,55C81,32 90,28 93,52',f:'#ff9fb2',l:0.5},{d:'M113,55C119,32 110,28 107,52',f:'#ff9fb2',l:0.5}]},
+ {t:{en:'Draw the eyes, nose and mouth.',ar:'ارسم العينين والأنف والفم.'},p:[{d:C(88,86,4),k:1},{d:C(112,86,4),k:1},{d:'M96,98H104L100,103Z',f:'#ff7aa2',l:2},{d:'M100,103v5M100,108q-5,4 -9,0M100,108q5,4 9,0'}]},
+ {t:{en:'Draw the body.',ar:'ارسم الجسم.'},p:[{d:'M74,114C58,140 62,176 80,182H120C138,176 142,140 126,114',f:'#e8dff0',l:0}]},
+ {t:{en:'Add the feet and a fluffy tail.',ar:'أضف القدمين وذيلًا منفوشًا.'},p:[{d:E(84,182,14,7),f:'#e8dff0',l:2},{d:E(116,182,14,7),f:'#e8dff0',l:2},{d:C(138,166,10),f:'#fff',l:-1}]},
+ {t:{en:'Give your bunny a carrot!',ar:'أعطِ الأرنب جزرة!'},p:[{d:'M160,138L180,138L170,186Z',f:'#ff9f1c',l:3},{d:'M164,138L158,122M170,138V118M176,138L182,122'},{d:'M164,150h6M167,164h5'}]}]}
 ];
+L.sort((a,b)=>a.lv-b.lv);
 
 const T={en:{title:'Doodle Steps',pick:'Pick a drawing. Grab paper and a pencil, then copy each step.',all:'All drawings',next:'Next',done:'Draw another',prev:'Back',again:'Replay',step:(a,b)=>`Step ${a} of ${b}`,colour:'Now colour it in your own way!',ctime:'Colouring time',yay:'Great job! ⭐',trace:'Trace on screen',clear:'Clear',steps:n=>`${n} steps`,note:'Tip: on iPad, tap Share then “Add to Home Screen” to open this like an app.',lang:'عربي'},
 ar:{title:'خطوة بخطوة',pick:'اختر رسمة. أحضر ورقة وقلم رصاص، ثم انسخ كل خطوة.',all:'كل الرسومات',next:'التالي',done:'رسمة أخرى',prev:'السابق',again:'إعادة',step:(a,b)=>`الخطوة ${a} من ${b}`,colour:'الآن لوّنها بطريقتك!',ctime:'وقت التلوين',yay:'أحسنت! ⭐',trace:'ارسم على الشاشة',clear:'امسح',steps:n=>`${n} خطوات`,note:'نصيحة: على الآيباد، اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية» لفتحه مثل التطبيق.',lang:'English'}};
