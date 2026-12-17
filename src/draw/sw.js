@@ -1,6 +1,6 @@
 'use strict';
 // Only cache this app's static files. Artwork and photos never enter the request cache.
-const VERSION='ds-20261217-3';
+const VERSION='ds-20261217-4';
 const PREFIX='doodlesteps:'+self.registration.scope+':';
 const KEY=PREFIX+VERSION;
 const urls=['./','index.html','style.css','app.js','catalog.js','kittens.js','sitting.js','portrait.js','tabby.js','animals.js','nature.js','travel.js','gulf.js','study.js','scenes.js','beginnings.js','structure.js','bahrain.js','img/icon-180.png','img/icon-192.png','img/icon-512.png','img/maskable.png','manifest.webmanifest'].map(s=>new URL(s,self.registration.scope).href);
