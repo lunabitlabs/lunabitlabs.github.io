@@ -15,6 +15,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/aan/assets");
   eleventyConfig.addPassthroughCopy({ "node_modules/adhan/lib/bundles/adhan.umd.min.js": "miqat/assets/adhan.min.js" });
   eleventyConfig.addPassthroughCopy("src/site.webmanifest");
+  eleventyConfig.addPassthroughCopy("src/draw/*.{css,js}");
   // Pictures for the apps' social posts, which Buffer downloads from here. Nothing on the site links to them.
   eleventyConfig.addPassthroughCopy("src/social");
 
