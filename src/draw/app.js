@@ -198,6 +198,7 @@ function updateStep(animate=true){
  art.innerHTML=end?finalDrawing(l):stepArt(l,n);
  if(animate&&!end)play();
 }
+const DRAWING_RATE=0.5;
 function play(){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const board=$('.art');
@@ -206,7 +207,7 @@ function play(){
  let offset=0;const factor=Math.min(1,4600/(parts.reduce((a,s)=>a+s.duration,0)||1));
  for(const {p,len,duration} of parts){
   if(!p.animate)continue;
-  const time=duration*factor;
+  const time=duration*factor/DRAWING_RATE;
   
   const fade=!len||p.classList.contains('guide')||p.hasAttribute('stroke-dasharray')||getComputedStyle(p).stroke==='none';
   const before={strokeDashoffset:String(len),strokeDasharray:String(len+1),fillOpacity:p.classList.contains('mask')?1:0,opacity:0};
