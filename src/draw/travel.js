@@ -15,7 +15,7 @@ const bird=(x,y,k)=>group('translate('+x+' '+y+') scale('+k+')',line('M-18 -5Q-7
 const star=(x,y,k,a=0)=>group('translate('+x+' '+y+') scale('+k+') rotate('+a+')',p('M0 -23L7 -7L24 -5L11 6L15 23L0 14L-15 23L-11 6L-24 -5L-7 -7Z',sun,4));
 const rep=(arr,fn)=>arr.map(fn).join('');
 const rocket=t=>group('translate(260 230) rotate(39)',t);
-register({id:'rocket',level:1,title:['Blast off','انطلاق الصاروخ'],steps:[
+register({id:'rocket',level:2,title:['Blast off','انطلاق الصاروخ'],steps:[
  ['Draw a long, plump teardrop pointing up to the right. Give it a flat base.','ارسم قطرة طويلة مائلة إلى أعلى اليمين واجعل قاعدتها مسطّحة.',rocket(p('M0 -233C-62 -184 -91 -65 -57 82H57C91 -65 62 -184 0 -233Z',teal,6.5))],
  ['Round off the tip with a curved line. This is the nose cone.','افصل رأس الصاروخ عن جسمه بخطّ مقوّس.',rocket(p('M-49 -157C-38 -187 -19 -218 0 -233C19 -218 38 -187 49 -157Q0 -140 -49 -157Z',coral,0)+line('M-50 -157Q0 -140 50 -157',5))],
  ['For the window, draw a big circle and a smaller one inside it.','ارسم دائرة كبيرة للنافذة ودائرة أصغر بداخلها.',rocket(c(0,-51,44,cream,5.5)+c(0,-51,31,navy,5))],
@@ -36,16 +36,16 @@ register({id:'house',level:1,title:['Little cottage','بيت صغير'],steps:[
 ],finish:color('M109 219H411V236H109Z','#edac62')+color('M224 328V300A36 36 0 0 1 295 297Q269 268 243 297L242 386H224Z','#159499')+rep([132,324],x=>group('translate('+x+' 0)',r(-7,334,78,10,4,coral,3.6)+color('M4 284L21 262H30L4 290M35 283L51 262H59L35 289',white)))+r(200,389,120,14,6,'#c39574',4)+grass(78,390,.84)+grass(434,392,.93)+grass(106,397,.6)+grass(407,397,.6)+rep([77,434],x=>c(x,354,9,coral,0)+c(x,354,4,sun,0))+cloud(100,90,.65)});
 const carShape='M82 338H58Q43 338 43 318C43 273 64 241 88 223C118 200 131 131 220 131C312 131 332 183 361 226Q474 233 474 312Q474 338 458 338H437';
 const wheels=fn=>rep([137,382],fn);
-register({id:'car',level:2,title:['Surf trip','رحلة إلى الشاطئ'],steps:[
- ['Draw two equal circles on the same baseline. Leave just over a wheel’s width between them.','ارسم دائرتين متساويتين على الخطّ نفسه واترك بينهما مسافة تزيد قليلاً عن عرض إحداهما.',ground(260,386,219,13)+wheels(x=>c(x,329,55,navy,6))],
- ['Inside each tyre, draw a smaller circle with a button in the centre.','داخل كل إطار ارسم دائرة أصغر وزرّاً في الوسط.',wheels(x=>c(x,329,34,cream,5)+c(x,329,14,coral,4.5))],
+register({id:'car',level:3,title:['Surf trip','رحلة إلى الشاطئ'],steps:[
+ ['Draw two equal circles on the same baseline. Leave just over a wheel’s width between them.','ارسم دائرتين متساويتين على الخطّ نفسه واترك بينهما مسافة تزيد قليلاً عن عرض إحداهما.',ground(260,386,219,13)+p('M44 384H474M62 329H458M137 257V390M382 257V390','none',2,'guide')+wheels(x=>c(x,329,55,navy,6))],
+ ['Use the crosses to centre two smaller circles in each tyre.','استخدم تقاطع الخطّين لتحديد مركز دائرتين أصغر داخل كلّ إطار.',wheels(x=>c(x,329,34,cream,5)+c(x,329,14,coral,4.5))],
  ['Join the wheels near the bottom. Draw a curve around the top of each tyre.','صِل بين العجلتين من الأسفل ثم ارسم قوساً فوق كلّ إطار.',line('M191 338H328',6)+wheels(x=>p('M'+(x-67)+' 338a67 67 0 1 1 134 0','none',5))],
- ['Draw the bonnet on the right. Sweep the roof up and over to the left wheel.','ارسم مقدّمة السيّارة على اليمين ثم ارفع خطّ السقف وقوّسه نحو العجلة اليسرى.',color(carShape+'A55 55 0 1 0 327 338H192A55 55 0 1 0 82 338Z',sun)+line(carShape,6)],
+ ['Raise the roof nearly two wheel widths above the axle. Slope the bonnet down on the right.','اجعل ارتفاع السقف عن المحور نحو مرّتين قطر العجلة. أمِل مقدّمة السيّارة يميناً إلى أسفل.',color(carShape+'A55 55 0 1 0 327 338H192A55 55 0 1 0 82 338Z',sun)+line(carShape,6)],
  ['Curve the windows to match the roof. Leave a narrow strip between them.','اجعل النوافذ تتبع انحناء السقف واترك شريطاً ضيّقاً بينهما.',p('M129 223Q165 153 219 154V223Z',sky,5)+p('M238 154Q295 153 333 223H238Z',sky,5)],
  ['Draw a door below the front window and add a little handle.','ارسم باباً تحت النافذة الأمامية وأضف مقبضاً صغيراً.',line('M229 223V306Q229 316 240 316H298Q307 316 308 306L338 232',4.6)+r(243,244,30,8,4,cream,4)],
  ['Add a headlight, a tail light and two short bumpers.','أضف مصباحاً أمامياً وآخر خلفياً ثم ارسم مصدّين قصيرين.',p('M452 256Q471 272 472 294H460Q441 284 452 256Z',white,4.6,'mask')+r(48,266,13,27,6,coral,4.5,'mask')+r(35,311,39,17,7,cream,5,'mask')+r(446,311,39,17,7,cream,5,'mask')],
  ['Balance a long surfboard above the roof on two supports. Curve the tip upward.','ارسم لوح تزلّج طويلاً على دعامتين فوق السقف وارفع طرفه إلى الأعلى قليلاً.',line('M174 139L174 112M283 143L283 111',9)+p('M84 87Q79 75 96 76C172 76 312 95 385 56Q398 49 393 65Q373 119 230 114Q90 113 84 87Z',teal,5.5)],
- ['Put a triangular fin on the board. Add two straps to hold it in place.','ارسم زعنفة مثلّثة فوق اللوح وأضف حزامين لتثبيته.',p('M120 76Q126 65 107 38Q143 43 158 78Z',coral,5)+line('M173 81V111M285 79L289 112',5)]
+ ['Erase the guides. Add a triangular fin and align two straps with the supports.','امسح خطوط المساعدة. أضف زعنفة مثلّثة وحزامَين فوق الدعامتَين مباشرةً.',p('M120 76Q126 65 107 38Q143 43 158 78Z',coral,5)+line('M173 81V111M285 79L289 112',5)]
 ],finish:line('M191 338H328',6)+wheels(x=>p('M'+(x-67)+' 338a67 67 0 1 1 134 0','none',5))+color('M73 266Q104 229 133 211Q90 223 73 266','#ffdb88')+color('M212 334H307V324H211ZM393 234Q445 243 456 259L429 250Z','#e99133')+color('M149 213L183 168Q194 162 204 160L162 214M248 199L275 166L283 170L248 214M279 214L301 186L306 192L288 214',white)+color('M100 88Q305 116 371 73Q327 114 187 105Q121 102 100 88',mint)+line('M173 81V111M285 79L289 112',5)+wheels(x=>group('translate('+x+' 329)',color('M-46 0Q-32 44 0 44Q32 44 46 0A46 46 0 0 1 -46 0',ink)+c(-4,-5,4,white,0)))+cloud(411,155,.79)+cloud(72,194,.53)+grass(62,388,.62)+grass(447,389,.81)});
 const balloonBody='M207 298C158 252 103 201 127 117C160 0 360 0 393 117C417 201 362 252 313 298Z';
 const belly='M207 298C151 217 157 62 244 30C187 103 217 248 244 298ZM313 298C369 217 363 62 276 30C333 103 303 248 276 298Z';

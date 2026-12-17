@@ -67,7 +67,7 @@
   }).join('');
   const coneTilt=s=>tr('rotate(9 260 235)',s);
   register({
-    id:'icecream',level:1,title:['Double scoop','مثلّجات بطبقتين'],
+    id:'icecream',level:2,title:['Double scoop','مثلّجات بطبقتين'],
     steps:[
       ['Draw a tall, upside-down triangle. Soften the point at the bottom.','ارسم مثلثاً طويلاً مقلوباً. دوّر طرفه السفلي قليلاً.',coneTilt(P('M176 249H344L267 413Q260 428 253 413Z','#f9be66')+shade('M335 252L264 413Q261 419 257 413L250 397Q297 322 303 252','#f79b48'))],
       ['Draw slanting stripes across the cone. Stop each line at the edge.','ارسم خطوطاً مائلة على البسكويت. توقّف عند حافة المثلث.',coneTilt(P(lattice,null,3.6))],

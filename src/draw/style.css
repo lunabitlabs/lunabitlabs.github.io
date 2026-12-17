@@ -111,7 +111,8 @@ h2{font-size:clamp(1.5rem,2.4vw,2.07rem);font-weight:800;line-height:1.12;letter
 .lines :where(path,circle,rect,ellipse,line,polyline,polygon,g){stroke:var(--pen);fill:none}
 .lines :is(.mask,.mask :not([fill="none"])) {fill:white}
 .lines :is(.solid,.solid *){fill:var(--pen)}
-.lines [stroke=none]:not(.solid):not(.guide){display:none}
+.lines [stroke=none]:not(.solid):not(.guide):not(.tone){display:none}
+.lines .tone[stroke=none]{fill:var(--pen);fill-opacity:.25;stroke:none}
 .lines .guide{stroke-dasharray:7 6;stroke-width:2.4;fill:none}
 .lines .old .guide{stroke:#b9bfd0}
 .lines .active .guide{stroke:#4960da}
@@ -210,3 +211,22 @@ dialog::backdrop{background:#17192b6e;backdrop-filter:blur(6px)}
 @media(max-width:640px){.filter.l6{grid-column:1/-1;margin:0}.filter.l6:before{display:none}}
 @media(max-width:800px){.actions button{font-size:.95rem;padding-inline:12px}}
 @media(max-width:400px){.paper:has(.pens:not([hidden])) .boardwrap{min-height:167px}}
+
+.goal{font-size:1.03rem;line-height:1.48;color:var(--sub);font-weight:530;margin:-7px 0 22px;text-wrap:pretty}
+.filter.l7{background:#ffe6e5;color:#912e45;border-color:#ffdbdc}
+.filter.l7:before{content:'';display:block;flex:none;width:20px;height:13px;transform:none;border-radius:2px;background:linear-gradient(90deg,white 26%,transparent 26%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 13'%3E%3Crect width='20' height='13' fill='%23d61639'/%3E%3Cpath fill='white' d='M0 0H5L8 1.3 5 2.6 8 3.9 5 5.2 8 6.5 5 7.8 8 9.1 5 10.4 8 11.7 5 13H0Z'/%3E%3C/svg%3E");box-shadow:0 0 0 1px #61182315}
+.filter.l7[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+@media(min-width:641px) and (max-width:940px){
+ .filter{gap:6px;padding-inline:10px}
+ .filter.l0{min-width:52px}
+}
+@media(min-width:641px) and (max-width:805px){
+ .filter{padding-inline:8px;font-size:.88rem}
+ .filter.l0{min-width:45px}
+}
+@media(max-width:640px){
+ .filters{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .filter{grid-column:span 2}
+ .filter.l6,.filter.l7{grid-column:span 3;margin:0}
+ .goal{font-size:.96rem}
+}

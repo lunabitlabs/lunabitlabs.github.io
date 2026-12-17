@@ -23,9 +23,9 @@ const bridge=pair(line('M231 243Q237 254 231 266L237 263L232 280',2.7));
 const stripes=pair(m('M235 97Q233 134 253 160L247 138L257 157Q249 122 251 96Z',rust,2.5)+m('M178 114Q208 128 218 168Q193 139 158 126Z',rust,2.3));
 const faceBars=pair(m('M96 200Q105 230 138 246Q106 244 90 226Z',rust,2.7)+m('M80 260Q115 273 150 269Q124 285 77 278Z',rust,2.7)+m('M79 299Q111 288 139 294Q108 294 89 310Z',rust,2.4));
 const whisk=pair(line('M213 328Q113 303 27 334M212 338Q111 328 31 368M216 349Q113 358 62 402',2.1));
-const fine=many(7,i=>line('M'+(362+i*2)+' '+(314+i*3)+'l'+(19-i)+' '+(3-i%2),1.6))+
- many(11,i=>line('M'+(242+i*5)+' '+fmt(410-i*i*.13)+'l12 -13',1.6))+
- many(9,i=>line('M'+(260+i*5)+' '+fmt(406-i*i*.18)+'l-9 -10',1.15));
+const cheekHatch=many(7,i=>line('M'+(362+i*2)+' '+(314+i*3)+'l'+(19-i)+' '+(3-i%2),1.6));
+const chinHatch=many(11,i=>line('M'+(242+i*5)+' '+fmt(410-i*i*.13)+'l12 -13',1.6));
+const chinCross=many(9,i=>line('M'+(260+i*5)+' '+fmt(406-i*i*.18)+'l-9 -10',1.15));
 const nose='M228 307Q260 298 292 307C291 320 276 320 268 333Q260 341 252 333C245 320 228 321 228 307Z';
 register({id:'portrait',level:4,title:['Tabby portrait','صورة قطّ مخطّط'],steps:[
  ['Sketch a broad oval. Run a line down the middle and a second line across for the eyes.','ارسم شكلاً بيضاوياً عريضاً بخطّ خفيف. قسّمه بمحور رأسي وخطّ أفقي للعينين.',ge(260,255,179,162)+g('M260 73V436M67 229H453')],
@@ -41,7 +41,9 @@ register({id:'portrait',level:4,title:['Tabby portrait','صورة قطّ مخط�
  ['Curve three stripes around each cheek. Change their direction as the face rounds out.','ارسم ثلاثة خطوط منحنية على كلّ خدّ وغيّر اتجاهها مع استدارة الوجه.',faceBars],
  ['Add short strokes of fur inside the ears and above each eye.','أضف شعيرات قصيرة داخل الأذنين وفوق كلّ عين.',pair(line('M107 100L120 131M115 96L126 119M124 103L134 119M144 183L163 172M161 180L177 171M176 181L187 173',2.3))],
  ['Sweep three long whiskers out from each side of the nose. Fan them apart at the tips.','مدّ ثلاثة شوارب طويلة من كلّ جانب من الأنف وباعد بين أطرافها.',whisk],
- ['Light falls from above left. Erase the guides, shade the right cheek and cross the strokes under the chin.','يأتي الضوء من أعلى اليسار. امسح خطوط المساعدة وظلّل الخدّ الأيمن وارسم خطوطاً متقاطعة تحت الذقن.',fine]
+ ['Erase the guides. Light comes from the upper left. Lay short strokes along the curve of the right cheek.','امسح خطوط المساعدة. يأتي الضوء من أعلى اليسار، فارسم خطوطاً قصيرة مع انحناءة الخدّ الأيمن.',cheekHatch],
+ ['Shade under the chin with diagonal lines. Keep the gaps even so the fur still looks soft.','ظلّل تحت الذقن بخطوط مائلة متساوية التباعد ليبدو الفرو ناعماً.',chinHatch],
+ ['Cross those lines in the deepest shadow. Leave the lit side of the chin alone.','أضف خطوطاً في الاتجاه المعاكس حيث يشتدّ الظلّ. اترك الجانب المضيء من الذقن فاتحاً.',chinCross]
 ],finish:
 color('M364 83Q405 46 431 35Q441 68 424 150L412 143Q429 97 422 49Z',copper)+
 pair(color('M106 66Q115 102 143 118L134 116L143 127L154 112Q137 86 106 66Z','#b75450'))+
@@ -76,5 +78,5 @@ color('M89 37Q106 42 140 65L109 50L113 55L90 45Q90 50 86 60Z',light)+
 color('M240 342Q250 361 223 365Q248 363 254 354Z','#fffdf0')+
 color('M260 176L263 189L268 182L264 206L260 201L253 211Z',light)+
 color('M326 132L308 154L314 152L306 164L324 154L314 156L327 142L321 144Z','#b15433')+
-faceBars+fine+whisk});
+faceBars+cheekHatch+chinHatch+chinCross+whisk});
 })();

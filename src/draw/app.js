@@ -37,17 +37,45 @@ try{state.ar=localStorage.getItem('ds-lang')==='ar';Object.assign(state,JSON.par
 function persist(){try{localStorage.setItem(storeKey,JSON.stringify(state))}catch{temporary=true;toast(tr('Changes will last for this session only.','ستبقى التغييرات لهذه الجلسة فقط.'))}}
 const tr=(en,ar)=>state.ar?ar:en, lang=()=>Number(state.ar), title=l=>l.title[lang()];
 const series=['cat','curious','sitting','portrait','window'];
-const levelName=['','Simple shapes','Expressive lines','Form & proportion','Light & shade','Scenes & perspective'];
-const levelAr=['','أشكال بسيطة','خطوط معبّرة','الشكل والنِّسب','الضوء والظل','المشاهد والمنظور'];
+const levelName=['','Simple shapes','Curves & overlap','Form & proportion','Light & shade','Scenes & perspective'];
+const levelAr=['','أشكال بسيطة','المنحنيات والتداخل','الشكل والنِّسب','الضوء والظل','المشاهد والمنظور'];
+const bahrain=['fateh','bab','fort','skyline','flag','pearl','finjan','flamingo','chest','falcon','palm','dhow','dallah'];
+const goals=[
+ null,
+ ['Join circles, triangles and simple lines to make a picture.','كوّن رسمة من دوائر ومثلّثات وخطوط بسيطة.'],
+ ['Control the curves, repeat a pattern and stop a line where another shape covers it.','تحكّم في المنحنيات وكرّر الأشكال، وأوقف الخطّ عند اختفائه خلف شكل آخر.'],
+ ['Measure one part against another. Sketch light guides to keep the proportions right.','قارن أحجام الأجزاء وارسم خطوطاً خفيفة لضبط النِّسب.'],
+ ['Choose where the light comes from. Keep highlights white and build darker shadows in layers.','حدّد اتجاه الضوء. اترك اللمعات بيضاء وعمّق الظلال طبقة بعد طبقة.'],
+ ['Plan the whole scene. Use perspective, scale and light to separate near and far objects.','خطّط المشهد كاملاً. استخدم المنظور والحجم والضوء لإظهار القريب والبعيد.'],
+ ['Draw the same subject five ways, from a few shapes to a full harbour scene.','ارسم القطّة بخمس طرق، من أشكال بسيطة إلى مشهد كامل يطلّ على المرفأ.'],
+ ['Start with the flag or a pearl, then explore the landmarks of Bahrain.','ابدأ بالعَلَم أو اللؤلؤة، ثم جرّب رسم معالم البحرين.']
+];
+const descriptions={
+ fateh:['Match the two minarets, then draw the courtyard tiles getting smaller toward the entrance.','وازن بين المئذنتين ثم ارسم بلاط الساحة بحجم يصغر كلّما اقتربت من المدخل.'],
+ fort:['Follow the bridge into the fort. Use one vanishing point for the planks and rails.','اتبع الجسر إلى القلعة. استخدم نقطة تلاشي واحدة للألواح والدرابزين.'],
+ bab:['Balance the two wings of the gate. Build shadow under each arch and light on the fountain.','وازن بين جناحَي البوّابة. ظلّل تحت كلّ قوس وأظهر لمعات الماء في النافورة.']
+};
 const levelLabel=i=>tr('Level '+i,'المستوى '+i), skill=i=>(state.ar?levelAr:levelName)[i];
 const stepsLabel=n=>tr(n+' steps',n+(n<11?' خطوات':' خطوة'));
 const get=id=>lessons.find(x=>x.id===id), pg=l=>state.progress[l.id]||{};
 const tones=['peach','lilac','sky','mint','lemon','blush'];
-const priority=['cat','rocket','whale','flower','bunny','fish','house','icecream','snail','car','lion','balloon','curious','penguin','dinosaur','butterfly','owl','camel','fox','crab','elephant','sailboat','turtle','giraffe','ladybug','castle','sitting','mosque','palm','star','chair','teacup','sunflower','bicycle','portrait','rose','dhow','eye','oud','fountain','window','street','tower','room'];
+// Within a level, teach a single technique before combining it with others.
+const priority=[
+ 'chick','flower','berry','boat','flag','cat','fish','snail','house','whale','owl','bunny',
+ 'ladybug','icecream','butterfly','crab','finjan','pearl','penguin','rocket','sailboat','lion','dinosaur','dolphin','giraffe','turtle','elephant','balloon','camel','curious',
+ 'palm','car','star','fanoos','teacup','castle','mosque','flamingo','sunflower','chair','chest','bicycle','sitting','falcon',
+ 'rose','fountain','dhow','oud','eye','portrait','dallah','horse','bab',
+ 'window','lighthouse','skyline','room','street','tower','fateh','fort'
+];
 const rank=l=>priority.indexOf(l.id)<0?100:priority.indexOf(l.id);
 lessons.sort((a,b)=>a.level-b.level||rank(a)-rank(b));
-const allOrder=['cat','rocket','dhow','penguin','rose','whale','curious','mosque','butterfly','street','icecream','portrait','camel','owl','fanoos','room','flower','car','sitting','window'];
+const allOrder=['chick','fateh','dolphin','cat','bab','pearl','flamingo','fort','berry','horse','skyline','finjan','falcon','boat','dallah','chest','flag','curious','rocket','dhow','rose','penguin','butterfly','street','icecream','portrait','camel','owl','fanoos','room','flower','car','sitting','window'];
 const browse=Array.from(new Set([...allOrder.map(get).filter(Boolean),...lessons]));
+function filteredLessons(){
+ if(filter===7)return bahrain.map(get);
+ if(filter===6)return series.map(get);
+ return filter?lessons.filter(l=>l.level===filter):browse;
+}
 const group=l=>l.steps.map((s,i)=>`<g class="part" data-part="${i+1}">${s[2]}</g>`).join('');
 const finalDrawing=l=>l.draw?l.draw(0):group(l)+(l.finish||'');
 const thumb=(l,c='illustration')=>artTag(finalDrawing(l),c+' finished');
@@ -82,12 +110,18 @@ function header(){
  ${languageButton()}</header>`;
 }
 function languageButton(){return btn('language',tr('عربي','English'),'globe','language',false,'lang="'+tr('ar','en')+'"')}
-function featureHTML(){
- const last=get(state.last), resume=last&&pg(last).step&&!pg(last).finished;
- const featured=(resume?last:get(state.feature))||get('curious')||lessons[0];
- const desc=featured.description?.[lang()]||tr('Follow each line on paper, or trace the drawing right here.','اتبع الخطوط على الورق، أو تتبّع الرسمة هنا على الشاشة.');
+function featureFor(list){
+ const last=get(state.last);
+ if(list.includes(last)&&pg(last).step&&!pg(last).finished)return last;
+ const pick=(state.featureFilter||0)===filter?get(state.feature):null;
+ if(list.includes(pick))return pick;
+ return list.find(l=>!pg(l).finished)||list[0];
+}
+function featureHTML(list){
+ const featured=featureFor(list), resume=featured.id===state.last&&pg(featured).step&&!pg(featured).finished;
+ const desc=(featured.description||descriptions[featured.id])?.[lang()]||tr('Watch each stroke, then draw on paper or trace it here.','شاهد كلّ خطّ ثم ارسم على الورق أو تتبّع الخطوط هنا.');
  return `<section class="spotlight">
- <div class="hero-copy"><div class="meta">${resume?tr('Continue drawing','أكمل الرسم'):tr('Featured lesson','درس مميّز')}<i></i>${levelLabel(featured.level)}<i></i>${resume?tr('Step ','خطوة ')+pg(last).step+'/'+last.steps.length:stepsLabel(featured.steps.length)}</div>
+ <div class="hero-copy"><div class="meta">${resume?tr('Continue drawing','أكمل الرسم'):tr('Featured lesson','درس مميّز')}<i></i>${levelLabel(featured.level)}<i></i>${resume?tr('Step ','خطوة ')+pg(featured).step+'/'+featured.steps.length:stepsLabel(featured.steps.length)}</div>
  <h1>${title(featured)}</h1><p>${desc}</p>
  <div class="actions">${btn('open:'+featured.id,resume?tr('Continue','تابع'):tr('Start drawing','ابدأ الرسم'),'pencil','primary')}${btn('shuffle',tr('Surprise me','اختر لي'),'shuffle','light')}</div></div>
  <button class="hero-art" data-do="open:${featured.id}" aria-label="${title(featured)}"><span></span>${thumb(featured,'hero-image')}</button></section>`;
@@ -106,13 +140,14 @@ function card(l,i,album){
 }
 function home(){
  current=null;ready=false;seq++;document.body.classList.remove('in-lesson');
- const list=gallery?lessons.filter(l=>pg(l).finished).sort((a,b)=>pg(b).finished-pg(a).finished):filter===6?series.map(get):filter?lessons.filter(l=>l.level===filter):browse;
+ const list=gallery?lessons.filter(l=>pg(l).finished).sort((a,b)=>pg(b).finished-pg(a).finished):filteredLessons();
  const completed=lessons.filter(l=>pg(l).finished).length;
- const head=gallery?tr('My gallery','معرضي'):filter===6?tr('One cat, five levels','قطّة واحدة بخمسة مستويات'):filter?skill(filter):tr('Explore lessons','استكشف الدروس');
+ const head=gallery?tr('My gallery','معرضي'):filter===7?tr('Draw Bahrain','ارسم البحرين'):filter===6?tr('One cat, five levels','قطّة واحدة بخمسة مستويات'):filter?skill(filter):tr('Explore lessons','استكشف الدروس');
  const progress=gallery?tr(completed+' of '+lessons.length+' complete','أنجزت '+completed+' من '+lessons.length):tr(list.length+' lessons',list.length+' '+(list.length>=3&&list.length<=10?'دروس':'درساً'));
- root.innerHTML=`<div class="wrap">${header()}<main>${gallery?'':featureHTML()}
+ root.innerHTML=`<div class="wrap">${header()}<main>${gallery?'':featureHTML(list)}
  <div class="shelf-head"><h2>${head}</h2><span>${progress}</span></div>
- ${gallery?'':'<div class="filters" role="group" aria-label="'+tr('Difficulty','المستوى')+'">'+[0,1,2,3,4,5,6].map(i=>btn('filter:'+i,i===6?tr('Cat series','سلسلة القطط'):i?levelLabel(i):tr('All','الكل'),'','filter l'+i,false,'aria-pressed="'+(i===filter)+'"')).join('')+'</div>'}
+ ${gallery?'':'<div class="filters" role="group" aria-label="'+tr('Difficulty','المستوى')+'">'+[0,1,2,3,4,5,6,7].map(i=>btn('filter:'+i,i===7?tr('Bahrain','البحرين'):i===6?tr('Cat series','سلسلة القطط'):i?levelLabel(i):tr('All','الكل'),'','filter l'+i,false,'aria-pressed="'+(i===filter)+'"')).join('')+'</div>'}
+ ${!gallery&&filter?'<p class="goal">'+goals[filter][lang()]+'</p>':''}
  ${list.length?'<div class="cards">'+list.map((l,i)=>card(l,i,gallery)).join('')+'</div>':`<div class="empty">${thumb(get('cat'))}<h2>${tr('Your first drawing goes here','هنا مكان رسمتك الأولى')}</h2><p>${tr('Finish a lesson to keep your tracing or add a photo of your paper drawing.','أكمل درساً لحفظ رسمتك أو أضف صورة لما رسمته على الورق.')}</p>${btn('home',tr('Choose a lesson','اختر درساً'),'grid','primary')}</div>`}
  </main></div>`;
  document.title=gallery?tr('My gallery','معرضي')+' · Doodle Steps':'Doodle Steps';
@@ -137,7 +172,7 @@ function route(){
  }
  const returning=!!current;
  if(returning)filter=filterBefore;
- gallery=id==='gallery'; if(/^level-[1-6]$/.test(id))filter=+id.slice(-1);else if(!returning)filter=0;
+ gallery=id==='gallery'; if(id==='bahrain')filter=7;else if(/^level-[1-6]$/.test(id))filter=+id.slice(-1);else if(!returning)filter=0;
  home();window.scrollTo(0,returning?scrollAt:0);
 }
 window.addEventListener('popstate',route);
@@ -187,7 +222,14 @@ function renderLesson(animation=true){
 function updateStep(animate=true){
  const l=current, count=l.steps.length, end=n>count, s=l.steps[n-1];
  const label=end?tr('Colouring time','وقت التلوين'):tr('Step '+n+' of '+count,'خطوة '+n+' من '+count);
- const instruction=end?tr('Choose your colours and finish on paper, or hide the guide to see your own lines.','اختر ألوانك وأكمل على الورق، أو أخفِ الدليل لترى خطوطك وحدها.'):s[lang()];
+ const instruction=end?[
+  null,
+  ['Find the biggest shape and colour it first. Then fill the smaller shapes.','ابحث عن أكبر شكل ولوّنه أولاً، ثم لوّن الأشكال الأصغر.'],
+  ['Follow a curve with your finger. Check where it disappears behind another shape, then add colour.','تتبّع منحنى بإصبعك. تأكّد من مكان اختفائه خلف الشكل الآخر، ثم أضف الألوان.'],
+  ['Compare the height and width with your sketch. Adjust the proportions before adding colour.','قارن الارتفاع والعرض برسمتك. اضبط النِّسب قبل التلوين.'],
+  ['Look for three tones in your drawing. Keep one area white, shade one lightly and deepen the darkest shadow.','ابحث عن ثلاث درجات في رسمتك. اترك مساحة بيضاء وظلّل أخرى برفق، ثم عمّق أشدّ الظلال عتمة.'],
+  ['Check what feels closest. Sharpen its edges, soften distant details and check that the shadows agree.','حدّد أقرب عنصر. أبرز حوافّه وخفّف التفاصيل البعيدة، ثم تأكّد من اتّساق اتجاه الظلال.']
+ ][l.level][lang()]:s[lang()];
  const heading=end?tr('Make it yours','لوّنها بطريقتك'):s[3+lang()];
  $('.directions').innerHTML=`<div class="reference">
  <button class="target" data-do="target" aria-label="${tr('View finished drawing','عرض الرسمة النهائية')}">${thumb(l)}${icon('eye')}</button>
@@ -389,8 +431,8 @@ function handle(action){
  if(k==='home'){filter=0;return go('')}
  if(k==='gallery'||k==='album'){modal.close();return go('gallery')}
  if(k==='exit')return exitLesson();
- if(k==='filter'){filter=Number(id);history.replaceState(history.state,'',location.href.split('#')[0]+(filter?'#level-'+id:''));home();$('[data-do="filter:'+id+'"]').focus({preventScroll:true});return}
- if(k==='shuffle'){const pool=lessons.filter(l=>(!filter||filter===l.level||filter===6&&series.includes(l.id))&&l.id!==state.feature);if(pool.length){state.feature=pool[Math.floor(Math.random()*pool.length)].id;state.last=null;persist();home()}return}
+ if(k==='filter'){filter=Number(id);history.replaceState(history.state,'',location.href.split('#')[0]+(filter===7?'#bahrain':filter?'#level-'+id:''));home();$('[data-do="filter:'+id+'"]').focus({preventScroll:true});return}
+ if(k==='shuffle'){const list=filteredLessons(),shown=featureFor(list),pool=list.filter(l=>l!==shown);if(pool.length){state.feature=pool[Math.floor(Math.random()*pool.length)].id;state.featureFilter=filter;state.last=null;persist();home()}return}
  if(k==='art')return showArt(l);
  if(k==='open'||k==='revisit'){modal.close();return go(l.id)}
  if(k==='photo')return choosePhoto(l);

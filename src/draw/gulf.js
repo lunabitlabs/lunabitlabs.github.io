@@ -67,7 +67,7 @@ const frond=(x,y,scaleX,scaleY,angle,col)=>g('translate('+x+' '+y+') rotate('+an
 register({id:'palm',level:3,title:['Date palm','نخلة التمر'],steps:[
  ['Mark a dot for the crown. Sketch a curved guide down to the ground.','ضع نقطة لتاج النخلة، ثم ارسم خطّاً خفيفاً منحنياً إلى الأرض.',
   guide('M255 166Q251 304 185 399M62 399H445M251 166H259M255 162V170')],
- ['Draw the two sides of the trunk. Widen the base where it meets the sand.','ارسم جانبَي الجذع ووسّع القاعدة عند ملامسة الرمل.',
+ ['Taper the trunk from the sand to the crown. Make the base about three times as wide as the top.','ضيّق الجذع من الرمل نحو القمّة. اجعل عرض القاعدة نحو ثلاثة أمثال عرض القمّة.',
   e(235,402,168,20,'#f1d394',0)+p('M240 166Q226 310 143 397Q171 412 223 404Q262 290 269 166Z','#c57b46',5)+paint('M250 184Q231 325 170 399Q191 407 220 402Q260 278 267 170Z','#98503a')],
  ['Wrap curved bands around the trunk. Space them farther apart near the bottom.','ارسم أقواساً حول الجذع وزِد المسافات بينها كلّما اقتربت من القاعدة.',
   line('M233 210Q249 221 264 213M228 234Q242 248 260 240M221 262Q240 274 256 268M211 291Q229 304 250 298M197 321Q218 337 241 332M177 355Q197 374 232 367',4)],
@@ -157,8 +157,9 @@ register({id:'dhow',level:4,title:['Dhow at sunset','محمل عند الغرو�
   paint('M36 358Q82 380 128 358Q174 380 215 362Q258 380 305 362Q344 375 386 354Q430 375 481 353Q452 421 257 422Q74 418 36 358','#b8ede3')+line('M36 358Q82 380 128 358Q174 380 215 362Q258 380 305 362Q344 375 386 354Q430 375 481 353',4)+line('M92 387Q130 404 169 388Q200 401 251 388M320 388Q357 401 399 382',4)],
  ['Light comes from the left. Draw a long curved fold down the shaded edge of the sail.','يأتي الضوء من اليسار. ارسم طيّة طويلة مقوّسة على حافّة الشراع المظلّلة.',
   p('M381 54Q350 206 294 283Q326 207 336 81Z','#f2c883',3)+paint('M371 103Q352 194 304 264Q347 175 352 132','#dd9157')],
- ['Shade the fold with short diagonal strokes. Add a broken reflection below the hull and rub out the guide.','ظلّل الطيّة بخطوط قصيرة مائلة. أضف انعكاساً متقطّعاً أسفل المركب وامسح خطّ المساعدة.',
-  repeat(10,i=>{let t=(i+1)/11;let a=(1-t)**2,b=2*t*(1-t),c=t*t;let x=a*336+b*326+c*294,y=a*81+b*207+c*283;let xx=a*381+b*350+c*294,yy=a*54+b*206+c*283;return line('M'+x.toFixed(1)+' '+y.toFixed(1)+'L'+xx.toFixed(1)+' '+yy.toFixed(1),1.8)})+line('M205 377H263M278 377H335M269 384H306M214 405H247M253 405H286M266 411H291',3)]
+ ['Shade the fold with diagonal lines. Draw them closer together as the sail narrows.','ظلّل الطيّة بخطوط مائلة. قرّب الخطوط بعضها من بعض حيث يضيق الشراع.',
+  repeat(10,i=>{let t=(i+1)/11;let a=(1-t)**2,b=2*t*(1-t),c=t*t;let x=a*336+b*326+c*294,y=a*81+b*207+c*283;let xx=a*381+b*350+c*294,yy=a*54+b*206+c*283;return line('M'+x.toFixed(1)+' '+y.toFixed(1)+'L'+xx.toFixed(1)+' '+yy.toFixed(1),1.8)})],
+ ['Erase the guide. Break the dark reflection below the hull into short lines, leaving bright water between them.','امسح خطّ المساعدة. قسّم انعكاس المركب الداكن إلى خطوط قصيرة تتخلّلها لمعات الماء.',line('M205 377H263M278 377H335M269 384H306M214 405H247M253 405H286M266 411H291',3)]
 ],finish: circ(119,112,44,'#ffce60',0)+line('M54 84Q66 81 73 94Q76 80 92 78M146 60Q157 58 165 71Q172 54 187 56M64 138Q74 138 81 148Q87 135 98 135',3.6)+e(153,414,21,2.7,teal,0)+e(322,398,19,3,sea,0)+e(66,386,16,3,teal,0)+e(298,398,11,2.4,ivory,0)+e(100,375,21,3,ivory,0)+e(347,383,22,2.3,ivory,0)+e(377,378,7,2.3,ivory,0)});
 
 const lean=svg=>g('rotate(24 260 232)',svg);
@@ -184,8 +185,9 @@ register({id:'oud',level:4,title:['The oud','آلة العود'],steps:[
   lean(p('M210 342Q226 308 260 308Q294 308 310 342Q260 333 210 342Z','#8d473a',3.7)+r(212,365,96,17,plum,6,4)+r(227,362,66,10,ivory,2,2.5,'mask'))],
  ['Pull fine straight strings from the top of the neck down to the bridge. Spread them slightly as you go.','ارسم الأوتار بخطوط مستقيمة رفيعة من أعلى الرقبة إلى الفرس وباعِد بينها تدريجيّاً.',
   lean(repeat(6,i=>line('M'+(249+i*4.4)+' 88L'+(235+i*10)+' 366',1.6)))],
- ['Erase the guides. Shade the curved lower rim with fine strokes to show the bowl turning away from the light.','امسح خطوط المساعدة. ظلّل الحافّة السفلية بخطوط رفيعة لتُظهر انحناء الجسم بعيداً عن الضوء.',
-  lean(p('M161 363Q251 459 369 313C369 383 323 426 260 426Q184 426 161 363Z','#cb7944',2.5)+repeat(14,i=>{
+ ['Erase the guides. Mark the edge of the shadow as the bowl curves away from the light.','امسح خطوط المساعدة. حدّد حافّة الظلّ حيث ينحني جسم العود بعيداً عن الضوء.',
+  lean(p('M161 363Q251 459 369 313C369 383 323 426 260 426Q184 426 161 363Z','#cb7944',2.5)+p('M161 363Q251 459 369 313C369 383 323 426 260 426Q184 426 161 363Z','#cb7944',0,'tone'))],
+ ['Hatch inside the shadow. Lengthen the strokes around the deepest part of the bowl and shorten them near the ends.','ظلّل بخطوط مائلة داخل الظلّ. أطِل الخطوط في أعمق جزء من جسم العود وقصّرها عند الطرفين.',lean(repeat(14,i=>{
     const t=(i+2)/17,a=t*t,b=2*t*(1-t),c=(1-t)**2;
     const x=161*c+251*b+369*a,y=363*c+459*b+313*a;
     return line('M'+x.toFixed(1)+' '+y.toFixed(1)+'l-3 '+(4+Math.round(10*Math.sin(t*Math.PI))),1.7);

@@ -25,7 +25,7 @@ const decks=[
  ['Curl the tail','لفّ الذيل','Start behind the back foot. Sweep the tail up, curl the tip and follow the curve back.','ابدأ من خلف القدم وارفع الذيل ثم لفّ طرفه. عُد بخطّ يتبع المنحنى.'],
  ['Add whiskers','أضف الشوارب','Flick two lines out from each cheek. On the raised paw, draw a pad and three little dots.','ارسم خطّين على كلّ خدّ. أضف وسادة صغيرة وثلاث نقاط على الكفّ المرفوعة.'],
  ['Draw the wings','ارسم الجناحين','Draw one big loop and one small loop on each side of the butterfly’s body.','ارسم جسم الفراشة، ثم ارسم على كلّ جانب حلقة كبيرة وأخرى صغيرة.'],
- ['Shade the fur','ظلّل الفرو','Erase the guides. Light comes from the top left. Shade under the chin and along the lower edge of the tail.','امسح خطوط المساعدة. يأتي الضوء من أعلى اليسار، فظلّل تحت الذقن وعلى الحافة السفلية للذيل.']
+ ['Little tufts','خصل صغيرة','Erase the guides. Make a row of short strokes under the chin, then follow the curve of the tail.','امسح خطوط المساعدة. ارسم صفّاً من الخطوط القصيرة تحت الذقن ثم اتبع انحناءة الذيل بخطوط مماثلة.']
  ]];
 
 decks.forEach((deck,level)=>{

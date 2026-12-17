@@ -140,7 +140,8 @@ register({id:'rose',level:4,title:['Garden rose','وردة جورية'],steps:[
  ['Turn a short spiral into a tightly folded bud at the centre.','حوّل خطّاً حلزونياً قصيراً إلى برعم ملتفّ في الوسط.',m('M186 127C169 64 293 38 329 98C352 153 244 196 186 127Z','#de415d')+m('M210 121C207 78 281 65 304 110Q279 144 237 138Q219 137 210 121Z',coral,3.5)+m('M233 130C226 93 281 86 285 122Q263 102 247 126Z',deep,3.2)],
  ['Bring one broad petal forward. Fold its top edge outward like a ribbon.','أضف بتلة عريضة في المقدّمة واثنِ حافّتها العليا إلى الخارج كشريط.',m('M165 153C239 170 237 97 315 136Q338 151 321 174Q287 194 243 222Q182 207 165 153Z',scarlet)+m('M165 153C239 170 237 97 315 136Q272 128 231 176Q194 200 165 153Z',blush,3.4)],
  ['Bend the last petal down over the base. Keep its rim light.','اثنِ البتلة الأخيرة إلى أسفل فوق قاعدة الزهرة واترك حافّتها فاتحة.',m('M108 166C167 200 212 168 262 193Q303 215 382 216Q366 282 238 273Q129 252 108 166Z',scarlet)+m('M108 166C167 200 212 168 262 193Q303 215 382 216Q341 241 249 208Q223 194 171 201Q134 205 108 166Z',blush,3.2)],
- ['Erase your oval. Hatch under each fold, making the marks shorter toward the light.','امسح الشكل البيضاوي. ظلّل تحت كلّ طيّة بخطوط تقصر كلّما اقتربت من الضوء.',many(8,i=>line('M'+(177+i*8)+' '+(212-i*.25)+'l-6 '+(16-i*1.6),2.1))+many(7,i=>line('M'+(266+i*7)+' '+(225+i*1.9)+'l-8 '+(24-i*2),2))]
+ ['Erase the oval. Hatch under the left fold. Shorten the strokes as you approach the light.','امسح الشكل البيضاوي. ظلّل تحت الطيّة اليسرى بخطوط تقصر كلّما اقتربت من الضوء.',many(8,i=>line('M'+(177+i*8)+' '+(212-i*.25)+'l-6 '+(16-i*1.6),2.1))],
+ ['Deepen the shadow below the right fold with longer strokes. Keep the curled lip white.','عمّق الظلّ أسفل الطيّة اليمنى بخطوط أطول. اترك حافّتها الملتفّة بيضاء.',many(7,i=>line('M'+(266+i*7)+' '+(225+i*1.9)+'l-8 '+(24-i*2),2))]
 ],finish:color('M264 334Q327 332 445 252Q421 327 365 342Q315 350 275 332Z','#217965')+
 color('M65 319Q127 319 180 350L130 331Z','#9ec16b')+line('M220 368Q133 366 49 309M168 362L133 329M144 354L112 371M253 333Q350 325 441 251M316 319L347 283M349 308L390 317',2.5)+
 color('M207 255Q299 289 359 229Q290 281 207 255Z',deep)+
@@ -168,11 +169,12 @@ register({id:'fountain',level:4,title:['Courtyard fountain','نافورة الف
  ['Repeat small carved arches across the bowl. Tilt them as they turn around the sides.','كرّر أقواساً صغيرة محفورة على الحوض وأمِلها قليلاً عند الجانبين.',flutes],
  ['Draw two pairs of arcing jets. Make each arc narrow as the water falls.','ارسم زوجين من أقواس الماء. اجعل كلّ قوس يضيق مع هبوط الماء.',m('M255 117C232 7 142 45 163 182C154 61 225 34 249 117Z',aqua,2.6)+m('M265 117C288 7 378 45 357 182C366 61 295 34 271 117Z',aqua,2.6)+line('M259 113Q245 46 202 39M261 113Q275 46 318 39',2.5)],
  ['Let water spill over both ends. Add short ripples where the streams reach the pool.','دع الماء ينساب من الطرفين. أضف تموّجات قصيرة حيث تلامس التيارات البركة.',m('M143 187Q82 194 115 331Q93 198 152 194Z',aqua,2.6)+m('M377 187Q438 194 405 331Q427 198 368 194Z',aqua,2.6)+line('M93 334Q112 340 136 334M385 334Q408 340 427 334M106 346L150 345M369 344L397 345',2.4)],
- ['Erase the guides. With light from the left, hatch the right edge and the stone under each rim.','امسح خطوط المساعدة. يأتي الضوء من اليسار، فظلّل الجانب الأيمن والحجر تحت كلّ حافة.',many(8,i=>line('M'+(256+i*4)+' '+fmt(283-i*.3)+'l-6 '+(14+i),1.9))+many(8,i=>line('M'+(334+i*12)+' '+fmt(396-i*2.8)+'l-6 11',1.9))]
+ ['Erase the guides. Light comes from the left. Hatch the column under the bowl, lengthening your strokes to the right.','امسح خطوط المساعدة. يأتي الضوء من اليسار. ظلّل العمود تحت الحوض بخطوط تطول نحو اليمين.',many(8,i=>line('M'+(256+i*4)+' '+fmt(283-i*.3)+'l-6 '+(14+i),1.9))],
+ ['Follow the curve of the pool with a second band of shade. Leave the sunlit rim bright.','اتبع انحناءة البركة بشريط ثانٍ من الظلّ. اترك الحافّة التي تصِلها الشمس مضيئة.',many(8,i=>line('M'+(334+i*12)+' '+fmt(396-i*2.8)+'l-6 11',1.9))],
+ ['Darken the right side of the column. Extend its shadow across the water, away from the light.','غمّق الجانب الأيمن من العمود. مدّ ظلّه على الماء بعيداً عن الضوء.',p('M291 277Q285 302 324 325Q320 332 299 332Q278 316 279 280Z',amber,0,'tone')+p('M343 323Q393 333 390 349Q365 365 236 369Q350 359 343 323Z',turquoise,0,'tone')]
 ],finish:
-color('M291 277Q285 302 324 325Q320 332 299 332Q278 316 279 280Z',amber)+
 color('M167 320Q175 316 191 320Q182 323 167 320Z','white')+
-color('M343 323Q393 333 390 349Q365 365 236 369Q350 359 343 323Z',turquoise)+
+
 color('M355 218Q362 217 377 213Q367 229 349 234Z',amber)+
 color('M235 280L254 283L243 318L211 324Q234 306 235 280Z',cream)+
 color('M299 383Q416 375 457 351Q423 376 299 389Z','#eeb775')+
