@@ -61,15 +61,15 @@ const get=id=>lessons.find(x=>x.id===id), pg=l=>state.progress[l.id]||{};
 const tones=['peach','lilac','sky','mint','lemon','blush'];
 // Within a level, teach a single technique before combining it with others.
 const priority=[
- 'chick','flower','berry','boat','flag','cat','fish','snail','house','whale','owl','bunny',
- 'ladybug','icecream','butterfly','crab','finjan','pearl','penguin','rocket','sailboat','lion','dinosaur','dolphin','giraffe','turtle','elephant','balloon','camel','curious',
- 'palm','car','star','fanoos','teacup','castle','mosque','flamingo','sunflower','chair','chest','bicycle','sitting','falcon',
- 'rose','fountain','dhow','oud','eye','portrait','dallah','horse','bab',
- 'window','lighthouse','skyline','room','street','tower','fateh','fort'
+ 'chick','starfish','flower','berry','boat','flag','cat','fish','snail','house','whale','owl','bunny',
+ 'ladybug','jelly','icecream','butterfly','crab','finjan','pearl','penguin','rocket','sailboat','lion','dinosaur','dolphin','giraffe','turtle','elephant','balloon','camel','curious',
+ 'palm','manta','car','star','fanoos','teacup','castle','mosque','flamingo','sunflower','chair','chest','bicycle','sitting','falcon',
+ 'rose','message','fountain','dhow','oud','eye','portrait','dallah','horse','bab',
+ 'window','reef','lighthouse','skyline','room','street','tower','fateh','fort'
 ];
 const rank=l=>priority.indexOf(l.id)<0?100:priority.indexOf(l.id);
 lessons.sort((a,b)=>a.level-b.level||rank(a)-rank(b));
-const allOrder=['chick','fateh','dolphin','cat','bab','pearl','flamingo','fort','berry','horse','skyline','finjan','falcon','boat','dallah','chest','flag','curious','rocket','dhow','rose','penguin','butterfly','street','icecream','portrait','camel','owl','fanoos','room','flower','car','sitting','window'];
+const allOrder=['starfish','jelly','manta','message','reef','chick','fateh','dolphin','cat','bab','pearl','flamingo','fort','berry','horse','skyline','finjan','falcon','boat','dallah','chest','flag','curious','rocket','dhow','rose','penguin','butterfly','street','icecream','portrait','camel','owl','fanoos','room','flower','car','sitting','window'];
 const browse=Array.from(new Set([...allOrder.map(get).filter(Boolean),...lessons]));
 function filteredLessons(){
  if(filter===7)return bahrain.map(get);
