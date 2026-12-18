@@ -229,7 +229,16 @@ permalink: /tiqan/
       .feature p.f-lede { margin-left:auto; margin-right:auto; } .cta-row { justify-content: center; } }
 
     /* ---------- Duo phones — two overlapping screens, responsive ---------- */
-    .duo { display: grid; place-items: center; padding: 26px 0; }
+    .duo {
+      display: grid;
+      /* The absolute screenshots cannot size an auto column. */
+      grid-template-columns: minmax(0, 1fr);
+      justify-content: stretch;
+      place-items: center;
+      width: 100%;
+      min-width: 0;
+      padding: 40px 0 52px;
+    }
     .duo .phone { grid-area: 1 / 1; width: min(64%, 236px); padding: 7px; border-radius: 34px; }
     .duo .phone img { border-radius: 27px; }
     .duo .phone--back { transform: translate(27%, -7%) rotate(4deg) scale(0.93); z-index: 1;
@@ -298,6 +307,8 @@ permalink: /tiqan/
   <meta property="og:image:alt" content="Tiqan: Calisthenics Workout">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Tiqan", "url": "https://lunabitlabs.com/tiqan/", "downloadUrl": "{{ store }}", "operatingSystem": "iOS, iPadOS, macOS, watchOS", "publisher": {"@type": "Organization", "name": "Lunabit Labs"}}</script>
   <link rel="stylesheet" href="/assets/css/phones.css?v={{ build.version }}">
+  <link rel="stylesheet" href="/assets/css/motion.css?v={{ build.version }}">
+  <script defer src="/assets/motion.js?v={{ build.version }}"></script>
 </head>
 
 <body class="product tiqan">
@@ -417,6 +428,7 @@ permalink: /tiqan/
         <div class="phone phone--front">
           <img width="598" height="1298" loading="lazy" decoding="async" src="screen-workout-set.jpg" alt="A set in progress: Low Incline Push-Up, set 1 of 3, target 6 reps, with the demo, its tempo and a How-to button">
         </div>
+        <button class="swap-shot" type="button" hidden>View level check</button>
       </div>
     </section>
 
@@ -438,7 +450,7 @@ permalink: /tiqan/
     </section>
 
     <!-- FEATURE: LIBRARY & MUSCLE MAP -->
-    <section class="feature feature--rev">
+    <section class="feature feature--rev" id="search">
       <div class="f-text">
         <span class="section-eyebrow">Search &amp; How-tos</span>
         <h2>235 exercises, each with a how-to.</h2>
@@ -458,6 +470,7 @@ permalink: /tiqan/
         <div class="phone phone--front">
           <img width="598" height="1298" loading="lazy" decoding="async" src="screen-search.jpg" alt="The Search tab: 235 exercises with how-tos, the exercises in your program and what's next on your ladders">
         </div>
+        <button class="swap-shot" type="button" hidden data-back="View muscle filter" data-front="View exercise list">View muscle filter</button>
       </div>
     </section>
 

@@ -48,6 +48,8 @@ permalink: /aan/
   <meta property="og:image:alt" content="Aan: Reminders &amp; To-Do">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Aan", "url": "https://lunabitlabs.com/aan/", "downloadUrl": "{{ store }}", "operatingSystem": "iOS, iPadOS, macOS, watchOS", "publisher": {"@type": "Organization", "name": "Lunabit Labs"}}</script>
   <link rel="stylesheet" href="/assets/css/phones.css?v={{ build.version }}">
+  <link rel="stylesheet" href="/assets/css/motion.css?v={{ build.version }}">
+  <script defer src="/assets/motion.js?v={{ build.version }}"></script>
 </head>
 <body class="product aan">
   <a class="skip" href="#main">Skip to the page</a>
@@ -93,7 +95,11 @@ permalink: /aan/
       <div class="p-text"><span class="p-eye">Snooze</span><h2>Move it in one tap</h2>
         <p>When a reminder is due, snooze it right from the row: for 15 minutes or an hour, until after your next meeting or prayer, or until tomorrow.</p>
         <p>Drag a reminder to another day in Upcoming, or bring everything overdue to today at once.</p>
-        <p>Upcoming lays out the next days, each with its events and reminders, so you can see what’s coming before it’s today.</p></div>
+        <p>Upcoming lays out the next days, each with its events and reminders, so you can see what’s coming before it’s today.</p>
+        <div class="snooze-sample" hidden>
+          <div class="sample-row"><b>Call the pharmacy</b><span aria-live="polite" data-today="Today, 9:35 AM" data-next="Tomorrow, 9:35 AM">Today, 9:35 AM</span></div>
+          <button type="button" data-action="Snooze until tomorrow" data-undo="Undo">Snooze until tomorrow</button>
+        </div></div>
       <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-upcoming.webp" width="603" height="1311" loading="lazy" alt="Upcoming: the next days, each with its events and reminders."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-snooze.webp" width="603" height="1311" loading="lazy" alt="Snooze’s menu, open from a reminder that’s due on Today."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
     </div>
   </section>
@@ -108,9 +114,9 @@ permalink: /aan/
   <section class="p-feat" id="typing">
     <div class="wrap p-row">
       <div class="p-text"><span class="p-eye">Adding and editing</span><h2>Type it the way you say it</h2>
-        <p><q>Call the bank tomorrow at 9</q>, <q>Water the plants every Friday</q>, <q>Call Mama after Maghrib</q>. Aan reads the date, time and repeat as you type.</p>
+        <p><q>Call the pharmacy tomorrow at 9</q>, <q>Water the plants every Friday</q>, <q>Call Mama after Maghrib</q>. Aan reads the date, time and repeat as you type.</p>
         <p>Tap a reminder and it opens right in the list: its date, list, priority and Urgent, a note with links you can tap, and images.</p></div>
-      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-card.webp" width="603" height="1311" loading="lazy" alt="A reminder opened in place on Today, with its date, list, Urgent and priority, a note with a link, and an image."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-new-reminder.webp" width="603" height="1311" loading="lazy" alt="New Reminder with “Call the bank tomorrow at 9” typed, and Aan’s suggestion for the date and time."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
+      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-card.webp" width="603" height="1311" loading="lazy" alt="A reminder opened in place on Today, with its date, list, Urgent and priority, a note with a link, and an image."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-new-reminder.webp" width="603" height="1311" loading="lazy" alt="New Reminder with “Call the pharmacy tomorrow at 9” typed, and Aan’s suggestion for the date and time."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
     </div>
   </section>
   <section class="p-feat" id="reminders">
@@ -141,7 +147,7 @@ permalink: /aan/
       <div class="p-text"><span class="p-eye">Mac</span><h2>Your day in the Mac’s menu bar</h2>
         <p>Aan’s menu bar item opens today: tick things off, snooze them, or type a new reminder.</p>
         <p>Quick Add opens over any app with a keyboard shortcut, and reads the date and time as you type.</p></div>
-      <div class="p-pic"><div class="p-mac"><img class="co p-mac-bar" src="{{ img }}/menu-bar.webp" width="780" height="708" loading="lazy" alt="Aan’s menu bar panel: a field for a new reminder, today’s events and reminders, Open Aan and Settings."><img class="co p-mac-qa" src="{{ img }}/quick-add.webp" width="1236" height="278" loading="lazy" alt="Quick Add with “Call the bank tomorrow at 9” typed: Call the bank, Thursday, 3 Dec, 9:00 AM, Personal."></div></div>
+      <div class="p-pic"><div class="p-mac"><img class="co p-mac-bar" src="{{ img }}/menu-bar.webp" width="780" height="708" loading="lazy" alt="Aan’s menu bar panel: a field for a new reminder, today’s events and reminders, Open Aan and Settings."><img class="co p-mac-qa" src="{{ img }}/quick-add.webp" width="1236" height="278" loading="lazy" alt="Quick Add with “Call the pharmacy tomorrow at 9” typed: Call the pharmacy, Thursday, 3 Dec, 9:00 AM, Personal."></div></div>
     </div>
   </section>
 </div>

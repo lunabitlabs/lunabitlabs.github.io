@@ -1,0 +1,72 @@
+/* Each metal layer follows the outline of the shared iPhone frame. */
+body.product .hero-media .phone.sculpted, body.product.aan .p-top .ip.sculpted {
+  filter:none;
+  transform-style:preserve-3d;
+  overflow:visible;
+  transform:var(--pose);
+}
+.sculpted .rim,.sculpted .glass {
+  position:absolute; inset:0 .6944%; border-radius:15.65% / 7.42%;
+  pointer-events:none;
+}
+.sculpted .rim {
+  background:linear-gradient(175deg,#4d525b,#dfe4ea 7%,#919ba9 13%,#676e78 36%,#c6cbd1 70%,#555a64 93%,#bbc0c6);
+  transform:translateZ(calc(-1.6px * var(--layer)));
+  box-shadow:inset 0 0 0 1px #12172044;
+}
+.sculpted .rim:first-child {box-shadow:0 26px 44px #06142f40,inset 0 0 0 2px #363f4c}
+.tiqan .sculpted .rim:first-child {box-shadow:0 28px 46px #0008}
+.sculpted .glass {
+  transform:translateZ(.5px);
+  background:linear-gradient(112deg,transparent 40%,#fff2 50%,transparent 59%) 0% center / 320% 100%;
+  opacity:0;
+}
+.aan .p-top,.aan .p-feat {overflow-x:clip}
+.snooze-sample:not([hidden]) {
+  display:flex; flex-wrap:wrap; gap:12px; align-items:center;
+  justify-content:space-between; margin-block-start:22px; padding:16px;
+  border:1px solid #8197b54d; border-radius:22px;
+  box-shadow:0 12px 32px #1535570d; background:#96bfff12;
+}
+.sample-row {display:grid;column-gap:12px;line-height:1.4;text-align:start}
+.sample-row:before {content:"";width:19px;height:19px;border:2px solid #6697cf;border-radius:50%;grid-row:1/3;align-self:center}
+.sample-row b {font-size:16px}
+.sample-row span {font-size:14px;color:var(--ink-2);grid-column:2}
+.snooze-sample button,.tiqan .swap-shot {
+  border:0; border-radius:24px; padding:10px 16px; min-height:44px;
+  background:#1658b2; color:white; font:inherit; font-weight:600; font-size:14px;cursor:pointer;
+}
+.snooze-sample button {flex:1;max-width:220px}
+.snooze-sample.done .sample-row:before {border-color:#20a279}
+.tiqan .swap-shot {
+  grid-area:2 / 1; margin-top:66px; z-index:4;
+  background:#1c2944;box-shadow:0 4px 18px #0005;white-space:nowrap;border:1px solid #ffffff47
+}
+.tiqan .duo.check-first .phone--back {z-index:3}
+@media(prefers-reduced-motion:reduce){
+  body.product .sculpted.sculpted.sculpted {transform:none!important}
+  .sculpted .glass {display:none}
+}
+/* The highlighted row is cropped from the localized screen, then returned to it. */
+.sculpted .focus-card {
+  position:absolute; pointer-events:none; opacity:0;
+  overflow:hidden; border-radius:14px; box-shadow:0 10px 23px #0a2d562f,0 1px 3px #071a3122;
+}
+.sculpted .focus-card img {
+  position:absolute; display:block; max-width:none; border-radius:0;
+}
+.tiqan .sculpted .focus-card {border-radius:8% / 7%; box-shadow:0 14px 32px #0007}
+.aan .p-duo,.aan .p-one {grid-template-columns:minmax(0,1fr)}
+.aan .p-pic .ip img.ip-fr {height:100%}
+.aan .p-pic .ip img.ip-scr {height:97.3274%}
+.aan .snooze-sample {display:grid;grid-template-columns:minmax(0,1fr);gap:14px;justify-items:stretch}
+.aan .snooze-sample[hidden]{display:none}
+.aan .snooze-sample button {max-width:none}
+.aan .snooze-sample.done button {background:#265272}
+.aan .sample-row {grid-template-columns:auto 1fr}
+.aan .sample-row span {font-variant-numeric:tabular-nums}
+.aan .sample-row:before {transition:box-shadow .32s,border-color .32s;box-shadow:0 0 0 4px #438ce625}
+.aan .done .sample-row:before {box-shadow:0 0 0 4px #20a27925}
+.tiqan .swap-shot:focus-visible,.aan .snooze-sample button:focus-visible {outline:3px solid #69aefb;outline-offset:4px}
+.tiqan .skills-grid .skill-ico svg {overflow:visible}
+@media(prefers-reduced-motion:reduce){.aan .sample-row:before{transition:none}}

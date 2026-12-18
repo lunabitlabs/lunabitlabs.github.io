@@ -43,6 +43,8 @@ permalink: /ar/aan/
   <meta property="og:image:alt" content="آن: التذكيرات والمهام">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Aan", "url": "https://lunabitlabs.com/ar/aan/", "downloadUrl": "{{ store }}", "operatingSystem": "iOS, iPadOS, macOS, watchOS", "publisher": {"@type": "Organization", "name": "Lunabit Labs"}}</script>
   <link rel="stylesheet" href="/assets/css/phones.css?v={{ build.version }}">
+  <link rel="stylesheet" href="/assets/css/motion.css?v={{ build.version }}">
+  <script defer src="/assets/motion.js?v={{ build.version }}"></script>
 </head>
 <body class="product aan">
   <a class="skip" href="#main">انتقل إلى المحتوى</a>
@@ -88,7 +90,11 @@ permalink: /ar/aan/
       <div class="p-text"><span class="p-eye">التأجيل</span><h2>انقله بلمسة</h2>
         <p>حين يحين موعد تذكير، أجّله من سطره مباشرة: ربع ساعة أو ساعة، أو إلى ما بعد موعدك القادم أو الصلاة القادمة، أو إلى الغد.</p>
         <p>اسحب تذكيرًا إلى يوم آخر في «القادم»، أو انقل كل ما تأخر إلى اليوم دفعة واحدة.</p>
-        <p>يعرض «القادم» الأيام التالية، كل يوم بمواعيده وتذكيراته، فترى ما ينتظرك قبل أن يحين يومه.</p></div>
+        <p>يعرض «القادم» الأيام التالية، كل يوم بمواعيده وتذكيراته، فترى ما ينتظرك قبل أن يحين يومه.</p>
+        <div class="snooze-sample" hidden>
+          <div class="sample-row"><b>الاتصال بالصيدلية</b><span aria-live="polite" data-today="اليوم، ٩:٣٥ ص" data-next="غدًا، ٩:٣٥ ص">اليوم، ٩:٣٥ ص</span></div>
+          <button type="button" data-action="تأجيل للغد" data-undo="تراجع">تأجيل للغد</button>
+        </div></div>
       <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-upcoming.webp" width="603" height="1311" loading="lazy" alt="«القادم»: اليوم والأيام التالية، كل يوم بمواعيده وتذكيراته."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-snooze.webp" width="603" height="1311" loading="lazy" alt="قائمة التأجيل، مفتوحة من تذكير حان موعده في «اليوم»."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
     </div>
   </section>
@@ -103,9 +109,9 @@ permalink: /ar/aan/
   <section class="p-feat" id="typing">
     <div class="wrap p-row">
       <div class="p-text"><span class="p-eye">الإضافة والتعديل</span><h2>اكتبه كما تقوله</h2>
-        <p>اكتب «الاتصال بالبنك غدًا الساعة ٩» أو «سقي النباتات كل جمعة» أو «الاتصال بأمي بعد المغرب»، ويقرأ «آن» التاريخ والوقت والتكرار وأنت تكتب.</p>
+        <p>اكتب «الاتصال بالصيدلية غدًا الساعة ٩» أو «سقي النباتات كل جمعة» أو «الاتصال بأمي بعد المغرب»، ويقرأ «آن» التاريخ والوقت والتكرار وأنت تكتب.</p>
         <p>المس تذكيرًا فيُفتح في القائمة نفسها: تاريخه وقائمته وأولويته و«عاجل»، وملاحظة بروابط تفتحها بلمسة، وصور.</p></div>
-      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-card.webp" width="603" height="1311" loading="lazy" alt="تذكير مفتوح في مكانه في «اليوم»، بتاريخه وقائمته و«عاجل» وأولويته، وملاحظة فيها رابط، وصورة."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-new-reminder.webp" width="603" height="1311" loading="lazy" alt="تذكير جديد كُتب فيه «الاتصال بالبنك غدًا الساعة ٩»، واقتراح «آن» للتاريخ والوقت."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
+      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-card.webp" width="603" height="1311" loading="lazy" alt="تذكير مفتوح في مكانه في «اليوم»، بتاريخه وقائمته و«عاجل» وأولويته، وملاحظة فيها رابط، وصورة."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-new-reminder.webp" width="603" height="1311" loading="lazy" alt="تذكير جديد كُتب فيه «الاتصال بالصيدلية غدًا الساعة ٩»، واقتراح «آن» للتاريخ والوقت."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
     </div>
   </section>
   <section class="p-feat" id="reminders">
@@ -136,7 +142,7 @@ permalink: /ar/aan/
       <div class="p-text"><span class="p-eye">Mac</span><h2>يومك في شريط القوائم على Mac</h2>
         <p>يفتح عنصر «آن» في شريط القوائم يومك: أنجز تذكيراتك أو أجّلها، أو اكتب تذكيرًا جديدًا.</p>
         <p>و«الإضافة السريعة» تُفتح فوق أي تطبيق باختصار من لوحة المفاتيح، ويقرأ «آن» التاريخ والوقت وأنت تكتب.</p></div>
-      <div class="p-pic"><div class="p-mac"><img class="co p-mac-bar" src="{{ img }}/menu-bar.webp" width="780" height="708" loading="lazy" alt="لوحة «آن» في شريط القوائم: حقل لتذكير جديد، ومواعيد اليوم وتذكيراته، و«فتح آن» و«الإعدادات»."><img class="co p-mac-qa" src="{{ img }}/quick-add.webp" width="1236" height="278" loading="lazy" alt="الإضافة السريعة وقد كُتب فيها «الاتصال بالبنك غدا الساعة ٩»: الاتصال بالبنك، الخميس ٣ ديسمبر، ٩:٠٠ ص، شخصي."></div></div>
+      <div class="p-pic"><div class="p-mac"><img class="co p-mac-bar" src="{{ img }}/menu-bar.webp" width="780" height="708" loading="lazy" alt="لوحة «آن» في شريط القوائم: حقل لتذكير جديد، ومواعيد اليوم وتذكيراته، و«فتح آن» و«الإعدادات»."><img class="co p-mac-qa" src="{{ img }}/quick-add.webp" width="1236" height="278" loading="lazy" alt="الإضافة السريعة وقد كُتب فيها «الاتصال بالصيدلية غدا الساعة ٩»: الاتصال بالصيدلية، الخميس ٣ ديسمبر، ٩:٠٠ ص، شخصي."></div></div>
     </div>
   </section>
 </div>
