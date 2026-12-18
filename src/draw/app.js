@@ -39,7 +39,7 @@ const tr=(en,ar)=>state.ar?ar:en, lang=()=>Number(state.ar), title=l=>l.title[la
 const series=['cat','curious','sitting','portrait','window'];
 const levelName=['','Simple shapes','Curves & overlap','Form & proportion','Light & shade','Scenes & perspective'];
 const levelAr=['','أشكال بسيطة','المنحنيات والتداخل','الشكل والنِّسب','الضوء والظل','المشاهد والمنظور'];
-const bahrain=['fateh','bab','fort','skyline','flag','pearl','finjan','flamingo','chest','falcon','palm','dhow','dallah'];
+const bahrain=['fateh','bab','fort','skyline','flag','pearl','finjan','chest','falcon','palm','dhow','dallah'];
 const goals=[
  null,
  ['Join circles, triangles and simple lines to make a picture.','كوّن رسمة من دوائر ومثلّثات وخطوط بسيطة.'],
@@ -51,7 +51,7 @@ const goals=[
  ['Start with the flag or a pearl, then explore the landmarks of Bahrain.','ابدأ بالعَلَم أو اللؤلؤة، ثم جرّب رسم معالم البحرين.']
 ];
 const descriptions={
- fateh:['Match the two minarets, then draw the courtyard tiles getting smaller toward the entrance.','وازن بين المئذنتين ثم ارسم بلاط الساحة بحجم يصغر كلّما اقتربت من المدخل.'],
+ fateh:['Shape the twin minarets and their arched galleries. Set the smaller entrance dome in front of the ribbed dome.','ارسم المئذنتين وشرفتيهما المقوّستين، ثم ضع قبّة المدخل الصغيرة أمام القبّة الكبرى المضلّعة.'],
  fort:['Follow the bridge into the fort. Use one vanishing point for the planks and rails.','اتبع الجسر إلى القلعة. استخدم نقطة تلاشي واحدة للألواح والدرابزين.'],
  bab:['Balance the two wings of the gate. Build shadow under each arch and light on the fountain.','وازن بين جناحَي البوّابة. ظلّل تحت كلّ قوس وأظهر لمعات الماء في النافورة.']
 };

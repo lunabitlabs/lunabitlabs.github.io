@@ -1,114 +1,180 @@
-// Al Fateh Grand Mosque, Manama. The portico faces us squarely.
-// The courtyard recedes to (260, 322), well below the centre of the frame.
+// Al Fateh Grand Mosque, Manama. Front view, with a single open gallery
+// per minaret and the smaller entrance dome in front of the ribbed dome.
 (()=>{
- const white='#fffcf0',cream='#ffedc7',warm='#ffd498',ochre='#ebb277',honey='#ffbc46',
-       shadow='#c2876b',tan='#a16459',slate='#594357',blue='#31506a',teal='#217e87',ink='#352942';
- const fmt=v=>+v.toFixed(2);
- const attrs=(c,w,k)=>' fill="'+(c||'none')+'" '+(w?'stroke-width="'+w+'"':'stroke="none"')+(k?' class="'+k+'"':c&&w?' class="mask"':'');
- const p=(d,c,w=3,k)=>'<path d="'+d+'"'+attrs(c,w,k)+'/>';
- const r=(x,y,w,h,c,s=3,k)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"'+attrs(c,s,k)+'/>';
- const e=(x,y,rx,ry,c,s=2.6,k)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'"'+attrs(c,s,k)+'/>';
- const l=(d,s=2.5)=>p(d,null,s), guide=d=>p(d,null,2,'guide'), wash=(d,c)=>p(d,c,0);
- const tone=(d,c)=>p(d,c,0,'tone');
- const at=(x,y,b)=>'<g transform="translate('+x+' '+y+')">'+b+'</g>';
- const each=(xs,fn)=>xs.map(x=>at(x,0,fn(x))).join('');
- const towers=f=>each([123,397],f), caps=f=>each([169,351],f), bays=f=>each([114,163,357,406],f), lamps=f=>each([53,467],f);
- const arch=(x,t,w,b,c,sw=2.5)=>at(x,t,p('M-'+w+' '+(b-t)+'V'+w+'Q-'+w+' '+fmt(w*.38)+' 0 0Q'+w+' '+fmt(w*.38)+' '+w+' '+w+'V'+(b-t)+'Z',c,sw));
- const walkway=[-216,-108,0,108,216].map(a=>'M'+(260+a)+' 444L'+fmt(260+a*43/122)+' 365').join('');
- const fan=[-216,-108,0,108,216].map(a=>'M260 322L'+(260+a)+' 444').join('');
- const posts=[85,139,191,329,381,435].map(x=>'M'+x+' 269V349').join('');
- const smallDome=()=>p('M-21 245C-21 230 -12 225 0 218C12 225 21 230 21 245Z',cream,2.7)+wash('M-3 222Q15 232 6 244H20Q20 229 -3 222',ochre)+
-    l('M0 218V209',2.3)+r(-24,244,48,11,warm,2.4);
- const lantern=()=>p('M-6 378L-3 360V269H3V360L6 378Z',teal,2.7)+r(-8,377,16,6,blue,2.6)+
-   p('M0 218L-13 235H13Z',teal,2.5)+p('M-11 235H11L8 260H-8Z',honey,2.5)+
-   wash('M-9 237H-2V258H-6Z',white)+l('M0 236V258M-8 260L0 269L8 260M-7 354H7M0 218V212',2.5);
- const ledge=y=>at(0,y,p('M-16 0H16L10 11H-10Z',ochre,2.3)+r(-17,-8,34,9,cream,2.5)+l('M-9 -7V0M0 -7V0M9 -7V0',1.6));
- const jewel=()=>p('M-7 78Q-11 69 0 56Q11 69 7 78Z',cream,2.4)+wash('M1 59Q10 69 6 77H1Q5 68 1 59',ochre)+
-     l('M-10 79H10M0 55V34',2.6)+e(0,50,3.5,3.5,honey,2);
- const lattice=()=>p('M-5 334V309L0 304L5 309V334Z',blue,2.1)+l('M-9 340H9',2);
- const mouth=()=>arch(0,274,20,349,slate,2.7)+wash('M-18 348V295Q-13 284 -3 279Q-12 287 -12 299V348Z',tan);
- const cuts=()=>arch(0,294,10,349,teal,2)+l('M0 301V349M-10 311H10',1.8);
- const gull=(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+l('M-12 -4Q-4 -5 0 2Q5 -7 13 -6',2.5)+'</g>';
- const sky=r(20,20,480,424,'#8edbe7',4)+
-   wash('M23 180Q171 167 281 182Q427 196 498 172V327H23Z','#aee7e6')+
-   wash('M23 237Q161 220 329 236Q416 245 498 220V354H23Z','#d0f0df')+
-   wash('M24 186Q27 172 41 174C42 152 77 152 79 177Q92 174 96 186Z M288 149Q289 138 303 139C304 115 337 115 341 137Q355 134 359 149Z M434 222Q435 204 459 207Q470 186 497 193V222Z',white);
- const paving=r(22,352,476,90,'#ffe4ba',0)+
-    wash('M22 372H498V377H22Z M22 397H498V406H22Z','#f7c595')+
-    wash('M22 409H498V411H22Z M202 442L240 366H280L318 442Z',white)+
-    wash('M22 441L143 365H171L58 441Z M462 441L349 365H377L498 441Z','#f8d0a4');
- const shade=tone('M49 383L101 391L125 389L62 381Z M459 383L497 389V383L476 380Z','#d39574');
- register({id:'fateh',level:5,title:['Al Fateh Grand Mosque','جامع الفاتح الكبير'],steps:[
- ['Frame the scene. Mark a vanishing point on the centre line, a little over two thirds of the way down.',
-  'ارسم إطار المشهد. حدّد نقطة التلاشي على محور المنتصف، أسفل ثلثي ارتفاع الإطار بقليل.',
-  sky+guide('M260 24V442M23 322H497')+e(260,322,5,5,null,2,'guide')],
- ['Set the foot of the steps below the horizon. Divide the bottom edge into equal spaces and aim the joints at the vanishing point.',
-  'حدّد أسفل الدرج تحت الأفق. قسّم الحافة السفلية إلى مسافات متساوية وصِل العلامات بنقطة التلاشي.',
-  paving+guide(fan)+l('M22 365H498',2)],
- ['Make the near paving slabs deeper. Bring the horizontal joints closer together as they approach the stairs.',
-  'اجعل بلاطات الساحة القريبة أطول. قرّب الخطوط الأفقية بعضها من بعض كلّما اقتربت من الدرج.',
-  l(walkway+'M22 406H498M22 383H498M22 371H498',1.8)],
- ['Block in the wide entrance and a square above it for the dome. Place two upright axes equally far from the centre.',
-  'حدّد مستطيل المدخل الواسع ومربّعاً فوقه للقبّة. ارسم محورين رأسيّين على مسافتين متساويتين من المنتصف.',
-  guide('M191 349V226H329V349ZM204 265V153H316V265M123 34V253M397 34V253M111 135H409M111 102H409')],
- ['Build the twin minarets with straight shafts. Step each one inward twice, matching the heights across the sky.',
-  'ارسم جسمَي المئذنتين بخطوط مستقيمة. ضيّق كلّ مئذنة على مرحلتين عند الارتفاعين نفسيهما.',
-  towers(()=>p('M-12 259V135H-9V101H-6V79H6V101H9V135H12V259Z',cream,3)+
-   wash('M3 134V101H2V81H5V102H8V134Z',ochre)+wash('M-10 137H10V158L-10 149Z M-7 104H7V118L-7 111Z',shadow))],
- ['Wrap two projecting balconies around each tower. Make the brackets underneath taper back to the shaft.',
-  'أضف شرفتين بارزتين لكلّ مئذنة. ضيّق الدعامات أسفل كلّ شرفة حتى تلتقي بجسم المئذنة.',
-  towers(()=>ledge(102)+ledge(135))],
- ['Crown the minarets with tiny domes and thin spires. Keep the narrow slit windows on the same vertical line.',
-  'توّج المئذنتين بقبّتين صغيرتين وسارِيَتين رفيعتين. ضع فتحات النوافذ الضيّقة على خطّ رأسي واحد.',
-  towers(()=>jewel()+r(-3,163,6,24,blue,1.8)+r(-3,205,6,21,blue,1.8)+l('M0 116V122M0 85V90',2.8))],
- ['Start the great dome at the middle of each side of the square. Round the top, then add the finial on its axis.',
-  'ابدأ القبّة الكبرى من منتصف ضلعَي المربّع. دوّر القمّة، ثم أضف الزخرفة فوقها على المحور.',
-  p('M204 209C204 178 229 153 260 153C291 153 316 178 316 209Z',cream,3.5)+
-  wash('M216 192Q226 165 250 163Q228 176 224 193Z',white)+
-  l('M260 153V132',2.7)+e(260,144,4,4,honey,2.1)],
- ['Seat the dome on a short drum. Narrow the outer windows to show the wall turning away from you.',
-  'ارسم قاعدة أسطوانيّة قصيرة للقبّة. ضيّق النوافذ عند الأطراف ليظهر انحناء الجدار.',
-  r(200,208,120,21,warm,2.7)+r(199,205,122,6,cream,2.1)+
-  each([207,215,227,243,260,277,293,305,313],x=>arch(0,214,Math.abs(x-260)>40?2:3.6,226,blue,1.6))],
- ['Nest a smaller dome on each side. Run a long, low roof across the towers so that their bases disappear behind it.',
-  'أضف قبّة أصغر في كلّ جانب. مدّ سقفاً منخفضاً أمام المئذنتين ليحجب قاعدتيهما.',
-  caps(smallDome)+r(35,253,450,96,cream,3.2)+r(32,249,456,10,warm,2.8)+r(37,260,446,7,ochre,0)],
- ['Bring the entrance forward with a taller rectangle and a projecting cornice. Mark two equal arch bays on each side.',
-  'أبرز المدخل بمستطيل أعلى وحافّة علويّة بارزة. قسّم المساحة على كلّ جانب إلى فتحتين متساويتين للعقود.',
-  r(191,226,138,123,cream,3.2)+r(187,223,146,9,warm,2.8)+
-  wash('M193 234H327V249L193 238Z',ochre)+guide(posts)],
- ['Draw the great pointed arch. Repeat it inside, leaving a wider strip of shade on the left of the recess.',
-  'ارسم العقد الكبير المدبّب. كرّره من الداخل واترك شريط ظلّ أعرض في الجانب الأيسر من التجويف.',
-  arch(260,239,54,349,warm,3.1)+arch(260,247,46,349,shadow,2.5)+arch(264,255,40,349,slate,2.4)+
-  wash('M226 348V303Q226 282 251 266Q237 284 237 309V348Z',blue)],
- ['Repeat the pointed profile across the four bays. Keep the arch tips level and the supports equally wide.',
-  'كرّر شكل العقد المدبّب في الفتحات الأربع. ساوِ بين ارتفاعات القمم وحافظ على عرض ثابت للدعامات.',
-  bays(mouth)+each([89,139,381,431],()=>r(-6,295,12,6,warm,1.8)+r(-6,339,12,10,warm,1.8))],
- ['Set smaller arched openings deep inside the side bays. Add one narrow window at each outer end.',
-  'ضع عقوداً أصغر في عمق الفتحات الجانبيّة. أضف نافذة ضيّقة عند كلّ طرف من طرفَي الواجهة.',
-  bays(cuts)+each([71,449],()=>arch(0,286,10,339,warm,2)+lattice())],
- ['Centre the double doors under a smaller arch. Divide each panel, then hang a lantern above the doorway.',
-  'ضع باباً بمصراعين تحت عقد أصغر في المنتصف. قسّم كلّ مصراع وعلّق فانوساً فوق الباب.',
-  arch(260,291,23,349,warm,2.6)+arch(260,298,18,349,'#975046',2.3)+
-  l('M260 300V348M242 317H278M260 257V270',2.5)+
-  p('M260 268L267 275L264 285H256L253 275Z',honey,2.2)+
-  each([251,269],()=>r(-4,322,8,20,ochre,1.6))],
- ['Erase the guides. Let each stair extend a little farther on both sides as it comes towards you.',
-  'امسح خطوط المساعدة. مدّ طرفَي كلّ درجة أبعد قليلاً من سابقتها كلّما اقتربت منك.',
-  r(36,349,448,7,warm,2.3)+r(31,356,458,9,cream,2.5)+l('M181 349L174 365M339 349L346 365',2.3)+wash('M32 366H490L498 373H315L294 368H46Z','#d39574')],
- ['Place two lamps in front of the wings. Their bases fall below the steps and their tops overlap the sky.',
-  'ارسم مصباحين أمام الجناحين. ضع قاعدتيهما أسفل الدرج في الرسم، واجعل قمّتيهما تتجاوزان السقف إلى السماء.',
-  lamps(lantern)],
- ['Light comes from the upper left. Follow the curve of the dome with short hatching and darken the right sides of the towers.',
-  'يأتي الضوء من أعلى اليسار. اتبع انحناء القبّة بخطوط تظليل قصيرة، وظلّل الجانب الأيمن من كلّ مئذنة.',
-  tone('M262 155C291 166 297 196 290 203.5H314Q311 159 262 155Z',ochre)+
-  l('M292 174Q300 185 301 196M300 179Q306 189 307 198M295 192L296 198',1.8)+
-  towers(()=>tone('M4 155L10 158V247H4Z',ochre)+l('M6 157V194M6 201V239M-7 149L-1 153M0 149L6 153',1.55))],
- ['Cast long, narrow shadows to the right of the lamps. Balance the open sky with the sun and a pair of distant birds.',
-  'مدّ ظلّاً رفيعاً نحو اليمين من كلّ مصباح. وازن فراغ السماء بقرص الشمس وطائرين بعيدين.',
-  shade+l('M49 383L101 391L125 389L61 381M459 383L497 389M472 380L497 384',1.9)+
-  e(191,97,33,33,honey,2.8)+e(180,85,7,5,'#ffe990',0)+gull(296,82,1)+gull(330,98,.68)]
- ]});
+ const stone='#ffedc9',lit='#fff9e6',ochre='#e5b375',sand='#f4ce94',clay='#b97d58',
+       shade='#8f5d50', recess='#4f4050', dark='#322e45',brass='#ffb630';
+ const attr=(c,w,k)=>' fill="'+(c||'none')+'" '+(w?'stroke-width="'+w+'"':'stroke="none"')+(k?' class="'+k+'"':c&&w?' class="mask"':'');
+ const p=(d,c,w=2.5,k)=>'<path d="'+d+'"'+attr(c,w,k)+'/>';
+ const r=(x,y,w,h,c,s=2.3,k)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"'+attr(c,s,k)+'/>';
+ const dot=(x,y,a,c,s=1.2,k)=>'<circle cx="'+x+'" cy="'+y+'" r="'+a+'"'+attr(c,s,k)+'/>';
+ const l=(d,w=1.8)=>p(d,null,w),wash=(d,c)=>p(d,c,0),tone=(d,c)=>p(d,c,0,'tone');
+ const guide=d=>p(d,null,1.7,'guide');
+ const g=(t,b)=>'<g transform="'+t+'">'+b+'</g>';
+ const at=(x,y,b)=>g('translate('+x+' '+y+')',b);
+ const row=(coords,b)=>coords.map(x=>at(x,0,b)).join('');
+ const run=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+ const both=s=>row([106,414],s);
+ const mirror=s=>s+g('translate(520 0) scale(-1 1)',s);
+ const finial=(x,y,s=1)=>at(x,y,g('scale('+s+')',l('M0 0V-16',1.45)+
+   dot(0,-4,2.45,brass)+dot(0,-10,1.85,brass)+dot(0,-18,3.2,null,1.35)));
+ const frame='M15 16H505V448H15Z';
+ const sky=p(frame,'#62bae5',3.5)+wash('M17 130Q162 115 301 144T503 138V288H17Z','#83d3f0')+
+   wash('M17 202Q160 221 293 205T503 211V294H17Z','#abe4ed')+
+   wash('M17 251Q95 228 205 250H334Q401 248 503 232V310H17Z','#d5f2ee')+
+   wash('M17 175Q36 156 58 162Q75 143 92 170L110 178H17ZM420 224Q441 194 463 206Q483 176 503 189V224Z','#e3f7f9');
+ // Each tower has two faceted stone sections joined by a sloping shoulder.
+ const shaft=p('M-15 280V209L-12 197V106H12V197L15 209V280Z',stone,2.35)+
+   wash('M-13.8 275V209L-11 197V108H-5V197L-6 209V275Z',lit)+
+   wash('M5 108H11V197L14 209V275H6V209L5 197Z',ochre)+
+   wash('M-11 108H11V119L-11 115Z M-11 197H11L14 209H-14Z',sand)+
+   l('M-5 109V197L-6 209V273M5 109V197L6 209V273',1.05);
+ const lancet=(y,h)=>at(0,y,p('M-2.7 '+h+'V4Q-2.7 1 0 0Q2.7 1 2.7 4V'+h+'Z',recess,1.35)+
+   at(0,h,p('M-4 1H4L2 6H-2Z',ochre,1.2)+l('M-4 3H4',1)));
+ const slots=lancet(122,62)+lancet(219,47)+
+   mirror(p('M12 184H14.5V188L12 192Z',sand,1.25));
+ const mesh=(y,n)=>run(n,i=>at(0,y+4.75*i,wash('M-1.7 0L0 -2L1.7 0L0 2Z',sand)));
+ // Fluted brackets, projecting circular balcony, one ring of short arches.
+ const ledge=p('M-18 95Q0 92 18 95V101L13 107Q0 105 -13 107L-18 101Z',stone,1.9)+
+   wash('M-17 100Q0 97 17 100L13 106Q0 103 -13 106Z',clay)+
+   l('M-17 100Q0 97 17 100M-15 103Q0 100 15 103',1.25);
+ const arcade=r(-14,80,28,13,stone,1.65)+
+   wash('M-13 81H13V87Q0 83 -13 87Z',ochre)+
+   row([-10.8,-5.4,0,5.4,10.8],p('M-1.75 93V87Q-1.75 85 0 84.5Q1.75 85 1.75 87V93Z',dark,.72))+
+   p('M-17 81V76Q-15 73 -8 72H8Q15 73 17 76V81Q0 79 -17 81Z',stone,1.85)+
+   wash('M2 73Q15 74 16 76V80L8 79L6 75Z',ochre)+l('M-16 77Q0 74 16 77',1.25);
+ const cap=p('M-10 72Q-7 69 -8 64H8Q7 69 10 72Z',sand,1.65)+
+    p('M-8.8 63C-8.8 49 8.8 49 8.8 63Z',stone,1.85)+
+    wash('M0 53Q7 54 8 62H4Q5 57 0 53Z',ochre)+
+    l('M-10 63H10M-9 66H9',1.65)+finial(0,52,.91);
+ const dome=p('M194 222C194 185 223 157 260 157C297 157 326 185 326 222Z',stone,2.7)+
+    wash('M198 219Q202 174 246 160Q219 170 214 219Z',lit)+finial(260,157,.95);
+ const ribs=l('M260 158V192M258 158C243 162 233 187 233 220M262 158C277 162 287 187 287 220M257 158C228 162 210 190 210 220M263 158C292 162 310 190 310 220',1.25);
+ const ornament=mirror(run(3,i=>at(209+9*i,217,l('M-5 0L0 -12L5 0M-3 0L0 -6L3 0',1))));
+ const rear=r(124,228,272,61,sand,2.3)+r(143,223,234,62,stone,2.2)+
+    r(175,218,170,62,stone,2.35)+wash('M125 233H395V242L125 239ZM177 225H343V234L177 232Z',ochre)+
+    l('M125 233H143M377 233H395M144 229H175M345 229H376M176 225H344',1.55)+
+    mirror(r(179,218,25,63,stone,1.75)+wash('M199 223H203V274H199Z M205 230L214 244V276H205Z',ochre)+
+    r(177,217,29,6,sand,1.4));
+ const clerestory=p('M-5 264V251Q-5 245 0 243Q5 245 5 251V264Z',shade,1.4)+
+    wash('M-3 262V252Q-3 248 1 246Q3 248 3 251V262Z',recess);
+ const wing=r(17,276,486,99,stone,2.4)+r(17,273,486,8,sand,1.85)+
+    wash('M18 282H502V290L18 287Z',ochre)+
+    mirror(wash('M17 288H28V372H17ZM199 282H215V374H199Z',sand)+
+     l('M29 288V374M199 289V374',1.55));
+ const sideDome=mirror(p('M36 273C36 244 80 244 80 273Z',stone,2.05)+finial(58,251,.68)+r(32,271,52,5,sand,1.6));
+ const windows=b=>mirror(row([45,72,99,126,153,180],b));
+ const screen=p('M-10 374V309Q-10 297 0 294Q10 297 10 309V374Z',ochre,1.85)+
+    p('M-7 360V309Q-7 301 0 298Q7 301 7 309V360Z',recess,1.35)+
+    wash('M-6 359V309Q-6 304 0 300Q-4 308 -3 314V359Z',shade)+
+    wash('M-9 361H9V372H-9Z',sand);
+ const pattern=l('M-6 316L6 329L-6 342L6 355M6 316L-6 329L6 342L-6 355',1.1);
+ const trellis=run(4,i=>at(0,312+13*i,wash('M-6.6 4L0 -3.7L6.6 4L0 11.7ZM-5.1 4L0 10L5.1 4L0 -2Z',sand)+
+    dot(0,4,1.45,sand,0)));
+ // The front pavilion overlaps the main dome. Its arch is recessed twice.
+ const porchDome=p('M221 246C221 196 299 196 299 246Z',lit,2.3)+
+    wash('M260 210Q292 212 298 245H282Q283 219 260 210Z',sand)+finial(260,208.5,.75);
+ const porch=r(204,250,112,126,sand,2.4)+r(214,244,92,132,stone,2.4)+
+    r(212,243,96,8,lit,1.95)+
+    wash('M215 252H305V263L215 258Z M307 252H315V374H307Z',ochre)+
+    l('M215 259H305M204 257H213M307 257H316',1.5);
+ const portal=p('M230 376V307Q230 281 260 272Q290 281 290 307V376Z',clay,2.45)+
+    wash('M231 375V307Q231 281 260 274Q243 286 243 307V375Z',shade)+
+    wash('M260 274Q288 282 289 307V375H283V307Q283 286 260 274Z',ochre)+
+    p('M238 376V310Q238 291 260 283Q282 291 282 310V376Z',recess,1.75)+
+    wash('M239 375V310Q239 291 260 284Q247 293 247 311V375Z',dark);
+ const doors=r(243,326,34,50,dark,1.9)+r(246,329,28,47,'#884637',1.3)+
+    l('M260 329V375M246 339H274M246 364H274',1.35)+
+    dot(256,352,1.35,brass,.9)+dot(264,352,1.35,brass,.9);
+ const lamp=l('M260 285V303',1.7)+p('M254 307L260 302L266 307L264 318H256Z',brass,1.65)+
+    l('M254 307H266M256 318L260 321L264 318',1.1);
+ const bands=mirror(r(205,330,24,15,sand,1.4)+l('M208 334H214V341H211V337M217 334H226V341H220V337H223',1.3));
+ const steps=r(18,374,484,5,sand,1.8)+r(161,376,198,6,lit,1.9)+r(151,382,218,6,stone,1.9)+r(142,388,236,7,lit,1.9)+
+   l('M182 376L169 395M338 376L351 395',1.6);
+ const ground=r(17,372,486,74,'#f9ddb5',0)+
+   wash('M17 399H503V404H17ZM17 427H503V439H17Z',lit)+
+   wash('M196 396H324L407 446H113Z','#fff5dc');
+ const vanishingY=348;
+ const paving=[-202,-101,0,101,202].map(dx=>'M'+(260+dx)+' 447L'+(260+dx*47/99).toFixed(1)+' 395').join('');
+ const shrub=p('M18 386V363Q23 350 35 360Q44 344 57 357Q69 349 77 365Q93 360 98 382V388Z','#529a7d',2.3)+
+   wash('M19 363Q25 355 35 361Q45 346 57 358Q70 351 77 366Q90 361 95 378Q80 366 71 375Q61 361 49 369Q37 361 19 374Z','#afd96b')+
+   wash('M19 379Q33 372 45 379Q64 369 73 383Q86 372 96 383V388H19Z','#246765')+
+   r(17,385,82,9,ochre,1.8)+r(17,382,84,5,lit,1.5);
+ const lampPost=p('M-4 398L-2 376V303H2V376L4 398Z','#376369',1.9)+
+   r(-7,397,14,4,'#50797b',1.9)+p('M-7 290H7L4 303H-4Z',brass,1.95)+
+   p('M-8 290L0 282L8 290Z','#437778',1.95)+l('M0 282V277M0 290V303M-4 306H4',1.55);
+ const shadows='<g opacity=".47">'+tone('M263 159C297 159 324 188 324 217H300Q303 177 263 159Z',clay)+'</g>'+
+   l('M282 165Q313 181 316 209M299 176Q318 193 320 212',1.12)+
+   '<g opacity=".33">'+tone('M316 281L344 310V373H316Z','#77453a')+'</g>'+
+   tone('M267 211Q295 217 298 242H289Q287 222 267 211Z',ochre)+
+   tone('M144 396H379L403 407H178Z M18 395H99L128 405H18Z M420 395H502V405H448Z M108 401L142 415H156L119 401Z M401 401L432 415H446L413 401Z','#d39d79')+
+   l('M145 397L178 407H249M378 396L403 407H332M110 401L143 415H156M401 401L433 415H446',1.45);
+ const parapet=(x,y,n)=>run(n,i=>at(x+i*5,y,wash('M0 0H2.4V4H0Z',shade)));
+ const lesson=[];
+ const add=(en,ar,svg,title,caption)=>lesson.push([en,ar,svg,title,caption]);
+ add('Draw a frame. Mark a vanishing point on the centre line about three quarters of the way down.',
+ 'ارسم إطاراً وحدّد نقطة تلاشي على خطّ المنتصف عند ثلاثة أرباع الارتفاع تقريباً.',
+ sky+ground+guide('M260 27V442M20 348H500')+dot(260,vanishingY,4,null,1.8,'guide'),'Set eye level','حدّد مستوى النظر');
+ add('Divide the bottom edge evenly. Draw light lines from the marks to the vanishing point.',
+ 'قسّم الحافّة السفليّة بالتساوي. ارسم خطوطاً خفيفة من العلامات إلى نقطة التلاشي.',
+ guide([-202,-101,0,101,202].map(x=>'M260 348L'+(260+x)+' 447').join(''))+l('M142 395H378'),'Plan the forecourt','خطّط الساحة');
+ add('Trace the joints up to the steps. Space the rows of paving closer together in the distance.',
+ 'ارسم فواصل البلاط حتّى الدرج. قلّل المسافات بين الصفوف كلّما ابتعدت عنك.',
+ l(paving+'M17 404H503M17 420H503M17 441H503',1.55),'Show depth','أظهر العمق');
+ add('Mark the two minaret axes equally far from the centre. Cross them at the shoulders and just below the balconies. Mark a wide box for the dome.',
+ 'حدّد محورَي المئذنتين على بُعد متساوٍ من الوسط. ارسم خطّين عند الكتفين وتحت الشرفتين. حدّد مستطيلاً عريضاً للقبّة.',
+ guide('M106 31V275M414 31V275M86 106H434M86 197H434M194 220V157H326V220Z'),'Position the minarets','حدّد موضع المئذنتين');
+ add('Start with two broad shafts. Slope the shoulders in, then draw the narrower upper shafts. Add the vertical edges.',
+ 'ابدأ بقاعدتين عريضتين وضيّق كلّاً منهما عند الكتف. مدّ الجزء العلويّ الأضيق ثم ارسم حوافّه الرأسيّة.',
+ both(shaft),'Faceted stone towers','أوجه المئذنتين');
+ add('Set a tall, narrow arched window into each section. Add a little stone bracket beneath the upper window.',
+ 'ارسم في كلّ جزء نافذة مقوّسة طويلة وضيّقة. ضع حاملاً حجريّاً صغيراً تحت النافذة العليا.',
+ both(slots),'Recessed windows','نوافذ غائرة');
+ add('Flare the stone out into one balcony on each tower. Bow the lines gently to make the balconies look round.',
+ 'وسّع أعلى كلّ مئذنة لتشكّل شرفة واحدة. قوّس خطوط الشرفتين قليلاً لإظهار استدارتهما.',
+ both(ledge),'Curved balconies','شرفتان مستديرتان');
+ add('Above each balcony, draw a low ring of open arches. Let the roof project beyond them on both sides.',
+ 'ارسم فوق كلّ شرفة صفّاً دائريّاً من الفتحات المقوّسة القصيرة. مدّ السقف قليلاً خارجها من الجانبين.',
+ both(arcade),'Open galleries','عقود المئذنتين');
+ add('Step the top in again. Add a tiny rounded dome, two beads and a ring on the axis of each minaret.',
+ 'ضيّق القمّتين ثانيةً. ارسم قبّة صغيرة مستديرة وكرتين وحلقة على محور كلّ مئذنة.',
+ both(cap),'Crown the minarets','توّج المئذنتين');
+ add('Fit the main dome into the guide box. Run the ribs from the top to the rim, curving them more near the edges.',
+ 'ارسم القبّة الكبرى داخل المستطيل. مدّ أضلاعها من القمّة إلى الحافّة وزد انحناءها نحو الجانبين.',
+ dome+ribs,'The ribbed dome','أضلاع القبّة الكبرى');
+ add('Step the high walls down on both sides. Draw pairs of small arched windows between the raised corners.',
+ 'اخفض الجدران العالية تدريجيّاً على الجانبين. ارسم النوافذ المقوّسة الصغيرة في أزواج بين الزوايا البارزة.',
+ rear+mirror(row([155,169,216,231],clerestory)),'The prayer hall','قاعة الصلاة');
+ add('Draw one low wall in front of the towers. Add a small half dome at each end.',
+ 'ارسم جداراً منخفضاً أمام المئذنتين. أضف قبّة صغيرة على كلّ طرف.',
+ wing+sideDome,'The outer wall','الجدار الخارجيّ');
+ add('Leave space for the entrance. Draw six tall arched recesses on each side, matching the gaps between them.',
+ 'اترك فراغاً للمدخل. ارسم ستّ فتحات مقوّسة طويلة على كلّ جانب مع تساوي المسافات بينها.',
+ windows(screen),'Repeat the arches','كرّر العقود');
+ add('Bring the entrance forward with a tall rectangular block. Let its smaller dome hide the bottom of the large one.',
+ 'أبرز المدخل بكتلة مستطيلة عالية. اجعل قبّته الأصغر تحجب أسفل القبّة الكبرى.',
+ porchDome+porch,'The entrance dome','قبّة المدخل');
+ add('Join two curves at the tip of the entrance arch. Repeat the arch further inside to show the depth of the porch.',
+ 'صِل منحنيين عند قمّة عقد المدخل. كرّر العقد في الداخل لإظهار عمق الرواق.',
+ portal,'A deep entrance','عمق المدخل');
+ add('Divide the door down the middle. Hang a lantern above the seam and add a band of square patterns on each side.',
+ 'اقسم الباب من المنتصف وعلّق فانوساً فوق الخطّ الفاصل. أضف شريطاً بزخارف مربّعة على كلّ جانب.',
+ doors+lamp+bands,'Door and lantern','الباب والفانوس');
+ add('Erase the guides. Cross diagonal lines to make diamonds in the screens. Add smaller points around the main dome.',
+ 'امسح خطوط المساعدة. قاطع خطوطاً مائلة لتشكّل معيّنات في النوافذ، وأضف رؤوساً أصغر حول القبّة الكبرى.',
+ windows(pattern+trellis)+ornament,'Geometric details','الزخارف الهندسيّة');
+ add('Make the steps wider as they come towards you. Keep the joints pointing towards the vanishing point.',
+ 'وسّع الدرجات كلّما اقتربت منك ووجّه فواصلها نحو نقطة التلاشي.',
+ steps,'Widen the steps','وسّع الدرج');
+ add('Frame the entrance with two lamps. Set their feet below the steps and curve low shrubs around the corners.',
+ 'ضع مصباحين على جانبَي المدخل واجعل قاعدتيهما أسفل الدرج. ارسم شجيرات منخفضة في الركنين.',
+ mirror(shrub+at(112.5,0,lampPost)),'Forecourt lamps','مصابيح الساحة');
+ add('Light comes from the left. Hatch the curve of the large dome and cast the porch and lamp shadows to the right.',
+ 'يأتي الضوء من اليسار. ظلّل القبّة الكبرى بخطوط منحنية ومدّ ظلال المدخل والمصباحين إلى اليمين.',
+ shadows,'Light and shade','الضوء والظلّ');
+ register({id:'fateh',level:5,title:['Al Fateh Grand Mosque','جامع الفاتح الكبير'],steps:lesson,
+   finish:both(mesh(127,12)+mesh(223,9))+
+    mirror(parapet(21,275,37)+parapet(146,224,6)+parapet(180,218,5))+parapet(215,245,19)+
+    wash('M248 342H250V361H248ZM262 342H264V361H262Z','#df9652')});
 })();
 // A frontal study of the restored gate seen from the fountain in Manama.
 (()=>{
