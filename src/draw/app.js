@@ -349,12 +349,12 @@ function changeStep(k){
  finishStroke();n=Math.max(1,Math.min(current.steps.length+1,k));hidden=false;$('.art').classList.remove('hidden-guide');markProgress();updateStep();
  const b=$('[data-do=hide]');if(b?.getAttribute('aria-pressed')==='true')tools();
 }
-async function finishLesson(photo=false){
+async function finishLesson(){
  if(!current||!ready)return;
  finishStroke();const p=pg(current);
  const lesson=current;const hasInk=strokes.length>0;
  if(hasInk){await write('final:'+lesson.id,strokes.slice());p.savedInk=true}
- p.finished=Date.now();p.step=1;p.primary=photo||(!hasInk&&p.savedPhoto)?'photo':'ink';
+ p.finished=Date.now();p.step=1;p.primary=!hasInk&&p.savedPhoto?'photo':'ink';
  persist();if(current===lesson)showArt(lesson,true);
 }
 function wantsPhoto(p){return !!p.savedPhoto&&(!p.savedInk||p.primary!=='ink')}
@@ -391,24 +391,84 @@ function showArt(l,done=false){
  ${p.savedPhoto?btn('forget:'+l.id,tr('Remove photo','إزالة الصورة'),'','delete-photo'):''}`,'result');
  fillArtwork(l,$('.art-preview'));
 }
+// Keep the native picker connected while the camera takes over, including
+// when launched inside a modal dialog. Some browsers send both input and change.
+const picker=document.createElement('input');
+picker.type='file';picker.accept='image/*';picker.hidden=true;
+let photoRequest=0;
 function choosePhoto(l){
- const field=document.createElement('input');field.type='file';field.accept='image/*';
- field.onchange=async()=>{
-  if(!field.files[0])return;
-  const url=URL.createObjectURL(field.files[0]);
+ const request=++photoRequest,generation=seq,fromLesson=current===l;
+ const host=modal.open?modal:document.body;
+ host.append(picker);picker.value='';
+ const active=()=>request===photoRequest&&generation===seq;
+ const detach=()=>{picker.oninput=picker.onchange=picker.oncancel=null;picker.remove()};
+ picker.oncancel=detach;
+ picker.oninput=picker.onchange=async()=>{
+  const file=picker.files?.[0];if(!file)return;
+  detach();if(!active())return;
+  const status=document.createElement('p');status.className='caption';status.setAttribute('role','status');
+  status.textContent=tr('Preparing your photo…','جارٍ تجهيز الصورة…');
+  if(modal.open)modal.prepend(status);else toast(status.textContent);
   try{
-   const img=new Image();img.src=url;await img.decode();
-   const scale=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight));
-   const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));
-   const ctx=c.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
-   const data=c.toDataURL('image/jpeg',.9);if(data.length<100)throw Error('Image');
-   await write('photo:'+l.id,data);
-   const p=pg(l);p.savedPhoto=true;p.primary='photo';p.finished=Date.now();persist();
-   if(current===l)finishLesson(true);else{home();showArt(l)}
-  }catch{toast(tr('Could not open this image. Try a different photo.','تعذّر فتح الصورة. جرّب صورة أخرى.'))}
-  finally{URL.revokeObjectURL(url)}
+   const data=await photoData(file);
+   if(!active())return;
+   // write() updates the in-memory copy immediately. A suspended IndexedDB
+   // transaction must not block the result dialog after returning from Camera.
+   const p=state.progress[l.id]||={};
+   write('photo:'+l.id,data);
+   if(fromLesson&&ready&&strokes.length){
+    write('final:'+l.id,strokes.slice());p.savedInk=true;
+   }
+   p.savedPhoto=true;p.primary='photo';p.finished=Date.now();
+   if(fromLesson)p.step=1;
+   persist();
+   if(!fromLesson)home();
+   showArt(l,fromLesson);
+  }catch{
+   if(!active())return;
+   const msg=tr('Could not open this photo. Please try again.','تعذّر فتح الصورة. حاول مرة أخرى.');
+   if(modal.open){
+    const label=modal.querySelector('.caption:not([role])');
+    if(label)label.textContent=msg;else toast(msg);
+   }else toast(msg);
+  }finally{
+   status.remove();
+   if(notice.textContent===status.textContent)notice.classList.remove('visible');
+  }
  };
- field.click();
+ picker.click();
+}
+async function photoData(file){
+ let url;
+ const load=src=>new Promise((resolve,reject)=>{
+  const img=new Image();
+  img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('Image load failed'));
+  img.src=src;
+ });
+ try{
+  let img;
+  try{url=URL.createObjectURL(file);img=await load(url)}
+  catch{
+   // Some camera providers expose the file bytes but cannot serve its blob URL.
+   const src=await new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);reader.onerror=reader.onabort=()=>reject(reader.error);
+    reader.readAsDataURL(file);
+   });
+   img=await load(src);
+  }
+  if(!img.naturalWidth||!img.naturalHeight)throw Error('Empty image');
+  const scale=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight));
+  const c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));
+  try{
+   const ctx=c.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,c.width,c.height);
+   ctx.drawImage(img,0,0,c.width,c.height);
+   const data=c.toDataURL('image/jpeg',.9);
+   if(!data.startsWith('data:image/')||data.length<100)throw Error('Image export failed');
+   return data;
+  }finally{c.width=c.height=0}
+ }finally{if(url)URL.revokeObjectURL(url)}
 }
 async function download(l){
  const p=pg(l),a=document.createElement('a');a.download=l.id+(wantsPhoto(p)?'.jpg':'.png');
