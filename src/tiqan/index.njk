@@ -28,9 +28,9 @@ permalink: /tiqan/
   <link rel="icon" href="/assets/apps/tiqan-256.png">
   <link rel="apple-touch-icon" href="/assets/apps/tiqan-256.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+
 
   <style>
     /* ============================================================
@@ -205,7 +205,7 @@ permalink: /tiqan/
     .skill { padding: 26px 22px; border-radius: var(--radius-sm); background: var(--card); border: 1px solid var(--border); transition: transform .25s, border-color .25s, background .25s; }
     .skill:hover { transform: translateY(-3px); border-color: var(--border-strong); background: var(--elevated); }
     .skill-ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 16px; background: var(--brand-sweep); color: #fff; box-shadow: 0 6px 16px rgba(64,112,255,0.3); }
-    .skill-ico svg { width: 30px; height: 30px; }
+    .skill-ico svg { width: 33px; height: 33px; display: block; }
     .skill h3 { font-family: var(--display); font-weight: 700; font-size: 1.12rem; margin: 0 0 7px; letter-spacing: -0.01em; }
     .skill p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
     @media (max-width: 900px){ .skills-grid { grid-template-columns: repeat(2,1fr); } }
@@ -292,15 +292,21 @@ permalink: /tiqan/
     @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } .phone--tilt { transform: none; } }
   </style>
 <link rel="stylesheet" href="/assets/css/frame.css?v={{ build.version }}">
+  <link rel="stylesheet" href="/assets/css/products.css?v={{ build.version }}">
+  <meta property="og:site_name" content="Lunabit Labs">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image:alt" content="Tiqan: Calisthenics Workout">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Tiqan", "url": "https://lunabitlabs.com/tiqan/", "downloadUrl": "{{ store }}", "operatingSystem": "iOS, iPadOS, macOS, watchOS", "publisher": {"@type": "Organization", "name": "Lunabit Labs"}}</script>
+  <link rel="stylesheet" href="/assets/css/phones.css?v={{ build.version }}">
 </head>
 
-<body>
+<body class="product tiqan">
   <div class="ambient"></div>
   <div class="grain"></div>
 
   <!-- NAV -->
-  {% include "partials/lb-strip.njk" %}
-  <nav class="nav">
+  <a class="studio-skip" href="#main">Skip to content</a>
+  <nav class="nav" aria-label="Tiqan">
     <div class="nav-inner">
       <a class="brand" href="/tiqan/"><img src="/assets/apps/tiqan-256.png" alt="" width="34" height="34"><span>Tiqan</span></a>
       <div class="nav-links">
@@ -314,23 +320,23 @@ permalink: /tiqan/
     </div>
   </nav>
 
-  <div class="wrap">
+  <div class="wrap" role="main">
     <!-- HERO -->
-    <section class="hero">
-      <img class="hero-mark" src="tiqan-mark.png" alt="Tiqan">
+    <section id="main" class="hero">
+      <div class="train-copy">
       <span class="eyebrow">iPhone · iPad · Mac · Apple Watch</span>
       <h1>Train smarter.<br><span class="grad">Get stronger.</span></h1>
-      <p class="lede">Tiqan is an adaptive calisthenics coach. Answer a few quick questions and it builds a bodyweight plan that levels up — or eases back — based on how each session actually goes.</p>
+      <p class="lede">Choose a goal and get a calisthenics plan that adjusts after every workout, based on what you actually completed.</p>
       <div class="cta-row">
         <a class="appstore" href="{{ store }}">
-          <img src="appstorebadge.svg" alt="Download on the App Store">
+          <img src="/assets/img/app-store-badge.svg" alt="Download on the App Store">
         </a>
       </div>
       <p class="hero-note"><b>Free to start.</b> No account required. Your data stays yours.</p>
-      <div class="hero-media">
+      </div><div class="hero-media">
         <div class="phone-glow"></div>
         <div class="phone phone--tilt">
-          <img src="screen-today.jpg" alt="Tiqan's Today screen: Full Body A, with today's recovery, its three exercises and the muscles they train">
+          <img width="598" height="1298" fetchpriority="high" src="screen-today.jpg" alt="Tiqan's Today screen: Full Body A, with today's recovery, its three exercises and the muscles they train">
         </div>
       </div>
     </section>
@@ -359,7 +365,7 @@ permalink: /tiqan/
       </div>
       <div class="f-media" style="--glow: rgba(64,112,255,0.26);">
         <div class="phone">
-          <img src="screen-programs.jpg" alt="Tiqan's Programs tab: the active 3-Day Full Body plan and its week, and your own programs">
+          <img width="598" height="1298" loading="lazy" decoding="async" src="screen-programs.jpg" alt="Tiqan's Programs tab: the active 3-Day Full Body plan and its week, and your own programs">
         </div>
       </div>
     </section>
@@ -406,10 +412,10 @@ permalink: /tiqan/
       </div>
       <div class="f-media duo" style="--glow: rgba(251,113,133,0.22);">
         <div class="phone phone--back">
-          <img src="screen-workout-check.jpg" alt="A Push Level 4 check: one set of Push-Ups, as many good reps as you can">
+          <img width="598" height="1298" loading="lazy" decoding="async" src="screen-workout-check.jpg" alt="A Push Level 4 check: one set of Push-Ups, as many good reps as you can">
         </div>
         <div class="phone phone--front">
-          <img src="screen-workout-set.jpg" alt="A set in progress: Low Incline Push-Up, set 1 of 3, target 6 reps, with the demo, its tempo and a How-to button">
+          <img width="598" height="1298" loading="lazy" decoding="async" src="screen-workout-set.jpg" alt="A set in progress: Low Incline Push-Up, set 1 of 3, target 6 reps, with the demo, its tempo and a How-to button">
         </div>
       </div>
     </section>
@@ -423,10 +429,10 @@ permalink: /tiqan/
       </div>
       <div class="showcase">
         <div class="phone">
-          <img src="screen-you.jpg" alt="The You tab: Level 2 of 6, Push, Pull and Legs levels, and the strength climb chart">
+          <img width="598" height="1298" loading="lazy" decoding="async" src="screen-you.jpg" alt="The You tab: Level 2 of 6, Push, Pull and Legs levels, and the strength climb chart">
         </div>
         <div class="phone">
-          <img src="screen-levelup.jpg" alt="Level up: Push Level 4, after passing the check with 7 good Push-Ups, and what changes in the next workout">
+          <img width="598" height="1298" loading="lazy" decoding="async" src="screen-levelup.jpg" alt="Level up: Push Level 4, after passing the check with 7 good Push-Ups, and what changes in the next workout">
         </div>
       </div>
     </section>
@@ -447,10 +453,10 @@ permalink: /tiqan/
       </div>
       <div class="f-media duo" style="--glow: rgba(61,204,121,0.2);">
         <div class="phone phone--back">
-          <img src="screen-muscles.jpg" alt="Muscles: chest and triceps picked on the body figure, with 96 exercises to show">
+          <img width="598" height="1298" loading="lazy" decoding="async" src="screen-muscles.jpg" alt="Muscles: chest and triceps picked on the body figure, with 96 exercises to show">
         </div>
         <div class="phone phone--front">
-          <img src="screen-search.jpg" alt="The Search tab: 235 exercises with how-tos, the exercises in your program and what's next on your ladders">
+          <img width="598" height="1298" loading="lazy" decoding="async" src="screen-search.jpg" alt="The Search tab: 235 exercises with how-tos, the exercises in your program and what's next on your ladders">
         </div>
       </div>
     </section>
@@ -464,22 +470,22 @@ permalink: /tiqan/
       </div>
       <div class="skills-grid">
         <div class="skill">
-          <div class="skill-ico"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22,94 L78,94" stroke-width="7"/><path d="M44,88 L46,62" stroke-width="12"/><path d="M46,62 L52,36" stroke-width="15"/><path d="M52,36 L34,10" stroke-width="12"/><path d="M52,36 L74,16" stroke-width="12"/><circle cx="32" cy="64" r="11" fill="currentColor" stroke="none"/></svg></div>
+          <div class="skill-ico" aria-hidden="true"><svg viewBox="0 0 100 100" fill="currentColor"><rect x="14" y="91" width="72" height="6" rx="3.0"/><circle cx="50" cy="76" r="8.5"/><path d="M38 7 C38 1 46 1 46 7 L49 33 Q50 35 51 33 L54 7 C54 1 62 1 62 7 L62 34 Q62 40 60 46 L62 52 L69 54 Q75 56 76 63 L79 91 H69 L64 67 Q63 63 59 63 H41 Q37 63 36 67 L31 91 H21 L24 63 Q25 56 31 54 L38 52 L40 46 Q38 40 38 34 Z"/></svg></div>
           <h3>Handstand</h3>
           <p>Balance, alignment, and the freestanding hold.</p>
         </div>
         <div class="skill">
-          <div class="skill-ico"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4,58 L34,58" stroke-width="7"/><path d="M66,58 L96,58" stroke-width="7"/><path d="M37,38 L66,58" stroke-width="12"/><path d="M34,30 L46,60" stroke-width="15"/><path d="M46,60 L44,92" stroke-width="12"/><circle cx="32" cy="15" r="11" fill="currentColor" stroke="none"/></svg></div>
+          <div class="skill-ico" aria-hidden="true"><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="12" r="9.5"/><path d="M35 26 Q50 24 65 26 Q72 27 74 34 L80 58 H69 L64 38 Q59 46 60 53 H40 Q41 46 36 38 L31 58 H20 L26 34 Q28 27 35 26 Z"/><rect x="4" y="57" width="92" height="7" rx="3.5"/><path d="M38 68 H62 L63 93 Q63 97 59 97 Q55 97 54 93 L51 76 Q50 74 49 76 L46 93 Q45 97 41 97 Q37 97 37 93 Z"/></svg></div>
           <h3>Muscle-Up</h3>
           <p>The pull, the transition, and the press-out.</p>
         </div>
         <div class="skill">
-          <div class="skill-ico"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M34,8 L96,8" stroke-width="7"/><path d="M72,12 L70,46" stroke-width="12"/><path d="M70,46 L36,50" stroke-width="15"/><path d="M36,50 L7,53" stroke-width="12"/><circle cx="85" cy="44" r="11" fill="currentColor" stroke="none"/></svg></div>
+          <div class="skill-ico" aria-hidden="true"><svg viewBox="0 0 100 100" fill="currentColor"><rect x="15" y="14" width="60" height="7" rx="3.5"/><circle cx="88" cy="59" r="9"/><path d="M6 58 L14 58 Q23 55 31 56 Q38 53 45 55 L55 55 L44 21 H55 L73 55 Q78 65 68 70 Q58 73 48 69 Q42 67 37 69 L13 66 L6 66 Q0 62 6 58 Z"/></svg></div>
           <h3>Front Lever</h3>
           <p>The straight-body horizontal hold.</p>
         </div>
         <div class="skill">
-          <div class="skill-ico"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M30,92 L92,92" stroke-width="7"/><path d="M60,86 L70,52" stroke-width="12"/><path d="M70,52 L36,48" stroke-width="15"/><path d="M36,48 L7,44" stroke-width="12"/><circle cx="84" cy="46" r="11" fill="currentColor" stroke="none"/></svg></div>
+          <div class="skill-ico" aria-hidden="true"><svg viewBox="0 0 100 100" fill="currentColor"><rect x="15" y="79" width="60" height="7" rx="3.5"/><circle cx="88" cy="41" r="9"/><path d="M6 34 L14 34 L37 31 Q42 33 48 31 Q58 27 68 30 Q78 35 73 45 L55 80 H44 L55 45 L45 45 Q38 47 31 44 Q23 45 14 42 L6 42 Q0 38 6 34 Z"/></svg></div>
           <h3>Planche</h3>
           <p>The ultimate straight-arm pushing skill.</p>
         </div>
@@ -494,11 +500,11 @@ permalink: /tiqan/
         <p>Build your plan on iPhone, then train from your wrist. With Tiqan Pro the watch runs the whole workout with your phone in your bag, showing heart rate and calories live, and every set syncs back to count toward your levels like a phone workout. Open your iPhone mid-session and it follows along. Heart rate and calories during iPhone workouts, and the watch face complications, are free.</p>
       </div>
       <div class="watch-strip">
-        <div class="watch"><img src="watch-start.jpg" alt="Apple Watch: today's Full Body B, recovery good, ready to start"></div>
-        <div class="watch"><img src="watch-set.jpg" alt="Apple Watch: a set of Push-Ups, target 12 reps, ready to log"></div>
-        <div class="watch"><img src="watch-hold.jpg" alt="Apple Watch: a Flexed-Arm Hang counting up past its 15 second target"></div>
-        <div class="watch"><img src="watch-check.jpg" alt="Apple Watch: a Push Level 3 check, one set of as many good reps as you can"></div>
-        <div class="watch"><img src="watch-rest.jpg" alt="Apple Watch: the rest timer, with the next set"></div>
+        <div class="watch"><img width="422" height="514" loading="lazy" decoding="async" src="watch-start.jpg" alt="Apple Watch: today's Full Body B, recovery good, ready to start"></div>
+        <div class="watch"><img width="422" height="514" loading="lazy" decoding="async" src="watch-set.jpg" alt="Apple Watch: a set of Push-Ups, target 12 reps, ready to log"></div>
+        <div class="watch"><img width="422" height="514" loading="lazy" decoding="async" src="watch-hold.jpg" alt="Apple Watch: a Flexed-Arm Hang counting up past its 15 second target"></div>
+        <div class="watch"><img width="422" height="514" loading="lazy" decoding="async" src="watch-check.jpg" alt="Apple Watch: a Push Level 3 check, one set of as many good reps as you can"></div>
+        <div class="watch"><img width="422" height="514" loading="lazy" decoding="async" src="watch-rest.jpg" alt="Apple Watch: the rest timer, with the next set"></div>
       </div>
     </section>
 
@@ -548,7 +554,7 @@ permalink: /tiqan/
       <h2>Train smarter. Get stronger.</h2>
       <p>Answer a few questions and Tiqan builds your plan. Free to start — upgrade to Tiqan Pro when you want every goal, all four skills, the top of the strength ladder and workouts on Apple Watch.</p>
       <a class="appstore" href="{{ store }}" style="display:inline-block;">
-        <img src="appstorebadge.svg" alt="Download on the App Store" style="height:56px;">
+        <img src="/assets/img/app-store-badge.svg" alt="Download on the App Store" style="height:56px;">
       </a>
       {% include "partials/lb-help.njk" %}
     </section>

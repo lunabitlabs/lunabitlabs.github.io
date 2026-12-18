@@ -35,13 +35,18 @@ permalink: /ar/aan/
   {%- endif %}
   <link rel="icon" href="/assets/apps/aan-256.png">
   <link rel="apple-touch-icon" href="/assets/apps/aan-256.png">
-  <link rel="preload" href="/aan/assets/fonts/readex-pro-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
   <link rel="stylesheet" href="/aan/assets/aan.css?v={{ build.version }}">
   <link rel="stylesheet" href="/assets/css/frame.css?v={{ build.version }}">
+  <link rel="stylesheet" href="/assets/css/products.css?v={{ build.version }}">
+  <meta property="og:site_name" content="Lunabit Labs">
+  <meta property="og:image:alt" content="آن: التذكيرات والمهام">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Aan", "url": "https://lunabitlabs.com/ar/aan/", "downloadUrl": "{{ store }}", "operatingSystem": "iOS, iPadOS, macOS, watchOS", "publisher": {"@type": "Organization", "name": "Lunabit Labs"}}</script>
+  <link rel="stylesheet" href="/assets/css/phones.css?v={{ build.version }}">
 </head>
-<body>
+<body class="product aan">
   <a class="skip" href="#main">انتقل إلى المحتوى</a>
-  {% include "partials/lb-strip.njk" %}
+  
   <nav class="nav" aria-label="آن">
     <div class="nav-inner">
       <a class="brand" href="/ar/aan/"><img src="/assets/apps/aan-256.png" alt="" width="32" height="32">آن</a>
@@ -61,14 +66,14 @@ permalink: /ar/aan/
   <div class="wrap p-top-grid">
     <div class="p-top-text">
       <img class="p-icon" src="/assets/apps/aan-256.png" alt="" width="88" height="88">
-      <h1>تذكيراتك، مصمَّمة لتنجز يومك.</h1>
-      <p class="lede">يعرض «آن» تذكيراتك من تطبيق التذكيرات، واليوم أولًا. مواعيدك تمنح يومك سياقه، وما لا تلحق به تنقله بلمسة.</p>
+      <h1>تذكيراتك.<br>واليوم أولًا.</h1>
+      <p class="lede">تذكيرات Apple ومواعيد التقويم في مكان واحد. أجّل ما يمكنه الانتظار بلمسة واحدة.</p>
       <div class="get">
         <a href="{{ store }}"><img src="/assets/img/app-store-badge.svg" alt="حمّل «آن» من App Store" width="162" height="54"></a>
         <span>مجاني لشهر، ثم اشتراك سنوي.</span>
       </div>
     </div>
-    <figure class="ip p-top-ph"><img class="ip-scr" src="{{ img }}/iphone-today.webp" width="603" height="1311" alt="«اليوم» في «آن» الساعة ٩:٤١ صباحًا، على iPhone: مواعيد اليوم في الأعلى، وتذكير متأخر بالأحمر، وتذكير حان موعده يتوهّج وبجانبه التأجيل، وبقية الصباح وبعد الظهر والمساء."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></figure>
+    <figure class="ip p-top-ph"><img class="ip-scr" fetchpriority="high" src="{{ img }}/iphone-today.webp" width="603" height="1311" alt="«اليوم» في «آن» الساعة ٩:٤١ صباحًا، على iPhone: مواعيد اليوم في الأعلى، وتذكير متأخر بالأحمر، وتذكير حان موعده يتوهّج وبجانبه التأجيل، وبقية الصباح وبعد الظهر والمساء."><img class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></figure>
     <ul class="points">
       <li class="late">المتأخر أولًا، بالأحمر.</li>
       <li class="due">التذكير الذي حان موعده يتوهّج، وبجانبه التأجيل.</li>
@@ -84,7 +89,7 @@ permalink: /ar/aan/
         <p>حين يحين موعد تذكير، أجّله من سطره مباشرة: ربع ساعة أو ساعة، أو إلى ما بعد موعدك القادم أو الصلاة القادمة، أو إلى الغد.</p>
         <p>اسحب تذكيرًا إلى يوم آخر في «القادم»، أو انقل كل ما تأخر إلى اليوم دفعة واحدة.</p>
         <p>يعرض «القادم» الأيام التالية، كل يوم بمواعيده وتذكيراته، فترى ما ينتظرك قبل أن يحين يومه.</p></div>
-      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-upcoming.webp" width="603" height="1311" loading="lazy" alt="«القادم»: اليوم والأيام التالية، كل يوم بمواعيده وتذكيراته."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-snooze.webp" width="603" height="1311" loading="lazy" alt="قائمة التأجيل، مفتوحة من تذكير حان موعده في «اليوم»."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
+      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-upcoming.webp" width="603" height="1311" loading="lazy" alt="«القادم»: اليوم والأيام التالية، كل يوم بمواعيده وتذكيراته."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-snooze.webp" width="603" height="1311" loading="lazy" alt="قائمة التأجيل، مفتوحة من تذكير حان موعده في «اليوم»."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
     </div>
   </section>
   <section class="p-feat" id="alerts">
@@ -92,7 +97,7 @@ permalink: /ar/aan/
       <div class="p-text"><span class="p-eye">التنبيهات</span><h2>تذكير لا يتركك</h2>
         <p>فعّل «التكرار حتى الإنجاز» فيعود التنبيه بالوتيرة والمدة اللتين تختارهما، حتى تُكمل التذكير أو تؤجّله. ويمكنك فعل أيٍّ منهما من التنبيه مباشرة.</p>
         <p>وما تجعله «عاجلًا» يرنّ في وقته كالمنبّه.</p></div>
-      <div class="p-pic"><div class="p-one"><div class="ip"><img class="ip-scr" src="{{ img }}/iphone-alerts.webp" width="603" height="1311" loading="lazy" alt="إعدادات التنبيهات في «آن»، مع تفعيل «التكرار حتى الإنجاز»."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
+      <div class="p-pic"><div class="p-one"><div class="ip"><img class="ip-scr" src="{{ img }}/iphone-alerts.webp" width="603" height="1311" loading="lazy" alt="إعدادات التنبيهات في «آن»، مع تفعيل «التكرار حتى الإنجاز»."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
     </div>
   </section>
   <section class="p-feat" id="typing">
@@ -100,7 +105,7 @@ permalink: /ar/aan/
       <div class="p-text"><span class="p-eye">الإضافة والتعديل</span><h2>اكتبه كما تقوله</h2>
         <p>اكتب «الاتصال بالبنك غدًا الساعة ٩» أو «سقي النباتات كل جمعة» أو «الاتصال بأمي بعد المغرب»، ويقرأ «آن» التاريخ والوقت والتكرار وأنت تكتب.</p>
         <p>المس تذكيرًا فيُفتح في القائمة نفسها: تاريخه وقائمته وأولويته و«عاجل»، وملاحظة بروابط تفتحها بلمسة، وصور.</p></div>
-      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-card.webp" width="603" height="1311" loading="lazy" alt="تذكير مفتوح في مكانه في «اليوم»، بتاريخه وقائمته و«عاجل» وأولويته، وملاحظة فيها رابط، وصورة."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-new-reminder.webp" width="603" height="1311" loading="lazy" alt="تذكير جديد كُتب فيه «الاتصال بالبنك غدًا الساعة ٩»، واقتراح «آن» للتاريخ والوقت."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
+      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-card.webp" width="603" height="1311" loading="lazy" alt="تذكير مفتوح في مكانه في «اليوم»، بتاريخه وقائمته و«عاجل» وأولويته، وملاحظة فيها رابط، وصورة."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-new-reminder.webp" width="603" height="1311" loading="lazy" alt="تذكير جديد كُتب فيه «الاتصال بالبنك غدًا الساعة ٩»، واقتراح «آن» للتاريخ والوقت."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
     </div>
   </section>
   <section class="p-feat" id="reminders">
@@ -109,21 +114,21 @@ permalink: /ar/aan/
         <p>يقرأ «آن» تذكيراتك ويعدّلها في تطبيق التذكيرات من Apple مباشرة، فتبقى متزامنة مع Siri وأجهزتك الأخرى والقوائم التي تشاركها. لا حساب جديد، ولا شيء تنقله.</p>
         <p>لا يحتفظ «آن» بنسخة من تذكيراتك: فما تفعله في «آن» تجده في التذكيرات، والعكس كذلك.</p>
         <p><b>مجموعات تتبع وضع التركيز.</b> تُظهر المجموعة القوائم والتقويمات التي تختارها فقط، مثل العمل أو العائلة، في «اليوم» و«القادم» والأدوات وشارة التطبيق. اربط مجموعة بوضع تركيز العمل، فيتبدّل «آن» معه.</p></div>
-      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-set.webp" width="603" height="1311" loading="lazy" alt="«اليوم» ومجموعة العمل مفعّلة: القوائم والتقويمات المختارة للعمل فقط."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-lists.webp" width="603" height="1311" loading="lazy" alt="درج «آن»: «اليوم» و«القادم» والقوائم الذكية، وقوائمك من تطبيق التذكيرات."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
+      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-set.webp" width="603" height="1311" loading="lazy" alt="«اليوم» ومجموعة العمل مفعّلة: القوائم والتقويمات المختارة للعمل فقط."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-lists.webp" width="603" height="1311" loading="lazy" alt="درج «آن»: «اليوم» و«القادم» والقوائم الذكية، وقوائمك من تطبيق التذكيرات."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
     </div>
   </section>
   <section class="p-feat" id="widgets">
     <div class="wrap p-row">
       <div class="p-text"><span class="p-eye">الأدوات</span><h2>أدوات لكل قائمة</h2>
         <p>ضع «اليوم» أو «القادم» أو أي قائمة أو قائمة ذكية على الشاشة الرئيسية، وأنجز تذكيراتك منها مباشرة. وأداة «التالي» تعرض أقرب ما ينتظرك. وهناك أدوات لشاشة القفل وأزرار لمركز التحكم أيضًا.</p></div>
-      <div class="p-pic"><div class="p-one"><div class="ip"><img class="ip-scr" src="{{ img }}/iphone-widgets.webp" width="603" height="1311" loading="lazy" alt="أدوات «آن»: «اليوم» بمواعيد اليوم وتذكيراته الخمسة، و«التالي» بالفاتورة المتأخرة والاتصال بعدها."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
+      <div class="p-pic"><div class="p-one"><div class="ip"><img class="ip-scr" src="{{ img }}/iphone-widgets.webp" width="603" height="1311" loading="lazy" alt="أدوات «آن»: «اليوم» بمواعيد اليوم وتذكيراته الخمسة، و«التالي» بالفاتورة المتأخرة والاتصال بعدها."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
     </div>
   </section>
   <section class="p-feat" id="prayer">
     <div class="wrap p-row flip">
       <div class="p-text"><span class="p-eye">أوقات الصلاة</span><h2>يومك حسب أوقات الصلاة</h2>
         <p>قسّم «اليوم» حسب أوقات الصلاة بدل الصباح وبعد الظهر والمساء، تُحسب على جهازك لمكانك. بالوضع الفاتح أو الداكن، كما ضبطت جهازك.</p></div>
-      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-today.webp" width="603" height="1311" loading="lazy" alt="«اليوم» في «آن» الساعة ٩:٤١ صباحًا، على iPhone: مواعيد اليوم في الأعلى، وتذكير متأخر بالأحمر، وتذكير حان موعده يتوهّج وبجانبه التأجيل، وبقية الصباح وبعد الظهر والمساء."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-prayer.webp" width="603" height="1311" loading="lazy" alt="«اليوم» مقسّمًا حسب أوقات الصلاة، بالوضع الداكن."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
+      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-today.webp" width="603" height="1311" loading="lazy" alt="«اليوم» في «آن» الساعة ٩:٤١ صباحًا، على iPhone: مواعيد اليوم في الأعلى، وتذكير متأخر بالأحمر، وتذكير حان موعده يتوهّج وبجانبه التأجيل، وبقية الصباح وبعد الظهر والمساء."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-prayer.webp" width="603" height="1311" loading="lazy" alt="«اليوم» مقسّمًا حسب أوقات الصلاة، بالوضع الداكن."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
     </div>
   </section>
   <section class="p-feat" id="mac">
@@ -144,7 +149,7 @@ permalink: /ar/aan/
     <div class="p-dev">
       <img class="co p-dv-mac" src="{{ img }}/mac-window.webp" width="1600" height="948" loading="lazy" alt="«آن» على Mac: قوائمك في الشريط الجانبي، و«اليوم»، و«إرسال التقرير الأسبوعي» مفتوحًا بجانبه.">
       <img class="shot ipad p-dv-ipad" src="{{ img }}/ipad-today-upcoming.webp" width="1376" height="1032" loading="lazy" alt="«آن» على iPad: «اليوم» و«القادم» بجانبه.">
-      <img class="shot phone p-dv-phone" src="{{ img }}/iphone-today.webp" width="603" height="1311" loading="lazy" alt="«اليوم» في «آن» الساعة ٩:٤١ صباحًا: مواعيد اليوم في الأعلى، وتذكير متأخر بالأحمر، وتذكير حان موعده يتوهّج وبجانبه التأجيل، وبقية الصباح وبعد الظهر.">
+      <div class="ip p-dv-phone"><img class="ip-scr" src="{{ img }}/iphone-today.webp" width="603" height="1311" loading="lazy" alt="«اليوم» في «آن» الساعة ٩:٤١ صباحًا: مواعيد اليوم في الأعلى، وتذكير متأخر بالأحمر، وتذكير حان موعده يتوهّج وبجانبه التأجيل، وبقية الصباح وبعد الظهر."><img class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div>
       <img class="shot watch p-dv-watch" src="{{ img }}/watch-today.webp" width="416" height="496" loading="lazy" alt="«آن» على Apple Watch: ما التالي اليوم.">
     </div>
     <div class="p-caps"><p><b>iPad</b>اجعل «القادم» بجانب «اليوم».</p><p><b>Mac</b>تطبيق مصمَّم لـMac: قوائمك في الشريط الجانبي، ويومك في الوسط، وتفاصيل التذكير بجانبه.</p><p><b>Apple Watch</b>اعرف ما التالي وأنجزه، أو أضف تذكيرًا بصوتك.</p></div>
@@ -185,7 +190,7 @@ permalink: /ar/aan/
 
     <section class="final" id="support">
       <div class="wrap">
-        <img class="icon" src="/assets/apps/aan-256.png" alt="" width="96" height="96">
+        <img loading="lazy" decoding="async" class="icon" src="/assets/apps/aan-256.png" alt="" width="96" height="96">
         <h2>جرّب «آن» مجانًا لشهر.</h2>
         <p>ثم اشتراك سنوي واحد يشمل «آن» على iPhone وiPad وMac وApple Watch، ولعائلتك مع المشاركة العائلية. واسمه «آن»، أي الآن: مصمَّم لليوم الذي أنت فيه.</p>
         <div class="get">

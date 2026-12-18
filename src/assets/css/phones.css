@@ -1,0 +1,37 @@
+/* Geometry in the shared 1296 x 2694 frame. Keep paired devices' existing transforms. */
+:is(body.product, main.wrap) .phone:not(img) {
+  box-sizing: border-box;
+  aspect-ratio: 1296 / 2694;
+  padding: 0;
+  border-radius: 0;
+  border: none;
+  background: none;
+  overflow: visible;
+  box-shadow: none;
+  filter: drop-shadow(0 14px 16px rgb(6 15 34 / 20%));
+}
+.product .phone:not(img) { position: relative; }
+:is(body.product, main.wrap) .phone:not(img) > img, .aan .p-dev .ip .ip-scr {
+  position: absolute;
+  left: 3.4722%;
+  top: 1.3363%;
+  width: 93.0556%;
+  height: 97.3274%;
+  max-width: none;
+  display: block;
+  border-radius: 13.6% / 6.26%;
+  object-fit: cover;
+  object-position: center top;
+}
+:is(body.product, main.wrap) .phone:not(img)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/assets/img/iphone-18-pro.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.aan .p-dev .p-dv-phone { position:absolute; }
+.aan .p-dev .ip .ip-fr { width:100%; height:100%; inset:0; }
+@media (prefers-color-scheme:dark) {
+  :is(body.product, main.wrap) .phone:not(img) { filter: drop-shadow(0 16px 22px rgb(0 0 0 / 35%)); }
+}

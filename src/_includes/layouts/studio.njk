@@ -1,0 +1,81 @@
+<!doctype html>
+{#- The words around the page, in its language (src/_data/i18n.js). #}
+{%- set t = i18n[lang] or i18n.en %}
+<html lang="{{ lang or 'en' }}" dir="{{ t.dir }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- set pageTitle = (title + " · " + site.name) if title else site.name %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  {#- A page with versions in other languages lists them all, so search engines show the right one. #}
+  {%- if translations %}
+  {%- for code, url in translations %}
+  <link rel="alternate" hreflang="{{ code }}" href="{{ site.url }}{{ url }}">
+  {%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ translations.en }}">
+  {%- endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ ogTitle or pageTitle }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:locale" content="{{ t.ogLocale }}">
+  <meta property="og:image" content="{{ site.url }}{{ ogImage or '/assets/brand/og-image.png' }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#FCFCFA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101118" media="(prefers-color-scheme: dark)">
+  {%- set pageApp = apps | appBySlug(appSlug) if appSlug else null %}
+  {%- if smartBanner and pageApp and pageApp.appStoreId %}
+  <meta name="apple-itunes-app" content="app-id={{ pageApp.appStoreId }}">
+  {%- endif %}
+  {%- if noindex %}
+  <meta name="robots" content="noindex">
+  {%- endif %}
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  
+  <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Lunabit Labs Blog">
+  <link rel="stylesheet" href="/assets/css/studio.css?v={{ build.version }}">
+  {%- if headScript %}
+  <script>{{ headScript | safe }}</script>
+  {%- endif %}
+  <meta property="og:image:alt" content="{{ pageTitle }}">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Lunabit Labs","url":"https://lunabitlabs.com/","logo":"https://lunabitlabs.com/assets/brand/apple-touch-icon.png"}</script>
+  <link rel="stylesheet" href="/assets/css/phones.css?v={{ build.version }}">
+</head>
+{% set ar = lang == "ar" %}
+{% set screens = {aan: ("/assets/home/aan-today-ar.webp" if ar else "/assets/home/aan-today.webp"), miqat: ("/assets/home/today-dubai-ar.webp" if ar else "/assets/home/today-dubai.webp"), tiqan: "/assets/home/tiqan-today.webp", thaqib: ("/assets/home/kid-ar.webp" if ar else "/assets/home/kid.webp")} %}
+<body>
+<a class="skip" href="#main">{{ t.skip }}</a>
+<header><nav class="wrap" aria-label="{{ t.nav.label }}">
+<a class="brand" href="{{ t.home }}">{% include "partials/lockup-img.njk" %}</a>
+<a href="#apps">{{ words.apps }}</a><a href="#about">{{ words.about }}</a><a href="#contact">{{ words.contact }}</a>
+<a class="switch" href="{{ t.other.href }}" lang="{{ t.other.lang }}" hreflang="{{ t.other.lang }}">{{ t.other.label }}</a></nav></header>
+<main class="wrap" id="main">
+<section class="hero"><div class="intro"><div class="eyebrow">{{ words.label }}</div>
+<h1>{{ words.line1 }}<br>{{ words.line2 }}</h1><p>{{ words.intro }}</p>
+<a class="cta" href="#apps">{{ words.explore }} <span aria-hidden="true">↓</span></a></div>
+<div class="stage">
+{% for slug in ["aan","thaqib","tiqan","miqat"] %}{% set app = apps | appBySlug(slug) %}
+<a class="phone" href="{{ app | appUrl(lang) }}"><img src="{{ screens[slug] }}" alt="{{ t.shots[slug] }}" width="598" height="1300" {% if slug == "miqat" %}fetchpriority="high"{% endif %}></a>
+{% endfor %}</div></section>
+<section id="apps"><h2>{{ words.appsHeading }}</h2><div class="grid">
+{% for app in apps | byStatus("live") %}
+<article class="{{ app.slug }}"><div class="name"><img src="/assets/home/{{ app.slug }}.webp" width="52" height="52" alt="">{{ (app.arabicName or app.name) if ar else app.name }}{% if not ar and app.arabicName %}<small lang="ar">{{ app.arabicName }}</small>{% elif ar and not app.arPage %}<small>بالإنجليزية</small>{% endif %}</div>
+<h3>{{ words.titles[app.slug] or app.subtitle }}</h3>
+<div class="links"><a class="details" href="{{ app | appUrl(lang) }}" aria-label="{{ words.more }} · {{ app.name }}">{{ words.more }} {{ "←" if ar else "→" }}</a><a class="store" href="https://apps.apple.com/app/id{{ app.appStoreId }}"><img src="/assets/img/app-store-badge.svg" alt="{{ words.download }} {{ app.name }} {{ "من" if ar else "on the" }} App Store"></a></div>
+{% if screens[app.slug] %}<div class="phone"><img src="{{ screens[app.slug] }}" alt="" loading="lazy" width="598" height="1300"></div>{% endif %}</article>
+{% endfor %}</div></section>
+<section id="about"><h2>{{ words.build }}</h2><div class="values">{% for pair in words.values %}<div><b>{{ pair[0] }}</b><p>{{ pair[1] }}</p></div>{% endfor %}</div></section>
+</main>
+<footer id="contact"><div class="wrap"><div class="flex"><h2>{{ words.hello }}</h2><a class="mail" dir="ltr" href="mailto:{{ site.email }}">{{ site.email }} ↗</a></div>
+<hr><div class="flex"><small>© {{ build.year }} Lunabit Labs · {{ words.made }}</small><a href="/privacy/">{{ words.privacy }}</a></div>
+<div class="foot-links">{% for app in apps | alphabetical(lang) %}<a href="{{ app | appUrl(lang) }}">{{ (app.arabicName or app.name) if ar else app.name }}</a>{% endfor %}</div>
+<small class="legal">{{ t.footer.trademarks }}</small></div></footer></body></html>

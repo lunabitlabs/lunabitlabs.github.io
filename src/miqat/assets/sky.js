@@ -324,6 +324,7 @@
   }
 
   update();
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add("sky-ready")));
   setInterval(update, 20000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) update(); });
   var resizeTimer;

@@ -38,14 +38,20 @@ permalink: /aan/
   {%- endif %}
   <link rel="icon" href="/assets/apps/aan-256.png">
   <link rel="apple-touch-icon" href="/assets/apps/aan-256.png">
-  <link rel="preload" href="/aan/assets/fonts/texgyreheros-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/aan/assets/fonts/texgyreheros-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+
   <link rel="stylesheet" href="/aan/assets/aan.css?v={{ build.version }}">
   <link rel="stylesheet" href="/assets/css/frame.css?v={{ build.version }}">
+  <link rel="stylesheet" href="/assets/css/products.css?v={{ build.version }}">
+  <meta property="og:site_name" content="Lunabit Labs">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image:alt" content="Aan: Reminders &amp; To-Do">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Aan", "url": "https://lunabitlabs.com/aan/", "downloadUrl": "{{ store }}", "operatingSystem": "iOS, iPadOS, macOS, watchOS", "publisher": {"@type": "Organization", "name": "Lunabit Labs"}}</script>
+  <link rel="stylesheet" href="/assets/css/phones.css?v={{ build.version }}">
 </head>
-<body>
+<body class="product aan">
   <a class="skip" href="#main">Skip to the page</a>
-  {% include "partials/lb-strip.njk" %}
+  
   <nav class="nav" aria-label="Aan">
     <div class="nav-inner">
       <a class="brand" href="/aan/"><img src="/assets/apps/aan-256.png" alt="" width="32" height="32">Aan</a>
@@ -65,14 +71,14 @@ permalink: /aan/
   <div class="wrap p-top-grid">
     <div class="p-top-text">
       <img class="p-icon" src="/assets/apps/aan-256.png" alt="" width="88" height="88">
-      <h1>Your reminders, made for getting through today.</h1>
-      <p class="lede">Aan is your Apple Reminders with today first. Your events give the day its context, and anything you can’t get to moves in one tap.</p>
+      <h1>Your reminders.<br>Today first.</h1>
+      <p class="lede">See Apple Reminders and calendar events together. Snooze anything that can wait with one tap.</p>
       <div class="get">
         <a href="{{ store }}"><img src="/assets/img/app-store-badge.svg" alt="Download Aan on the App Store" width="162" height="54"></a>
         <span>Free for a month, then yearly.</span>
       </div>
     </div>
-    <figure class="ip p-top-ph"><img class="ip-scr" src="{{ img }}/iphone-today.webp" width="603" height="1311" alt="Today in Aan at 9:41 AM, on iPhone: the day’s events at the top, a late reminder in red, a reminder that’s due with its glow and Snooze, and the rest of the morning, afternoon and evening."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></figure>
+    <figure class="ip p-top-ph"><img class="ip-scr" fetchpriority="high" src="{{ img }}/iphone-today.webp" width="603" height="1311" alt="Today in Aan at 9:41 AM, on iPhone: the day’s events at the top, a late reminder in red, a reminder that’s due with its glow and Snooze, and the rest of the morning, afternoon and evening."><img class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></figure>
     <ul class="points">
       <li class="late">What’s late comes first, in red.</li>
       <li class="due">The reminder that’s due glows, with Snooze beside it.</li>
@@ -88,7 +94,7 @@ permalink: /aan/
         <p>When a reminder is due, snooze it right from the row: for 15 minutes or an hour, until after your next meeting or prayer, or until tomorrow.</p>
         <p>Drag a reminder to another day in Upcoming, or bring everything overdue to today at once.</p>
         <p>Upcoming lays out the next days, each with its events and reminders, so you can see what’s coming before it’s today.</p></div>
-      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-upcoming.webp" width="603" height="1311" loading="lazy" alt="Upcoming: the next days, each with its events and reminders."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-snooze.webp" width="603" height="1311" loading="lazy" alt="Snooze’s menu, open from a reminder that’s due on Today."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
+      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-upcoming.webp" width="603" height="1311" loading="lazy" alt="Upcoming: the next days, each with its events and reminders."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-snooze.webp" width="603" height="1311" loading="lazy" alt="Snooze’s menu, open from a reminder that’s due on Today."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
     </div>
   </section>
   <section class="p-feat" id="alerts">
@@ -96,7 +102,7 @@ permalink: /aan/
       <div class="p-text"><span class="p-eye">Alerts</span><h2>Reminders that don’t let go</h2>
         <p>Turn on Repeat Until Done and an alert keeps coming back, as often and for as long as you choose, until you complete or snooze the reminder. You can do either right from the alert.</p>
         <p>Mark something Urgent and Aan rings like an alarm at its time.</p></div>
-      <div class="p-pic"><div class="p-one"><div class="ip"><img class="ip-scr" src="{{ img }}/iphone-alerts.webp" width="603" height="1311" loading="lazy" alt="Aan’s Alerts settings, with Repeat Until Done turned on."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
+      <div class="p-pic"><div class="p-one"><div class="ip"><img class="ip-scr" src="{{ img }}/iphone-alerts.webp" width="603" height="1311" loading="lazy" alt="Aan’s Alerts settings, with Repeat Until Done turned on."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
     </div>
   </section>
   <section class="p-feat" id="typing">
@@ -104,7 +110,7 @@ permalink: /aan/
       <div class="p-text"><span class="p-eye">Adding and editing</span><h2>Type it the way you say it</h2>
         <p><q>Call the bank tomorrow at 9</q>, <q>Water the plants every Friday</q>, <q>Call Mama after Maghrib</q>. Aan reads the date, time and repeat as you type.</p>
         <p>Tap a reminder and it opens right in the list: its date, list, priority and Urgent, a note with links you can tap, and images.</p></div>
-      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-card.webp" width="603" height="1311" loading="lazy" alt="A reminder opened in place on Today, with its date, list, Urgent and priority, a note with a link, and an image."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-new-reminder.webp" width="603" height="1311" loading="lazy" alt="New Reminder with “Call the bank tomorrow at 9” typed, and Aan’s suggestion for the date and time."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
+      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-card.webp" width="603" height="1311" loading="lazy" alt="A reminder opened in place on Today, with its date, list, Urgent and priority, a note with a link, and an image."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-new-reminder.webp" width="603" height="1311" loading="lazy" alt="New Reminder with “Call the bank tomorrow at 9” typed, and Aan’s suggestion for the date and time."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
     </div>
   </section>
   <section class="p-feat" id="reminders">
@@ -113,21 +119,21 @@ permalink: /aan/
         <p>Aan reads and changes your reminders right in Apple’s Reminders, so they stay in step with Siri, your other devices and the lists you share. No new account, nothing to move.</p>
         <p>Aan doesn’t keep a copy of your reminders. What you do in Aan is in Reminders, and the other way round.</p>
         <p><b>Sets that follow your Focus.</b> A Set shows only the lists and calendars you choose, like Work or Family, on Today, Upcoming, your widgets and the app’s badge. Link a Set to your Work Focus and Aan switches with it.</p></div>
-      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-set.webp" width="603" height="1311" loading="lazy" alt="Today with the Work Set on: only the lists and calendars chosen for work."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-lists.webp" width="603" height="1311" loading="lazy" alt="Aan’s drawer: Today, Upcoming, the smart lists, and your lists from Apple’s Reminders."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
+      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-set.webp" width="603" height="1311" loading="lazy" alt="Today with the Work Set on: only the lists and calendars chosen for work."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-lists.webp" width="603" height="1311" loading="lazy" alt="Aan’s drawer: Today, Upcoming, the smart lists, and your lists from Apple’s Reminders."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
     </div>
   </section>
   <section class="p-feat" id="widgets">
     <div class="wrap p-row">
       <div class="p-text"><span class="p-eye">Widgets</span><h2>Widgets for every list</h2>
         <p>Put Today, Upcoming, any list or smart list on your Home Screen and tick things off from the widget. Up Next shows the one thing that’s next. Lock Screen widgets and Control Center controls too.</p></div>
-      <div class="p-pic"><div class="p-one"><div class="ip"><img class="ip-scr" src="{{ img }}/iphone-widgets.webp" width="603" height="1311" loading="lazy" alt="Aan’s widgets: Today, with the day’s events and its five reminders, and Up Next, with the bill that’s late and the call after it."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
+      <div class="p-pic"><div class="p-one"><div class="ip"><img class="ip-scr" src="{{ img }}/iphone-widgets.webp" width="603" height="1311" loading="lazy" alt="Aan’s widgets: Today, with the day’s events and its five reminders, and Up Next, with the bill that’s late and the call after it."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
     </div>
   </section>
   <section class="p-feat" id="prayer">
     <div class="wrap p-row flip">
       <div class="p-text"><span class="p-eye">Prayer times</span><h2>Your day by prayer times</h2>
         <p>Group Today by prayer instead of morning, afternoon and evening, worked out on your device for where you are. Light or dark, as your iPhone is.</p></div>
-      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-today.webp" width="603" height="1311" loading="lazy" alt="Today in Aan at 9:41 AM, on iPhone: the day’s events at the top, a late reminder in red, a reminder that’s due with its glow and Snooze, and the rest of the morning, afternoon and evening."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-prayer.webp" width="603" height="1311" loading="lazy" alt="Today grouped by prayer times, in dark mode."><img class="ip-fr" src="/aan/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
+      <div class="p-pic"><div class="p-duo"><div class="ip back"><img class="ip-scr" src="{{ img }}/iphone-today.webp" width="603" height="1311" loading="lazy" alt="Today in Aan at 9:41 AM, on iPhone: the day’s events at the top, a late reminder in red, a reminder that’s due with its glow and Snooze, and the rest of the morning, afternoon and evening."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div><div class="ip front"><img class="ip-scr" src="{{ img }}/iphone-prayer.webp" width="603" height="1311" loading="lazy" alt="Today grouped by prayer times, in dark mode."><img loading="lazy" decoding="async" class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div></div>
     </div>
   </section>
   <section class="p-feat" id="mac">
@@ -148,7 +154,7 @@ permalink: /aan/
     <div class="p-dev">
       <img class="co p-dv-mac" src="{{ img }}/mac-window.webp" width="1600" height="948" loading="lazy" alt="Aan on the Mac: your lists in the sidebar, Today, and Send the weekly report open beside it.">
       <img class="shot ipad p-dv-ipad" src="{{ img }}/ipad-today-upcoming.webp" width="1376" height="1032" loading="lazy" alt="Aan on iPad: Today with Upcoming beside it.">
-      <img class="shot phone p-dv-phone" src="{{ img }}/iphone-today.webp" width="603" height="1311" loading="lazy" alt="Today in Aan at 9:41 AM: the day’s events at the top, a late reminder in red, a reminder that’s due with its glow and Snooze, and the rest of the morning and afternoon.">
+      <div class="ip p-dv-phone"><img class="ip-scr" src="{{ img }}/iphone-today.webp" width="603" height="1311" loading="lazy" alt="Today in Aan at 9:41 AM: the day’s events at the top, a late reminder in red, a reminder that’s due with its glow and Snooze, and the rest of the morning and afternoon."><img class="ip-fr" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div>
       <img class="shot watch p-dv-watch" src="{{ img }}/watch-today.webp" width="416" height="496" loading="lazy" alt="Aan on Apple Watch: what’s next today.">
     </div>
     <div class="p-caps"><p><b>iPad</b>Keep Upcoming beside Today.</p><p><b>Mac</b>A Mac app of its own: your lists in the sidebar, the day in the middle, a reminder’s details beside it.</p><p><b>Apple Watch</b>See what’s next and tick it off, or add a reminder by voice.</p></div>
@@ -189,7 +195,7 @@ permalink: /aan/
 
     <section class="final" id="support">
       <div class="wrap">
-        <img class="icon" src="/assets/apps/aan-256.png" alt="" width="96" height="96">
+        <img loading="lazy" decoding="async" class="icon" src="/assets/apps/aan-256.png" alt="" width="96" height="96">
         <h2>Try Aan free for a month.</h2>
         <p>Then one yearly subscription covers Aan on your iPhone, iPad, Mac and Apple Watch, and your family’s with Family Sharing. Aan is Arabic for “now”: it’s made for the day you’re in.</p>
         <div class="get">

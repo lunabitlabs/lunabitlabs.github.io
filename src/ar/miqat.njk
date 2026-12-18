@@ -35,12 +35,17 @@ permalink: /ar/miqat/
   <link rel="stylesheet" href="/assets/css/frame.css?v={{ build.version }}">
   <script defer src="/miqat/assets/adhan.min.js"></script>
   <script defer src="/miqat/assets/sky.js?v={{ build.version }}"></script>
+  <link rel="stylesheet" href="/assets/css/products.css?v={{ build.version }}">
+  <meta property="og:site_name" content="Lunabit Labs">
+  <meta property="og:image:alt" content="ميقات: مواقيت الصلاة والقبلة">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Miqat", "url": "https://lunabitlabs.com/ar/miqat/", "downloadUrl": "{{ store }}", "operatingSystem": "iOS, iPadOS, watchOS", "publisher": {"@type": "Organization", "name": "Lunabit Labs"}}</script>
+  <link rel="stylesheet" href="/assets/css/phones.css?v={{ build.version }}">
 </head>
-<body>
+<body class="product miqat">
   <div class="ambient"></div>
   <div class="grain"></div>
 
-  {% include "partials/lb-strip.njk" %}
+  <a class="studio-skip" href="#main">انتقل إلى المحتوى</a>
   <nav class="nav" aria-label="ميقات">
     <div class="nav-inner">
       <a class="brand" href="/ar/miqat/"><img src="/assets/apps/miqat-256.png" alt="" width="34" height="34"><span>ميقات</span></a>
@@ -57,13 +62,13 @@ permalink: /ar/miqat/
     </div>
   </nav>
 
-  <header class="hero" data-sky>
+  <header id="main" class="hero" data-sky>
     <div class="stars" data-sky-stars aria-hidden="true"></div>
     <div class="hero-grid wrap">
       <div class="hero-copy">
         <span class="eyebrow">iPhone · iPad · Apple Watch</span>
         <h1>مواقيت الصلاة، تحكيها السماء.</h1>
-        <p class="lede">يعرض ميقات صلوات اليوم على سماء تتبع الشمس الحقيقية: عدٌّ تنازلي للصلاة القادمة، ومسار الشمس من الفجر إلى العشاء، وكل الصلوات في قائمة واحدة واضحة.</p>
+        <p class="lede">اعرف الوقت المتبقّي للصلاة القادمة وتابع مسار الشمس من الفجر إلى العشاء. تتغيّر السماء حسب موقعك ووقت يومك.</p>
         <div class="cta-row">
           <a class="appstore" href="{{ store }}"><img src="/assets/img/app-store-badge.svg" alt="حمّل ميقات من App Store" width="162" height="54"></a>
           <span class="hero-note">مجاني · بلا إعلانات · بالعربية والإنجليزية</span>

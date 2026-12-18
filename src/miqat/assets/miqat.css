@@ -30,7 +30,7 @@
 }
 :root[data-light="true"] { --ink: #0E2238; --ink-soft: rgba(14, 34, 56, 0.74); }
 @media (prefers-reduced-motion: no-preference) {
-  :root { transition: --sky-top 2s ease, --sky-mid 2s ease, --sky-horizon 2s ease; }
+  :root.sky-ready { transition: --sky-top 2s ease, --sky-mid 2s ease, --sky-horizon 2s ease; }
 }
 
 * { box-sizing: border-box; }

@@ -32,12 +32,18 @@ permalink: /miqat/
   <link rel="stylesheet" href="/assets/css/frame.css?v={{ build.version }}">
   <script defer src="/miqat/assets/adhan.min.js"></script>
   <script defer src="/miqat/assets/sky.js?v={{ build.version }}"></script>
+  <link rel="stylesheet" href="/assets/css/products.css?v={{ build.version }}">
+  <meta property="og:site_name" content="Lunabit Labs">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image:alt" content="Miqat: Prayer Times and Qibla">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Miqat", "url": "https://lunabitlabs.com/miqat/", "downloadUrl": "{{ store }}", "operatingSystem": "iOS, iPadOS, watchOS", "publisher": {"@type": "Organization", "name": "Lunabit Labs"}}</script>
+  <link rel="stylesheet" href="/assets/css/phones.css?v={{ build.version }}">
 </head>
-<body>
+<body class="product miqat">
   <div class="ambient"></div>
   <div class="grain"></div>
 
-  {% include "partials/lb-strip.njk" %}
+  <a class="studio-skip" href="#main">Skip to content</a>
   <nav class="nav" aria-label="Miqat">
     <div class="nav-inner">
       <a class="brand" href="/miqat/"><img src="/assets/apps/miqat-256.png" alt="" width="34" height="34"><span>Miqat</span></a>
@@ -54,13 +60,13 @@ permalink: /miqat/
     </div>
   </nav>
 
-  <header class="hero" data-sky>
+  <header id="main" class="hero" data-sky>
     <div class="stars" data-sky-stars aria-hidden="true"></div>
     <div class="hero-grid wrap">
       <div class="hero-copy">
         <span class="eyebrow">iPhone · iPad · Apple Watch</span>
         <h1>Prayer times, told by the sky.</h1>
-        <p class="lede">Miqat shows the day's prayers on a sky that follows the real sun: a countdown to the next prayer, the sun's path from Fajr to Isha, and every prayer in one clear list.</p>
+        <p class="lede">See how long until the next prayer and follow the sun from Fajr to Isha. The sky changes with your location and time of day.</p>
         <div class="cta-row">
           <a class="appstore" href="{{ store }}"><img src="/assets/img/app-store-badge.svg" alt="Download Miqat on the App Store" width="162" height="54"></a>
           <span class="hero-note">Free · No ads · English and <span lang="ar">العربية</span></span>

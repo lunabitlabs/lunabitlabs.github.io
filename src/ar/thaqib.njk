@@ -34,13 +34,18 @@ permalink: /ar/thaqib/
   <link rel="stylesheet" href="/thaqib/assets/thaqib.css?v={{ build.version }}">
   <link rel="stylesheet" href="/assets/css/frame.css?v={{ build.version }}">
   <script defer src="/thaqib/assets/thaqib.js?v={{ build.version }}"></script>
+  <link rel="stylesheet" href="/assets/css/products.css?v={{ build.version }}">
+  <meta property="og:site_name" content="Lunabit Labs">
+  <meta property="og:image:alt" content="ثاقب: الأعمال الصالحة تصبح نجومًا">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Thaqib", "url": "https://lunabitlabs.com/ar/thaqib/", "downloadUrl": "{{ store }}", "operatingSystem": "iOS, iPadOS", "publisher": {"@type": "Organization", "name": "Lunabit Labs"}}</script>
+  <link rel="stylesheet" href="/assets/css/phones.css?v={{ build.version }}">
 </head>
-<body>
+<body class="product thaqib">
   {% include "partials/thaqib-defs.svg" %}
   <div class="glows" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <canvas class="sky" data-sky aria-hidden="true"></canvas>
 
-  {% include "partials/lb-strip.njk" %}
+  <a class="studio-skip" href="#main">انتقل إلى المحتوى</a>
   <nav class="nav" aria-label="ثاقب">
     <div class="nav-inner">
       <a class="brand" href="/ar/thaqib/"><img src="/assets/apps/thaqib-256.png" alt="" width="36" height="36"><b>ثاقب</b></a>
@@ -57,11 +62,11 @@ permalink: /ar/thaqib/
   </nav>
 
   <main>
-    <header class="hero wrap">
+    <header id="main" class="hero wrap">
       <div>
         <span class="pill">iPhone · iPad · العربية والإنجليزية</span>
         <h1>الأعمال الصالحة تصبح <span class="goldtext">نجومًا</span>.</h1>
-        <p class="lede">يسجّل الأطفال صلواتهم وأعمالهم الصالحة، ويوافق أحد الكبار، فتتحوّل النجوم إلى مكافآت تختارها عائلتك.</p>
+        <p class="lede">يسجّل الأطفال صلواتهم وأعمالهم الطيبة. وبعد موافقتك، يجمعون النجوم ويستبدلونها بمكافآت تختارونها معًا.</p>
         <div class="cta">
           <a class="appstore" href="{{ store }}"><img src="/assets/img/app-store-badge.svg" alt="حمّل ثاقب من App Store" width="162" height="54"></a>
           <span class="note">التنزيل مجاني · وابدأ بشهر مجاني</span>

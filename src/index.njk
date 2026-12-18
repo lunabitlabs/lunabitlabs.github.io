@@ -1,63 +1,9 @@
 ---
-layout: layouts/base.njk
-description: Lunabit Labs is an independent studio in Bahrain making calm, private apps for iPhone, iPad, Apple Watch and Mac that fit quietly into your day.
-# The same page in Arabic is src/ar/index.njk: change both together.
+layout: layouts/studio.njk
+lang: en
+title: Small apps, made with care
+description: Explore Miqat, Tiqan, Thaqib and Aan, private apps for Apple devices from an independent studio in Bahrain.
 translations: { en: "/", ar: "/ar/" }
+ogImage: /assets/home/studio.jpg
+words: {"apps": "Apps", "about": "About", "contact": "Contact", "label": "Independent app studio · Bahrain", "line1": "Small apps,", "line2": "made with care.", "intro": "Everyday apps for Apple devices, designed around your routines and your privacy.", "explore": "Explore our apps", "appsHeading": "Our apps", "more": "Learn more", "download": "Download", "titles": {"miqat": "Prayer times, told by the sky.", "tiqan": "A workout plan that adapts to you.", "thaqib": "Turn good deeds into stars.", "aan": "Your day, one reminder at a time."}, "build": "How we build", "values": [["Private by design", "No ads or third-party trackers. We never sell your data."], ["Made for Apple devices", "We use Apple’s own tools so each app feels familiar on iPhone, iPad, Apple Watch and Mac."], ["English and Arabic", "Miqat, Thaqib and Aan work in both languages, with layouts that follow your reading direction."]], "hello": "Say hello.", "made": "Made in Bahrain", "privacy": "Privacy"}
 ---
-{%- set t = i18n.en %}
-<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">independent app studio · {{ site.place | lower }}</p>
-    {#- The amber cursor is the wordmark's: it blinks twice as the page opens, then stays. #}
-    <h1>small apps, made with <span class="nowrap">care.<span class="cursor" aria-hidden="true"></span></span></h1>
-    <p class="lead">Lunabit Labs makes calm, private apps for iPhone, iPad, Apple Watch and Mac that fit quietly into your day.</p>
-    <div class="actions">
-      <a class="button" href="#apps">see the apps</a>
-      <a class="button secondary" href="#contact">get in touch</a>
-    </div>
-    {% include "partials/hero-shots.njk" %}
-  </div>
-</section>
-
-<section class="section" id="apps">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>the apps</h2>
-      <p>Each one does a single job well, and gets out of the way.</p>
-    </div>
-    {% include "partials/app-lists.njk" %}
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>how we make them</h2>
-    </div>
-    <div class="principles">
-      <div class="principle">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-        <h3>Private by design</h3>
-        <p>No ads, no third-party trackers, and nothing sold. Each app's <a href="/privacy/">privacy policy</a> says plainly what it keeps and where.</p>
-      </div>
-      <div class="principle">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
-        <h3>Made for Apple devices</h3>
-        <p>Built with Apple's own frameworks for iPhone, iPad, Apple Watch and Mac, so each app feels at home.</p>
-      </div>
-      <div class="principle">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
-        <h3>English and <span lang="ar">العربية</span></h3>
-        <p>Made in {{ site.place }}. Miqat, Thaqib and Aan are fully at home in both languages, right to left included.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section contact" id="contact">
-  <div class="narrow">
-    <h2>say hello</h2>
-    <p>Questions, ideas, or something not working as it should? Write any time.</p>
-    <a class="button" href="mailto:{{ site.email }}">{{ site.email }}</a>
-  </div>
-</section>

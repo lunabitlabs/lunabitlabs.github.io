@@ -1,0 +1,72 @@
+/* Shared app navigation. Keep native color palettes and preserve language/download access. */
+html{scroll-padding-top:80px}
+.product{--ui:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--font:var(--ui);--arabic:var(--ui)}
+.product :focus-visible{outline:3px solid currentColor;outline-offset:5px}
+.product .studio-skip{position:fixed;top:6px;inset-inline-start:10px;transform:translateY(-160%);z-index:150;background:white;color:#142037;padding:12px 18px;border-radius:8px}
+.product .studio-skip:focus{transform:none}
+.product .nav-inner{height:66px;gap:16px;padding-block:0;justify-content:flex-start}
+
+
+.product .nav .brand{white-space:nowrap;gap:8px;min-height:44px}
+.product .nav-links{margin-inline-start:auto;gap:clamp(12px,1.55vw,24px);white-space:nowrap}
+.product .nav-links a{display:inline-flex;align-items:center;justify-content:center;min-height:42px}
+.product .nav-links .nav-lang{font:500 16px var(--ui)}
+.product .hero h1,.product h2{text-wrap:balance}
+.product .hero .lede{text-wrap:pretty}
+.product .lb-foot,.product .lb-foot h2,.product .lb-help,.product .lb-foot a{font-family:var(--ui)}
+html[lang=ar] .product :is(h1,h2,h3,p,a,b,li,.eyebrow,.note,.pill,.p-eye,.section-eyebrow){font-family:var(--ui);letter-spacing:normal}
+html[lang=ar] .product .hero h1{font-weight:600;line-height:1.28}
+@media(max-width:1030px){
+.product .nav-links a:not(.nav-cta):not(.nav-lang):not(.nav-get):not(.gold-button){display:none}
+.product .nav-links a.nav-lang{padding-inline-start:0;border:0}
+}
+@media(max-width:620px){
+.product .nav-inner{padding-inline:14px;height:60px;gap:8px}
+.thaqib .nav .brand span{display:none}
+.product .nav .brand img{width:28px;height:28px}
+.product .nav .brand,.product .nav .brand :is(span,b){font-size:18px}
+.product .nav-links{gap:12px}
+.product .nav-links :is(.nav-cta,.nav-get,.gold-button){font-size:14px;padding:9px 14px}
+.product .nav-links .gold-button svg{display:none}
+}
+@media(max-width:375px){.product .nav .brand img{display:none}.product .nav-inner{padding-inline:8px}.product .nav-links{gap:8px}.product .nav-links :is(.nav-cta,.nav-get,.gold-button){padding-inline:10px}}
+/* Aan */
+.aan .p-top{--hero-ink:#102844;--soft:#374f67;--dot:#27649c;background:radial-gradient(ellipse at 82% 50%,#c6e4ff,transparent 55%),linear-gradient(155deg,#f7fbff,#dfedfa);padding-block:clamp(38px,5vw,72px)}
+[dir=rtl] .aan .p-top{background-position:right;background-size:130% 100%}
+.aan .p-top :is(h1,.points li){color:var(--hero-ink)}
+.aan .p-top .lede,.aan .p-top .get span{color:var(--soft)}
+.aan .p-top .p-icon{display:none}
+.aan .p-top .points{border-color:#7287a357}
+.aan .p-top .points .late:before{border-color:#d64045}
+.aan .p-top .points .due:before{border-color:var(--dot);box-shadow:0 0 0 4px #548ed633}
+.aan .p-top .points .event:before{background:#ad59b4}
+.aan .p-top .points .part:before{background:var(--soft)}
+.aan .p-top .ip{filter:drop-shadow(0 23px 26px #0b2c5029)}
+.aan .final{background:linear-gradient(135deg,#143e68,#21649a)}
+@media(prefers-color-scheme:dark){.aan .p-top{--hero-ink:white;--soft:#c9dbee;--dot:#69baff;background:radial-gradient(ellipse at 80% 50%,#1c4166,transparent 58%),#0b192b}}
+/* Tiqan */
+.tiqan .hero{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;text-align:start;padding:54px 0}
+.tiqan .hero h1{font-size:clamp(46px,5.3vw,74px);letter-spacing:-.05em;line-height:1.04}
+.tiqan .hero .eyebrow{margin-bottom:26px}
+.tiqan .hero .lede{margin-inline:0;max-width:44ch}
+.tiqan .hero .cta-row{justify-content:flex-start}
+.tiqan .hero-note{color:#bac2d6}
+.tiqan .hero-media{margin:0}
+.tiqan .hero-media .phone{max-width:278px}
+.tiqan .phone img,.tiqan .watch img{height:auto}
+.tiqan .nav .nav-cta{background:#3459cf}
+@media(max-width:760px){.tiqan .hero{display:flex;text-align:center;gap:28px;padding:40px 0}.tiqan .hero .cta-row{justify-content:center}.tiqan .hero h1{font-size:clamp(39px,10vw,54px)}.tiqan .hero .lede{font-size:17px;margin-bottom:21px}.tiqan .hero .hero-note{margin-top:14px}.tiqan .hero-media{width:100%}.tiqan .hero-media .phone{width:min(74vw,260px)}}
+/* Miqat and Thaqib */
+.miqat .hero-copy .lede{max-width:40ch;color:var(--ink)}
+.miqat .hero-grid{padding-top:clamp(36px,5vw,68px)}
+.thaqib .hero .lede{max-width:40ch}
+@media(max-width:860px){.thaqib .hero{gap:15px;padding-top:18px;padding-bottom:38px}.thaqib .hero .art{width:min(54%,216px)}.thaqib .hero h1{margin-block:17px}.thaqib .hero .lede{margin-bottom:20px;font-size:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.product *{transition:none!important;animation:none!important}}
+.aan .nav-get{background:#17669f}
+.miqat .nav .nav-cta{background:#13243d;color:#fff!important}
+html:not([data-light=true]) .miqat .nav .nav-cta{background:#fff;color:#13243d!important}
+.miqat .nav-links a,.miqat .hero .hero-note,.miqat .readout .place{color:var(--ink)}
+
+.aan{font-weight:400}
+.tiqan .hero-media .phone img{aspect-ratio:auto}
+@media(max-width:1030px){.product .nav-links .nav-lang{min-width:46px}}

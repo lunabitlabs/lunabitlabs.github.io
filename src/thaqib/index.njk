@@ -45,13 +45,19 @@ permalink: /thaqib/
   <link rel="stylesheet" href="/thaqib/assets/thaqib.css?v={{ build.version }}">
   <link rel="stylesheet" href="/assets/css/frame.css?v={{ build.version }}">
   <script defer src="/thaqib/assets/thaqib.js?v={{ build.version }}"></script>
+  <link rel="stylesheet" href="/assets/css/products.css?v={{ build.version }}">
+  <meta property="og:site_name" content="Lunabit Labs">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image:alt" content="Thaqib: Family Good Deeds">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Thaqib", "url": "https://lunabitlabs.com/thaqib/", "downloadUrl": "{{ store }}", "operatingSystem": "iOS, iPadOS", "publisher": {"@type": "Organization", "name": "Lunabit Labs"}}</script>
+  <link rel="stylesheet" href="/assets/css/phones.css?v={{ build.version }}">
 </head>
-<body>
+<body class="product thaqib">
   {% include "partials/thaqib-defs.svg" %}
   <div class="glows" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <canvas class="sky" data-sky aria-hidden="true"></canvas>
 
-  {% include "partials/lb-strip.njk" %}
+  <a class="studio-skip" href="#main">Skip to content</a>
   <nav class="nav" aria-label="Thaqib">
     <div class="nav-inner">
       <a class="brand" href="/thaqib/"><img src="/assets/apps/thaqib-256.png" alt="" width="36" height="36"><b>Thaqib</b><span lang="ar">ثاقب</span></a>
@@ -68,11 +74,11 @@ permalink: /thaqib/
   </nav>
 
   <main>
-    <header class="hero wrap">
+    <header id="main" class="hero wrap">
       <div>
         <span class="pill">iPhone · iPad · English &amp; <span lang="ar">العربية</span></span>
         <h1>Good deeds become <span class="goldtext">stars</span>.</h1>
-        <p class="lede">Kids check in their prayers and good deeds, a grown-up says yes, and stars turn into rewards your family chooses.</p>
+        <p class="lede">Children log prayers and good deeds. Parents approve them, and kids spend their stars on rewards you choose together.</p>
         <div class="cta">
           <a class="appstore" href="{{ store }}"><img src="/assets/img/app-store-badge.svg" alt="Download Thaqib on the App Store" width="162" height="54"></a>
           <span class="note">Free to download · Start with a free month</span>
