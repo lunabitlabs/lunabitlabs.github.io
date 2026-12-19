@@ -164,7 +164,7 @@ Statuses: **posted** (gone out), **ready** (text and picture done, not posted), 
 
 ## Day 9 · Widgets
 
-**Status:** ready
+**Status:** posted on X, Bluesky, Mastodon and Threads (16 Dec)
 
 **Picture:** https://raw.githubusercontent.com/lunabitlabs/lunabitlabs.github.io/social/src/social/aan/day-9.png
 
@@ -180,7 +180,7 @@ Statuses: **posted** (gone out), **ready** (text and picture done, not posted), 
 
 ## Day 10 · The day in parts
 
-**Status:** ready
+**Status:** posted on X, Bluesky, Mastodon and Threads (17 Dec)
 
 **Picture:** https://raw.githubusercontent.com/lunabitlabs/lunabitlabs.github.io/social/src/social/aan/day-10.png
 
@@ -196,7 +196,7 @@ Statuses: **posted** (gone out), **ready** (text and picture done, not posted), 
 
 ## Day 11 · Sets and Focus
 
-**Status:** posted on Bluesky, Mastodon and Threads (15 Dec). X: drafted in Typefully, not yet posted.
+**Status:** posted on X, Bluesky, Mastodon and Threads (15 Dec)
 
 **Picture:** https://raw.githubusercontent.com/lunabitlabs/lunabitlabs.github.io/social/src/social/aan/day-11.png
 
@@ -207,3 +207,19 @@ Statuses: **posted** (gone out), **ready** (text and picture done, not posted), 
 > Link a Set to a Focus and Aan switches with it.
 
 **Alt text:** Just the lists you need now: Sets show only the lists and calendars you choose, and switch with your Focus. Beside it, Aan's Today with the Work Set on: Team meeting, Send the weekly report and Review the budget draft.
+
+---
+
+## Day 12 · Privacy
+
+**Status:** posted on X, Bluesky, Mastodon and Threads (19 Dec)
+
+**Picture:** https://raw.githubusercontent.com/lunabitlabs/lunabitlabs.github.io/social/src/social/aan/day-12.png
+
+**Text:**
+
+> Aan has no ads, no analytics and no server of its own.
+>
+> Your reminders stay in Apple's Reminders, and what Aan adds syncs through your own iCloud. I can't see any of it.
+
+**Alt text:** Private by design: no ads, no analytics, no server of its own, synced by your iCloud. Your reminders stay in Apple's Reminders, and what Aan adds syncs through your own iCloud.
