@@ -159,14 +159,14 @@
  add('Divide the door down the middle. Hang a lantern above the seam and add a band of square patterns on each side.',
  'اقسم الباب من المنتصف وعلّق فانوساً فوق الخطّ الفاصل. أضف شريطاً بزخارف مربّعة على كلّ جانب.',
  doors+lamp+bands,'Door and lantern','الباب والفانوس');
- add('Erase the guides. Cross diagonal lines to make diamonds in the screens. Add smaller points around the main dome.',
- 'امسح خطوط المساعدة. قاطع خطوطاً مائلة لتشكّل معيّنات في النوافذ، وأضف رؤوساً أصغر حول القبّة الكبرى.',
+ add('Cross diagonal lines to make diamonds in the screens. Add smaller points around the main dome.',
+ 'قاطع خطوطاً مائلة لتشكّل معيّنات في النوافذ، وأضف رؤوساً أصغر حول القبّة الكبرى.',
  windows(pattern+trellis)+ornament,'Geometric details','الزخارف الهندسيّة');
  add('Make the steps wider as they come towards you. Keep the joints pointing towards the vanishing point.',
  'وسّع الدرجات كلّما اقتربت منك ووجّه فواصلها نحو نقطة التلاشي.',
  steps,'Widen the steps','وسّع الدرج');
- add('Frame the entrance with two lamps. Set their feet below the steps and curve low shrubs around the corners.',
- 'ضع مصباحين على جانبَي المدخل واجعل قاعدتيهما أسفل الدرج. ارسم شجيرات منخفضة في الركنين.',
+ add('Erase the guides. Frame the entrance with two lamps. Set their feet below the steps and curve low shrubs around the corners.',
+ 'امسح خطوط المساعدة. ضع مصباحين على جانبَي المدخل واجعل قاعدتيهما أسفل الدرج. ارسم شجيرات منخفضة في الركنين.',
  mirror(shrub+at(112.5,0,lampPost)),'Forecourt lamps','مصابيح الساحة');
  add('Light comes from the left. Hatch the curve of the large dome and cast the porch and lamp shadows to the right.',
  'يأتي الضوء من اليسار. ظلّل القبّة الكبرى بخطوط منحنية ومدّ ظلال المدخل والمصباحين إلى اليمين.',
@@ -204,10 +204,11 @@ const highWindow=g(0,0,1,p('M0 52V10Q0 4 9 0Q18 4 18 10V52Z',blue,2.6)+
 const door=p('M0 0V-53Q0-64 10-70Q20-64 20-53V0Z',dark,2.7)+tone('M1.5-1V-53Q1-63 10-68Q19-63 18.5-53V-1Z',dark)+
  flat('M5-1V-49Q6-56 12-59Q17-55 18-51V-1Z','#985d4d')+
  flat('M10-1V-52H12V-1ZM6-40H18V-38H6Z',sand);
-const palm=(x,y,s)=>g(x,y,s,
+const palmTrunk=(x,y,s)=>g(x,y,s,
  p('M-11 155Q0 70-3 0H4Q6 78 10 155Z','#be8151',3.2)+
  tone('M3 16L8 153H0Z','#83504b')+
- l('M-3 38L3 41M-4 61L3 65M-5 86L5 91M-7 114L6 120M-8 140L5 147',2)+
+ l('M-3 38L3 41M-4 61L3 65M-5 86L5 91M-7 114L6 120M-8 140L5 147',2));
+const palmLeaves=(x,y,s)=>g(x,y,s,
  p('M0 0Q-30-37-54-4Q-34-13-13 1Q-48-1-49 33Q-35 16-14 12Q-35 28-26 55Q-18 28 0 17Q12 36 11 52Q31 38 17 15Q36 21 45 38Q51 7 19 4Q37-6 57 1Q38-30 6-6Q13-33 31-43Q6-47-3-21Q-14-50-39-41Q-13-26 0 0Z','#279989',3.6)+
  flat('M1 6Q-26-21-48-8Q-32-24-7-8L-16-29Q-1-25 1 6M2 3Q18-40 27-41Q11-39 1-14ZM6 2Q33-19 50-4Q31-12 6 2','#91ce78')+
  l('M-35 16Q-20 6-5 6M6 7Q28 6 36 21M-17 30L-3 12M15 31L7 14',2.4)+
@@ -217,7 +218,7 @@ const shrubs=g(0,0,1,p('M27 323Q22 305 41 308Q39 290 55 294Q63 274 78 293Q90 288
  l('M58 319L60 307M60 317L70 309M98 316Q103 304 114 312',2.4));
 const jets='M249 343Q224 306 188 377M271 343Q296 306 332 377';
 const capShadow='M92 149H107V157H92ZM157 149H169V157H157ZM107 154H157V160H107ZM169 141H199V148H169ZM199 136H321V142H199ZM321 141H351V148H321ZM351 149H363V157H351ZM363 154H413V160H363ZM413 149H428V157H413Z';
-register({id:'bab',level:4,title:['Bab Al Bahrain','باب البحرين'],steps:[
+register({id:'bab',level:5,title:['Bab Al Bahrain','باب البحرين'],steps:[
  ['Draw a centre line through a wide rectangle. Mark the middle third for the gateway.','ارسم محوراً رأسياً لمستطيل عريض. حدّد الثلث الأوسط لفتحة الباب.',
  sky+guide('M260 47V427M91 317V130H429V317ZM199 130V317M321 130V317M76 223H444')],
  ['Put the sun high on the left. Its light falls down and to the right.','ارسم الشمس عالياً على اليسار. يتّجه ضوؤها إلى أسفل اليمين.',
@@ -259,8 +260,10 @@ register({id:'bab',level:4,title:['Bab Al Bahrain','باب البحرين'],step
  l('M279 31L288 36L279 40L288 45L279 49L288 54L279 58L288 63L279 67L288 72L279 75',1.45)+
  flat('M307 39Q323 44 343 35V75Q324 83 307 79Q314 60 307 39Z','#ce203e')+
  oval(260,127,13,13,white,3)+l('M260 118V127L267 131',2.6)],
- ['Overlap the outer walls with two palms. Use a darker tone on the undersides of the fronds.','ارسم نخلتين تحجبان جزءاً من الجدارين. غمّق الجهة السفلى للسعف.',
- palm(60,172,.96)+palm(460,184,.87)+pair(shrubs)],
+ ['Draw two tall palm trunks. Hide their bases behind low bushes.','ارسم جذعَي نخلتين طويلين. أخفِ أسفل الجذعين خلف شجيرات قصيرة.',
+ palmTrunk(60,172,.96)+palmTrunk(460,184,.87)+pair(shrubs)],
+ ['Fan out curved leaves from each treetop. Add two dates under each fan.','ارسم سعفًا مقوّسًا ينتشر من قمّة كلّ نخلة. أضف تمرتين تحت السعف.',
+ palmLeaves(60,172,.96)+palmLeaves(460,184,.87)],
  ['Draw a wide, flat oval for the pool in front. Darken its right rim and carry the shadow onto the ground.','ارسم حوض النافورة كشكل بيضاوي عريض ومسطّح في المقدّمة. غمّق الحافة اليمنى ومدّ ظلّها على الأرض.',
  oval(280,403,163,23,'#cc8b72',0,'tone')+
  p('M111 383Q112 417 260 418Q408 417 409 383Z',sand,3.5)+tone('M289 398L405 383Q402 410 287 416Z','#ba8270')+

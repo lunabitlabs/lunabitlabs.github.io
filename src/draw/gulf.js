@@ -13,7 +13,7 @@ const tuft=(x,y,k)=>g('translate('+x+' '+y+') scale('+k+')',paint('M0 0Q-24 -7 -
 const sparkle=(x,y,k)=>g('translate('+x+' '+y+') scale('+k+')',paint('M0 -14Q2 -2 11 0Q2 2 0 14Q-2 2 -11 0Q-2 -2 0 -14Z',gold));
 const dots=(x,y,col)=>e(x,y,6,2.7,col,0)+e(x+13,y-3,3,2,col,0);
 
-register({id:'camel',level:2,title:['Desert camel','جمل الصحراء'],steps:[
+register({id:'camel',level:3,title:['Desert camel','جمل الصحراء'],steps:[
  ['Draw a round cheek. Stretch the nose out to the right.','ارسم خدّاً مستديراً ومدّ الأنف نحو اليمين.',
   e(248,404,197,18,'#f3dfbe',0)+p('M327 136C309 113 318 71 354 66Q391 58 405 95C422 106 455 95 462 121Q473 163 423 168Q363 177 327 136Z',sand)+paint('M397 111C415 99 452 104 459 123Q466 156 426 165Q396 168 386 153Q378 128 397 111',cream)],
  ['Give the camel a small ear and a tuft of hair.','أضف أذناً صغيرة وخصلة شعر فوق الرأس.',
@@ -155,12 +155,14 @@ register({id:'dhow',level:4,title:['Dhow at sunset','محمل عند الغرو�
   line('M428 273L453 202',4)+p('M452 205Q469 206 490 195Q486 213 486 225Q461 238 442 234Z',coral,3)+paint('M452 207L462 207L457 212L462 217L454 222L458 227L450 232H445Z',ivory)],
  ['Draw two loose rows of waves along the waterline. Leave gaps for reflections.','ارسم صفّين من الأمواج على سطح الماء، واترك بعض الفراغات للانعكاسات.',
   paint('M36 358Q82 380 128 358Q174 380 215 362Q258 380 305 362Q344 375 386 354Q430 375 481 353Q452 421 257 422Q74 418 36 358','#b8ede3')+line('M36 358Q82 380 128 358Q174 380 215 362Q258 380 305 362Q344 375 386 354Q430 375 481 353',4)+line('M92 387Q130 404 169 388Q200 401 251 388M320 388Q357 401 399 382',4)],
+ ['Draw a round sun on the left. Pair two curves for each of three birds.','ارسم شمسًا مستديرة يسارًا. أضف ثلاثة طيور بقوسين لكلّ طائر.',
+  circ(119,112,44,'#ffce60',2.7,'mask')+line('M34 79Q46 76 53 89Q56 75 72 73M146 54Q157 52 165 65Q172 48 187 50M44 146Q54 146 61 156Q67 143 78 143',3.6)],
  ['Light comes from the left. Draw a long curved fold down the shaded edge of the sail.','يأتي الضوء من اليسار. ارسم طيّة طويلة مقوّسة على حافّة الشراع المظلّلة.',
   p('M381 54Q350 206 294 283Q326 207 336 81Z','#f2c883',3)+paint('M371 103Q352 194 304 264Q347 175 352 132','#dd9157')],
  ['Shade the fold with diagonal lines. Draw them closer together as the sail narrows.','ظلّل الطيّة بخطوط مائلة. قرّب الخطوط بعضها من بعض حيث يضيق الشراع.',
   repeat(10,i=>{let t=(i+1)/11;let a=(1-t)**2,b=2*t*(1-t),c=t*t;let x=a*336+b*326+c*294,y=a*81+b*207+c*283;let xx=a*381+b*350+c*294,yy=a*54+b*206+c*283;return line('M'+x.toFixed(1)+' '+y.toFixed(1)+'L'+xx.toFixed(1)+' '+yy.toFixed(1),1.8)})],
  ['Erase the guide. Break the dark reflection below the hull into short lines, leaving bright water between them.','امسح خطّ المساعدة. قسّم انعكاس المركب الداكن إلى خطوط قصيرة تتخلّلها لمعات الماء.',line('M205 377H263M278 377H335M269 384H306M214 405H247M253 405H286M266 411H291',3)]
-],finish: circ(119,112,44,'#ffce60',0)+line('M54 84Q66 81 73 94Q76 80 92 78M146 60Q157 58 165 71Q172 54 187 56M64 138Q74 138 81 148Q87 135 98 135',3.6)+e(153,414,21,2.7,teal,0)+e(322,398,19,3,sea,0)+e(66,386,16,3,teal,0)+e(298,398,11,2.4,ivory,0)+e(100,375,21,3,ivory,0)+e(347,383,22,2.3,ivory,0)+e(377,378,7,2.3,ivory,0)});
+],finish: e(153,414,21,2.7,teal,0)+e(322,398,19,3,sea,0)+e(66,386,16,3,teal,0)+e(298,398,11,2.4,ivory,0)+e(100,375,21,3,ivory,0)+e(347,383,22,2.3,ivory,0)+e(377,378,7,2.3,ivory,0)});
 
 const lean=svg=>g('rotate(24 260 232)',svg);
 const rosette=(x,y,s)=>g('translate('+x+' '+y+') scale('+s+')',repeat(8,i=>g('rotate('+i*45+')',p('M0 -37Q23 -19 0 0Q-23 -19 0 -37Z',cream,2.5)))+circ(0,0,9,gold,2.5,'mask'));

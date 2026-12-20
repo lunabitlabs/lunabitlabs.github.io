@@ -25,12 +25,16 @@ add('starfish',1,['Sunny starfish','نجمة البحر المرحة'],[
 lessons[lessons.length-1].steps[0][2]=flat(star,'#ff9951')+both(flat('M142 317Q132 392 165 378L260 324V342Q170 405 148 403Q124 403 142 317', '#e96045'))+lessons[lessons.length-1].steps[0][2];
 const bell='M97 224C97 7 423 7 423 224';
 const hem='Q382 276 342 224Q301 276 260 224Q219 276 178 224Q138 276 97 224';
+// Follow the wave at the top of each fill. Only trace the ribbon's free edges.
+const ribbon=(path,edge,c)=>flat(path+edge+'Z',c)+l(path,5);
+const sideRibbon=ribbon('M178 224C99 290 226 317 141 385Q127 405 150 412C272 329 141 293 211 249','Q194.5 244.93 178 224','#f9a1c3');
+const middleRibbon=ribbon('M236 245.53C192 314 310 339 242 411Q232 428 254 430C348 352 230 313 280 243.18','Q270 236.68 260 224Q248 239.22 236 245.53','#a68cf5');
 add('jelly',2,['Dancing jellyfish','قنديل البحر الراقص'],[
  ['Draw a wide dome. End both sides at the same height.','ارسم قبّة عريضة وأنهِ الجانبين على الارتفاع نفسه.',flat(bell+hem+'Z','#e3aff9')+l(bell,6)],
  ['Join the ends with four little waves. The middle dip sits under the top.','صِل الطرفين بأربع موجات صغيرة واجعل نقطة الوسط تحت القمّة.',l('M423 224'+hem,6)],
- ['Start a wavy ribbon under the left scallop. Curve back beside it.','ابدأ شريطًا متموّجًا تحت القوس الأيسر ثم عُد بخطّ موازٍ.',p('M178 226C99 290 226 317 141 385Q127 405 150 412C272 329 141 293 211 246','#f9a1c3',5)],
- ['Repeat on the right, bending the other way.','كرّر الشريط يمينًا واعكس اتجاه الانحناء.',mirror(p('M178 226C99 290 226 317 141 385Q127 405 150 412C272 329 141 293 211 246','#f9a1c3',5))],
- ['Let a longer S curve hang from the middle. Give it a round end.','ارسم في الوسط شريطًا أطول على شكل حرف S ودوّر نهايته.',p('M236 245C192 314 310 339 242 411Q232 428 254 430C348 352 230 313 280 244','#a68cf5',5)],
+ ['Start a wavy ribbon under the left scallop. Curve back beside it.','ابدأ شريطًا متموّجًا تحت القوس الأيسر ثم عُد بخطّ موازٍ.',sideRibbon],
+ ['Repeat on the right, bending the other way.','كرّر الشريط يمينًا واعكس اتجاه الانحناء.',mirror(sideRibbon)],
+ ['Let a longer S curve hang from the middle. Give it a round end.','ارسم في الوسط شريطًا أطول على شكل حرف S ودوّر نهايته.',middleRibbon],
  ['Draw two thin trailing threads. Stop at the edge of the bell.','ارسم خيطين رفيعين متدلّيين يتوقّفان عند حافّة القبّة.',both(l('M124 246C53 302 143 324 81 368',5)+c(81,368,7,coral,4))],
  ['Draw oval eyes and a tiny smile between them.','ارسم عينين بيضاويتين وابتسامة صغيرة بينهما.',both(eye(208,174))+l('M244 185Q260 204 276 185',5)],
  ['Group three spots on the dome. Let two bubbles rise beside it.','اجمع ثلاث بقع على القبّة ثم ارسم فقاعتين تصعدان بجانبها.',c(179,120,12,cream,3)+c(206,100,8,cream,3)+c(211,126,5,cream,3)+bubbles(421,91,15)+bubbles(449,53,8)]

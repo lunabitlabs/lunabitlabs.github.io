@@ -45,8 +45,8 @@ color('M95 302Q116 296 120 303Q89 315 84 331Q69 320 95 302','white')});
 {
 const wood='#c07345',lit='#f2b66b',dark='#8d4838';
 register({id:'chair',level:3,title:['Reading chair','كرسي القراءة'],steps:[
- ['Sketch a sloping diamond for the seat. Keep opposite edges nearly parallel.','ارسم معيناً مائلاً للمقعد. اجعل كلّ ضلعين متقابلين متوازيين تقريباً.',g('M80 233L216 173L403 212L265 284ZM216 173V336M403 212V367M265 284V435M80 233V398')],
- ['Lightly extend the two back corners upward. Tilt both posts slightly to the left.','مدّ ركني المقعد الخلفيين إلى أعلى بخطّين خفيفين يميلان في الاتجاه نفسه.',g('M218 180L197 31M386 213L367 62M184 27L380 62')],
+ ['Sketch a sloping diamond for the seat. Keep opposite edges nearly parallel.','ارسم معيناً مائلاً للمقعد. اجعل كلّ ضلعين متقابلين متوازيين تقريباً.',g('M93 234L210 175L396 216L265 283Z')],
+ ['Lightly extend the two back corners upward. Tilt both posts slightly to the left.','مدّ ركني المقعد الخلفيين إلى أعلى بخطّين خفيفين يميلان في الاتجاه نفسه.',g('M217 177L198 40M377 212L357 69M198 40L357 69')],
  ['Draw the two back legs first. Taper them slightly toward the floor.','ارسم الرجلين الخلفيتين أولاً واجعلهما أضيق قليلاً عند الأرض.',m('M211 180L234 186L227 319L211 327L203 321Z',wood)+m('M359 215L385 212L400 350L384 357L376 354Z',wood)],
  ['Turn the tall guides into a pair of wooden posts.','حوّل خطّي المساعدة العلويين إلى دعامتين خشبيتين.',m('M209 192L188 49Q188 41 198 39L207 42L229 195Z',lit)+m('M367 227L347 78Q346 69 358 68L368 71L389 217Z',wood)],
  ['Join the posts with a curved backrest. Lift its top edge gently in the middle.','صِل الدعامتين بمسند منحنٍ وارفع حافّته العليا قليلاً في المنتصف.',m('M178 60Q170 43 185 41Q277 29 368 72Q376 75 377 85L382 130Q380 146 367 141Q278 103 196 113Q183 114 182 102Z',lit,5)],

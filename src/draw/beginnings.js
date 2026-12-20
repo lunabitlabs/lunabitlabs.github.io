@@ -51,8 +51,8 @@ add('boat',1,['Triangle sails','شراعان مثلّثان'],[
  ['Stand a tall mast in the middle.','ارسم سارية طويلة في الوسط تتّجه إلى الأعلى.',line('M258 302V48',8)],
  ['On the left, draw a big triangle for a sail.','ارسم مثلّثاً كبيراً على اليسار ليكون شراعاً.',p('M234 80L234 277H64Z',cream,6)+flat('M102 237H231V259H83Z','#ffb932')],
  ['Draw a shorter triangle on the other side.','ارسم مثلّثاً أقصر على الجانب الآخر.',p('M283 126V277H431Z',teal,6)+flat('M286 148L385 271H286Z','#54cdb8')],
- ['Add a little flag at the top and three round windows below.','أضف علماً صغيراً في الأعلى وثلاث نوافذ دائرية في الأسفل.',
-  p('M258 48L345 70L258 94Z',honey,5)+[174,258,342].map(x=>c(x,343,20,cream,5)+c(x,343,12,blue,0)+c(x-4,338,4,'#a2ebf1',0)).join('')],
+ ['Draw a little triangle flag at the top of the pole.','ارسم علمًا مثلّثًا صغيرًا أعلى العمود.',p('M258 48L345 70L258 94Z',honey,5)],
+ ['Draw three round windows along the boat.','ارسم ثلاث نوافذ دائرية على جانب القارب.',[174,258,342].map(x=>c(x,343,20,cream,5)+c(x,343,12,blue,0)+c(x-4,338,4,'#a2ebf1',0)).join('')],
  ['Make a row of waves with little dips that touch.','ارسم صفّاً من الأمواج بأقواس صغيرة متّصلة.',
   p('M48 393q35 35 70 0q35 35 70 0q35 35 70 0q35 35 70 0q35 35 70 0q35 35 70 0','#43beda',6)]
 ],c(108,112,40,'#ffcd4d',0)+c(94,96,9,'#ffed9f',0)

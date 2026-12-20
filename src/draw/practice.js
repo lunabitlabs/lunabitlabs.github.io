@@ -648,10 +648,648 @@ const practiceNotes={
 };
 
 const shortPrompts={
+ "chick": {
+  "5": [
+   "Add a wing on each side. Lift one a little higher.",
+   "ارسم جناحًا على كلّ جانب وارفع أحدهما قليلًا."
+  ],
+  "6": [
+   "Draw two short legs. Give each foot three toes.",
+   "ارسم ساقين قصيرتين وثلاثة أصابع لكلّ قدم."
+  ]
+ },
+ "panda": {
+  "3": [
+   "Draw two oval patches. Tilt them towards each other.",
+   "ارسم بقعتين بيضاويّتين وأمِل أعلاهما نحو بعضهما."
+  ],
+  "4": [
+   "Draw a circle with a dark dot inside each patch.",
+   "ارسم في كلّ بقعة دائرة بداخلها نقطة داكنة."
+  ],
+  "5": [
+   "Add a tiny nose just below the eyes.",
+   "أضف أنفًا صغيرًا أسفل العينين بقليل."
+  ]
+ },
+ "starfish": {
+  "2": [
+   "Stretch an arm out to each side. Round the tips.",
+   "مدّ ذراعًا إلى كلّ جانب ودوّر الطرفين."
+  ],
+  "3": [
+   "Curve down for two feet. Bring them up to meet in the middle.",
+   "انزل بمنحنى لكلّ قدم، ثم اصعد بهما حتى تلتقيا في الوسط."
+  ]
+ },
+ "flower": {
+  "1": [
+   "Draw a circle just above the middle of the page.",
+   "ارسم دائرة فوق وسط الصفحة بقليل."
+  ],
+  "2": [
+   "Draw four round petals around the top half.",
+   "ارسم أربع بتلات مستديرة حول النصف العلويّ."
+  ],
+  "3": [
+   "Add four more around the bottom half.",
+   "أضف أربع بتلات حول النصف السفليّ."
+  ],
+  "4": [
+   "Curve two lines down together for the stem.",
+   "ارسم خطّين متجاورين ينحنيان إلى أسفل للساق."
+  ],
+  "5": [
+   "Draw a leaf on each side. Add a line inside each.",
+   "ارسم ورقة على كلّ جانب وخطًّا داخل كلّ ورقة."
+  ]
+ },
+ "rain": {
+  "5": [
+   "Draw a wide smile and close it across the top.",
+   "ارسم ابتسامة عريضة وأغلقها بخطّ من الأعلى."
+  ],
+  "6": [
+   "Draw one pointed drop under the smile.",
+   "ارسم قطرة مدبّبة تحت الابتسامة."
+  ]
+ },
+ "berry": {
+  "1": [
+   "Draw a wide U that narrows at the bottom.",
+   "ارسم قوسًا مفتوحًا من الأعلى يضيق في الأسفل."
+  ],
+  "3": [
+   "Draw two leaves on top and a triangle pointing down.",
+   "ارسم ورقتين في الأعلى ومثلّثًا يتّجه إلى أسفل."
+  ],
+  "6": [
+   "Draw three little oval seeds, then two below.",
+   "ارسم ثلاث بذور بيضاويّة صغيرة وتحتها بذرتين."
+  ]
+ },
+ "boat": {
+  "1": [
+   "Draw a long line across the lower half of the page.",
+   "ارسم خطًّا أفقيًّا طويلًا في النصف السفليّ من الصفحة."
+  ],
+  "2": [
+   "Slant both ends down and in. Join them.",
+   "أمِل الطرفين إلى الأسفل ونحو الداخل ثم صِلهما."
+  ],
+  "3": [
+   "Stand a tall pole in the middle.",
+   "ارسم عمودًا طويلًا في الوسط."
+  ],
+  "4": [
+   "Draw a big triangle to the left of the pole.",
+   "ارسم مثلّثًا كبيرًا على يسار العمود."
+  ],
+  "5": [
+   "Add a smaller sail on the other side.",
+   "أضف شراعًا أصغر على الجانب الآخر."
+  ],
+  "8": [
+   "Draw little waves under the boat.",
+   "ارسم أمواجًا صغيرة تحت القارب."
+  ]
+ },
+ "flag": {
+  "1": [
+   "Draw a tall, thin rectangle on the left for the pole.",
+   "ارسم مستطيلًا طويلًا ورفيعًا على اليسار للسارية."
+  ],
+  "3": [
+   "Draw a wide rectangle to the right of the pole.",
+   "ارسم مستطيلًا عريضًا على يمين السارية."
+  ],
+  "4": [
+   "Start near the pole at the top. Draw two teeth pointing right.",
+   "ابدأ من الأعلى قرب السارية وارسم سنّين تتّجهان يمينًا."
+  ],
+  "5": [
+   "Add three teeth down to the bottom. Count all five!",
+   "أضف ثلاث أسنان حتى الأسفل. عُدّ الأسنان الخمس!"
+  ]
+ },
+ "cat": {
+  "1": [
+   "Draw a wide oval near the top. Leave room for ears.",
+   "ارسم شكلًا بيضاويًّا عريضًا في الأعلى واترك مكانًا للأذنين."
+  ],
+  "3": [
+   "Draw two little hills for happy eyes.",
+   "ارسم قوسين مثل تلّتين صغيرتين للعينين."
+  ],
+  "5": [
+   "Curve down from one cheek and back up to the other.",
+   "انزل من أحد الخدّين بمنحنى واصعد إلى الخدّ الآخر."
+  ],
+  "6": [
+   "Draw two small arches for paws at the bottom.",
+   "ارسم قوسين صغيرين في الأسفل للكفّين."
+  ]
+ },
+ "fish": {
+  "1": [
+   "Draw a wide oval for the fish.",
+   "ارسم شكلًا بيضاويًا عريضًا للسمكة."
+  ],
+  "2": [
+   "Draw two bumps on the left for the tail.",
+   "ارسم قوسين متّصلين على اليسار للذيل."
+  ],
+  "3": [
+   "Draw a fin above and one below.",
+   "ارسم زعنفة فوق وأخرى تحت."
+  ],
+  "4": [
+   "Draw a little leaf in the middle for a fin.",
+   "ارسم زعنفة مثل ورقة صغيرة في وسط السمكة."
+  ],
+  "5": [
+   "Add an eye and a smile on the right.",
+   "أضف عينًا وابتسامة على اليمين."
+  ],
+  "8": [
+   "Draw three bubbles. Make the top one biggest.",
+   "ارسم ثلاث فقاعات واجعل العلوية أكبرها."
+  ]
+ },
+ "ladybug": {
+  "2": [
+   "Draw a line from the top right to the bottom left of the oval.",
+   "ارسم خطًّا من أعلى يمين الشكل البيضاوي إلى أسفل يساره."
+  ],
+  "6": [
+   "Draw three spots on the left wing. Make the middle one biggest.",
+   "ارسم ثلاث بقع على الجناح الأيسر وكبّر البقعة الوسطى."
+  ],
+  "7": [
+   "Put three spots on the right wing too. Make the middle one biggest.",
+   "أضف ثلاث بقع على الجناح الأيمن أيضًا وكبّر الوسطى."
+  ]
+ },
+ "house": {
+  "1": [
+   "Draw a wide rectangle low on the page.",
+   "ارسم مستطيلًا عريضًا في أسفل الصفحة."
+  ],
+  "2": [
+   "Draw a triangle roof a little wider than the house.",
+   "ارسم سقفًا مثلّثًا أعرض من البيت بقليل."
+  ],
+  "3": [
+   "Draw a second peak above it. Join the ends.",
+   "ارسم قمّة ثانية فوق الأولى وصِل الطرفين."
+  ],
+  "5": [
+   "Draw a door with a round top and a dot for a knob.",
+   "ارسم بابًا أعلاه قوس وأضف نقطة للمقبض."
+  ],
+  "6": [
+   "Draw two square windows. Put a plus in each.",
+   "ارسم نافذتين مربّعتين وعلامة جمع في كلّ نافذة."
+  ],
+  "7": [
+   "Draw a circle under the roof peak. Add a plus inside.",
+   "ارسم دائرة تحت قمّة السقف وعلامة جمع داخلها."
+  ]
+ },
+ "snail": {
+  "1": [
+   "Draw a big round shell. Leave room on the right.",
+   "ارسم صدفة كبيرة مستديرة واترك مكانًا على اليمين."
+  ],
+  "2": [
+   "Start in the middle. Spiral out to the bottom of the shell.",
+   "ابدأ من الوسط وارسم لولبًا يكبر حتى يصل إلى أسفل الصدفة."
+  ],
+  "3": [
+   "From the right side, curve up and around for the head.",
+   "ابدأ من يمين الصدفة واصعد بمنحنى ثم دوّر الرأس."
+  ],
+  "4": [
+   "From the head, slide under the shell to a pointed tail.",
+   "مدّ خطًّا من الرأس تحت الصدفة وأنهِه بذيل مدبّب."
+  ]
+ },
+ "whale": {
+  "1": [
+   "Draw a big hill. Dip down and curl the right end up.",
+   "ارسم تلّة كبيرة، ثم اخفض الخطّ وارفع طرفه الأيمن قليلًا."
+  ],
+  "2": [
+   "Join the ends with a long curve underneath.",
+   "صِل الطرفين بمنحنى طويل من الأسفل."
+  ],
+  "3": [
+   "Draw two pointed leaves at the tail.",
+   "ارسم ورقتين مدبّبتين عند الذيل."
+  ],
+  "4": [
+   "Draw a smile on the left. Curve down and back to the tail.",
+   "ارسم ابتسامة على اليسار، ثم مدّ منحنى تحتها حتى الذيل."
+  ],
+  "5": [
+   "Draw a little flipper above the belly line.",
+   "ارسم زعنفة صغيرة فوق خطّ البطن."
+  ]
+ },
+ "cupcake": {
+  "1": [
+   "Just below the middle, draw a shallow curve for the cup rim.",
+   "تحت منتصف الصفحة بقليل، ارسم قوسًا خفيفًا لحافّة الكوب."
+  ],
+  "5": [
+   "Add a smaller swirl on top. Curve down to the right edge of the cup.",
+   "أضف لفّة أصغر في الأعلى وانحنِ إلى حافّة الكوب اليمنى."
+  ]
+ },
+ "jelly": {
+  "2": [
+   "Join the ends with four little waves. Put the middle point under the top.",
+   "صِل الطرفين بأربع موجات صغيرة واجعل نقطة الوسط تحت القمّة."
+  ],
+  "3": [
+   "Under the first wave on the left, draw a wavy ribbon. Curve back beside it.",
+   "تحت الموجة الأولى يسارًا، ارسم شريطًا متموّجًا وعُد بخطّ بجانبه."
+  ],
+  "6": [
+   "Add a thin wavy line on each side with a tiny circle at the end.",
+   "ارسم خطًّا رفيعًا متموّجًا على كلّ جانب ودائرة صغيرة عند طرفه."
+  ]
+ },
+ "icecream": {
+  "1": [
+   "Draw an upside-down triangle low on the page. Round the tip.",
+   "ارسم مثلّثًا مقلوبًا أسفل الصفحة ودوّر طرفه."
+  ],
+  "4": [
+   "Draw a round scoop with a wavy edge over the top of the cone.",
+   "ارسم كرة بحافّة متموّجة تغطّي أعلى البسكويت."
+  ],
+  "5": [
+   "Add a smaller scoop in front of the first. Let one drip hang down.",
+   "ضع كرة أصغر فوق الأولى واترك قطرة تتدلّى منها."
+  ],
+  "7": [
+   "Scatter short lines in all directions on both scoops.",
+   "انثر خطوطًا قصيرة في كل الاتجاهات على الكرتين."
+  ]
+ },
+ "owl": {
+  "3": [
+   "Curve in from each side for the wings.",
+   "ارسم قوسًا للداخل على كلّ جانب للجناحين."
+  ],
+  "4": [
+   "Draw two big circles side by side.",
+   "ارسم دائرتين كبيرتين متجاورتين."
+  ],
+  "5": [
+   "Draw two sleepy curves and a tiny triangle beak.",
+   "ارسم قوسين لعينين ناعستين ومثلّثًا صغيرًا للمنقار."
+  ],
+  "6": [
+   "Draw three feather curves, then two below.",
+   "ارسم ثلاثة أقواس للريش وتحتها قوسين."
+  ],
+  "9": [
+   "Join two curves to make a crescent moon.",
+   "صِل طرفَي قوسين لتصنع هلالًا."
+  ]
+ },
+ "bunny": {
+  "1": [
+   "Draw a wide oval. Leave lots of room above for ears.",
+   "ارسم شكلًا بيضاويًّا عريضًا واترك فوقه مكانًا للأذنين الطويلتين."
+  ],
+  "2": [
+   "Draw two long ears. Lean the left one out.",
+   "ارسم أذنين طويلتين وأمِل الأذن اليسرى للخارج."
+  ],
+  "3": [
+   "Add two dark eyes. Join a tiny nose to a smile.",
+   "ارسم عينين داكنتين وصِل أنفًا صغيرًا بابتسامة."
+  ],
+  "4": [
+   "Draw a big U under the head for the body.",
+   "ارسم قوسًا واسعًا تحت الرأس وصِل طرفيه بالرأس."
+  ],
+  "7": [
+   "Let a fluffy tail peek out on the left.",
+   "ارسم ذيلًا منفوشًا يطلّ من اليسار."
+  ],
+  "8": [
+   "Beside the bunny, draw a long triangle with three leaves.",
+   "بجانب الأرنب، ارسم مثلّثًا طويلًا وفوقه ثلاث ورقات."
+  ]
+ },
+ "fox": {
+  "1": [
+   "On the left, draw a round face with a little point at the chin.",
+   "على اليسار، ارسم وجهًا مستديرًا يضيق عند الذقن."
+  ],
+  "7": [
+   "Sweep down from the back and curl left. End just left of the chin.",
+   "من الظهر، انحنِ إلى أسفل ثم يسارًا وانتهِ على يسار الذقن."
+  ]
+ },
+ "toucan": {
+  "1": [
+   "Draw a tall egg near the top left. Lean it a little to the right.",
+   "ارسم بيضة طويلة قرب أعلى اليسار وأمِلها قليلاً إلى اليمين."
+  ],
+  "7": [
+   "Stretch the tail down to the left. Add a stripe near the rounded tip.",
+   "مدّ الذيل إلى أسفل اليسار وأضف شريطًا قرب طرفه المستدير."
+  ]
+ },
+ "butterfly": {
+  "2": [
+   "Draw the left wing. Sweep up and out, then curl back to the body.",
+   "ارسم الجناح الأيسر. اصعد نحو الخارج ثم عُد بقوس إلى الجسم."
+  ],
+  "4": [
+   "Draw two smaller wings below. Leave the body tip showing.",
+   "ارسم جناحين أصغر في الأسفل واترك طرف الجسم ظاهرًا."
+  ],
+  "5": [
+   "Draw a curved band and a teardrop inside each top wing.",
+   "ارسم شريطًا منحنيًا وشكل قطرة داخل كل جناح علوي."
+  ],
+  "7": [
+   "Draw a round head over the body tip. Curl two feelers outwards.",
+   "ارسم رأسًا دائريًا يغطّي طرف الجسم وقرنَي استشعار يلتفّان للخارج."
+  ]
+ },
+ "crab": {
+  "5": [
+   "Round each claw. Cut a deep V into the top.",
+   "دوّر كلّ مخلب وارسم فتحة عميقة في أعلاه مثل حرف V."
+  ],
+  "6": [
+   "Draw two short stalks on top. Put a circle on each one.",
+   "ارسم ساقين قصيرتين فوق الجسم ودائرة على كلّ منهما."
+  ]
+ },
+ "finjan": {
+  "2": [
+   "Curve the sides in so the bottom is narrower than the rim.",
+   "احْنِ الجانبين للداخل لتصبح القاعدة أضيق من الحافّة."
+  ],
+  "5": [
+   "Draw a shallow arch inside the smaller oval for the coffee.",
+   "ارسم قوسًا خفيفًا داخل الشكل البيضاوي الأصغر لسطح القهوة."
+  ],
+  "6": [
+   "Curve two lines around the cup to make one wide band.",
+   "ارسم خطّين منحنيين حول الفنجان ليشكّلا شريطًا عريضًا."
+  ],
+  "7": [
+   "Centre a tall diamond on the band. Draw a smaller one inside.",
+   "ارسم معيّنًا طويلًا وسط الشريط ومعيّنًا أصغر داخله."
+  ],
+  "8": [
+   "Add two diamonds on each side. Tilt the outer ones with the band.",
+   "أضف معيّنين على كلّ جانب وأمِل الخارجيّين مع انحناء الشريط."
+  ],
+  "9": [
+   "Draw two wavy lines of steam rising from the cup.",
+   "ارسم خطّين متموّجين للبخار فوق الفنجان."
+  ]
+ },
+ "pearl": {
+  "2": [
+   "Add three bumps below the oval. Dip lowest in the middle.",
+   "ارسم ثلاثة أقواس تحت الشكل البيضاوي واجعل الأوسط أعمقها."
+  ],
+  "3": [
+   "Draw five bumps above the oval. Make the middle one tallest.",
+   "ارسم خمسة أقواس فوق الشكل البيضاوي وارفع الأوسط أكثر."
+  ],
+  "4": [
+   "Draw a curve from each upper dip to the oval.",
+   "ارسم قوسًا من كلّ ثنية علويّة إلى الشكل البيضاوي."
+  ],
+  "7": [
+   "Draw a round pearl in the middle. Erase the lines inside it.",
+   "ارسم لؤلؤة مستديرة في الوسط وامسح الخطوط داخلها."
+  ],
+  "8": [
+   "Leave a small white oval and a white dot at the top left.",
+   "اترك شكلاً بيضاويًا صغيرًا ونقطة باللون الأبيض أعلى اليسار."
+  ]
+ },
+ "penguin": {
+  "4": [
+   "Lift the left flipper. Curve the right one down.",
+   "ارفع الزعنفة اليسرى واحنِ اليمنى إلى أسفل."
+  ],
+  "6": [
+   "Wrap a scarf below the beak. Hide the lines behind it.",
+   "لفّ وشاحًا تحت المنقار وامسح الخطوط التي يغطّيها."
+  ],
+  "7": [
+   "Hang a curved blade from two short lines under each foot.",
+   "ارسم تحت كل قدم خطّين قصيرين يصلهما نصل مقوّس."
+  ]
+ },
+ "rocket": {
+  "1": [
+   "Draw a drop with a flat base. Point it up and right.",
+   "ارسم قطرة بقاعدة مسطّحة ورأس يتّجه إلى أعلى اليمين."
+  ],
+  "2": [
+   "Draw a curve across the rocket just below the point.",
+   "ارسم قوسًا بعرض الصاروخ تحت رأسه المدبّب بقليل."
+  ],
+  "6": [
+   "Give the flame a long point and a little notch on each side.",
+   "ارسم لهبًا بطرف طويل مدبّب وثنية صغيرة على كل جانب."
+  ]
+ },
+ "sailboat": {
+  "2": [
+   "Curve down from the left end. Draw a flat bottom, then curve up to the right.",
+   "انحنِ من الطرف الأيسر إلى أسفل. ارسم قاعدة مستقيمة ثم اصعد بقوس إلى اليمين."
+  ],
+  "4": [
+   "Draw a big triangle on the right. Curve its long side out.",
+   "ارسم مثلّثًا كبيرًا على اليمين واحنِ ضلعه الطويل إلى الخارج."
+  ],
+  "9": [
+   "Draw waves over the bottom of the boat. Add a shorter row below.",
+   "ارسم أمواجًا تغطّي أسفل القارب وأضف صفًّا أقصر تحتها."
+  ]
+ },
+ "lion": {
+  "3": [
+   "Draw two round ears. Add a curve inside each.",
+   "ارسم أذنين مستديرتين وقوسًا داخل كل أذن."
+  ],
+  "6": [
+   "Draw two round cheeks over the mouth. Add a dark triangle nose.",
+   "ارسم خدّين مستديرين فوق الفم وأضف أنفًا مثلّثًا داكنًا."
+  ],
+  "7": [
+   "Add three dots per cheek and tufts around the mane.",
+   "أضف ثلاث نقاط لكل خدّ وخصلات حول لبدة الأسد."
+  ],
+  "8": [
+   "Tilt a three-point crown on the mane. Hide the lines inside it.",
+   "ارسم تاجًا مائلاً بثلاث قمم فوق اللّبدة وامسح الخطوط داخله."
+  ]
+ },
+ "dinosaur": {
+  "1": [
+   "Start at the top right. Draw a round head and snout, open below.",
+   "ابدأ أعلى اليمين. ارسم رأسًا وأنفًا مستديرين واترك فتحة في الأسفل."
+  ],
+  "2": [
+   "Draw both sides of the neck. Curve left over the back to the tail.",
+   "ارسم جانبَي الرقبة ثم انحنِ يسارًا فوق الظهر إلى الذيل."
+  ],
+  "3": [
+   "Draw two big feet and a curved belly from tail to neck.",
+   "ارسم من الذيل قدمين كبيرتين وبطنًا مقوّسًا يصل إلى الرقبة."
+  ],
+  "4": [
+   "Add an eye and a brow, a smile and a tiny nostril.",
+   "أضف عينًا وحاجبًا وابتسامة وفتحة أنف صغيرة."
+  ],
+  "5": [
+   "Add three soft triangles pointing out from the neck.",
+   "أضف ثلاثة مثلثات مستديرة الأطراف تبرز من الرقبة."
+  ]
+ },
+ "dolphin": {
+  "1": [
+   "Start low on the left. Curve over the back and down the forehead.",
+   "ابدأ من أسفل اليسار واصعد فوق الظهر ثم انزل عند الجبهة."
+  ],
+  "2": [
+   "From the forehead, loop the nose out to the right and back.",
+   "من الجبهة، مدّ الأنف بقوس إلى اليمين ثم عُد إلى الداخل."
+  ],
+  "3": [
+   "Curve left under the chin and down to the tail. Leave a small gap.",
+   "انحنِ يسارًا تحت الذقن ثم انزل نحو الذيل واترك فتحة صغيرة."
+  ],
+  "7": [
+   "Draw a pointed flipper over the belly. Hide the lines inside it.",
+   "ارسم زعنفة مدبّبة فوق البطن وامسح الخطوط داخلها."
+  ],
+  "8": [
+   "Tilt the eye towards the nose. Add a brow and a glint.",
+   "أمِل العين نحو الأنف وأضف حاجبًا ولمعة صغيرة."
+  ],
+  "9": [
+   "Draw a splash below. Point each drop towards the water.",
+   "ارسم رذاذًا في الأسفل ووجّه أطراف القطرات نحو الماء."
+  ]
+ },
+ "giraffe": {
+  "1": [
+   "Sketch a light oval near the top. Tilt the eye line up to the right.",
+   "ارسم شكلاً بيضاويًا خفيفًا قرب الأعلى وأمِل خط العينين لأعلى اليمين."
+  ],
+  "3": [
+   "Draw a wide oval across the lower half of the face.",
+   "ارسم شكلاً بيضاويًا عريضًا في النصف السفلي من الوجه."
+  ],
+  "6": [
+   "Add shiny eyes, two nostrils and a lopsided smile.",
+   "أضف عينين لامعتين وفتحتي أنف وابتسامة مائلة."
+  ],
+  "9": [
+   "Erase the guides. Add a twig with two leaves at the smile.",
+   "امسح خطوط المساعدة وأضف غصنًا بورقتين عند طرف الابتسامة."
+  ]
+ },
+ "turtle": {
+  "1": [
+   "Draw a wide hill. End the right side a little higher.",
+   "ارسم تلًّا عريضًا واجعل طرفه الأيمن أعلى قليلًا."
+  ],
+  "2": [
+   "Join the ends with a low curve. Copy it just below.",
+   "صِل الطرفين بقوس خفيف وكرّره تحته مباشرة."
+  ],
+  "3": [
+   "Round the head on the right. Curve back under the shell for the belly.",
+   "دوّر الرأس على اليمين وعُد بقوس تحت الصدفة لرسم البطن."
+  ],
+  "4": [
+   "Draw a long, leaf-shaped flipper over the belly. Point it down and right.",
+   "ارسم زعنفة طويلة مثل ورقة تغطّي جزءًا من البطن وتتّجه أسفل اليمين."
+  ],
+  "8": [
+   "Add a shiny eye, a smile and a dot for the nose.",
+   "أضف عينًا لامعة وابتسامة ونقطة للأنف."
+  ]
+ },
+ "elephant": {
+  "1": [
+   "Start in the middle. Round the head and curl the trunk up on the right.",
+   "ابدأ من الوسط. دوّر الرأس وارفع الخرطوم بقوس إلى اليمين."
+  ],
+  "3": [
+   "Curve from back to leg. Add a belly and a leg under the chin.",
+   "انحنِ من الظهر إلى الساق ثم ارسم البطن وساقًا تحت الذقن."
+  ],
+  "4": [
+   "Draw two shorter legs behind the belly.",
+   "ارسم ساقين أقصر خلف البطن."
+  ],
+  "5": [
+   "Draw a big oval ear over the cheek. Hide the lines inside it.",
+   "ارسم أذنًا بيضاويّة كبيرة فوق الخدّ وامسح الخطوط داخلها."
+  ],
+  "6": [
+   "Draw an eye, a short brow and a smile beside the trunk.",
+   "ارسم عينًا وحاجبًا قصيرًا وابتسامة بجانب الخرطوم."
+  ],
+  "8": [
+   "Draw two small arches on each of the two bigger feet.",
+   "ارسم قوسين صغيرين على كلّ من القدمين الكبيرتين."
+  ],
+  "9": [
+   "Draw three drops above the trunk. Point their tips at it.",
+   "ارسم ثلاث قطرات فوق الخرطوم ووجّه أطرافها نحوه."
+  ]
+ },
+ "balloon": {
+  "1": [
+   "Draw a big upside-down pear with a flat base. Leave the bottom third free.",
+   "ارسم كمثرى كبيرة مقلوبة بقاعدة مسطّحة واترك الثلث السفلي فارغًا."
+  ],
+  "2": [
+   "Bend two long lines out from the top to the bottom corners.",
+   "ارسم قوسين من الأعلى إلى ركنَي القاعدة."
+  ],
+  "3": [
+   "Add two more curves between the first two. Keep a narrow gap at the top.",
+   "أضف قوسين بين الأوّلين واترك فتحة صغيرة بينهما في الأعلى."
+  ],
+  "6": [
+   "Thicken the rim. Cross slanted lines to make diamonds.",
+   "ارسم حافّة سميكة وخطوطًا مائلة تتقاطع لتصنع معيّنات."
+  ],
+  "7": [
+   "Draw a bear peeking out with a round head and two ears.",
+   "ارسم دبًّا يطلّ من السلّة برأس مستدير وأذنين."
+  ],
+  "8": [
+   "Add two dot eyes and a small oval with a nose inside.",
+   "ارسم نقطتين للعينين وشكلاً بيضاويًا صغيرًا بداخله أنف."
+  ]
+ },
  "curious": {
   "1": [
-   "Tilt a faint oval up. Tilt the eye line the same way.",
-   "أمِل شكلاً بيضاويًا خفيفًا لأعلى، وأمِل خط العينين مثله."
+   "Draw a light oval high on the page. Tilt the eye line up to the right.",
+   "ارسم شكلًا بيضاويًا بخفّة أعلى الصفحة. أمِل خطّ العينين للأعلى نحو اليمين."
   ],
   "2": [
    "Round out both cheeks along the bottom of the oval.",
@@ -662,8 +1300,8 @@ const shortPrompts={
    "صِل طرفَي الأذنين المستديرين بقوس وأضف خصلة في الوسط."
   ],
   "4": [
-   "Set the eyes a bit right on the line. Make the far one smaller.",
-   "ضع العينين يمينًا قليلًا على الخط وصغّر العين البعيدة."
+   "Put both eyes on the line. Make the right eye a little smaller.",
+   "ارسم العينين على الخط واجعل العين اليمنى أصغر قليلًا."
   ],
   "5": [
    "Add a tiny nose, two curves and a little U below.",
@@ -678,8 +1316,8 @@ const shortPrompts={
    "انزل من الذقن والتفّ حول الكفّ ثم اصعد."
   ],
   "8": [
-   "Reach up to the butterfly. Draw three bumps for toes.",
-   "ارفع الكفّ نحو الفراشة وارسم ثلاث حدبات للأصابع."
+   "Reach up to the right with one paw. Draw three bumps for toes.",
+   "مدّ كفًّا نحو أعلى اليمين. ارسم ثلاثة أقواس صغيرة للأصابع."
   ],
   "9": [
    "Curl the tail up behind the foot. Follow it back down.",
@@ -690,248 +1328,422 @@ const shortPrompts={
    "أضف شعرتين لكل خدّ، ووسادة بثلاث نقاط على الكفّ."
   ],
   "11": [
-   "Draw a big loop and a little loop on each side of the butterfly.",
-   "ارسم حلقة كبيرة وأخرى صغيرة على جانبي الفراشة."
+   "Above the paw, draw a butterfly with two big loops and two small ones.",
+   "فوق الكفّ، ارسم فراشة بحلقتين كبيرتين وحلقتين صغيرتين."
   ],
   "12": [
    "Erase the guides. Add short fur under the chin and on the tail.",
    "امسح الخطوط الخفيفة وأضف شعرًا قصيرًا تحت الذقن وعلى الذيل."
   ]
  },
- "penguin": {
-  "7": [
-   "Hang a curved blade from two short lines under each foot.",
-   "ارسم تحت كل قدم خطّين قصيرين يصلهما نصل مقوّس."
-  ]
- },
- "lion": {
-  "3": [
-   "Draw two round ears. Add a curve inside each.",
-   "ارسم أذنين مستديرتين وقوسًا داخل كل أذن."
-  ],
-  "6": [
-   "Join two round cheeks with a dark triangle nose.",
-   "صِل الخدّين المستديرين بأنف مثلّث داكن."
-  ],
-  "7": [
-   "Add three dots per cheek and tufts around the mane.",
-   "أضف ثلاث نقاط لكل خدّ وخصلات حول لبدة الأسد."
-  ]
- },
- "elephant": {
+ "palm": {
   "1": [
-   "Round the head, then curl the trunk up on the right.",
-   "دوّر الرأس ثم ارفع الخرطوم بقوس على اليمين."
-  ],
-  "3": [
-   "Curve from back to leg. Add a belly and a leg under the chin.",
-   "انحنِ من الظهر إلى الساق ثم ارسم البطن وساقًا تحت الذقن."
-  ],
-  "4": [
-   "Draw two shorter legs behind the belly.",
-   "ارسم ساقين أقصر خلف البطن."
-  ],
-  "9": [
-   "Draw three drops above the trunk. Point their tips at it.",
-   "ارسم ثلاث قطرات فوق الخرطوم ووجّه أطرافها نحوه."
-  ]
- },
- "dinosaur": {
-  "1": [
-   "Round the head. Stretch the snout right and leave a gap below.",
-   "دوّر الرأس ومدّ الأنف يمينًا واترك فتحة تحته."
+   "Mark the top of the trunk with a dot. Curve a light line down to the ground.",
+   "حدّد أعلى الجذع بنقطة وارسم خطًّا خفيفًا منحنيًا حتى الأرض."
   ],
   "2": [
-   "Draw the long neck, then curve left over the back to the tail.",
-   "ارسم رقبة طويلة وانحنِ يسارًا فوق الظهر حتى الذيل."
+   "Draw a trunk three times as wide at the sand as at the top.",
+   "ارسم جذعًا عرضه عند الرمل ثلاثة أضعاف عرضه عند القمّة."
   ],
   "3": [
-   "Draw two big feet and a curved belly from tail to neck.",
-   "ارسم من الذيل قدمين كبيرتين وبطنًا مقوّسًا يصل إلى الرقبة."
+   "Curve bands around the trunk. Space them wider at the bottom.",
+   "لفّ أشرطة حول الجذع وباعِد بينها عند القاعدة."
+  ],
+  "4": [
+   "Arch a leaf to the right. Add three little notches and a curved line inside.",
+   "ارسم سعفة مقوّسة نحو اليمين. أضف ثلاث فتحات صغيرة أسفلها وخطًّا منحنيًا في وسطها."
+  ],
+  "6": [
+   "Point two short leaves up. Draw a line inside each.",
+   "ارسم ورقتين قصيرتين لأعلى وخطًّا داخل كلّ ورقة."
+  ],
+  "8": [
+   "Hang oval dates below the leaves. Erase the guide.",
+   "علّق تمرات بيضاويّة تحت الأوراق وامسح الخطّ الخفيف."
+  ],
+  "9": [
+   "Curve the sand out from each side of the trunk. Add two tiny leaves.",
+   "ارسم قوسًا للرمل على كلّ جانب من الجذع، ثم أضف ورقتين صغيرتين."
+  ]
+ },
+ "car": {
+  "1": [
+   "Space equal wheels just over a wheel’s width apart. Mark their centres with crosses.",
+   "ارسم عجلتين متساويتين بينهما فراغ يزيد قليلًا عن عرض عجلة. ضع علامة زائد في مركز كلّ منهما."
+  ],
+  "3": [
+   "Join the wheels low down. Curve over each tyre.",
+   "صِل العجلتين قرب الأسفل وارسم قوسًا فوق كلّ إطار."
+  ],
+  "4": [
+   "Draw the roof about two wheel widths above the wheel centres. Slope down to the right.",
+   "ارسم السقف فوق مركزَي العجلتين بمقدار عرض عجلتين تقريبًا، ثم انزل بميل نحو اليمين."
   ],
   "5": [
-   "Add three soft triangles pointing out from the neck.",
-   "أضف ثلاثة مثلثات مستديرة الأطراف تبرز من الرقبة."
-  ]
- },
- "giraffe": {
-  "1": [
-   "Sketch a light oval. Tilt the eye line up to the right.",
-   "ارسم شكلاً بيضاويًا خفيفًا وأمِل خط العينين لأعلى يمينًا."
+   "Curve the windows like the roof. Leave a small gap.",
+   "قوّس النافذتين مثل السقف واترك فراغًا صغيرًا بينهما."
   ],
   "6": [
-   "Add shiny eyes, two nostrils and a lopsided smile.",
-   "أضف عينين لامعتين وفتحتي أنف وابتسامة مائلة."
-  ],
-  "9": [
-   "Erase the guide. Draw a twig with two leaves in the mouth.",
-   "امسح الخط الخفيف وارسم غصنًا بورقتين من طرف الفم."
-  ]
- },
- "icecream": {
-  "4": [
-   "Draw a scoop with a wavy bottom on the cone.",
-   "ارسم فوق البسكويت كرة آيس كريم بحافّة سفلية متموّجة."
-  ],
-  "7": [
-   "Scatter short lines in all directions on both scoops.",
-   "انثر خطوطًا قصيرة في كل الاتجاهات على الكرتين."
-  ]
- },
- "butterfly": {
-  "4": [
-   "Draw two smaller wings below. Leave the body tip showing.",
-   "ارسم جناحين أصغر في الأسفل واترك طرف الجسم ظاهرًا."
-  ]
- },
- "crab": {
-  "6": [
-   "Draw two short lines on top, each with a circle.",
-   "ارسم خطّين قصيرين فوق الصدفة ودائرة فوق كل خطّ."
-  ]
- },
- "ladybug": {
-  "2": [
-   "Split the wings with a slanted line from top to bottom.",
-   "افصل الجناحين بخطّ مائل من الأعلى إلى الأسفل."
-  ],
-  "6": [
-   "Draw three spots on the left wing. Make the middle one biggest.",
-   "ارسم ثلاث بقع على الجناح الأيسر وكبّر البقعة الوسطى."
-  ]
- },
- "turtle": {
-  "2": [
-   "Join the ends with a low curve. Copy it just below.",
-   "صِل الطرفين بقوس خفيف وكرّره تحته مباشرة."
-  ],
-  "3": [
-   "Curve up for the head, then back under the shell for the belly.",
-   "ارفع الرأس بقوس ثم ارجع تحت الصدفة لرسم البطن."
+   "Draw the door below the right window. Add a small handle.",
+   "ارسم الباب تحت النافذة اليمنى وأضف مقبضًا صغيرًا."
   ],
   "8": [
-   "Add a shiny eye, a smile and a dot for the nose.",
-   "أضف عينًا لامعة وابتسامة ونقطة للأنف."
-  ]
- },
- "rocket": {
-  "1": [
-   "Draw a drop with a flat base. Point it up and right.",
-   "ارسم قطرة بقاعدة مسطّحة ورأس يتّجه إلى أعلى اليمين."
-  ],
-  "6": [
-   "Draw two wavy lines from the tube to a point for the flame.",
-   "ارسم اللهب بخطّين متموّجين يلتقيان عند طرف مدبّب."
-  ]
- },
- "balloon": {
-  "1": [
-   "Draw an upside-down pear. Flatten the base and leave room below.",
-   "ارسم كمثرى مقلوبة بقاعدة مسطّحة واترك مكانًا للسلّة تحتها."
-  ],
-  "2": [
-   "Bend two long lines out from the top to the bottom corners.",
-   "ارسم قوسين من الأعلى إلى ركنَي القاعدة."
-  ],
-  "3": [
-   "Add two curves near the middle. Match their widest points.",
-   "أضف قوسين وسط المنطاد وحاذِ أعرض جزء منهما."
-  ],
-  "6": [
-   "Thicken the rim. Cross slanted lines to make diamonds.",
-   "ارسم حافّة سميكة وخطوطًا مائلة تتقاطع لتصنع معيّنات."
-  ],
-  "7": [
-   "Draw a bear peeking out with a round head and two ears.",
-   "ارسم دبًّا يطلّ من السلّة برأس مستدير وأذنين."
-  ]
- },
- "sailboat": {
-  "2": [
-   "Curve down on the left, then up to a point on the right.",
-   "انحنِ يسارًا إلى الأسفل ثم اصعد إلى طرف مدبّب يمينًا."
-  ],
-  "4": [
-   "Draw a big triangle on the right. Bow its long side out.",
-   "ارسم مثلّثًا كبيرًا يمينًا واثنِ ضلعه الطويل للخارج."
+   "Rest a surfboard on two roof bars. Curve its tip up.",
+   "ضع لوح تزلّج على دعامتين فوق السقف وارفع طرفه بقوس."
   ],
   "9": [
-   "Draw waves across the bottom edge of the boat.",
-   "ارسم أمواجًا تغطّي أسفل القارب."
+   "Erase the guides. Add a triangle fin and straps over both bars.",
+   "امسح الخطوط الخفيفة وأضف زعنفة مثلّثة وحزامًا فوق كلّ دعامة."
   ]
  },
- "pearl": {
-  "2": [
-   "Add three bumps below the oval. Dip lowest in the middle.",
-   "ارسم ثلاثة أقواس تحت الشكل البيضاوي واجعل الأوسط أعمقها."
+ "manta": {
+  "1": [
+   "Draw a light centre line. Cross it high up with a long line. Add two shorter lines below.",
+   "ارسم خطّ الوسط بخفّة. اقطعه بخطّ طويل في الأعلى وخطّين أقصر تحته."
   ],
-  "3": [
-   "Draw five bumps above the oval. Make the middle one tallest.",
-   "ارسم خمسة أقواس فوق الشكل البيضاوي وارفع الأوسط أكثر."
+  "2": [
+   "Draw a short forehead on the middle bar. Curl a hook up on the left.",
+   "ارسم جبهة قصيرة على الخطّ الأفقي الأوسط، وارفع خطّافًا على اليسار."
   ],
   "4": [
-   "Curve in from each dip. Stop when you reach the oval.",
-   "انحنِ من كل ثنية نحو الوسط وتوقّف عند الشكل البيضاوي."
+   "Curve out to the left tip and back to the centre below the lowest mark.",
+   "انحنِ حتى الطرف الأيسر ثم عُد إلى خطّ الوسط أسفل العلامة الأخيرة بقليل."
   ],
   "8": [
-   "Leave a small white oval and a white dot at the top left.",
-   "اترك شكلاً بيضاويًا صغيرًا ونقطة باللون الأبيض أعلى اليسار."
-  ]
- },
- "dolphin": {
-  "1": [
-   "Start low on the left. Curve over the back and down the forehead.",
-   "ابدأ من أسفل اليسار واصعد فوق الظهر ثم انزل عند الجبهة."
-  ],
-  "3": [
-   "Curve under the chin and down. Leave a small gap for the tail.",
-   "انحنِ تحت الذقن ثم انزل واترك فتحة صغيرة للذيل."
-  ],
-  "7": [
-   "Draw the flipper over the belly. Curve back up from its tip.",
-   "ارسم الزعنفة فوق البطن ثم انحنِ صعودًا من طرفها."
-  ],
-  "8": [
-   "Tilt the eye towards the nose. Add a brow and a glint.",
-   "أمِل العين نحو الأنف وأضف حاجبًا ولمعة صغيرة."
+   "Draw a slim crescent inside each wing, close to the top edge.",
+   "ارسم هلالًا رفيعًا داخل كلّ جناح قرب حافّته العليا."
   ],
   "9": [
-   "Draw a splash below. Point each drop towards the water.",
-   "ارسم رذاذًا في الأسفل ووجّه أطراف القطرات نحو الماء."
+   "Erase the guides. Add spots that get smaller towards the tail.",
+   "امسح الخطوط الخفيفة وأضف بقعًا تصغر كلما اقتربت من الذيل."
   ]
  },
- "finjan": {
+ "robot": {
+  "1": [
+   "Lightly stack two boxes along a centre line. Make the top one wider.",
+   "ارسم بخفّة مستطيلين أحدهما فوق الآخر على خطّ الوسط، واجعل العلويّ أعرض."
+  ],
   "2": [
-   "Curve the sides in so the bottom is narrower than the rim.",
-   "احْنِ الجانبين للداخل لتصبح القاعدة أضيق من الحافّة."
+   "Leave a gap on the left. Draw the face with round corners, tilted up to the right.",
+   "اترك فراغًا على اليسار وارسم وجهًا بزوايا مستديرة يرتفع قليلًا نحو اليمين."
+  ],
+  "6": [
+   "Draw a short neck. Add a box below it showing its top and left side.",
+   "ارسم رقبة قصيرة. أضف تحتها صندوقًا يظهر منه السطح والجانب الأيسر."
+  ],
+  "8": [
+   "Start with round elbows. Bend the left arm down and the right one up.",
+   "ابدأ بمرفقين مستديرين. اثنِ الذراع على اليسار لأسفل والأخرى على اليمين لأعلى."
+  ],
+  "11": [
+   "Rest the right boot flat. Tilt the left boot so its toe points down.",
+   "ضع الحذاء على اليمين أفقيًا وأمِل الحذاء على اليسار لتتّجه مقدّمته لأسفل."
+  ]
+ },
+ "sneaker": {
+  "1": [
+   "Lightly sketch a tall box on the left. Slope down to a low toe above a ground line.",
+   "ارسم بخفّة مستطيلًا طويلًا على اليسار وانزل بميل نحو مقدّمة منخفضة فوق خطّ الأرض."
+  ],
+  "3": [
+   "Follow the bottom curve with a thin strip. Add short slanted marks.",
+   "ارسم شريطًا رفيعًا يتبع انحناءة النعل وأضف خطوطًا مائلة قصيرة."
+  ],
+  "10": [
+   "Space five small circles along the strip. Draw one slanted lace from each.",
+   "وزّع خمس دوائر صغيرة على الشريط وارسم رباطًا مائلًا من كلّ دائرة."
+  ]
+ },
+ "camel": {
+  "1": [
+   "Start high on the right. Round the cheek and stretch the nose to the right.",
+   "ابدأ أعلى اليمين. دوّر الخدّ ومدّ الأنف نحو اليمين."
+  ],
+  "4": [
+   "Curve both sides of the neck down to the left. Make the front line longer.",
+   "احنِ جانبَي الرقبة إلى أسفل اليسار وأطِل الخطّ الأمامي."
   ],
   "5": [
-   "Draw a coffee curve from side to side inside the rim.",
-   "ارسم سطح القهوة بقوس يصل بين جانبَي الفنجان من الداخل."
+   "Draw a high hump and a round rump. Curve the belly back to the neck.",
+   "ارسم سنامًا عاليًا ومؤخّرة مستديرة. صِل البطن بالرقبة بقوس."
   ],
   "7": [
-   "Centre a tall diamond on the band. Draw a smaller one inside.",
-   "ارسم معيّنًا طويلًا وسط الشريط ومعيّنًا أصغر داخله."
-  ],
-  "8": [
-   "Add diamonds on both sides. Tilt the outer ones with the band.",
-   "أضف معيّنات على الجانبين وأمِل الطرفيّين مع الشريط."
+   "Add two legs in front of the belly line. Hide the line inside each leg.",
+   "ارسم ساقين أمام خطّ البطن وامسح الجزء من الخطّ داخل كلّ ساق."
   ],
   "9": [
-   "Draw two wavy lines of steam rising from the cup.",
-   "ارسم خطّين متموّجين للبخار فوق الفنجان."
+   "Lay a rug just below the hump. Round its lower corners.",
+   "ارسم بساطًا تحت قمّة السنام بقليل ودوّر ركنيه السفليّين."
+  ],
+  "6": [
+   "Draw the two far legs. Make each as long as the head is tall.",
+   "ارسم الساقين البعيدتين. اجعل طول كل ساق قريبًا من ارتفاع الرأس."
   ]
  },
- "jelly": {
+ "teacup": {
+  "1": [
+   "Draw a light centre line. Cross it with a long line for the rim and a short one for the base.",
+   "ارسم خطًّا خفيفًا في الوسط واقطعه بخطّ طويل للحافّة وآخر قصير للقاعدة."
+  ],
   "2": [
-   "Join the ends with four waves. Centre the middle dip.",
-   "صِل الطرفين بأربع موجات واجعل الثنية الوسطى تحت القمّة."
+   "Draw a wide, flat oval around the top line.",
+   "ارسم شكلاً بيضاويًّا عريضًا ومسطّحًا حول الخطّ العلوي."
+  ],
+  "5": [
+   "Draw a handle on the right with one loop inside another.",
+   "ارسم المقبض بحلقتين على اليمين إحداهما داخل الأخرى."
+  ],
+  "7": [
+   "Draw a wider oval saucer. Stop where the cup hides it.",
+   "ارسم طبقًا بيضاويًا أعرض وتوقّف حيث يحجبه الكوب."
+  ],
+  "8": [
+   "Copy the front curve just below it to thicken the saucer.",
+   "كرّر القوس الأمامي تحته مباشرة لإظهار سُمك الطبق."
+  ],
+  "10": [
+   "Start with one diamond in the middle. Add three on each side.",
+   "ارسم معيّنًا في الوسط وأضف ثلاثة على كلّ جانب."
+  ]
+ },
+ "fanoos": {
+  "1": [
+   "Lightly draw a centre line. Mark the top and bottom of the glass.",
+   "ارسم بخفّة خطّ الوسط وحدّد أعلى الزجاج وأسفله بخطّين أفقيّين."
+  ],
+  "2": [
+   "Above the top line, draw a small circle inside a larger one.",
+   "فوق الخطّ العلوي، ارسم دائرة صغيرة داخل دائرة أكبر."
+  ],
+  "3": [
+   "Draw a short bar under the ring. Curve four lines out to form the roof.",
+   "ارسم شريطًا قصيرًا تحت الحلقة، ثم مدّ أربعة خطوط منحنية للخارج لتصنع الغطاء."
+  ],
+  "5": [
+   "Join the rims with four slanted lines. Leave the middle panel wide.",
+   "صِل الحافّتين بأربعة خطوط مائلة واترك الجزء الأوسط عريضًا."
+  ],
+  "6": [
+   "Draw a pointed arch in the middle. Tilt its sides in.",
+   "ارسم قوسًا مدبّبًا في الوسط وأمِل جانبيه إلى الداخل."
+  ],
+  "7": [
+   "Add a five-point star inside and a slim diamond on each side.",
+   "ارسم نجمة خماسية في القوس ومعيّنًا رفيعًا على كلّ جانب."
+  ],
+  "8": [
+   "Narrow the bottom into a small bar below the rim.",
+   "ضيّق القاعدة حتى تصل إلى شريط صغير تحت الحافّة السفلى."
+  ],
+  "10": [
+   "Start in the middle. Add seven dots on the top rim and five on the bottom.",
+   "ابدأ من الوسط. ارسم سبع نقاط على الحافّة العليا وخمسًا على السفلى."
+  ]
+ },
+ "castle": {
+  "1": [
+   "Lightly draw a centre line and a ground line. Mark the same distance on each side.",
+   "ارسم بخفّة خطّ الوسط وخطّ الأرض. ضع علامتين على بُعد متساوٍ من الوسط."
+  ],
+  "3": [
+   "Set each pointed roof right above its mark on the ground.",
+   "ضع قمّة كل سقف فوق علامته على الأرض مباشرة."
+  ],
+  "4": [
+   "Join the towers with a low wall. Cut square gaps along the top.",
+   "صِل البرجين بسور منخفض وارسم فتحات مربّعة على حافّته العليا."
+  ],
+  "5": [
+   "Centre a taller tower. Stop its sides at the wall.",
+   "ارسم برجًا أطول في الوسط وأوقف جانبيه عند السور."
+  ],
+  "7": [
+   "Split the arched gate down the middle. Add two handles.",
+   "ارسم بوابة مقوّسة واقسمها من الوسط ثم أضف مقبضين."
+  ],
+  "8": [
+   "Add a pointed window on each side and two smaller ones between.",
+   "أضف نافذة مدبّبة على كل جانب ونافذتين أصغر في الوسط."
+  ],
+  "9": [
+   "Point both flags the same way. Add a strip under each side tower.",
+   "وجّه العَلَمين في اتجاه واحد وارسم شريطًا عند قاعدة كلّ برج جانبي."
+  ],
+  "10": [
+   "Erase the guides. Add corner bricks and shade each right edge.",
+   "امسح الخطوط الخفيفة وأضف طوبًا عند الأركان وظلّل الحوافّ اليمنى."
+  ]
+ },
+ "mosque": {
+  "4": [
+   "Curve up from both sides to a point on the centre line.",
+   "اصعد بقوسين من الجانبين ليلتقيا عند نقطة على خطّ الوسط."
+  ],
+  "6": [
+   "Draw two matching towers taller than the hall. Give each a wide base.",
+   "ارسم مئذنتين متماثلتين أعلى من القاعة وأضف قاعدة عريضة لكلّ منهما."
+  ],
+  "7": [
+   "Add a balcony to each tower, then a narrower top with a tiny window.",
+   "أضف شرفة لكلّ مئذنة، ثم ارسم فوقها جزءًا أضيق فيه نافذة صغيرة."
+  ],
+  "9": [
+   "Nest two pointed arches. Split the door down the middle and add two handles.",
+   "ارسم قوسين مدبّبين أحدهما داخل الآخر. اقسم الباب من الوسط وأضف مقبضين."
+  ],
+  "10": [
+   "Match the two large windows. Add a tiny window on each tower.",
+   "ارسم نافذتين كبيرتين متساويتين، ثم نافذة صغيرة في كلّ مئذنة."
+  ],
+  "11": [
+   "Match the diamonds on both towers. Erase the guides.",
+   "ارسم معيّنات متطابقة على المئذنتين وامسح الخطوط الخفيفة."
+  ]
+ },
+ "sunflower": {
+  "1": [
+   "Lightly draw a large circle above the middle. Add a smaller one inside.",
+   "ارسم بخفّة دائرة كبيرة فوق منتصف الورقة وأخرى أصغر داخلها."
+  ],
+  "2": [
+   "Draw a plus through the centre to make four equal parts.",
+   "ارسم علامة زائد في المركز لتصنع أربعة أجزاء متساوية."
+  ],
+  "3": [
+   "Start at the bottom of the small circle. Draw two close curves for the stem.",
+   "ابدأ عند أسفل الدائرة الصغيرة وارسم خطّين منحنيين متقاربين للساق."
+  ],
+  "7": [
+   "Lightly fit six short petals between the circles on the right.",
+   "ارسم بخفّة ستّ بتلات قصيرة بين الدائرتين على اليمين."
+  ],
+  "9": [
+   "Add long, pointed petals over the gaps at the top. Let them overlap the short ones.",
+   "أضف بتلات طويلة مدبّبة فوق الفراغات في الأعلى لتغطّي جزءًا من البتلات القصيرة."
+  ],
+  "10": [
+   "Finish the bottom petals. Trace the small circle and tidy the lines inside it.",
+   "أكمل البتلات السفلية. تتبّع الدائرة الصغيرة وامسح الخطوط داخلها."
+  ],
+  "12": [
+   "Erase guides and hidden edges. Draw a short line on each long petal.",
+   "امسح خطوط المساعدة والحوافّ المخفيّة، ثم ارسم خطًّا قصيرًا على كلّ بتلة طويلة."
+  ]
+ },
+ "chair": {
+  "1": [
+   "Lightly draw a tilted diamond for the seat. Keep opposite sides nearly parallel.",
+   "ارسم بخفّة معيّنًا مائلًا للمقعد واجعل كلّ ضلعين متقابلين متوازيين تقريبًا."
+  ],
+  "2": [
+   "From near the two back corners, draw two light lines leaning left. Join their tops.",
+   "ارسم خطّين خفيفين مائلين لليسار قرب الركنين الخلفيّين، ثم صِل طرفيهما العلويّين."
+  ],
+  "3": [
+   "Sketch two back legs lightly. Make them narrower near the floor.",
+   "ارسم الرجلين الخلفيّتين بخفّة وضيّقهما عند الأرض."
+  ],
+  "5": [
+   "Join the posts with a backrest that curves up in the middle.",
+   "صِل العمودين بمسند ينحني لأعلى في الوسط."
+  ],
+  "7": [
+   "Round the seat corners. Clear any leg lines inside the seat.",
+   "دوّر زوايا المقعد وامسح ما يظهر داخله من خطوط الرجلين."
+  ],
+  "8": [
+   "Draw down a little at each corner. Join the ends under the seat.",
+   "انزل قليلًا عند كلّ ركن ظاهر وصِل الأطراف تحت المقعد."
+  ],
+  "9": [
+   "Draw the front legs down from the seat. Let them reach lower than the back feet.",
+   "ارسم الرجلين الأماميّتين تحت المقعد واجعل نهايتيهما أسفل نهايتَي الرجلين الخلفيّتين."
+  ],
+  "10": [
+   "Add a side line to each front leg. Erase the guides.",
+   "أضف خطًّا جانبيًّا لكلّ رجل أمامية وامسح الخطوط الخفيفة."
+  ]
+ },
+ "flamingo": {
+  "1": [
+   "Lightly draw a wide oval in the middle. Drop a straight line from its centre to the water.",
+   "ارسم بخفّة شكلًا بيضاويًا عريضًا في الوسط. أنزل خطًّا مستقيمًا من مركزه إلى الماء."
+  ],
+  "2": [
+   "Circle the head above the left side. Join it with a backward S.",
+   "ارسم دائرة للرأس أعلى اليسار وصِلها بالصدر بحرف S معكوس."
+  ],
+  "3": [
+   "Draw the straight leg lightly. Make a small bump halfway down for the joint.",
+   "ارسم الساق المستقيمة بخفّة مع نتوء صغير عند المفصل قرب المنتصف."
+  ],
+  "4": [
+   "Bend the other leg to the right, then left across the first leg. Add three toes.",
+   "اثنِ الساق الأخرى يمينًا ثم يسارًا أمام الساق الأولى وأضف ثلاثة أصابع."
+  ],
+  "5": [
+   "Round the chest above the legs. End the tail in two points.",
+   "دوّر الصدر فوق الساقين وأنهِ الذيل بطرفين مدبّبين."
+  ],
+  "6": [
+   "Curve both sides of the neck. Widen it at the chest.",
+   "قوّس جانبَي الرقبة ووسّعها عند الصدر."
+  ],
+  "7": [
+   "Round the head into the neck. Puff the cheek out a bit.",
+   "دوّر الرأس حتى الرقبة وأبرِز الخدّ قليلًا."
+  ],
+  "8": [
+   "Draw a broad beak. Bend it sharply down halfway along.",
+   "ارسم منقارًا عريضًا واثنِه لأسفل عند منتصفه."
+  ],
+  "9": [
+   "Line up the eye with the beak. Leave a tiny white glint.",
+   "حاذِ العين مع أعلى المنقار واترك لمعة بيضاء صغيرة."
+  ],
+  "10": [
+   "Fit a long wing inside the body. Overlap the feathers at its tip.",
+   "ارسم جناحًا طويلًا داخل الجسم واجعل الريش يتداخل عند طرفه."
+  ],
+  "11": [
+   "Erase guides and hidden leg lines. Add feather curves and water ripples.",
+   "امسح خطوط المساعدة وأجزاء الساقين المخفيّة. أضف أقواس الريش وتموّجات الماء."
+  ]
+ },
+ "chest": {
+  "1": [
+   "Draw a light upright line. From near the bottom, slope up far to the left and a little to the right.",
+   "ارسم خطًّا رأسيًّا خفيفًا. من قرب أسفله، ارفع خطًّا طويلًا لليسار وآخر قصيرًا لليمين."
+  ],
+  "2": [
+   "Draw a wide front. Leave room for the feet below.",
+   "ارسم واجهة عريضة واترك مكانًا للأقدام أسفلها."
+  ],
+  "4": [
+   "Draw the lid just above the chest. Copy the slopes below and leave a thin gap.",
+   "ارسم الغطاء فوق الصندوق مباشرةً. اتبع ميل الحوافّ تحته واترك فراغًا ضيّقًا."
+  ],
+  "5": [
+   "Fill the gap with the thick edge of the lid. Let it stick out a little.",
+   "املأ الفراغ بحافّة الغطاء السميكة واجعلها تبرز قليلًا."
+  ],
+  "6": [
+   "Add short feet under the corners. Match the slope above.",
+   "ضع أقدامًا قصيرة تحت الأركان بنفس ميل الحافّة فوقها."
+  ],
+  "10": [
+   "Draw three diamonds under the lock, each a little lower than the last. Dot their centres.",
+   "ارسم ثلاثة معيّنات تحت القفل، كلّ واحد أخفض قليلًا من السابق. ضع نقطة في وسط كلّ منها."
+  ],
+  "11": [
+   "Erase the guides. Add two sloping rows of dots below the diamonds.",
+   "امسح خطوط المساعدة. ارسم صفّين مائلين من النقاط تحت المعيّنات."
   ]
  },
  "sitting": {
   "1": [
-   "Draw a head circle and a bigger hip oval one head apart.",
-   "ارسم دائرة للرأس وبيضاويًا أكبر للورك واترك مسافة رأس بينهما."
+   "Lightly draw a circle for the head. Add a bigger oval below it, a little to the right.",
+   "ارسم دائرة خفيفة للرأس، ثم شكلًا بيضاويًا أكبر أسفلها إلى اليمين قليلًا."
   ],
   "2": [
    "Join them with a sloping back. Draw lightly down from the cheek.",
@@ -978,94 +1790,76 @@ const shortPrompts={
    "ارسم الشوارب والأصابع بخطوط رفيعة."
   ],
   "13": [
-   "Erase the guides. Curve stripes around the back and legs.",
-   "امسح الخطوط الخفيفة ولفّ خطوط الفرو حول الظهر والساقين."
+   "Erase the guides. Curve stripes around the face, body, legs and tail.",
+   "امسح خطوط المساعدة وارسم خطوط الفرو المنحنية على الوجه والجسم والساقين والذيل."
   ]
  },
- "car": {
+ "star": {
   "1": [
-   "Draw equal wheels on a line. Leave just over one wheel between.",
-   "ارسم عجلتين متساويتين على خطّ وبينهما أكثر من عرض عجلة بقليل."
+   "Draw a large, light circle. Mark its centre.",
+   "ارسم دائرة كبيرة بخطّ خفيف وحدّد مركزها."
+  ],
+  "2": [
+   "Draw a plus through the centre to make four equal parts.",
+   "ارسم علامة زائد تمرّ بالمركز لتقسيم الدائرة إلى أربعة أجزاء متساوية."
   ],
   "3": [
-   "Join the wheels low down. Curve over each tyre.",
-   "صِل العجلتين قرب الأسفل وارسم قوسًا فوق كلّ إطار."
+   "Draw an X to split the four sections into eight equal parts.",
+   "ارسم حرف X لتقسّم الأرباع إلى ثمانية أجزاء متساوية."
   ],
   "4": [
-   "Set the roof two wheel widths above the axle. Slope down right.",
-   "ارفع السقف بعرض عجلتين فوق المحور ثم انزل بميل نحو اليمين."
+   "Join the four ends of the X to make a square.",
+   "صِل أطراف حرف X الأربعة لتصنع مربّعًا."
   ],
   "5": [
-   "Curve the windows like the roof. Leave a small gap.",
-   "قوّس النافذتين مثل السقف واترك فراغًا صغيرًا بينهما."
+   "Join the four ends of the plus to make a tilted square.",
+   "صِل أطراف علامة الزائد الأربعة لتصنع مربّعًا مائلًا."
   ],
-  "8": [
-   "Rest a surfboard on two roof bars. Curve its tip up.",
-   "ضع لوح تزلّج على دعامتين فوق السقف وارفع طرفه بقوس."
-  ],
-  "9": [
-   "Erase the guides. Add a triangle fin and straps over both bars.",
-   "امسح الخطوط الخفيفة وأضف زعنفة مثلّثة وحزامًا فوق كلّ دعامة."
-  ]
- },
- "castle": {
-  "1": [
-   "Draw centre and ground lines. Mark both towers equally far out.",
-   "ارسم خطّي الوسط والأرض وحدّد البرجين على بُعد متساوٍ من الوسط."
-  ],
-  "3": [
-   "Set each pointed roof right above its mark on the ground.",
-   "ضع قمّة كل سقف فوق علامته على الأرض مباشرة."
-  ],
-  "4": [
-   "Join the towers with a low wall. Cut square gaps along the top.",
-   "صِل البرجين بسور منخفض وارسم فتحات مربّعة على حافّته العليا."
-  ],
-  "5": [
-   "Centre a taller tower. Stop its sides at the wall.",
-   "ارسم برجًا أطول في الوسط وأوقف جانبيه عند السور."
+  "6": [
+   "Find the eight sides inside the star. Dot the middle of each one.",
+   "ابحث عن الأضلاع الثمانية داخل النجمة وضع نقطة في منتصف كلّ ضلع."
   ],
   "7": [
-   "Split the arched gate down the middle. Add two handles.",
-   "ارسم بوابة مقوّسة واقسمها من الوسط ثم أضف مقبضين."
+   "Start at the top. Join every other dot to form a diamond.",
+   "ابدأ من الأعلى وتخطّ نقطة كلّ مرّة لتصنع معيّنًا."
   ],
   "8": [
-   "Add a pointed window on each side and two smaller ones between.",
-   "أضف نافذة مدبّبة على كل جانب ونافذتين أصغر في الوسط."
+   "Join the four dots left over to make a smaller star.",
+   "صِل النقاط الأربع الباقية لتصنع نجمة أصغر."
   ],
   "9": [
-   "Fly both flags the same way. Band the base of each tower.",
-   "وجّه العَلَمين في اتجاه واحد وارسم شريطًا أسفل كلّ برج."
+   "Draw eight diamond petals from the centre, one tip on each inner side.",
+   "ارسم من المركز ثماني بتلات كالمعيّنات، يلامس طرف كلّ منها ضلعًا داخليًا."
   ],
   "10": [
-   "Erase the guides. Add corner bricks and shade each right edge.",
-   "امسح الخطوط الخفيفة وأضف طوبًا عند الأركان وظلّل الحوافّ اليمنى."
+   "Draw two circles in the centre. Erase the lines inside them and the light guides.",
+   "ارسم دائرتين في الوسط. امسح الخطوط داخلهما وخطوط المساعدة."
   ]
  },
  "bicycle": {
   "1": [
-   "Mark the hubs on a faint line, one and a half wheels apart.",
-   "حدّد مركزَي العجلتين على خطّ خفيف وبينهما عرض عجلة ونصف."
+   "Draw a light line near the bottom. Mark the wheel centres a quarter of the way in from each side.",
+   "ارسم خطًّا خفيفًا قرب الأسفل. حدّد مركز كلّ عجلة على بُعد ربع عرض الورقة من طرفها."
   ],
   "2": [
-   "Draw two equal circles. Keep the compass open the same amount.",
-   "ارسم دائرتين حول النقطتين بنفس فتحة الفرجار."
+   "Draw two equal wheels. Leave half a wheel’s width between them.",
+   "ارسم عجلتين متساويتين واترك بينهما فراغًا بعرض نصف عجلة."
   ],
   "4": [
-   "Draw a plus and an X through each wheel centre.",
-   "ارسم علامة زائد وحرف X يمرّان بمركز كلّ عجلة."
+   "Lightly draw a plus and an X through each wheel centre.",
+   "ارسم بخفّة علامة زائد وحرف X يمرّان بمركز كلّ عجلة."
   ],
   "5": [
-   "Draw a triangle from the back hub to just left of the middle.",
-   "ارسم مثلثًا من مركز العجلة الخلفية إلى يسار المنتصف قليلًا."
+   "Draw a thick triangle from the left wheel centre to just short of the middle.",
+   "ارسم من مركز العجلة اليسرى مثلّثًا بخطوط عريضة ينتهي قبل المنتصف بقليل."
   ],
   "6": [
    "Share one side with an upside-down triangle. Keep its top flat.",
    "ارسم مثلّثًا مقلوبًا بضلع مشترك واجعل أعلاه أفقيًا."
   ],
   "7": [
-   "Slant the fork to the front wheel. Circle each wheel centre.",
-   "أمِل الشوكة نحو العجلة الأمامية وارسم دائرة وسط كلّ عجلة."
+   "Join the frame to the right wheel with a sloping bar. Circle both wheel centres.",
+   "صِل الهيكل بمركز العجلة اليمنى بقضيب مائل، ثم ضع دائرة حول مركز كلّ عجلة."
   ],
   "8": [
    "Extend the seat post. Draw a seat that narrows at the front.",
@@ -1080,288 +1874,80 @@ const shortPrompts={
    "أضف بالأسفل ترسًا دائريًا وذراعًا مائلة ودوّاسة أفقيّة."
   ],
   "11": [
-   "Draw a basket above the front wheel with a narrower base.",
-   "ارسم سلّة تضيق عند قاعدتها فوق العجلة الأمامية."
+   "Draw a basket above the right wheel. Narrow the base and add a grid.",
+   "ارسم سلّة فوق العجلة اليمنى. ضيّق قاعدتها وأضف خطوطًا متقاطعة."
   ],
   "12": [
-   "Erase the guides. Add three flowers on long and short stems.",
-   "امسح الخطوط الخفيفة وأضف ثلاث زهرات بسيقان مختلفة الطول."
+   "Erase guides and lines behind the frame. Add three flowers on stems.",
+   "امسح خطوط المساعدة وما يختفي خلف الهيكل. ارسم ثلاث زهرات بسيقانها."
   ]
  },
- "mosque": {
-  "4": [
-   "Curve up from both sides to a point on the centre line.",
-   "اصعد بقوسين من الجانبين ليلتقيا عند نقطة على خطّ الوسط."
+ "macaw": {
+  "1": [
+   "Lightly tilt an oval to the right. Mark both wing tips high and wide.",
+   "ارسم بخفّة شكلًا بيضاويًا مائلًا لليمين. حدّد طرفَي الجناحين عاليًا ومتباعدَين."
   ],
-  "6": [
-   "Make both minarets equally wide and a bit taller than the hall.",
-   "ارسم مئذنتين متساويتين في العرض وأطول قليلًا من القاعة."
-  ],
-  "7": [
-   "On each tower, add a wide balcony and a slimmer top.",
-   "أضف لكلّ مئذنة شرفة عريضة وجزءًا أضيق فوقها."
-  ],
-  "9": [
-   "Centre a tall pointed arch. Fit a smaller arch inside.",
-   "ارسم قوسًا طويلًا مدبّبًا في الوسط وقوسًا أصغر داخله."
-  ],
-  "10": [
-   "Add arched windows on both sides. Line up their bases.",
-   "أضف نوافذ مقوّسة على الجانبين وحاذِ قواعدها."
-  ],
-  "11": [
-   "Match the diamonds on both towers. Erase the guides.",
-   "ارسم معيّنات متطابقة على المئذنتين وامسح الخطوط الخفيفة."
-  ]
- },
- "palm": {
   "2": [
-   "Draw a trunk three times as wide at the sand as at the top.",
-   "ارسم جذعًا عرضه عند الرمل ثلاثة أضعاف عرضه عند القمّة."
+   "Fan out three tail feathers. Keep their bases light and the middle feather longest.",
+   "افرد ثلاث ريشات للذيل بخطوط خفيفة عند قواعدها، واجعل الوسطى أطولها."
   ],
   "3": [
-   "Curve bands around the trunk. Space them wider at the bottom.",
-   "لفّ أشرطة حول الجذع وباعِد بينها عند القاعدة."
+   "Reach to the left wing tip. Step down in five points, drawing lightly near the body.",
+   "اصعد لطرف الجناح الأيسر. انزل بخمسة أطراف متدرّجة بخطوط خفيفة قرب الجسم."
   ],
-  "4": [
-   "Arch to the right. Come back with little zigzags underneath.",
-   "ارسم قوسًا نحو اليمين ثم عُد بخطّ متعرّج تحته."
+  "5": [
+   "Add a shorter row on each wing, overlapping the long feathers.",
+   "أضف إلى كلّ جناح صفًّا أقصر يغطّي جزءًا من الريش الطويل."
   ],
   "6": [
-   "Point two short leaves up. Draw a line inside each.",
-   "ارسم ورقتين قصيرتين لأعلى وخطًّا داخل كلّ ورقة."
-  ],
-  "8": [
-   "Hang oval dates below the leaves. Erase the guide.",
-   "علّق تمرات بيضاويّة تحت الأوراق وامسح الخطّ الخفيف."
-  ]
- },
- "star": {
-  "1": [
-   "Draw a faint circle with a compass. Mark its centre.",
-   "ارسم دائرة خفيفة بالفرجار وحدّد مركزها."
-  ],
-  "3": [
-   "Draw an X to split the four sections into eight equal parts.",
-   "ارسم حرف X لتقسّم الأرباع إلى ثمانية أجزاء متساوية."
-  ],
-  "5": [
-   "Join the other four marks to make a tilted square.",
-   "صِل النقاط الأربع الباقية لتصنع مربّعًا مائلًا."
-  ],
-  "6": [
-   "Find the eight-sided shape. Dot the middle of each side.",
-   "ابحث عن الشكل ذي الأضلاع الثمانية وضع نقطة وسط كلّ ضلع."
+   "Draw a third row of small rounded feathers next to the body.",
+   "ارسم صفًّا ثالثًا من الريش الصغير المستدير بجانب الجسم."
   ],
   "7": [
-   "Start at the top. Join every other dot to form a diamond.",
-   "ابدأ من الأعلى وتخطّ نقطة كلّ مرّة لتصنع معيّنًا."
-  ],
-  "8": [
-   "Join the four dots left over to make a smaller star.",
-   "صِل النقاط الأربع الباقية لتصنع نجمة أصغر."
-  ],
-  "9": [
-   "Draw eight petals. Touch the middle of each side with one tip.",
-   "ارسم ثماني بتلات يلامس طرف كلّ منها منتصف ضلع."
-  ]
- },
- "fanoos": {
-  "1": [
-   "Draw a centre line. Mark the top and bottom of the glass.",
-   "ارسم خطّ الوسط وحدّد أعلى الزجاج وأسفله بخطّين أفقيّين."
-  ],
-  "5": [
-   "Slant lines between the rims. Leave a wide middle pane.",
-   "صِل الحافّتين بخطوط مائلة واترك لوحًا عريضًا في الوسط."
-  ],
-  "6": [
-   "Draw a pointed arch in the middle. Tilt its sides in.",
-   "ارسم قوسًا مدبّبًا في الوسط وأمِل جانبيه إلى الداخل."
-  ],
-  "7": [
-   "Add a five-point star inside and a slim diamond on each side.",
-   "ارسم نجمة خماسية في القوس ومعيّنًا رفيعًا على كلّ جانب."
-  ],
-  "10": [
-   "Dot both rims with round studs. Start in the middle.",
-   "ارسم مسامير دائرية على الحافّتين وابدأ من الوسط."
-  ]
- },
- "teacup": {
-  "1": [
-   "Mark the centre line, rim width and cup height lightly.",
-   "حدّد خطّ الوسط وعرض الفتحة وارتفاع الكوب بخطوط خفيفة."
-  ],
-  "2": [
-   "Draw a wide, flat oval around the top line.",
-   "ارسم شكلاً بيضاويًّا عريضًا ومسطّحًا حول الخطّ العلوي."
-  ],
-  "5": [
-   "Draw a handle on the right with one loop inside another.",
-   "ارسم المقبض بحلقتين على اليمين إحداهما داخل الأخرى."
-  ],
-  "7": [
-   "Draw a wider oval saucer. Stop where the cup hides it.",
-   "ارسم طبقًا بيضاويًا أعرض وتوقّف حيث يحجبه الكوب."
-  ],
-  "8": [
-   "Copy the front curve just below it to thicken the saucer.",
-   "كرّر القوس الأمامي تحته مباشرة لإظهار سُمك الطبق."
-  ],
-  "10": [
-   "Start in the middle. Repeat a diamond on each side.",
-   "ابدأ من الوسط وكرّر شكل المعيّن على الجانبين."
-  ]
- },
- "chair": {
-  "1": [
-   "Tilt a diamond for the seat. Keep opposite sides parallel.",
-   "ارسم معيّنًا مائلًا للمقعد واجعل كل ضلعين متقابلين متوازيين."
-  ],
-  "2": [
-   "Raise two posts from the back corners. Lean them left.",
-   "مدّ عمودين من الركنين الخلفيّين وأمِلهما يسارًا."
-  ],
-  "5": [
-   "Join the posts with a backrest that curves up in the middle.",
-   "صِل العمودين بمسند ينحني لأعلى في الوسط."
-  ],
-  "8": [
-   "Draw down a little at each corner. Join the ends under the seat.",
-   "انزل قليلًا عند كلّ ركن ظاهر وصِل الأطراف تحت المقعد."
-  ],
-  "9": [
-   "Draw two front legs longer than the back ones.",
-   "ارسم رجلين أماميّتين أطول من الرجلين الخلفيّتين."
-  ],
-  "10": [
-   "Add a side line to each front leg. Erase the guides.",
-   "أضف خطًّا جانبيًّا لكلّ رجل أمامية وامسح الخطوط الخفيفة."
-  ]
- },
- "sunflower": {
-  "1": [
-   "Draw a circle above the middle. Add a smaller one inside.",
-   "ارسم دائرة فوق منتصف الورقة وأخرى أصغر داخلها."
-  ],
-  "2": [
-   "Draw a plus through the centre to make four equal parts.",
-   "ارسم علامة زائد في المركز لتصنع أربعة أجزاء متساوية."
-  ],
-  "7": [
-   "Fit six short petals side by side on the right.",
-   "ارسم ست بتلات قصيرة متلاصقة على اليمين."
-  ],
-  "12": [
-   "Erase the guides. Add a short line down each long petal.",
-   "امسح الخطوط الخفيفة وأضف خطًّا قصيرًا وسط كل بتلة طويلة."
-  ]
- },
- "flamingo": {
-  "1": [
-   "Draw a wide oval over a long leg line. Leave the top third free.",
-   "ارسم بيضاويًا عريضًا فوق خطّ ساق طويل واترك الثلث الأعلى فارغًا."
-  ],
-  "2": [
-   "Circle the head above the left side. Join it with a backward S.",
-   "ارسم دائرة للرأس أعلى اليسار وصِلها بالصدر بحرف S معكوس."
-  ],
-  "3": [
-   "Follow the leg line down. Widen the joint just below halfway.",
-   "انزل على خطّ الساق ووسّع المفصل أسفل المنتصف قليلًا."
-  ],
-  "4": [
-   "Bend the other leg back, then across the first. Add three toes.",
-   "أمِل الساق الأخرى للخلف ثم اثنِها فوق الأولى وأضف ثلاثة أصابع."
-  ],
-  "5": [
-   "Round the chest above the legs. End the tail in two points.",
-   "دوّر الصدر فوق الساقين وأنهِ الذيل بطرفين مدبّبين."
-  ],
-  "6": [
-   "Curve both sides of the neck. Widen it at the chest.",
-   "قوّس جانبَي الرقبة ووسّعها عند الصدر."
-  ],
-  "7": [
-   "Round the head into the neck. Puff the cheek out a bit.",
-   "دوّر الرأس حتى الرقبة وأبرِز الخدّ قليلًا."
-  ],
-  "8": [
-   "Draw a broad beak. Bend it sharply down halfway along.",
-   "ارسم منقارًا عريضًا واثنِه لأسفل عند منتصفه."
-  ],
-  "9": [
-   "Line up the eye with the beak. Leave a tiny white glint.",
-   "حاذِ العين مع أعلى المنقار واترك لمعة بيضاء صغيرة."
-  ],
-  "10": [
-   "Fit a long wing inside the oval. Layer dark feathers at its tip.",
-   "ارسم جناحًا طويلًا داخل الشكل وريشًا داكنًا متداخلًا في طرفه."
+   "Round the body over the wing and tail bases. Clear the lines inside it.",
+   "ارسم الجسم مستديرًا فوق قواعد الجناحين والذيل وامسح الخطوط داخله."
   ],
   "11": [
-   "Add feather arcs. Erase the guides. Draw ripples at the foot.",
-   "أضف أقواس الريش وامسح الخطوط الخفيفة وارسم تموّجات حول القدم."
-  ]
- },
- "chest": {
-  "1": [
-   "Mark a tall corner. Slant a long edge left and a short one right.",
-   "ارسم ركنًا رأسيًا وأمِل الضلع الطويل يسارًا والقصير يمينًا."
-  ],
-  "2": [
-   "Draw a wide front. Leave room for the feet below.",
-   "ارسم واجهة عريضة واترك مكانًا للأقدام أسفلها."
-  ],
-  "4": [
-   "Join two lines at the back corner, higher than the front one.",
-   "صِل خطّين عند الركن الخلفي واجعله أعلى من الأمامي."
-  ],
-  "6": [
-   "Add short feet under the corners. Match the slope above.",
-   "ضع أقدامًا قصيرة تحت الأركان بنفس ميل الحافّة فوقها."
-  ],
-  "10": [
-   "Line up three diamonds along the slope of the lid.",
-   "ارسم ثلاثة معيّنات على خطّ يتبع ميل الغطاء."
-  ],
-  "11": [
-   "Erase the guides. Frame the diamonds with two rows of studs.",
-   "امسح الخطوط الخفيفة وأحط المعيّنات بصفّين من المسامير."
+   "Erase guides and hidden lines. Add three little curves on the chest.",
+   "امسح خطوط المساعدة والخطوط المخفيّة، ثم أضف ثلاثة أقواس صغيرة على الصدر."
   ]
  },
  "falcon": {
   "1": [
-   "Slant a line down to the right. Draw an egg shape along it.",
-   "أمِل خطًّا لأسفل اليمين وارسم شكل بيضة على امتداده."
+   "Lightly slant a line down to the right. Sketch an oval along it.",
+   "ارسم بخفّة خطًّا مائلًا لأسفل اليمين وشكلًا بيضاويًا على امتداده."
   ],
   "2": [
-   "Draw a round head at the wide end, a third of the body length.",
-   "ارسم رأسًا مستديرًا عند الطرف العريض بحجم ثلث طول الجسم."
+   "At the lower right, draw a head circle about a third as wide as the body is long.",
+   "عند الطرف الأيمن السفلي ارسم دائرة للرأس بعرض يقارب ثلث طول الجسم."
   ],
   "3": [
-   "Mark each wing with two lines. Shorten the far wing.",
-   "حدّد كلّ جناح بخطّين وقصّر الجناح البعيد."
+   "Sketch a bent line for each wing. Keep the upper wing shorter.",
+   "ارسم خطًّا خفيفًا ينثني عند كلّ جناح، واجعل الجناح العلوي أقصر."
   ],
   "4": [
-   "Curve the far wing up. Give the feathers sharp tips.",
-   "ارفع الجناح البعيد بقوس وارسم للريش أطرافًا مدبّبة."
+   "Curve the upper wing into two points. Keep its base light.",
+   "ارسم الجناح العلوي منحنيًا بطرفين مدبّبين واترك قاعدته خفيفة."
+  ],
+  "5": [
+   "Fan three tail feathers to the upper left. Keep the ends near the body light.",
+   "ارسم ثلاث ريشات للذيل كالمروحة نحو أعلى اليسار، بخطوط خفيفة قرب الجسم."
   ],
   "6": [
    "Round the chest under the head. Narrow the body at the tail.",
    "دوّر الصدر تحت الرأس وضيّق الجسم عند الذيل."
   ],
   "7": [
-   "Bring the near wing across the body. Bend it at the wrist.",
-   "مدّ الجناح القريب فوق الجسم واثنِه عند الرسغ."
+   "Sweep the near wing out to the left. Give it three pointed tips.",
+   "مدّ الجناح القريب إلى اليسار وارسم له ثلاثة أطراف مدبّبة."
   ],
   "8": [
    "Layer short feathers over long ones along the wing’s curve.",
    "ضع ريشًا قصيرًا فوق الطويل واتبع انحناءة الجناح."
   ],
   "9": [
-   "Draw a dark cap on the head. Taper a cheek stripe downwards.",
-   "ارسم قبّعة داكنة على الرأس وشريطًا يضيق أسفل الخدّ."
+   "Round the head. Draw a cap that dips to a point on the cheek.",
+   "دوّر الرأس. ارسم غطاءً ينزل بطرف مدبّب على الخدّ."
   ],
   "10": [
    "Hook the beak down and back towards the neck.",
@@ -1372,250 +1958,178 @@ const shortPrompts={
    "ارسم عينًا مستديرة تحت الحاجب المائل واترك لمعة صغيرة."
   ],
   "12": [
-   "Erase the guides. Curve rows of short feathers over the chest.",
-   "امسح الخطوط الخفيفة وارسم صفوفًا مقوّسة من الريش على الصدر."
+   "Erase guides and hidden lines. Add little marks to the chest and upper wing.",
+   "امسح خطوط المساعدة والخطوط المخفيّة. أضف علامات صغيرة على الصدر والجناح العلوي."
   ]
  },
- "manta": {
+ "cherries": {
   "1": [
-   "Draw a centre line. Mark each wing tip one body length away.",
-   "ارسم خطّ الوسط وحدّد طرف كلّ جناح على مسافة بطول الجسم منه."
+   "Sketch two overlapping circles, left one lower. Guide both stems to one tip.",
+   "ارسم دائرتين متداخلتين، اليسرى أخفض. مدّ خطّين خفيفين لأعلى حتى يلتقيا."
   ],
-  "9": [
-   "Erase the guides. Add spots that get smaller towards the tail.",
-   "امسح الخطوط الخفيفة وأضف بقعًا تصغر كلما اقتربت من الذيل."
-  ]
- },
- "portrait": {
-  "1": [
-   "Draw a wide oval. Draw a line down its centre and one across for the eyes.",
-   "ارسم بيضاويًا عريضًا. حدّد الوسط بخط رأسي والعينين بخط أفقي."
+  "2": [
+   "Trace the right cherry. Give the top a small dip.",
+   "حدّد الكرزة اليمنى. ارسم انخفاضًا صغيرًا في أعلاها."
   ],
   "3": [
-   "Follow each ear’s inner edge. Add tiny fur tufts near the base.",
-   "اتبع حافة الأذن من الداخل. أضف خصلات صغيرة عند القاعدة."
+   "Draw the left cherry in front. Hide the line where they overlap.",
+   "ارسم الكرزة اليسرى في المقدّمة. امسح خطّ الكرزة الخلفيّة داخلها."
   ],
   "4": [
-   "Round the forehead and cheeks. Narrow the jaw to a small round chin.",
-   "دوّر الجبهة والخدين. ضيّق الفك حتى تصل إلى ذقن صغير مستدير."
-  ],
-  "5": [
-   "Draw almond eyes on the line. Lift the outer tips. Thicken the top lids.",
-   "ارسم عينين لوزيتين على الخط. ارفع طرفيهما الخارجيين وثقّل الجفنين العلويين."
-  ],
-  "6": [
-   "Draw a round iris in each eye. Hide its top behind the lid.",
-   "ارسم قزحية مستديرة في كل عين. أخفِ أعلاها خلف الجفن."
+   "Add a small smile shape at the top of each cherry.",
+   "ارسم قوسًا مثل الابتسامة أعلى كلّ كرزة."
   ],
   "7": [
-   "Darken both tall pupils. Leave a round white spot at the top left of each.",
-   "غمّق البؤبؤين الطويلين. اترك لمعة دائرية أعلى يسار كل منهما."
+   "Erase the guides. Draw a line down the leaf and add short branches.",
+   "امسح خطوط المساعدة. ارسم خطًّا بطول الورقة تتفرّع منه خطوط قصيرة."
   ],
   "8": [
-   "Draw two soft curves below the eyes. Dip both towards the mouth.",
-   "تحت العينين، ارسم قوسين ناعمين ينحنيان نحو الفم."
+   "Outline a bright patch and two tiny spots on the left cherry.",
+   "حدّد بقعة ضوء ونقطتين صغيرتين على الكرزة اليسرى."
   ],
-  "10": [
-   "Taper the brow stripes. Point the middle two down between the eyes.",
-   "ارسم خطوطًا مدبّبة على الجبهة. وجّه الخطين الأوسطين لأسفل بين العينين."
+  "9": [
+   "Give the right cherry a smaller shine near its top left.",
+   "ارسم لمعة أصغر أعلى الكرزة اليمنى من جهة اليسار."
   ],
   "11": [
-   "Bend three stripes around each cheek. Follow its round shape.",
-   "ارسم ثلاثة خطوط على كل خد تتبع استدارته."
+   "Shade the lower right of the back cherry with curved strokes.",
+   "ظلّل أسفل الكرزة الخلفيّة من اليمين بخطوط منحنية."
   ],
   "13": [
-   "Draw three long whiskers on each side of the nose. Spread the tips.",
-   "ارسم ثلاث شعرات طويلة على كل جانب من الأنف. باعد بين أطرافها."
+   "Keep a thin curved streak of light inside each shadow.",
+   "اترك شريطًا رفيعًا من الضوء ينحني داخل كلّ ظلّ."
   ],
   "14": [
-   "Erase guides. Light is top left. Shade the right cheek with short curves.",
-   "امسح خطوط المساعدة. الضوء من أعلى اليسار. ظلّل الخد الأيمن بأقواس قصيرة."
-  ],
-  "15": [
-   "Shade under the chin with slanted lines. Keep the gaps even for soft fur.",
-   "ظلّل تحت الذقن بخطوط مائلة متساوية التباعد ليبدو الفرو ناعمًا."
-  ],
-  "16": [
-   "Cross lines only in deep shadow. Leave the chin’s bright side bare.",
-   "قاطع الخطوط في أغمق الظلال فقط. اترك جانب الذقن المضيء بلا تظليل."
-  ]
- },
- "dhow": {
-  "1": [
-   "Mark the waterline. Draw a gentle curve along it for the boat’s bottom.",
-   "حدّد سطح الماء. ارسم قوسًا خفيفًا على طوله لأسفل السفينة."
-  ],
-  "2": [
-   "Raise a long sharp tip on the left. Make the back shorter and steeper.",
-   "ارفع المقدّمة يسارًا إلى طرف طويل مدبّب. اجعل المؤخّرة أقصر وأشد ميلًا."
-  ],
-  "3": [
-   "Join the tips with a dipping curve. Copy it just below for the rail.",
-   "صِل الطرفين بقوس يهبط في الوسط. كرّره تحته مباشرة للحاجز."
-  ],
-  "5": [
-   "Lean the mast a bit to the left. Cross the top with a long slanted pole.",
-   "أمِل الصاري قليلًا لليسار. ارسم عارضة طويلة مائلة تقطع أعلاه."
-  ],
-  "6": [
-   "Hang the sail from the pole. Bow its bottom out, then up to the high tip.",
-   "علّق الشراع بالعارضة. قوّس أسفله للخارج ثم ارفعه نحو الطرف الأعلى."
-  ],
-  "7": [
-   "Curve two seams from the pole to the low corner to puff out the sail.",
-   "ارسم خطّي خياطة مقوّسين من العارضة إلى الركن السفلي ليبدو الشراع منتفخًا."
-  ],
-  "8": [
-   "Run ropes from both pole ends to the boat. Tie the low corner to the deck.",
-   "صِل طرفي العارضة بالسفينة بحبلين. اربط ركن الشراع السفلي بسطح السفينة."
-  ],
-  "10": [
-   "Draw two rows of waves along the waterline. Leave gaps for reflections.",
-   "ارسم صفّين من الأمواج عند سطح الماء. اترك فراغات للانعكاسات."
-  ],
-  "11": [
-   "Light is on the left. Curve a long fold down the sail’s darker edge.",
-   "الضوء من اليسار. ارسم ثنيّة طويلة منحنية على حافة الشراع المظلّلة."
-  ],
-  "12": [
-   "Shade the fold with slanted lines. Bring them closer as the sail narrows.",
-   "ظلّل الثنيّة بخطوط مائلة. قرّبها من بعضها كلما ضاق الشراع."
-  ],
-  "13": [
-   "Erase the guide. Draw short dark lines under the boat with bright gaps.",
-   "امسح خط المساعدة. ارسم الانعكاس تحت السفينة بخطوط داكنة قصيرة بينها ضوء."
-  ]
- },
- "oud": {
-  "1": [
-   "Draw a faint sloping line. Place a big circle low on it for the oud’s body.",
-   "ارسم خطًا مائلًا خفيفًا. ضع دائرة كبيرة قرب أسفله لجسم العود."
-  ],
-  "2": [
-   "Narrow the circle into a pear. Leave a short flat top for the neck.",
-   "ضيّق الدائرة لتشبه الكمثرى. اترك جزءًا مسطّحًا قصيرًا في الأعلى للرقبة."
-  ],
-  "3": [
-   "Draw the wooden rim close to the outline, all the way around.",
-   "ارسم إطارًا خشبيًا قريبًا من حواف الجسم من كل جانب."
-  ],
-  "4": [
-   "Draw the short neck along the guide. Narrow it a little at the top.",
-   "ارسم الرقبة القصيرة على خط المساعدة. ضيّقها قليلًا في الأعلى."
-  ],
-  "5": [
-   "Tilt the pegbox to one side. Add three short pegs on each side.",
-   "أمِل رأس العود جانبًا. ارسم ثلاثة مفاتيح قصيرة على كل جانب."
-  ],
-  "6": [
-   "Centre a large hole on the line. Add two smaller holes evenly below it.",
-   "وسّط فتحة كبيرة على الخط. ارسم فتحتين أصغر تحتها على بُعد متساوٍ."
-  ],
-  "7": [
-   "Imagine eight equal slices in the big circle. Curve a petal in each.",
-   "تخيّل ثمانية أجزاء متساوية في الدائرة الكبيرة. ارسم بتلة منحنية في كل جزء."
-  ],
-  "8": [
-   "Copy the petals in both small circles. Cover each centre with a tiny dot.",
-   "كرّر البتلات في الدائرتين الصغيرتين. ضع نقطة صغيرة فوق ملتقى الخطوط."
-  ],
-  "9": [
-   "Draw a curved guard below the holes. Add a flat bridge across the strings.",
-   "ارسم واقية مقوّسة تحت الفتحات. أضف جسرًا أفقيًا يقطع مسار الأوتار."
-  ],
-  "10": [
-   "Fan thin straight strings slightly from the neck’s top to the bridge.",
-   "مدّ أوتارًا رفيعة مستقيمة من أعلى الرقبة للجسر. باعد بينها قليلًا."
-  ],
-  "11": [
-   "Erase guides. Curve the shadow’s edge around the oud’s darker side.",
-   "امسح خطوط المساعدة. قوّس حافة الظل حول الجانب المظلم من العود."
-  ],
-  "12": [
-   "Shade with long lines at the deepest curve, short ones near the ends.",
-   "ظلّل بخطوط طويلة عند أعمق انحناء في الجسم وقصيرة عند الطرفين."
-  ]
- },
- "eye": {
-  "1": [
-   "Tilt a faint line up to the right. Mark the two corners and the middle.",
-   "ارسم خطًا خفيفًا يرتفع قليلًا لليمين. حدّد الزاويتين والوسط."
-  ],
-  "2": [
-   "Curve the upper lid above the line. Make it highest near the middle.",
-   "قوّس الجفن العلوي فوق الخط. اجعل أعلى نقطة قرب الوسط."
-  ],
-  "5": [
-   "Trace the iris you can see. Let its bottom touch the lower lid.",
-   "حدّد ما تراه من القزحية. اجعل أسفلها يلامس الجفن السفلي."
-  ],
-  "6": [
-   "Centre the pupil. Mark a round glint at its top left before shading.",
-   "وسّط البؤبؤ. حدّد لمعة دائرية أعلى يساره قبل التظليل."
-  ],
-  "7": [
-   "Draw short rays out from the pupil. Vary their lengths.",
-   "ارسم أشعّة قصيرة تخرج من البؤبؤ. نوّع أطوالها."
-  ],
-  "8": [
-   "Darken the upper lash line. Draw a lighter fold above it.",
-   "غمّق خط الرموش العليا. ارسم ثنيّة أفتح فوقه."
-  ],
-  "9": [
-   "Curl the top lashes up. Bend the outer ones towards the side of the face.",
-   "قوّس الرموش العليا لأعلى. أمِل الرموش الخارجية نحو جانب الوجه."
-  ],
-  "10": [
-   "Curve a line just under the eye. Add a few thin lashes at the outer edge.",
-   "ارسم قوسًا تحت العين مباشرة. أضف رموشًا رفيعة عند الطرف الخارجي."
-  ],
-  "11": [
-   "Arch a thick brow. Thin its tip and shade along the hairs.",
-   "ارسم حاجبًا عريضًا مقوّسًا. رفّع طرفه وظلّل في اتجاه الشعر."
-  ],
-  "12": [
-   "Erase the guides. Shade under the top lid with lines. Keep glints white.",
-   "امسح خطوط المساعدة. ظلّل تحت الجفن العلوي بخطوط واترك اللمعات بيضاء."
+   "Stretch the shadow to the right. Darken it under the cherries.",
+   "مدّ الظلّ نحو اليمين. غمّقه مباشرةً تحت الكرزتين."
   ]
  },
  "rose": {
   "1": [
-   "Sketch an oval for the rose. Curve a faint S down for the stem.",
-   "ارسم بيضاويًا للوردة. مدّ ساقًا خفيفة للأسفل على شكل S."
+   "Sketch a light oval. Draw a gentle S below it for the stem.",
+   "ارسم شكلًا بيضاويًّا بخفّة. مدّ تحته خطًّا متموّجًا كحرف S للساق."
   ],
   "2": [
-   "Follow the guide with two soft curves. Leave room for petals at the top.",
-   "اتبع خط المساعدة بقوسين خفيفين. اترك مكانًا للبتلات في الأعلى."
+   "Trace one line on each side of the stem guide. Stop inside the oval.",
+   "ارسم خطًّا على كلّ جانب من دليل الساق وتوقّف داخل الشكل البيضاويّ."
   ],
   "3": [
    "Add a leaf on each side. Bring the wide curves to a point.",
    "ارسم ورقة على كل جانب. اجمع القوسين العريضين في طرف مدبّب."
   ],
   "5": [
-   "Add three thin points under the rose and two small thorns on the stem.",
-   "ارسم ثلاثة أطراف رفيعة تحت الوردة وشوكتين صغيرتين على الساق."
+   "Put three pointed tips under the flower. Add two thorns on the stem.",
+   "ارسم ثلاث رؤوس مدبّبة تحت الزهرة. أضف شوكتين على الساق."
   ],
   "6": [
-   "Draw a loose bowl around the oval. Give the top edge gentle waves.",
-   "ارسم شكل وعاء حول البيضاوي. اجعل حافّته العليا متموّجة قليلًا."
+   "Draw a wavy outline around the oval. Keep the lower edge smooth.",
+   "ارسم حول الشكل البيضاويّ حافّة متموّجة واترك أسفلها مقوّسًا بنعومة."
+  ],
+  "7": [
+   "Curve a petal in from each side. Cross the tips at the bottom.",
+   "ارسم بتلة تنحني للداخل من كلّ جانب. اجعل الطرفين يتقاطعان في الأسفل."
   ],
   "8": [
-   "Wrap two soft petals around the centre. Curl their inner edges back.",
-   "لفّ بتلتين حول الوسط. اثنِ حافّتيهما الداخليتين للخلف."
+   "Curve two more petals around the top. Leave the centre open.",
+   "قوّس بتلتين أخريين حول أعلى الزهرة واترك الوسط فارغًا."
+  ],
+  "9": [
+   "Start at the open edge. Spiral in towards the centre.",
+   "ابدأ من حافّة الفراغ ولفّ الخطّ نحو الوسط بشكل حلزونيّ."
   ],
   "12": [
-   "Erase the oval. Shade under the left fold. Shorten lines towards the light.",
-   "امسح البيضاوي. ظلّل تحت الثنيّة اليسرى وقصّر الخطوط باتجاه الضوء."
+   "Erase the guides. Shade under the left fold with short slanted lines.",
+   "امسح خطوط المساعدة. ظلّل تحت الثنيّة اليسرى بخطوط قصيرة مائلة."
   ],
   "13": [
-   "Darken under the right fold with longer lines. Leave the curled rim white.",
-   "غمّق تحت الثنيّة اليمنى بخطوط أطول. اترك الحافة الملتفّة بيضاء."
+   "Use longer, closer lines on the right. Keep the folded edge bright.",
+   "ارسم خطوطًا أطول ومتقاربة على اليمين. اترك حافّة الثنيّة مضيئة."
+  ]
+ },
+ "vase": {
+  "1": [
+   "Draw a light centre line. Stack a narrow box over a large circle.",
+   "ارسم خطًّا خفيفًا في الوسط ثم مستطيلًا ضيّقًا فوق دائرة كبيرة."
+  ],
+  "2": [
+   "Curve the neck in, then out. Follow the circle down to the base.",
+   "قوّس العنق للداخل ثم للخارج. اتبع الدائرة حتى القاعدة."
+  ],
+  "4": [
+   "Draw a smaller oval inside the rim. Leave a gap all around.",
+   "ارسم شكلًا بيضاويًّا أصغر داخل الحافّة واترك فراغًا حوله."
+  ],
+  "6": [
+   "Erase the guides. Wrap two curves around the neck and dot the gap.",
+   "امسح خطوط المساعدة. ارسم قوسين حول العنق وزيّن ما بينهما بنقاط."
+  ],
+  "9": [
+   "Draw a double petal in the middle. Add two petals on each side.",
+   "ارسم بتلة داخل أخرى في الوسط. أضف بتلتين على كلّ جانب."
+  ],
+  "11": [
+   "Put one diamond in the middle of the top band. Add three on each side.",
+   "ارسم معيّنًا في وسط الشريط العلويّ. أضف ثلاثة على كلّ جانب."
+  ],
+  "13": [
+   "Darken the bottom right and the shadow just below the rim.",
+   "غمّق أسفل المزهريّة من اليمين والظلّ تحت الحافّة."
+  ],
+  "14": [
+   "Leave a bright oval and a dot on the left shoulder.",
+   "اترك لمعة بيضاويّة ونقطة مضيئة على الكتف الأيسر."
+  ],
+  "15": [
+   "Stretch a shadow to the right. Make it darkest under the vase.",
+   "مدّ ظلًّا نحو اليمين. غمّقه أكثر تحت المزهريّة."
+  ]
+ },
+ "message": {
+  "1": [
+   "Tilt a light line to the right. Cross it at the top, middle and bottom.",
+   "أمِل خطًّا خفيفًا نحو اليمين. اقطعه بثلاثة خطوط عند الأعلى والوسط والأسفل."
+  ],
+  "2": [
+   "Draw an oval above the top mark. Narrow the cork below it.",
+   "ارسم شكلًا بيضاويًّا فوق العلامة العليا وضيّق السدّادة تحته."
+  ],
+  "3": [
+   "Wrap a thick glass rim around the bottom of the cork.",
+   "ارسم حافّة زجاجيّة سميكة حول أسفل السدّادة."
+  ],
+  "4": [
+   "Draw a narrow neck. Widen the bottle and round the bottom corners.",
+   "ارسم عنقًا ضيّقًا. وسّع الزجاجة ودوّر زاويتيها السفليّتين."
+  ],
+  "5": [
+   "Draw two more curves just above the bottom of the bottle.",
+   "كرّر قوس قاعدة الزجاجة مرّتين فوقه مباشرة."
+  ],
+  "6": [
+   "Draw a note inside. Let its top and bottom sag a little.",
+   "ارسم ورقة في الداخل. اخفض وسط حافّتيها العليا والسفلى قليلًا."
+  ],
+  "7": [
+   "Roll the left edge into a narrow tube. Add three lines of writing.",
+   "لفّ طرف الورقة الأيسر على شكل أنبوب رفيع. أضف ثلاثة أسطر للكتابة."
+  ],
+  "9": [
+   "Shade the right side of the note and cork. Add tiny marks on the cork.",
+   "ظلّل يمين الورقة والسدّادة. ارسم علامات صغيرة على السدّادة."
+  ],
+  "10": [
+   "Shade down the right side of the bottle. Leave a white streak on the left.",
+   "ظلّل الزجاجة على طول جانبها الأيمن. اترك شريطًا أبيض على اليسار."
+  ],
+  "11": [
+   "Erase the guides. Draw a shell on the left and short lines for sand.",
+   "امسح خطوط المساعدة. ارسم صدفة يسارًا وخطوطًا قصيرة للرمل."
   ]
  },
  "fountain": {
   "1": [
-   "Cross a faint upright line with a long pool line and a short bowl line.",
-   "ارسم خطًا رأسيًا خفيفًا. اقطعه بخط طويل للحوض وآخر قصير للوعاء."
+   "Draw a light upright line. Cross it with a short line above a long one.",
+   "ارسم خطًّا رأسيًّا خفيفًا. اقطعه بخطّ قصير في الأعلى وآخر طويل في الأسفل."
   ],
   "2": [
    "Draw a wide oval around the lower line. Keep both halves equal.",
@@ -1626,230 +2140,432 @@ const shortPrompts={
    "قوّس جدار الحوض تحت الحافة. كرّر القوس للقاعدة الحجرية."
   ],
   "4": [
-   "Draw the water just inside the pool. Leave a dry stone rim all around.",
-   "ارسم الماء داخل الحوض. اترك حافة حجرية جافة حوله."
+   "Draw a smaller oval for the water. Leave a rim all around.",
+   "ارسم شكلًا بيضاويًّا أصغر للماء واترك حافّة حوله."
   ],
   "5": [
-   "Draw a low base in the pool. Narrow the column, then widen its top.",
-   "ارسم قاعدة منخفضة في الحوض. ضيّق العمود ثم وسّع أعلاه."
+   "Start with a flat base in the pool. Curve the column in, then out.",
+   "ابدأ بقاعدة مسطّحة وسط الحوض. قوّس العمود للداخل ثم للخارج."
   ],
   "6": [
-   "Set the bowl on the column. Round its base and curve the sides out.",
-   "ضع الوعاء فوق العمود. دوّر قاعدته وقوّس جانبيه للخارج."
+   "Rest a bowl on the column. Draw a small curved band under it.",
+   "ضع وعاءً على العمود. ارسم شريطًا صغيرًا مقوّسًا تحته."
+  ],
+  "7": [
+   "Wrap an oval around the short guide. Add a smaller one for the water.",
+   "ارسم شكلًا بيضاويًّا حول الخطّ القصير وآخر أصغر داخله للماء."
   ],
   "8": [
-   "Centre a bronze spout above the water. Round its top and thin its neck.",
-   "وسّط فوهة برونزية صغيرة فوق الماء. دوّر رأسها وضيّق عنقها."
+   "Draw a flared stand in the middle. Top it with a ball and a small cap.",
+   "ارسم قاعدة تتّسع من أسفل في الوسط. ضع فوقها كرة وغطاءً صغيرًا."
   ],
   "9": [
-   "Draw small arches across the bowl. Tilt them around the sides.",
-   "زخرف الوعاء بأقواس صغيرة. أمِلها عند الجانبين."
+   "Hang seven small U shapes under the rim. Tilt the outer ones.",
+   "ارسم سبعة أقواس صغيرة متدلّية تحت الحافّة وأمِل الأقواس عند الطرفين."
+  ],
+  "10": [
+   "Arch water to both sides. Trace a second line beside each arc.",
+   "ارسم قوس ماء على كلّ جانب. أضف خطًّا ثانيًا بمحاذاة كلّ قوس."
   ],
   "11": [
-   "Spill water over both ends. Add ripples where it hits the pool.",
-   "ارسم الماء ينسكب من الطرفين. أضف تموّجات قصيرة حيث يلامس الحوض."
+   "Let water spill from both sides. Add short ripples where it lands.",
+   "ارسم الماء ينسكب من الجانبين وتموّجات قصيرة حيث يلامس الحوض."
   ],
   "12": [
-   "Erase guides. Light is left. Hatch below the bowl, longer on the right.",
-   "امسح خطوط المساعدة. الضوء يسارًا. ظلّل تحت الوعاء بخطوط أطول يمينًا."
+   "Erase the guides. Shade the column just under the bowl with slanted lines.",
+   "امسح خطوط المساعدة. ظلّل أعلى العمود تحت الوعاء بخطوط مائلة."
   ],
   "13": [
-   "Curve another shadow around the pool. Keep the sunny rim bright.",
-   "ارسم شريط ظل ثانٍ يتبع انحناء الحوض. اترك الحافة المضيئة فاتحة."
+   "Shade the pool’s right rim with short slanted lines.",
+   "ظلّل حافّة الحوض اليمنى بخطوط مائلة قصيرة."
   ],
   "14": [
-   "Darken the column’s right side. Stretch its shadow right across the water.",
-   "غمّق يمين العمود. مدّ ظلّه على الماء نحو اليمين بعيدًا عن الضوء."
+   "Shade the right of the column. Spread its shadow across the water.",
+   "ظلّل يمين العمود ومدّ ظلّه على سطح الماء."
+  ]
+ },
+ "tiger": {
+  "1": [
+   "Draw a wide oval lightly. Mark the middle and the line for the eyes.",
+   "ارسم شكلًا بيضاويًّا عريضًا بخفّة. حدّد المنتصف وخطّ العينين."
+  ],
+  "4": [
+   "Below the eye line, curve two pale patches in towards the middle.",
+   "تحت خطّ العينين، ارسم بقعتين فاتحتين تنحنيان نحو الوسط."
+  ],
+  "5": [
+   "Draw two small arches just above the eye line.",
+   "ارسم قوسين صغيرين فوق خطّ العينين مباشرة."
+  ],
+  "6": [
+   "Draw almond shapes along the eye line. Thicken the top edges.",
+   "ارسم عينين لوزيّتين على خطّ العينين وغلّظ حافّتيهما العلويّتين."
+  ],
+  "7": [
+   "Darken the tall centres of the eyes. Leave a white dot in each.",
+   "غمّق وسط كلّ عين بشكل بيضاويّ طويل واترك فيه نقطة بيضاء."
+  ],
+  "8": [
+   "Add a dark tip below each eye. Curve two lines towards the nose.",
+   "ارسم طرفًا داكنًا تحت كلّ عين. قوّس خطّين نحو الأنف."
+  ],
+  "9": [
+   "Draw two touching circles for the muzzle. Add a dark smile below.",
+   "ارسم دائرتين متلامستين حول الفم. أضف تحتهما ابتسامة داكنة."
+  ],
+  "11": [
+   "Erase the guides. Draw the middle stripe first, then match the pairs.",
+   "امسح خطوط المساعدة. ابدأ بخطّ الجبهة الأوسط ثم طابق الخطوط على جانبيه."
+  ],
+  "12": [
+   "Draw three pointed stripes on each cheek. Change their widths.",
+   "ارسم ثلاثة خطوط مدبّبة على كلّ خدّ وغيّر عرضها."
+  ],
+  "13": [
+   "Shade the right cheek with short lines. Add a shadow under the chin.",
+   "ظلّل الخدّ الأيمن بخطوط قصيرة. أضف ظلًّا تحت الذقن."
+  ],
+  "14": [
+   "Add dots by the nose. Sweep three whiskers out on each side.",
+   "أضف نقاطًا قرب الأنف. مدّ ثلاث شعرات طويلة على كلّ جانب."
+  ]
+ },
+ "dhow": {
+  "1": [
+   "Draw a light waterline. Curve the boat’s bottom just along it.",
+   "ارسم خطًّا خفيفًا للماء، ثم ارسم قاع المركب بقوس بسيط بمحاذاته."
+  ],
+  "2": [
+   "Curve up from both ends. Let the left side reach a little farther out.",
+   "ارفع الطرفين بقوسين ومدّ القوس الأيسر إلى الخارج أكثر قليلًا."
+  ],
+  "3": [
+   "Join the tips with a dipping curve. Copy it just below for the rail.",
+   "صِل الطرفين بقوس يهبط في الوسط. كرّره تحته مباشرة للحاجز."
+  ],
+  "4": [
+   "Draw two curved lines across the boat to make one wide stripe.",
+   "ارسم خطّين مقوّسين على طول المركب ليشكّلا شريطًا عريضًا."
+  ],
+  "5": [
+   "Lean the mast a little left. Cross it with a pole rising to the right.",
+   "أمِل الصاري يسارًا قليلًا. اقطعه بعارضة ترتفع نحو اليمين."
+  ],
+  "6": [
+   "Curve the sail down from the high tip. Sweep its bottom back to the left.",
+   "قوّس الشراع نزولًا من الطرف الأعلى. مدّ أسفله بقوس نحو اليسار."
+  ],
+  "7": [
+   "Curve two lines from the long pole to the bottom corner of the sail.",
+   "ارسم خطّين مقوّسين من العارضة إلى ركن الشراع السفليّ."
+  ],
+  "8": [
+   "Join the pole ends to the boat with ropes. Add short ropes below the sail.",
+   "صِل طرفَي العارضة بالقارب بحبلين. أضف حبالًا قصيرة تحت الشراع."
+  ],
+  "9": [
+   "Put a short pole on the right. Draw a wavy flag at its tip.",
+   "ارسم سارية قصيرة يمينًا. أضف علمًا متموّجًا عند قمّتها."
+  ],
+  "10": [
+   "Draw two rows of waves along the waterline. Leave gaps for reflections.",
+   "ارسم صفّين من الأمواج عند سطح الماء. اترك فراغات للانعكاسات."
+  ],
+  "12": [
+   "Curve a line just inside the right edge of the sail for a shadow.",
+   "ارسم خطًّا مقوّسًا قرب طرف الشراع الأيمن من الداخل لتحدّد الظلّ."
+  ],
+  "13": [
+   "Shade the narrow fold. Shorten your slanted lines near the bottom.",
+   "ظلّل الثنيّة الضيّقة بخطوط مائلة تقصر كلّما نزلت."
+  ],
+  "14": [
+   "Erase the guide. Add short lines under the boat with bright gaps between.",
+   "امسح خطّ المساعدة. ارسم خطوطًا قصيرة تحت المركب واترك بينها فراغات مضيئة."
+  ],
+  "11": [
+   "Draw the sun on the left. Make three birds with two curves each.",
+   "ارسم الشمس على اليسار. ارسم ثلاثة طيور بقوسين متّصلين لكلّ طائر."
+  ]
+ },
+ "oud": {
+  "1": [
+   "Tilt a faint line up to the right. Draw a big circle low on it and mark its width.",
+   "ارسم خطًّا خفيفًا يصعد يمينًا. ارسم دائرة كبيرة قرب أسفله وخطًّا يعبر وسطها."
+  ],
+  "2": [
+   "Narrow the circle into a pear. Leave a short flat top for the neck.",
+   "ضيّق الدائرة لتشبه الكمثرى. اترك جزءًا مسطّحًا قصيرًا في الأعلى للرقبة."
+  ],
+  "3": [
+   "Draw the wooden rim close to the outline, all the way around.",
+   "ارسم إطارًا خشبيًا قريبًا من حواف الجسم من كل جانب."
+  ],
+  "4": [
+   "Follow the guide up for the neck. Narrow it slightly and cap it with a strip.",
+   "مدّ رقبة العود لأعلى مع خطّ المساعدة. ضيّقها قليلًا وأضف شريطًا في أعلاها."
+  ],
+  "5": [
+   "Bend the top slightly left. Add three little pegs on each side.",
+   "أمِل رأس العود قليلًا لليسار. أضف ثلاثة مفاتيح صغيرة على كلّ جانب."
+  ],
+  "6": [
+   "Draw one large circle above two small ones. Give each a narrow rim.",
+   "ارسم دائرة كبيرة فوق دائرتين صغيرتين. أضف حافّة رفيعة لكلّ منها."
+  ],
+  "7": [
+   "Draw four petals in the big circle. Tuck four more into the gaps.",
+   "ارسم أربع بتلات في الدائرة الكبيرة. أضف أربعًا أخرى في الفراغات."
+  ],
+  "8": [
+   "Repeat the flower in each small circle. Dot the centres.",
+   "كرّر الزهرة داخل كلّ دائرة صغيرة. ضع نقطة في وسط كلّ زهرة."
+  ],
+  "9": [
+   "Draw a little arch below the holes. Put a thin bar below it at the same tilt.",
+   "ارسم قوسًا صغيرًا تحت الفتحات. ضع تحته شريطًا رفيعًا بالميل نفسه."
+  ],
+  "10": [
+   "Draw six thin strings down to the bar. Spread them slightly at the bottom.",
+   "مدّ ستّة أوتار رفيعة إلى الشريط. باعد بينها قليلًا في الأسفل."
+  ],
+  "11": [
+   "Erase the guides. Curve a shadow around the bottom of the oud.",
+   "امسح خطوط المساعدة. ارسم ظلًّا يتبع استدارة أسفل العود."
+  ],
+  "12": [
+   "Shade with slanted lines. Make them longer near the middle of the curve.",
+   "ظلّل بخطوط مائلة واجعلها أطول قرب منتصف القوس."
+  ]
+ },
+ "eye": {
+  "1": [
+   "Tilt a light line up to the right. Mark both ends and draw a line down the middle.",
+   "ارسم خطًّا خفيفًا يميل لأعلى اليمين. علّم الطرفين وارسم خطًّا رأسيًّا في الوسط."
+  ],
+  "2": [
+   "Curve the upper lid above the line. Make it highest near the middle.",
+   "قوّس الجفن العلوي فوق الخط. اجعل أعلى نقطة قرب الوسط."
+  ],
+  "3": [
+   "Join the ends with a shallow curve below. Add a tiny curve inside the left corner.",
+   "صِل الطرفين بقوس خفيف في الأسفل وأضف قوسًا صغيرًا داخل الزاوية اليسرى."
+  ],
+  "4": [
+   "Sketch a light circle for the iris. Let it peek above the top lid for now.",
+   "ارسم دائرة خفيفة للقزحيّة. دعها تتجاوز الجفن العلويّ قليلًا الآن."
+  ],
+  "5": [
+   "Trace only the part of the circle between the eyelids.",
+   "حدّد فقط جزء الدائرة الذي تراه بين الجفنين."
+  ],
+  "6": [
+   "Draw a dark pupil. Leave one large and one tiny white dot near the top left.",
+   "ارسم بؤبؤًا داكنًا واترك نقطتين بيضاوين أعلى اليسار، كبيرة وصغيرة."
+  ],
+  "7": [
+   "Draw short lines like sun rays around the pupil. Vary their lengths.",
+   "ارسم خطوطًا قصيرة حول البؤبؤ كأشعّة الشمس. نوّع أطوالها."
+  ],
+  "8": [
+   "Darken the upper lash line. Draw a lighter fold above it.",
+   "غمّق خط الرموش العليا. ارسم ثنيّة أفتح فوقه."
+  ],
+  "9": [
+   "Curl the top lashes up. Bend the last ones towards the right.",
+   "قوّس الرموش العليا إلى أعلى وأمِل آخرها نحو اليمين."
+  ],
+  "10": [
+   "Add a curve under the eye and short lashes along the lower right edge.",
+   "ارسم قوسًا تحت العين ورموشًا قصيرة على الطرف السفليّ الأيمن."
+  ],
+  "11": [
+   "Draw a thick, curved eyebrow. Narrow its right end and add fine hairs.",
+   "ارسم حاجبًا عريضًا مقوّسًا. ضيّق طرفه الأيمن وأضف شعيرات رفيعة."
+  ],
+  "12": [
+   "Erase the guides. Shade under the top lid with lines. Keep glints white.",
+   "امسح خطوط المساعدة. ظلّل تحت الجفن العلوي بخطوط واترك اللمعات بيضاء."
   ]
  },
  "dallah": {
   "1": [
-   "Mark the centre upright and a wide oval base. Light is at the top left.",
-   "حدّد الوسط بخط رأسي والقاعدة ببيضاوي عريض. الضوء من أعلى اليسار."
+   "Draw a light centre line and a flat oval at the bottom. Mark light from the left.",
+   "ارسم خطّ وسط خفيفًا وشكلًا بيضاويًّا مسطّحًا تحته. حدّد جهة الضوء من اليسار."
   ],
   "2": [
-   "Draw the neck between two ovals, just under half as wide as the belly.",
-   "ارسم العنق بين شكلين بيضاويين. اجعل عرضه أقل قليلًا من نصف عرض البطن."
+   "Sketch a big oval for the belly. Stack two narrow ovals above it.",
+   "ارسم شكلًا بيضاويًّا كبيرًا لبطن الدلّة. ضع فوقه شكلين بيضاويّين ضيّقين."
+  ],
+  "3": [
+   "Draw a big loop on the right. Follow it inside to thicken the handle.",
+   "ارسم عروة كبيرة على اليمين. كرّر القوس داخلها ليصبح المقبض سميكًا."
   ],
   "4": [
-   "Curve the spout up to the left. Make the top curve shorter and tighter.",
-   "قوّس المصبّ لأعلى اليسار. اجعل القوس العلوي أقصر وأشد انحناءً."
+   "Sweep the spout up to the left. Narrow it to a little flat tip.",
+   "قوّس المصبّ نحو أعلى اليسار وضيّقه عند طرف صغير مسطّح."
   ],
   "5": [
-   "Match the curves from the neck around the belly to the base.",
-   "ارسم قوسين متطابقين من العنق حول البطن حتى القاعدة."
+   "Trace the neck and belly over the handle and spout. Match both sides.",
+   "حدّد العنق والبطن أمام المقبض والمصبّ. طابق الجانبين."
   ],
   "7": [
-   "Draw a curved collar. Bend two lines inward up to the lid’s tip.",
-   "ارسم طوقًا مقوّسًا. مدّ خطّين ينحنيان للداخل حتى قمّة الغطاء."
+   "Draw a curved band on top. Curve both sides up to a narrow lid tip.",
+   "ارسم شريطًا مقوّسًا في الأعلى. ارفع جانبي الغطاء نحو قمّة ضيّقة."
   ],
   "8": [
    "Centre a brass ball and a pointed knob above it. Match both sides.",
    "وسّط كرة نحاسية وفوقها مقبضًا مدبّبًا. طابق بين الجانبين."
   ],
+  "9": [
+   "Erase the guides. Wrap one band around the neck and one around the belly.",
+   "امسح خطوط المساعدة. ارسم شريطًا حول العنق وآخر حول بطن الدلّة."
+  ],
   "10": [
-   "Use a medium shade on the right. Curve its edge around the belly.",
-   "ظلّل اليمين بدرجة متوسّطة. قوّس حافة الظل حول بطن الدلّة."
+   "Shade the right side of the lid and body. Follow the curves.",
+   "ظلّل يمين الغطاء وجسم الدلّة متّبعًا الانحناءات."
   ],
   "11": [
    "Darken under the lid, inside the handle and below the lowest band.",
    "غمّق الظلال تحت الغطاء وداخل المقبض وأسفل الشريط السفلي."
   ],
   "12": [
-   "Leave a thin bright strip on the dark side. Shade beside it with lines.",
-   "اترك شريط ضوء رفيعًا على الجانب الداكن. ظلّل بجانبه بخطوط."
+   "Add short slanted strokes on the right. Keep a thin strip bright.",
+   "أضف خطوطًا قصيرة مائلة على اليمين واترك شريطًا رفيعًا مضيئًا."
   ],
   "13": [
    "Leave a wide bright strip on the left. Break it at each raised band.",
    "اترك شريط ضوء عريضًا على اليسار. اقطعه عند كل شريط بارز."
   ],
   "14": [
-   "Draw diamonds on the band. Make them narrower near both edges.",
-   "ارسم معيّنات على الشريط. ضيّقها قرب الحافّتين."
+   "Start with a diamond in the middle. Make each one narrower towards the ends.",
+   "ابدأ بمعيّن في وسط الشريط. ضيّق المعيّنات تدريجيًّا نحو الطرفين."
+  ],
+  "15": [
+   "Stretch a low shadow to the right. Darken it just under the base.",
+   "مدّ ظلًّا مسطّحًا نحو اليمين وغمّقه تحت القاعدة مباشرة."
   ]
  },
  "horse": {
   "1": [
-   "Slant a long line down to the left. Draw a big cheek circle near its top.",
-   "أمِل خطًا طويلًا نحو أسفل اليسار. ارسم دائرة كبيرة للخد قرب أعلاه."
+   "Tilt a light line down to the left. Draw a large cheek circle near the top.",
+   "أمِل خطًّا خفيفًا إلى أسفل اليسار. ارسم دائرة كبيرة للخدّ قرب أعلاه."
   ],
   "2": [
-   "Set the muzzle one cheek-width away. Make it just over half as big.",
-   "اترك عرض خدّ قبل الخطم. ارسمه أكبر قليلًا من نصف حجم الخدّ."
+   "Draw a smaller oval near the bottom for the nose. Join it to the cheek with light lines.",
+   "ارسم شكلًا بيضاويًّا أصغر للأنف قرب الأسفل. صِله بدائرة الخدّ بخطوط خفيفة."
   ],
   "3": [
-   "Arch the neck high. Curve in at the throat and out at the chest.",
-   "ارسم قوسًا عاليًا للرقبة. انحنِ للداخل عند الحلق وللخارج عند الصدر."
-  ],
-  "4": [
-   "Point the far ear. Add long, uneven locks of dark hair behind the neck.",
-   "اجعل الأذن البعيدة مدبّبة. ارسم خصلات داكنة طويلة متفاوتة خلف الرقبة."
-  ],
-  "5": [
-   "Dip in from the forehead. Round the muzzle, then curve up to the jaw.",
-   "انحنِ قليلًا للداخل بعد الجبهة. دوّر الخطم ثم اصعد إلى الفك."
+   "Sketch a big arch on the right for the neck. Add an inward curve for the throat.",
+   "ارسم بخفّة قوسًا كبيرًا يمينًا للرقبة. أضف منحنى للداخل عند الحلق."
   ],
   "6": [
-   "Cup the near ear above the cheek. Bend its tip forward.",
-   "ارسم الأذن القريبة فوق الخدّ. قوّس داخلها وأمِل طرفها للأمام."
+   "Follow the guides around the neck and face. Round the nose and curve up to the jaw.",
+   "اتبع خطوط الرقبة والوجه. دوّر الأنف واصعد بقوس نحو الفكّ."
   ],
   "7": [
-   "Curve the cheek over the throat. Narrow the long neck muscle to the chest.",
-   "قوّس الخدّ فوق الحلق. ضيّق عضلة الرقبة الطويلة نحو الصدر."
+   "Draw a tall ear above the cheek. Put a smaller curve inside it.",
+   "ارسم أذنًا طويلة فوق الخدّ وأضف داخلها قوسًا أصغر."
   ],
   "8": [
-   "Above mid-cheek, draw an almond eye with a thick top lid and a glint.",
-   "فوق وسط الخدّ، ارسم عينًا لوزية بجفن علوي سميك ولمعة بيضاء."
+   "Round the cheek. Add a long curve on the neck and a short one by the jaw.",
+   "دوّر الخدّ. أضف منحنى طويلًا على الرقبة وآخر قصيرًا عند الفكّ."
   ],
   "9": [
-   "Draw a comma-shaped nostril. Curve a line up between the lips.",
-   "ارسم فتحة الأنف كفاصلة ملتفّة. قوّس خطًا لأعلى بين الشفتين."
+   "Draw an almond eye high on the cheek. Thicken the top lid and leave a glint.",
+   "ارسم عينًا لوزيّة أعلى الخدّ. غلّظ الجفن العلويّ واترك لمعة."
   ],
   "10": [
+   "Shade the nose. Draw a curled nostril and curve a line between the lips.",
+   "ظلّل الأنف. ارسم فتحة أنف ملتفّة وخطًّا مقوّسًا بين الشفتين."
+  ],
+  "11": [
    "Erase guides. Light is on the left. Shade the neck and jaw on the right.",
    "امسح خطوط المساعدة. الضوء من اليسار. ظلّل يمين الرقبة والفك بدرجة وسطى."
   ],
-  "11": [
-   "Darken under the jaw. Follow the muscle with short slanted lines.",
-   "غمّق الظل تحت الفك. اتبع العضلة بخطوط قصيرة مائلة."
-  ],
   "12": [
-   "Leave a white streak from brow to nose and a bright spot on the cheek.",
-   "اترك خطًا أبيض رفيعًا من الجبهة إلى الأنف وبقعة ضوء على الخدّ."
+   "Darken the shadow under the jaw with short slanted lines.",
+   "غمّق الظلّ تحت الفكّ بخطوط قصيرة مائلة."
   ],
   "13": [
+   "Leave a white streak from brow to nose. Add a glint on the cheek.",
+   "اترك شريطًا أبيض من الجبهة إلى الأنف ولمعة على الخدّ."
+  ],
+  "14": [
    "Sweep hair between the ears. Add thin shadows under its tips on the brow.",
    "ارسم خصلة شعر بين الأذنين. أضف ظلالًا رفيعة لأطرافها على الجبهة."
   ],
-  "14": [
-   "Vary the mane’s bright streaks. Curve them on top and break them below.",
-   "نوّع عرض اللمعات في العُرف. قوّسها في الأعلى وقطّعها في الأسفل."
-  ],
   "15": [
-   "Taper the fur lines on cheek and muzzle. Keep the nose edge soft.",
-   "ارسم شعر الخد والخطم بخطوط مدبّبة. اترك حافة الأنف ناعمة."
-  ]
- },
- "bab": {
-  "1": [
-   "Mark the centre of a wide rectangle. Save its middle third for the gate.",
-   "ارسم خط وسط لمستطيل عريض. اترك الثلث الأوسط للبوّابة."
-  ],
-  "4": [
-   "Add a pair of thin pillars on each side. Match the gaps, then cap them.",
-   "ارسم عمودين رفيعين على كل جانب. ساوِ الفراغات ثم أضف تيجان الأعمدة."
-  ],
-  "5": [
-   "Mark a peak under mid-roof. Join each post to it with four little curves.",
-   "ضع قمّة تحت وسط السقف. صِل كل عمود بها بأربعة أقواس صغيرة."
-  ],
-  "6": [
-   "Repeat the arch just inside. Make the shadow wider on the left.",
-   "كرّر القوس من الداخل. وسّع الظل على يساره."
-  ],
-  "7": [
-   "Draw a much smaller, paler arch at the back to show depth.",
-   "ارسم قوسًا أصغر بكثير وأفتح في الخلف ليبدو الممر عميقًا."
-  ],
-  "8": [
-   "Draw four equal openings above the arch. Curve each top to a point.",
-   "ارسم أربع فتحات متساوية فوق القوس. قوّس أعلى كل فتحة إلى قمّة مدبّبة."
-  ],
-  "9": [
-   "Add a slim balcony across them. Space the bars evenly. Darken its base.",
-   "ارسم شرفة رفيعة أمامها. وزّع القضبان بالتساوي وغمّق الحافة السفلية."
-  ],
-  "10": [
-   "Line up three tall windows on each side. Leave pale strips between them.",
-   "ارسم ثلاث نوافذ طويلة على كل جانب. حاذِ أسفلها واترك بينها شرائط فاتحة."
-  ],
-  "11": [
-   "Arch the doors under the windows. Shade them as dark as the passage.",
-   "ارسم أبوابًا مقوّسة تحت النوافذ. غمّقها مثل أعمق ظل في الممر."
-  ],
-  "12": [
-   "Erase guides. Shade under ledges and right of pillars. Leave fronts light.",
-   "امسح خطوط المساعدة. ظلّل تحت الحواف ويمين الأعمدة واترك واجهاتها فاتحة."
-  ],
-  "13": [
-   "Centre the clock and pole. Give Bahrain’s waving flag five white points.",
-   "وسّط الساعة والسارية. ارسم خمسة رؤوس بيضاء على أحمر علم البحرين المتموّج."
-  ],
-  "14": [
-   "Draw two palms in front of the outer walls. Darken under the leaves.",
-   "ارسم نخلتين أمام الجدارين الخارجيين. غمّق أسفل السعف."
-  ],
-  "15": [
-   "Draw a flat, wide oval pool in front. Shade the right rim and ground below.",
-   "ارسم حوضًا بيضاويًا عريضًا ومسطّحًا أمامك. ظلّل حافته اليمنى والأرض تحتها."
+   "Curve long lines along the top of the mane. Add shorter ones below.",
+   "ارسم خطوطًا طويلة منحنية أعلى العُرف وأضف خطوطًا أقصر أسفلها."
   ],
   "16": [
-   "Set a small bowl on a short stem. Shade below it with curved lines.",
-   "ضع وعاءً أصغر على عمود قصير. ظلّل أسفله بخطوط منحنية."
-  ],
-  "17": [
-   "Arch jets into the pool. Add white glints and short rippled reflections.",
-   "قوّس دفْقات الماء نحو الحوض. اترك لمعات بيضاء وانعكاسات متموّجة قصيرة."
+   "Add tiny strokes of fur on the cheek and nose. Lift the pencil at each tip.",
+   "أضف شعيرات قصيرة على الخدّ والأنف. ارفع القلم عند نهاية كلّ شعرة."
   ]
  },
- "message": {
+ "reef": {
+  "1": [
+   "Draw a frame. Add a faint line below halfway and mark its middle.",
+   "ارسم إطارًا وخطًّا خفيفًا تحت المنتصف وحدّد وسطه بنقطة."
+  ],
+  "2": [
+   "Draw the far reef on both sides. Dip below the dot in the middle.",
+   "ارسم الشعاب البعيدة على الجانبين وانزل تحت النقطة في الوسط."
+  ],
+  "3": [
+   "Start near the dot. Widen a winding sand path towards you.",
+   "ابدأ قرب النقطة ووسّع ممرًّا رمليًّا متعرّجًا نحوك."
+  ],
+  "4": [
+   "Draw rocks in front of both sides of the reef. Vary their heights.",
+   "ارسم صخورًا بارتفاعات مختلفة أمام الشعاب على الجانبين."
+  ],
+  "5": [
+   "Add three tiny fish on the right. Make the highest one smallest.",
+   "أضف ثلاث سمكات صغيرة يمينًا واجعل أعلاها أصغرها."
+  ],
+  "6": [
+   "Draw a bigger fish on the left. Add a fan-shaped tail.",
+   "ارسم سمكة أكبر على اليسار وأضف ذيلًا مثل المروحة."
+  ],
+  "7": [
+   "Add two curved stripes, a round eye and a little smile.",
+   "أضف شريطين منحنيين وعينًا مستديرة وابتسامة صغيرة."
+  ],
+  "8": [
+   "Draw a fin between the stripes and three bubbles near the mouth.",
+   "ارسم زعنفة بين الشريطين وثلاث فقاعات قرب الفم."
+  ],
+  "9": [
+   "On the left, draw coral like a tree with round-tipped branches.",
+   "ارسم المرجان يسارًا كشجرة بأغصان مستديرة الأطراف."
+  ],
   "10": [
-   "Leave a white strip on the left. Add a darker crescent on the right.",
-   "اترك شريطًا أبيض على اليسار. أضف هلالًا أغمق على اليمين."
+   "Grow three long leaves on the right. Bend their tips apart.",
+   "ارسم ثلاث أوراق طويلة على اليمين واثنِ أطرافها في اتجاهات مختلفة."
+  ],
+  "12": [
+   "Shade below the left rocks. Shrink the pebbles up the path.",
+   "ظلّل أسفل الصخور اليسرى وصغّر الحصى كلما ابتعد الممرّ."
+  ],
+  "13": [
+   "Erase the guides. Add four ripples at the top and two slanting rays.",
+   "امسح خطوط المساعدة وارسم أربع تموّجات في الأعلى وشعاعين مائلين."
   ]
  },
  "window": {
   "1": [
-   "Draw a rectangle, an upright midline and a horizon just above halfway.",
-   "ارسم مستطيلًا وخطًا رأسيًا خفيفًا في وسطه. ضع الأفق فوق المنتصف بقليل."
+   "Frame the view. Mark the middle and a horizon just above halfway.",
+   "ارسم إطارًا وخطّ وسط رأسيًا، ثم خطّ الأفق فوق المنتصف بقليل."
   ],
   "2": [
-   "Draw the window sides. Curve them in to meet at a point above the centre.",
-   "ارسم جانبي النافذة. قوّسهما للداخل حتى يلتقيا في قمّة فوق الوسط."
+   "Curve both window sides up to a point on the middle line.",
+   "ارسم جانبَي النافذة ثم قوّسهما ليلتقيا عند نقطة على خطّ الوسط."
   ],
   "3": [
-   "Copy the arch just outside it. Add a small block on top of each side.",
-   "كرّر القوس من الخارج. ضع كتلة صغيرة أعلى كل جانب."
+   "Trace a wider arch. Add a block where each side starts to bend.",
+   "ارسم قوسًا أوسع وضع مستطيلًا صغيرًا عند بداية كلّ انحناءة."
   ],
   "4": [
    "Draw a straight sill. Add a line below it to show its thickness.",
@@ -1864,176 +2580,58 @@ const shortPrompts={
    "صفّ مستطيلات صغيرة بارتفاعات مختلفة على خط الأفق للشاطئ البعيد."
   ],
   "7": [
-   "Draw a dhow below the sun. Turn up both ends and tilt the mast a little.",
-   "ارسم سفينة تحت الشمس. ارفع طرفيها وأمِل الصاري قليلًا."
+   "Draw a boat below the sun. Lift both ends and tilt the mast.",
+   "ارسم قاربًا أسفل الشمس وارفع طرفيه وأمِل الصاري."
   ],
   "8": [
-   "Join the mast tip to two points above the deck. Bow the sail’s edge out.",
-   "صِل قمّة الصاري بنقطتين فوق سطح السفينة. قوّس حافة الشراع للخارج."
+   "Draw a sail on each side of the mast. Curve the edges out.",
+   "ارسم شراعًا على جانبي الصاري وقوّس الحوافّ للخارج."
   ],
   "9": [
-   "Group short flat ripples under the boat. Leave gaps for light.",
-   "ارسم تموّجات بخطوط أفقية قصيرة تحت السفينة. اترك فراغات للضوء."
+   "Draw short, flat ripples around the boat. Leave gaps for light.",
+   "ارسم خطوطًا أفقية قصيرة حول القارب واترك فراغات للضوء."
   ],
   "10": [
-   "Draw a wide oval on the left sill. Add a smaller circle above for the head.",
-   "ارسم بيضاويًا عريضًا يسار العتبة. ضع فوقه دائرة أصغر لرأس القطّة."
+   "Sketch an upright oval on the left sill. Add a head circle above.",
+   "ارسم بيضاويًا رأسيًا خفيفًا يسار العتبة ودائرة للرأس فوقه."
   ],
   "11": [
-   "Draw the kitten’s back. Curve out at the hips and in at the neck.",
-   "ارسم ظهر القطّة. قوّس الجانبين للخارج عند الوركين وللداخل عند الرقبة."
+   "Widen the cat’s body at the hips. Narrow it at the neck.",
+   "وسّع جسم القطّة عند الوركين وضيّقه عند الرقبة."
   ],
   "12": [
-   "Aim one ear at the boat. Set the other lower. Join with a soft curve.",
-   "وجّه أذنًا نحو السفينة. اخفض الأخرى قليلًا. صِل بينهما بقوس خفيف."
+   "Trace the head. Add pointed ears and whiskers on both cheeks.",
+   "حدّد الرأس وأضف أذنين مدبّبتين وشوارب على الجانبين."
   ],
   "13": [
-   "Curve a long tail from hip over sill. Follow the curve back to the body.",
-   "مدّ ذيلًا طويلًا من الورك فوق العتبة. اتبع القوس عائدًا إلى الجسم."
+   "Curl the tail over the sill and back. Hide the lines inside it.",
+   "لفّ الذيل فوق العتبة ثم عُد، وأخفِ الخطوط داخل الذيل."
   ],
   "14": [
-   "Add a plant on the right. Overlap the leaves behind the pot.",
-   "أضف نبتة صغيرة على اليمين. ارسم أوراقًا متداخلة خلف الأصيص."
+   "Draw a pot on the right sill. Fan the leaves out above it.",
+   "ارسم أصيصًا يمين العتبة وافرد الأوراق فوقه مثل المروحة."
   ],
   "15": [
-   "Erase guides. Shade the cat’s left and the unlit pot side with short lines.",
-   "امسح خطوط المساعدة. ظلّل يسار القطّة وجانب الأصيص المظلم بخطوط قصيرة."
-  ]
- },
- "street": {
-  "1": [
-   "Draw a square. Put the horizon just below halfway. Mark its centre.",
-   "ارسم مربّعًا. ضع الأفق تحت المنتصف بقليل. حدّد نقطة التلاشي في وسطه."
-  ],
-  "2": [
-   "From the dot, draw two faint lines up for roofs and two down for the road.",
-   "مدّ أربعة خطوط خفيفة من النقطة. اثنان لأعلى للأسطح واثنان لأسفل للطريق."
-  ],
-  "3": [
-   "Leave a sea gap. Draw two far houses with upright walls and sloping roofs.",
-   "اترك فتحة للبحر. ارسم بيتين بعيدين بجدران رأسية وأسطح مائلة."
-  ],
-  "6": [
-   "Join the far house bases. Bring a narrow pavement towards you on each side.",
-   "صِل قاعدتي البيتين البعيدين. مدّ رصيفًا ضيّقًا نحوك على كل جانب."
-  ],
-  "7": [
-   "Arch a tall door on each side. Tilt each base to follow the pavement.",
-   "ارسم بابًا طويلًا مقوّسًا على كل جانب. أمِل أسفله مع الرصيف."
-  ],
-  "8": [
-   "Arch a window above each door. Aim its sill at the vanishing point.",
-   "ارسم نافذة مقوّسة فوق كل باب. وجّه عتبتها نحو نقطة التلاشي."
-  ],
-  "10": [
-   "Hang a curved string across the lane. Space little triangle flags along it.",
-   "علّق خيطًا مقوّسًا عبر الزقاق. وزّع عليه أعلامًا مثلّثة صغيرة."
-  ],
-  "13": [
-   "Draw lines across the road. Widen the gaps as they come towards you.",
-   "ارسم خطوطًا بعرض الطريق. وسّع الفراغات بينها كلما اقتربت منك."
-  ],
-  "14": [
-   "Slant a shadow from the right wall. Shade it lightly. Erase the guides.",
-   "مدّ ظلًا مائلًا من الجدار الأيمن. ظلّله بخطوط خفيفة وامسح خطوط المساعدة."
-  ]
- },
- "room": {
-  "2": [
-   "Mark the back wall’s centre. Draw guides from it through all four corners.",
-   "حدّد نقطة وسط الجدار الخلفي. مدّ خطوطًا منها عبر الزوايا الأربع."
-  ],
-  "5": [
-   "Draw a window on the back wall. Copy the rectangle just inside it.",
-   "ارسم نافذة في الجدار الخلفي. كرّر المستطيل من الداخل."
-  ],
-  "6": [
-   "Draw the sun and two overlapping hills in the window. Divide it vertically.",
-   "ارسم الشمس وتلّين متداخلين داخل النافذة. اقسمها بخط رأسي."
-  ],
-  "7": [
-   "Aim the rug’s short sides at the dot. Widen the near edge.",
-   "وجّه جانبي السجّادة القصيرين نحو النقطة. وسّع الحافة القريبة."
-  ],
-  "10": [
-   "Add a thick seat in front. Round both armrests like little loaves.",
-   "ارسم مقعدًا سميكًا في الأمام. دوّر المسندين مثل رغيفين صغيرين."
-  ],
-  "12": [
-   "Draw a rectangle for the bookcase. Aim its left side back at the dot.",
-   "ارسم مستطيلًا للمكتبة. أمِل جانبها الأيسر نحو النقطة."
-  ],
-  "15": [
-   "Add a floor lamp with a wide shade. Erase guides. Shade the right wall.",
-   "أضف مصباحًا أرضيًا بغطاء واسع. امسح خطوط المساعدة وظلّل الجدار الأيمن."
-  ]
- },
- "tower": {
-  "1": [
-   "Mark both ends of a low horizon. Draw the near corner upright between them.",
-   "ضع نقطة تلاشي عند كل طرف من أفق منخفض. ارسم الزاوية القريبة رأسيًا بينهما."
-  ],
-  "3": [
-   "Pick the left wall’s width. Draw its far edge upright between the guides.",
-   "حدّد عرض الجدار الأيسر. ارسم طرفه البعيد رأسيًا بين خطّي المساعدة."
-  ],
-  "5": [
-   "Wrap two bands around the tower. Aim each side at its own dot.",
-   "لفّ شريطين حول البرج. وجّه كل جانب نحو النقطة التي في جهته."
-  ],
-  "6": [
-   "Draw two tall vents on the left. Cross two beams in an X inside each.",
-   "ارسم فتحتين طويلتين للهواء يسارًا. اجعل عارضتين تتقاطعان داخل كل فتحة."
-  ],
-  "7": [
-   "Add two smaller vents on the right. Match tops and bases at the corner.",
-   "أضف فتحتين أصغر يمينًا. حاذِ الحواف العليا والسفلى عند الزاوية."
-  ],
-  "8": [
-   "Draw an arch on each wall. Centre its pointed tip above the base.",
-   "ارسم قوسًا على كل جدار. ضع قمّته المدبّبة فوق منتصف القاعدة."
-  ],
-  "9": [
-   "Line up small diamonds between the vents and the band.",
-   "ارسم صفًا من المعيّنات الصغيرة بين الفتحات والشريط."
-  ],
-  "10": [
-   "Draw short beams sticking out of the band. Crowd them near the far edges.",
-   "أبرِز عوارض خشبية قصيرة من الشريط. قرّبها من بعضها عند الحواف البعيدة."
-  ],
-  "11": [
-   "Draw the courtyard below the horizon, following both sides of the base.",
-   "ارسم الساحة تحت الأفق واتبع حافّتَي قاعدة البرج."
-  ],
-  "12": [
-   "Draw a small palm right and a big one left. Fan leaves from each tip.",
-   "ارسم نخلة صغيرة يمينًا وكبيرة يسارًا. قوّس سعف كل نخلة من نقطة واحدة."
-  ],
-  "13": [
-   "Put the sun high on the left. Add a cloud and birds on the right.",
-   "ضع الشمس أعلى اليسار. أضف غيمة وطيورًا على اليمين."
-  ],
-  "14": [
-   "Erase guides. Hatch the dark wall. Cast its shadow away from the sun.",
-   "امسح خطوط المساعدة. ظلّل الجدار الداكن بخطوط ومدّ ظلّه بعيدًا عن الشمس."
+   "Erase the guides. Shade the cat on the left and the pot on the right.",
+   "امسح خطوط المساعدة وظلّل يسار القطّة ويمين الأصيص."
   ]
  },
  "lighthouse": {
   "1": [
-   "Frame a horizon just below halfway. Draw a vertical at the right third.",
-   "ارسم إطارًا. ضع الأفق تحت الوسط بقليل وخطًا رأسيًا خفيفًا عند الثلث الأيمن."
+   "Frame a low horizon. Draw a line down the right third.",
+   "ارسم إطارًا وأفقًا تحت الوسط بقليل وخطًّا رأسيًا على بُعد ثلث من اليمين."
   ],
   "2": [
-   "Draw a big morning sun on the left. Cover one edge with a cloud.",
-   "ارسم شمس الصباح كبيرة على اليسار. غطّ طرفًا منها بغيمة."
+   "Draw the sun on the left. Add one cloud across it and one above.",
+   "ارسم الشمس يسارًا وسحابة تغطّي طرفها وأخرى فوقها."
   ],
   "4": [
-   "Draw a dark point of land from the left. Stop just below the horizon.",
-   "مدّ لسانًا داكنًا من اليابسة من اليسار. توقّف تحت الأفق بقليل."
+   "Extend a rocky point from the left just below the horizon.",
+   "مدّ طرفًا صخريًا من اليسار إلى ما تحت الأفق بقليل."
   ],
   "5": [
-   "Zigzag a big cliff in front. Put its base well below the far shore.",
-   "ارسم جرفًا قريبًا بخطوط كبيرة متكسّرة. ضع قاعدته أسفل الشاطئ البعيد بكثير."
+   "Draw a jagged cliff on the right. Its base sits much lower.",
+   "ارسم جرفًا متكسّر الحوافّ يمينًا واجعل أسفله أخفض بكثير."
   ],
   "6": [
    "Wind a strip of grass over the cliff. Keep a flat spot for the tower.",
@@ -2043,227 +2641,209 @@ const shortPrompts={
    "Centre the tower on the upright line. Widen the bottom.",
    "وسّط المنارة على الخط الرأسي. وسّع قاعدتها أكثر من قمّتها."
   ],
+  "8": [
+   "Draw two bands across the tower. Follow the sloping sides.",
+   "ارسم شريطين بعرض المنارة يتبعان ميل جانبيها."
+  ],
   "9": [
-   "Draw a small lamp room on a wide ledge. Split its glass into three panes.",
-   "ارسم غرفة ضوء صغيرة على حافة عريضة. قسّم زجاجها إلى ثلاثة ألواح."
+   "Draw a wide ledge. Add a lamp behind three panes of glass.",
+   "ارسم حافّة عريضة وفوقها مصباحًا خلف ثلاثة ألواح زجاجية."
   ],
   "10": [
-   "Add a pointed lamp roof, a small arched door and a round window below.",
-   "ارسم سقفًا مدبّبًا للمصباح وتحته بابًا مقوّسًا صغيرًا ونافذة دائرية."
+   "Add a pointed roof on top, a round window and an arched door below.",
+   "أضف سقفًا مدبّبًا فوق المصباح ونافذة مستديرة وبابًا مقوّسًا بالأسفل."
   ],
   "11": [
    "Curve a path from the door. Widen it slowly as it comes towards you.",
    "ارسم طريقًا منحنيًا من الباب. وسّعه تدريجيًا كلما اقترب منك."
   ],
   "12": [
-   "Draw a tiny boat in the bay. Use two different triangles for full sails.",
-   "ارسم قاربًا صغيرًا في الخليج. ارسم شراعين منتفخين بمثلّثين مختلفين."
+   "Add a tiny boat with two triangle sails on the left.",
+   "ارسم قاربًا صغيرًا بشراعين مثلّثين يسار الخليج."
   ],
   "14": [
-   "Draw the near bank across the bottom. Add tall flowers in front.",
-   "ارسم الضفّة القريبة أسفل المشهد. أضف أزهارًا طويلة في المقدّمة."
+   "Curve two banks along the bottom. Add flowers at both ends.",
+   "ارسم منحنيين أسفل المشهد وأضف أزهارًا عند الطرفين."
   ],
   "15": [
    "Erase guides. Shade the tower’s right side. Slant cracks across the rocks.",
    "امسح خطوط المساعدة. ظلّل يمين المنارة وارسم شقوقًا مائلة في الصخور."
   ]
  },
- "fateh": {
-  "1": [
-   "Draw a frame. Mark the vanishing point three quarters down the centre.",
-   "ارسم إطارًا. حدّد نقطة التلاشي بعد ثلاثة أرباع خط الوسط من الأعلى."
-  ],
+ "cabin": {
   "2": [
-   "Space marks evenly along the bottom. Join them lightly to the dot.",
-   "وزّع علامات بالتساوي أسفل الإطار. صِلها بنقطة التلاشي بخطوط خفيفة."
+   "Draw the sun on the left. Drop a faint line to the bottom.",
+   "ارسم الشمس يسارًا ومدّ تحتها خطًّا رأسيًّا خفيفًا لأسفل الإطار."
   ],
   "3": [
-   "Trace the tile lines up to the steps. Bring distant rows closer together.",
-   "حدّد فواصل البلاط حتى الدرج. قرّب الصفوف البعيدة من بعضها."
-  ],
-  "4": [
-   "Space towers evenly. Mark shoulders, balcony bases and a wide dome box.",
-   "وازن المئذنتين. حدّد الكتفين وأسفل الشرفتين ومستطيلًا عريضًا للقبّة."
-  ],
-  "5": [
-   "Start both towers wide. Slope in to thinner tops. Add upright edges.",
-   "ابدأ المئذنتين عريضتين. أمِل الكتفين للداخل ثم تابع بقسم أضيق وحواف رأسية."
-  ],
-  "6": [
-   "Draw a slim arched window in each part. Add a ledge under the upper one.",
-   "ارسم نافذة طويلة مقوّسة في كل جزء. أضف حاملًا حجريًا تحت النافذة العليا."
+   "Draw three peaks. Put the tallest in the middle and the sun in the gap.",
+   "ارسم ثلاث قمم وارفع الوسطى بينها واترك الشمس بين قمّتين."
   ],
   "7": [
-   "Widen each tower into one balcony. Curve the lines to make it look round.",
-   "وسّع كل مئذنة لتشكّل شرفة واحدة. قوّس الخطوط لتبدو الشرفة مستديرة."
+   "Build three fir trees. Stack three wider triangles down each trunk.",
+   "ارسم ثلاث شجرات صنوبر من ثلاث طبقات مثلّثة تتّسع نزولًا."
   ],
   "8": [
-   "Draw low arches above each balcony. Extend the roof past both sides.",
-   "ارسم صفًا دائريًا من الأقواس القصيرة فوق كل شرفة. مدّ السقف خارج الجانبين."
+   "Add two trees on the left. Lower their bases towards the water.",
+   "أضف شجرتين على اليسار واخفض قاعدتيهما نحو الماء."
   ],
   "9": [
-   "Narrow each top. Centre a small round dome, two beads and a ring.",
-   "ضيّق كل قمّة. وسّط فوقها قبّة صغيرة مستديرة وكرتين وحلقة."
+   "Draw the cabin front. Extend both sides and centre into the lake.",
+   "ارسم واجهة الكوخ بقمّة مثلّثة ومدّ خطَّي الجانبين والوسط بخفّة إلى الماء."
   ],
   "10": [
-   "Fit the dome in its box. Curve ribs from top to rim, more at the sides.",
-   "ارسم القبّة في المستطيل. مدّ أضلاعها من القمّة وزد تقوّسها عند الجانبين."
-  ],
-  "11": [
-   "Step walls down on both sides. Pair small arched windows between corners.",
-   "اخفض الجدران على درجات من الجانبين. ارسم أزواج نوافذ مقوّسة بين الزوايا."
-  ],
-  "12": [
-   "Draw a low wall in front of both towers, with a small dome at each end.",
-   "ارسم جدارًا منخفضًا أمام المئذنتين وقبّة صغيرة عند كل طرف."
+   "Extend the side wall to the right. Make the far end shorter.",
+   "مدّ الجدار الجانبي يمينًا واجعل حافّته البعيدة أقصر."
   ],
   "13": [
-   "Leave the entrance open. Space six tall arches evenly on each side.",
-   "اترك مكانًا للمدخل. وزّع ست فتحات مقوّسة طويلة بالتساوي على كل جانب."
+   "Add a door, two front windows and a tilted side window.",
+   "ارسم بابًا ونافذتين في الأمام ونافذة مائلة على الجانب."
   ],
   "14": [
-   "Draw a tall entrance rectangle. Let its dome cover the big dome’s base.",
-   "ارسم مستطيلًا عاليًا للمدخل. اجعل قبّته الصغيرة تحجب أسفل القبّة الكبيرة."
-  ],
-  "15": [
-   "Join two curves at a point over the door. Repeat inside for depth.",
-   "صِل قوسين في قمّة فوق الباب. كرّر القوس من الداخل لإظهار العمق."
+   "Flip the cabin below, with shorter walls. Add upside-down trees.",
+   "اعكس الكوخ في الماء بجدران أقصر وأضف قمم أشجار مقلوبة."
   ],
   "16": [
-   "Halve the door. Hang a lantern above. Add a row of squares on each side.",
-   "اقسم الباب نصفين. علّق فانوسًا فوقه وزيّن الجانبين بصفّ من المربّعات."
-  ],
-  "17": [
-   "Erase guides. Cross lines for diamonds. Add tiny points around the dome.",
-   "امسح خطوط المساعدة. قاطع خطوطًا لمعيّنات النوافذ وزخرف القبّة برؤوس صغيرة."
-  ],
-  "18": [
-   "Widen steps towards you. Aim the seams at the vanishing point.",
-   "وسّع الدرجات القريبة منك. وجّه فواصلها نحو نقطة التلاشي."
-  ],
-  "19": [
-   "Set a lamp each side below the steps. Curve low bushes around the corners.",
-   "ضع مصباحًا على كل جانب أسفل الدرج. ارسم شجيرات منخفضة حول الركنين."
-  ],
-  "20": [
-   "Light is left. Curve the dome shading. Cast lamp and porch shadows right.",
-   "الضوء من اليسار. ظلّل القبّة بأقواس ومدّ ظلال المدخل والمصباحين لليمين."
+   "Draw patches of light under the sun. Leave water between them.",
+   "ارسم بقعًا مضيئة تحت الشمس واترك فراغات بينها."
   ]
  },
- "fort": {
+ "train": {
   "1": [
-   "Frame a horizon just below halfway. Mark its dot just right of centre.",
-   "ارسم إطارًا. ضع الأفق تحت الوسط بقليل ونقطة التلاشي إلى يمين الوسط قليلًا."
+   "Draw a frame and horizon. Mark a dot near the right end.",
+   "ارسم إطارًا وخطّ أفق وضع نقطة قرب طرفه الأيمن."
   ],
   "2": [
-   "Join the dot to the bottom twice. Add two gentler slopes for the rails.",
-   "مدّ خطّين من النقطة لأسفل الإطار. أضف خطّين أقل ميلًا للسياجين."
+   "Draw light lines from the dot to the left edge and the bottom.",
+   "مدّ خطَّين خفيفين من النقطة إلى الحافّة اليسرى والسفلى."
   ],
   "3": [
-   "Mark a tall axis left, a short one right. Compare widths with flat ovals.",
-   "حدّد محورًا طويلًا يسارًا وقصيرًا يمينًا. قارن العرضين ببيضاويين مسطّحين."
+   "Draw planks across the lines. Leave wider gaps near you.",
+   "ارسم ألواحًا عبر الخطّين ووسّع الفراغات القريبة منك."
   ],
   "4": [
-   "Join towers with a low wall. Step up behind the gate. Vary the stone edges.",
-   "صِل البرجين بجدار منخفض. ارفعه خلف المدخل ونوّع حواف الحجارة القديمة."
+   "Thicken both rails. Narrow them towards the dot.",
+   "زِد سُمك القضيبين وضيّقهما نحو النقطة."
   ],
   "5": [
-   "Widen the gate walls at the base. Add a thin sloping face on the left.",
-   "وسّع جدارَي البوّابة عند القاعدة. أظهر السُمك بوجه مائل ضيّق يسارًا."
+   "Draw two low hills and the edge of the grass beside the track.",
+   "ارسم تلّين منخفضين وحافّة العشب بجوار السكّة."
   ],
   "6": [
-   "Above the dot, join two upright sides with a round arch. Repeat inside.",
-   "فوق النقطة، صِل جانبين رأسيين بقوس مستدير. كرّره من الداخل."
+   "Draw two carriages by the dot. Make the far one tiny.",
+   "ارسم عربتين قرب النقطة وصغّر البعيدة كثيرًا."
   ],
   "7": [
-   "Shift the next arch a bit left. Darken the tunnel. Leave a sliver of light.",
-   "حرّك الفتحة التالية قليلًا لليسار. غمّق الممر واترك خيط ضوء في آخره."
+   "Sketch three spoked wheels lightly. Shrink them to the right.",
+   "ارسم بخفّة ثلاث عجلات بأسلاك وصغّرها بالتدريج نحو اليمين."
   ],
   "8": [
-   "Widen both tower bases. Bow them down towards you, more on the near tower.",
-   "وسّع قاعدتي البرجين. قوّسهما لأسفل نحوك وزد الانحناء في البرج القريب."
+   "Cover the wheel tops with a platform. Link the centres with a rod.",
+   "غطّ أعلى العجلات بمنصّة مائلة وصِل مراكزها بقضيب."
   ],
   "9": [
-   "Curve both ledges up above eye level. Repeat below to show thickness.",
-   "قوّس الحافّتين فوق مستوى النظر لأعلى. كرّر القوس تحتهما لإظهار السُمك."
-  ],
-  "10": [
-   "Draw slim dark slots around the rims. Narrow them near the sides.",
-   "ارسم فتحات داكنة رفيعة حول الحواف. ضيّقها عند الجانبين."
+   "Stand a tall cab on the platform. Curve the roof down to the right.",
+   "ارسم مقصورة طويلة على المنصّة وقوّس السقف نزولًا نحو اليمين."
   ],
   "11": [
-   "Light is top right. Shade each tower’s left third. Darken under the ledges.",
-   "الضوء من أعلى اليمين. ظلّل الثلث الأيسر من كل برج وغمّق تحت الحواف."
-  ],
-  "12": [
-   "Stagger a few seams. Curve them up at the top and down at the base.",
-   "نوّع أماكن فواصل الحجارة. قوّسها لأعلى قرب القمّة ولأسفل قرب القاعدة."
+   "Draw a large oval in front. Curve the boiler back to the cab.",
+   "ارسم بيضاويًا كبيرًا في الأمام وصِل المرجل بالمقصورة بأقواس."
   ],
   "13": [
-   "Raise a pole. Wave both flag edges alike. Add five white points on red.",
-   "ارفع سارية. موّج حافّتَي العلم معًا وأضف خمسة رؤوس بيضاء على الأحمر."
+   "Draw four rings, each smaller. Add a round lamp above.",
+   "ارسم أربع حلقات تصغر تدريجيًا وأضف مصباحًا مستديرًا فوقها."
   ],
   "14": [
-   "Follow guides. Widen the bridge from gate to frame. Extend the rail lines.",
-   "اتبع خطوط المساعدة. وسّع الجسر من البوّابة للإطار ومدّ خطّي السياج."
+   "Add a wide bumper. Spread the bars below it like a fan.",
+   "ارسم حاجزًا عريضًا وافرد القضبان تحته مثل المروحة."
   ],
   "15": [
-   "Draw boards across the bridge. Narrow the gaps as you near the gate.",
-   "ارسم ألواحًا بعرض الجسر. قلّل المسافات بينها كلما اقتربت من البوّابة."
-  ],
-  "16": [
-   "Raise posts just above the rail lines. Make near ones taller and wider.",
-   "ارسم أعمدة رأسية تتجاوز خطّي السياج قليلًا. اجعل القريبة أطول وأعرض."
+   "Erase the guides. Curl steam back from the chimney over the train.",
+   "امسح خطوط المساعدة ومدّ بخارًا متعرّجًا من المدخنة فوق القطار."
   ],
   "17": [
-   "Join the posts towards the dot. Fit an X into each shrinking gap.",
-   "صِل الأعمدة باتجاه نقطة التلاشي. ارسم دعامتين متقاطعتين في كل فراغ يضيق."
+   "Add flowers on the right. Make those farther away smaller.",
+   "أضف أزهارًا يمينًا وصغّر الأزهار البعيدة."
+  ]
+ },
+ "souk": {
+  "1": [
+   "Frame the lane. Mark a dot on a horizon just below the middle.",
+   "ارسم إطار الزقاق وخطّ أفق تحت المنتصف بقليل وضع نقطة وسطه."
   ],
-  "18": [
-   "Erase guides. Cast the right rail’s shadow left. Widen it near you.",
-   "امسح خطوط المساعدة. مدّ ظل السياج الأيمن يسارًا على الألواح ووسّعه قربك."
+  "3": [
+   "Draw a tower just left of the dot. Show a narrow side wall.",
+   "ارسم برجًا فوق النقطة يسارًا قليلًا وأظهر جداره الجانبي الضيّق."
   ],
-  "19": [
-   "Overlap stones below the tower. Light each top and darken one side.",
-   "ارسم أحجارًا متداخلة تحت البرج. أضئ أعلاها وغمّق جانبًا من كل حجر."
+  "7": [
+   "Add two shutters high on each wall. Shrink the far pair.",
+   "ارسم مصراعين أعلى كلّ جدار وصغّر المصراعين البعيدين."
   ],
-  "20": [
-   "Put a low sun on the right. Draw each distant bird with two short curves.",
-   "ضع الشمس منخفضة يمينًا. ارسم كل طائر بعيد بقوسين قصيرين."
+  "8": [
+   "Draw shop openings below. Make them smaller towards the gate.",
+   "ارسم مداخل المتاجر تحتها وصغّرها باتجاه البوّابة."
+  ],
+  "9": [
+   "Stripe the left awning. End each stripe with a little curve.",
+   "ارسم مظلّة مخطّطة يسارًا وأنهِ كلّ شريط بقوس صغير."
+  ],
+  "10": [
+   "Copy the awning on the right. Match the bottom edges.",
+   "كرّر المظلّة يمينًا وحاذِ الحافّتين السفليّتين."
+  ],
+  "11": [
+   "Curve a cord across the lane. Hang a big lantern in the middle.",
+   "ارسم حبلًا مقوّسًا بين السطحين وعلّق فانوسًا كبيرًا وسطه."
+  ],
+  "13": [
+   "Hang three rugs on the left. Draw a diamond on each.",
+   "علّق ثلاث سجّادات يسارًا وزيّن كلّ واحدة بمعيّن."
+  ],
+  "15": [
+   "Aim the paving lines at the dot. Narrow the far rows. Erase the guides.",
+   "وجّه خطوط البلاط نحو النقطة وضيّق الصفوف البعيدة ثم امسح خطوط المساعدة."
+  ],
+  "16": [
+   "Slant the stall shadows across the paving stones.",
+   "مدّ ظلال الدكاكين بميل فوق البلاط."
+  ],
+  "17": [
+   "Group three jars by the rugs. Let two hide part of the back jar.",
+   "ارسم ثلاث جرار قرب السجّاد ودع جرّتين تحجبان جزءًا من الخلفية."
   ]
  },
  "skyline": {
   "1": [
-   "Draw a wide frame. Leave the bottom quarter below the shore for water.",
-   "ارسم إطارًا عريضًا. ضع الشاطئ بحيث تترك الربع السفلي للماء."
+   "Draw a frame with round corners. Leave the lower quarter for water.",
+   "ارسم إطارًا بزوايا مستديرة واترك الربع السفلي للماء."
   ],
   "2": [
-   "Set a low sun on the left. Mark a faint upright line just right of centre.",
-   "ضع شمسًا منخفضة يسارًا. ارسم خطًا رأسيًا خفيفًا للبرجين يمين الوسط قليلًا."
+   "Draw the sun on the left. Mark the towers’ centre, tips and base.",
+   "ارسم الشمس يسارًا وحدّد خطّ الوسط للبرجين وقمّتيهما والقاعدة."
   ],
   "3": [
-   "Sketch the distant roofs lightly. Vary their heights behind the towers.",
-   "ارسم الأسطح البعيدة بخطوط خفيفة. نوّع ارتفاعاتها خلف البرجين."
+   "Step the roofs up and down on both sides. Keep the middle low.",
+   "ارسم أسطحًا متدرّجة على الجانبين واترك الوسط منخفضًا."
   ],
   "4": [
-   "From the left mark, bow the tower out. Draw its inner edge straight down.",
-   "ابدأ من العلامة اليسرى. قوّس حافة البرج الخارجية وأنزل الداخلية باستقامة."
+   "Start at the left tip. Curve the outside edge and draw the inside straight.",
+   "ابدأ من القمّة اليسرى وقوّس الحافّة الخارجية وارسم الداخلية مستقيمة."
   ],
   "5": [
-   "Mirror the sail. Match both tips. Keep a narrow gap all the way down.",
-   "اعكس شكل الشراع حول الخط. حاذِ القمّتين واترك فراغًا ضيّقًا حتى الأسفل."
+   "Mirror the tower on the right. Match the tips and keep the gap even.",
+   "اعكس البرج على اليمين وحاذِ القمّتين وثبّت عرض الفراغ بينهما."
   ],
   "6": [
-   "Start the glass below each tip. Go to the base. Leave the outer rim bright.",
-   "ابدأ الزجاج تحت كل قمّة ومدّه للقاعدة. اترك الحافة الخارجية مضيئة."
+   "Copy each curved edge inside the tower. Leave a bright strip.",
+   "كرّر الحافّة المقوّسة داخل كلّ برج واترك شريطًا فاتحًا."
   ],
   "7": [
-   "Add three short bridges. Check their spacing against the towers’ height.",
-   "ارسم ثلاثة جسور قصيرة. قارن المسافات بينها بارتفاع البرجين."
+   "Draw three short bridges with equal gaps between them.",
+   "ارسم ثلاثة جسور متساوية التباعد بين البرجين."
   ],
   "8": [
-   "Centre three blades per bridge. Turn each set a bit. Keep clear of glass.",
-   "وسّط مروحة بثلاث شفرات على كل جسر. أدِر كلًا قليلًا دون لمس الزجاج."
+   "Add a fan with three blades to the middle of each bridge.",
+   "ارسم مروحة بثلاث شفرات في وسط كلّ جسر."
   ],
   "9": [
    "Draw level bands across the glass. Match heights on both towers.",
@@ -2274,58 +2854,412 @@ const shortPrompts={
    "اترك الحواف المقوّسة مضيئة. ظلّل الجوانب الداخلية بخطوط رأسية."
   ],
   "11": [
-   "Overlap the bases with bigger buildings in front. Use bold outlines.",
-   "ارسم مباني أقرب وأكبر تحجب القاعدتين. ثقّل خطوطها الخارجية."
+   "Draw buildings in front. Let them hide the tower bases.",
+   "ارسم مباني في المقدّمة تخفي أسفل البرجين."
   ],
   "12": [
-   "Reflect each tower straight below it in short, staggered dark strips.",
-   "ارسم انعكاس كل برج تحته مباشرة بشرائط داكنة قصيرة ومتفاوتة المواضع."
+   "Draw short, dark lines in the water under each tower.",
+   "ارسم خطوطًا قصيرة داكنة في الماء تحت كلّ برج."
   ],
   "13": [
-   "Draw a small boat over the sun’s reflection. Thicken the near side.",
-   "ارسم قاربًا صغيرًا أمام انعكاس الشمس. زِد سُمك الجانب القريب."
+   "Draw a little boat below the sun. Thicken its lower edge.",
+   "ارسم قاربًا صغيرًا تحت الشمس وزِد سُمك حافّته السفلى."
   ],
   "14": [
-   "Raise the mast past the shore. Curve a big sail with a smaller one behind.",
-   "مدّ الصاري فوق خط الشاطئ. قوّس شراعًا كبيرًا وضع آخر أصغر خلفه."
+   "Raise a mast past the shore. Add a big left sail and a smaller right one.",
+   "مدّ الصاري فوق خطّ الشاطئ وأضف شراعًا يسارًا وآخر أصغر يمينًا."
   ],
   "15": [
-   "Shade the sail’s low fold. Warm the sunlit edge. Add a dark reflection.",
-   "ظلّل ثنيّة الشراع السفلى. دفّئ لون الحافة المشمسة وأضف انعكاسًا داكنًا."
+   "Shade the sail near the bottom. Add dark ripples under the boat.",
+   "ظلّل أسفل الشراع وأضف تموّجات داكنة تحت القارب."
   ],
   "16": [
-   "Erase guides. Widen ripples near you. Leave broken light under the sun.",
-   "امسح خطوط المساعدة. وسّع التموجات القريبة. اترك شريط ضوء متقطّع تحت الشمس."
+   "Erase the guides. Draw wider ripples nearby. Leave gaps for sunlight.",
+   "امسح الخطوط الخفيفة ووسّع التموّجات القريبة واترك فجوات للضوء."
   ],
   "17": [
-   "Add birds in the open sky. Check the boat stands out from the pale roofs.",
-   "أضف طيورًا في السماء. تأكّد أن القارب يبرز أمام الأسطح البعيدة الفاتحة."
+   "Draw three birds using two small curves for each.",
+   "ارسم ثلاثة طيور بقوسين صغيرين لكلّ طائر."
   ]
  },
- "reef": {
+ "room": {
   "1": [
-   "Draw a wide frame underwater. Mark a low central dot for the sand path.",
-   "ارسم إطارًا عريضًا تحت الماء. ضع نقطة منخفضة في الوسط للممر الرملي."
+   "Draw a frame and a smaller rectangle for the back wall.",
+   "ارسم إطارًا ومستطيلًا أصغر داخله للجدار الخلفي."
+  ],
+  "2": [
+   "Mark the wall centre. Draw a faint X through all four corners.",
+   "حدّد وسط الجدار وارسم علامة X خفيفة تمرّ بزواياه الأربع."
+  ],
+  "4": [
+   "Aim the floorboards at the dot. Stop at the wall and add seams.",
+   "وجّه ألواح الأرضية نحو النقطة وتوقّف عند الجدار. أضف الفواصل."
   ],
   "5": [
-   "Draw three small fish far away. Make the highest one smallest.",
-   "ارسم ثلاث سمكات صغيرة بعيدة. اجعل أعلاها أصغرها."
+   "Draw two nested rectangles for a window on the left.",
+   "ارسم مستطيلين أحدهما داخل الآخر للنافذة يسار الجدار الخلفي."
+  ],
+  "6": [
+   "Add the sun and hills. Split the window upright and add a sill.",
+   "ارسم الشمس والتلال. اقسم النافذة رأسيًا وأضف عتبة."
+  ],
+  "7": [
+   "Widen the rug towards you. Hide the floor lines inside it.",
+   "وسّع السجّادة باتجاهك وأخفِ خطوط الأرضية داخلها."
   ],
   "8": [
-   "Add a fin over the first stripe. Curve bubbles up towards the light.",
-   "ارسم زعنفة فوق الخط الأول. مدّ صفّ فقاعات منحنيًا نحو الضوء."
+   "Add three diamonds at the front. Draw an oval shadow near the back.",
+   "أضف ثلاثة معيّنات في مقدّمة السجّادة وظلًّا بيضاويًا في الخلف."
+  ],
+  "9": [
+   "Stand two chair feet on the shadow. Round the back above them.",
+   "ارسم قدمَي الكرسي على الظلّ وفوقهما مسندًا مستدير الزوايا."
   ],
   "10": [
-   "Overlap three long leaves on the right. Bend their tips with the current.",
-   "ارسم ثلاث أوراق طحالب طويلة متداخلة يمينًا. اثنِ أطرافها مع التيّار."
+   "Draw a thick seat. Round both armrests like little loaves.",
+   "ارسم مقعدًا سميكًا ومسندين جانبيين كرغيفين صغيرين."
+  ],
+  "11": [
+   "Tuck a cushion on the left. Add a diamond and two buttons.",
+   "ضع وسادة على اليسار وزيّنها بمعيّن. أضف زرّين للمسند."
   ],
   "12": [
-   "Shade under the rocks. Add pebbles that get smaller in the distance.",
-   "ظلّل أسفل الصخور. ارسم حصًى يصغر كلما ابتعد."
+   "Draw a bookcase on the right. Aim its side edges at the dot.",
+   "ارسم خزانة كتب يمينًا ووجّه حوافّ جانبها نحو النقطة."
   ],
   "13": [
-   "Erase the guide. Break up the ripples above. Leave a slanting ray of light.",
-   "امسح خط المساعدة. ارسم تموّجات متقطّعة في الأعلى واترك شعاع ضوء مائلًا."
+   "Fill both shelves. Lean the last book in each row.",
+   "املأ الرفّين بالكتب وأمِل آخر كتاب في كلّ صفّ."
+  ],
+  "15": [
+   "Erase the guides. Add a lamp on the left and shade the right wall.",
+   "امسح خطوط المساعدة. ضع مصباحًا يسارًا وظلّل الجدار الأيمن."
+  ]
+ },
+ "street": {
+  "1": [
+   "Draw a frame. Put a dot midway along a horizon just below centre.",
+   "ارسم إطارًا وخطّ أفق أسفل المنتصف قليلًا. ضع نقطة وسط الخطّ."
+  ],
+  "2": [
+   "Draw four light lines from the dot. Two go up and two go down.",
+   "مدّ أربعة خطوط خفيفة من النقطة، اثنين لأعلى واثنين لأسفل."
+  ],
+  "3": [
+   "Draw a small house on each side of the dot. Leave a gap for the sea.",
+   "ارسم بيتًا صغيرًا على كل جانب من النقطة واترك فراغًا للبحر."
+  ],
+  "4": [
+   "Add a wider house on each side. Follow the same guide lines.",
+   "أضف بيتًا أعرض على كل جانب واتبع خطوط المساعدة نفسها."
+  ],
+  "6": [
+   "Join the far houses at the base. Draw a narrow path on each side.",
+   "صِل قاعدتَي البيتَين البعيدين وارسم رصيفًا ضيّقًا على كل جانب."
+  ],
+  "7": [
+   "Arch a tall door on each side. Tilt each base to follow the pavement.",
+   "ارسم بابًا طويلًا مقوّسًا على كل جانب. أمِل أسفله مع الرصيف."
+  ],
+  "8": [
+   "Arch a window above each door. Aim the bottom edges at the dot.",
+   "ارسم نافذة مقوّسة فوق كلّ باب ووجّه حافّتها السفلى نحو النقطة."
+  ],
+  "9": [
+   "Add smaller doors and windows as the houses get farther away.",
+   "صغّر الأبواب والنوافذ كلّما ابتعدت البيوت."
+  ],
+  "10": [
+   "Hang a curved string across the lane. Space little triangle flags along it.",
+   "علّق خيطًا مقوّسًا عبر الزقاق. وزّع عليه أعلامًا مثلّثة صغيرة."
+  ],
+  "13": [
+   "Aim two lines at the dot. Add cross lines closer together far away.",
+   "وجّه خطّين نحو النقطة ثم ارسم خطوطًا عرضية تتقارب كلما ابتعدت."
+  ],
+  "14": [
+   "Erase the guides. Shade a slanting strip from the right wall.",
+   "امسح خطوط المساعدة وظلّل شريطًا مائلًا من الجدار الأيمن."
+  ],
+  "15": [
+   "Draw a big pot on the left and a smaller one farther right.",
+   "ارسم أصيصًا كبيرًا يسارًا وآخر أصغر وأبعد يمينًا."
+  ]
+ },
+ "tower": {
+  "1": [
+   "Frame a low horizon. Dot both ends. Draw an upright line between.",
+   "ارسم إطارًا وأفقًا منخفضًا بنقطة عند كلّ طرف وخطًّا رأسيًا بينهما."
+  ],
+  "3": [
+   "Draw the left wall between the guides. Keep its outer edge upright.",
+   "ارسم الجدار الأيسر بين الخطّين واجعل حافّته الخارجية رأسية."
+  ],
+  "5": [
+   "Draw one band at the roof and one halfway down. Aim at the dots.",
+   "ارسم شريطًا أعلى البرج وآخر في وسطه ووجّه الطرفين نحو النقطتين."
+  ],
+  "6": [
+   "Draw two tall openings on the left. Put an X in each.",
+   "ارسم فتحتين طويلتين على اليسار وخطّين متقاطعين داخل كلّ منهما."
+  ],
+  "7": [
+   "Repeat two narrower openings with crosses on the right.",
+   "كرّر الفتحتين بخطوطهما المتقاطعة يمينًا واجعلهما أضيق."
+  ],
+  "8": [
+   "Draw a base strip and an arch on each side. Split each arch in two.",
+   "أضف شريطًا عند القاعدة وقوسًا على كلّ جانب. اقسم كلّ قوس نصفين."
+  ],
+  "9": [
+   "Draw five small diamonds on the left and four on the right.",
+   "ارسم خمسة معيّنات صغيرة على اليسار وأربعة على اليمين."
+  ],
+  "10": [
+   "Add four short beams on the left band and three on the right.",
+   "أضف أربع عوارض قصيرة على الشريط الأيسر وثلاثًا على الأيمن."
+  ],
+  "11": [
+   "Mark the far edge of the sand with two lines below the horizon.",
+   "حدّد حافّة الرمل البعيدة بخطّين تحت الأفق."
+  ],
+  "12": [
+   "Fan leaves from a tall palm on the left and a short one on the right.",
+   "ارسم نخلة طويلة يسارًا وأخرى قصيرة يمينًا وافرد السعف."
+  ],
+  "13": [
+   "Add the sun on the left, a cloud on the right and three birds.",
+   "ضع الشمس يسارًا وسحابة يمينًا وأضف ثلاثة طيور."
+  ],
+  "14": [
+   "Erase the guides. Shade the right wall and stretch its shadow right.",
+   "امسح خطوط المساعدة وظلّل الجدار الأيمن ومدّ ظلّه يمينًا."
+  ]
+ },
+ "bab": {
+  "1": [
+   "Sketch a wide rectangle. Mark the middle third and draw a line down its centre.",
+   "ارسم مستطيلًا عريضًا بخفّة. حدّد الثلث الأوسط وارسم خطًّا رأسيًّا في منتصفه."
+  ],
+  "3": [
+   "Draw the two low sides first. Step the roof up towards the middle.",
+   "ارسم الجانبين المنخفضين أوّلًا. ارفع السطح على درجات نحو المنتصف."
+  ],
+  "4": [
+   "Stand two thin pillars on each side. Add a small cap on top of each.",
+   "ارسم عمودين رفيعين على كلّ جانب وضع فوق كلّ عمود تاجًا صغيرًا."
+  ],
+  "5": [
+   "Mark the peak of the arch in the middle. Draw four small curves down each side.",
+   "حدّد قمّة العقد في الوسط. انزل بأربعة أقواس صغيرة على كلّ جانب."
+  ],
+  "6": [
+   "Repeat the arch inside. Shade the wider gap on the left.",
+   "كرّر القوس من الداخل وظلّل الفراغ الأوسع على اليسار."
+  ],
+  "7": [
+   "Add a small arch at the back. Join its sides to the front arch with slanted lines.",
+   "ارسم قوسًا صغيرًا في الخلف. صِل جانبيه بالقوس الأماميّ بخطوط مائلة."
+  ],
+  "8": [
+   "Draw four windows above the arch. Curve the tops to a point.",
+   "ارسم أربع نوافذ فوق العقد. قوّس أعلى كلّ نافذة حتى يلتقي الجانبان في قمّة."
+  ],
+  "9": [
+   "Add a narrow balcony. Space its bars evenly and darken the bottom.",
+   "أضف شرفة ضيّقة. باعد بين قضبانها بالتساوي وغمّق أسفلها."
+  ],
+  "10": [
+   "Draw three tall windows on each side. Line up the bottoms of each pair.",
+   "ارسم ثلاث نوافذ طويلة على كلّ جانب. حاذِ أسفل كلّ نافذتين متجاورتين."
+  ],
+  "11": [
+   "Put a pointed door under each window. Shade the openings.",
+   "ارسم بابًا مقوّسًا مدبّبًا تحت كلّ نافذة وظلّل الفتحات."
+  ],
+  "12": [
+   "Erase the guides. Shade under the ledges and on the right of each pillar.",
+   "امسح خطوط المساعدة. ظلّل تحت الحوافّ وعلى يمين كلّ عمود."
+  ],
+  "13": [
+   "Centre the clock and flagpole. Draw five white points on Bahrain’s flag.",
+   "ارسم الساعة وسارية العلم في الوسط. أضف خمسة رؤوس بيضاء إلى علم البحرين."
+  ],
+  "16": [
+   "Draw a wide oval pool in front. Cast its shadow to the right.",
+   "ارسم حوضًا بيضاويًّا عريضًا في المقدّمة ومدّ ظلّه إلى اليمين."
+  ],
+  "17": [
+   "Put a smaller bowl on a short stand. Shade the underside with curves.",
+   "ارسم حوضًا أصغر فوق قاعدة قصيرة. ظلّل أسفله بخطوط منحنية."
+  ],
+  "18": [
+   "Curve the water jets into the pool. Draw short ripples where they land.",
+   "قوّس دفقتَي الماء نحو الحوض وارسم تموّجات قصيرة حيث تلامسان الماء."
+  ]
+ },
+ "fateh": {
+  "1": [
+   "Draw a frame. Cross two guides three quarters down. Dot the crossing.",
+   "ارسم إطارًا. ارسم خطًا رأسيًا في وسطه وآخر أفقيًا عند ثلاثة أرباع الارتفاع. ضع نقطة عند التقاطع."
+  ],
+  "2": [
+   "Link five points along the bottom to the dot. Mark the stairs with a short line.",
+   "صِل خمس نقاط أسفل الإطار بنقطة التقاطع وحدّد مكان الدرج بخطّ قصير."
+  ],
+  "3": [
+   "Trace the tile edges up to that line. Narrow the rows farther away.",
+   "تتبّع حوافّ البلاط حتى ذلك الخطّ وضيّق الصفوف البعيدة."
+  ],
+  "4": [
+   "Mark the two minarets and their heights. Box in the dome between them.",
+   "حدّد مكان المئذنتين وارتفاعهما. ارسم مستطيلاً للقبّة بينهما."
+  ],
+  "5": [
+   "Start both minarets wide. Narrow them halfway up. Add upright lines.",
+   "ابدأ المئذنتين عريضتين وضيّقهما عند المنتصف. أضف خطوطًا رأسية."
+  ],
+  "6": [
+   "Draw two tall, thin windows per minaret. Put a ledge below each.",
+   "ارسم نافذتين طويلتين ضيّقتين في كلّ مئذنة ورفًّا تحت كلّ نافذة."
+  ],
+  "7": [
+   "Add one wide balcony per minaret. Curve its edges gently.",
+   "أضف شرفة عريضة لكل مئذنة وقوّس حوافّها قليلًا."
+  ],
+  "8": [
+   "Draw low arches above each balcony. Extend the roof past both sides.",
+   "ارسم صفًا دائريًا من الأقواس القصيرة فوق كل شرفة. مدّ السقف خارج الجانبين."
+  ],
+  "9": [
+   "Narrow each top. Centre a small round dome, two beads and a ring.",
+   "ضيّق كل قمّة. وسّط فوقها قبّة صغيرة مستديرة وكرتين وحلقة."
+  ],
+  "10": [
+   "Fit the dome in its box. Curve the ribs more near the sides.",
+   "ارسم القبّة داخل المستطيل وزِد انحناء أضلاعها عند الجانبين."
+  ],
+  "11": [
+   "Step the walls down from the dome. Add small windows in pairs.",
+   "اخفض الجدران تدريجيًّا من القبّة وأضف نوافذ صغيرة في أزواج."
+  ],
+  "12": [
+   "Draw a low wall in front of both towers, with a small dome at each end.",
+   "ارسم جدارًا منخفضًا أمام المئذنتين وقبّة صغيرة عند كل طرف."
+  ],
+  "13": [
+   "Leave a gap in the middle. Draw six tall arches on each side.",
+   "اترك فراغًا في الوسط وارسم ستة أقواس طويلة على كل جانب."
+  ],
+  "14": [
+   "Draw a tall entrance rectangle. Let its dome cover the big dome’s base.",
+   "ارسم مستطيلًا عاليًا للمدخل. اجعل قبّته الصغيرة تحجب أسفل القبّة الكبيرة."
+  ],
+  "15": [
+   "Draw a pointed arch in the entrance. Draw a smaller one inside.",
+   "ارسم قوسًا مدبّبًا في المدخل وآخر أصغر داخله."
+  ],
+  "16": [
+   "Draw double doors and a lamp above. Add squares on both sides.",
+   "ارسم بابًا بضلفتين وفانوسًا فوقه ومربّعات على الجانبين."
+  ],
+  "17": [
+   "Draw diamonds in one window. Repeat in the rest. Add dome points.",
+   "ارسم معيّنات في نافذة وكرّرها في الباقي. أضف رؤوسًا على القبّة."
+  ],
+  "18": [
+   "Widen three steps towards you. Follow the slope of the tile lines.",
+   "وسّع الدرجات الثلاث نحوك وأمِل فواصلها مثل خطوط البلاط."
+  ],
+  "19": [
+   "Erase the guides. Add a lamp on each side and bushes in the corners.",
+   "امسح خطوط المساعدة. أضف مصباحًا في كلّ جانب وشجيرات في الركنين."
+  ],
+  "20": [
+   "Shade the right of the dome. Cast shadows to the right.",
+   "ظلّل يمين القبّة ومدّ ظلال المصباحين والمدخل إلى اليمين."
+  ]
+ },
+ "fort": {
+  "1": [
+   "Frame the view. Draw a low horizon and put a dot just right of centre.",
+   "ارسم إطارًا وخطّ أفق تحت الوسط بقليل وضع نقطة يمين وسطه قليلًا."
+  ],
+  "2": [
+   "Draw two lines down from the dot. Add a wider pair for the rails.",
+   "ارسم خطّين من النقطة نحو الأسفل وخطّين أوسع للسياجين."
+  ],
+  "3": [
+   "Mark a tall left tower and a shorter right tower with lines and flat ovals.",
+   "ارسم خطًّا طويلًا يسارًا وأقصر يمينًا وبيضاويًا مسطّحًا أعلى كلّ منهما."
+  ],
+  "4": [
+   "Draw the wall across the frame. Step up above the gate dot.",
+   "ارسم سورًا بعرض الإطار وارفعه على درجات فوق نقطة البوّابة."
+  ],
+  "5": [
+   "Widen the gate walls at the base. Add a thin sloping face on the left.",
+   "وسّع جدارَي البوّابة عند القاعدة. أظهر السُمك بوجه مائل ضيّق يسارًا."
+  ],
+  "6": [
+   "Draw a round arch over the dot. Repeat inside and mark the stones.",
+   "ارسم قوسًا فوق النقطة وكرّره في الداخل ثم حدّد حجارة القوس."
+  ],
+  "7": [
+   "Shift a tiny arch left inside the gate. Shade the tunnel around it.",
+   "ارسم قوسًا صغيرًا داخل البوّابة نحو اليسار وظلّل الممرّ حوله."
+  ],
+  "8": [
+   "Widen both tower bases. Curve the left base down more.",
+   "وسّع قاعدتي البرجين وزِد انحناء القاعدة اليسرى إلى أسفل."
+  ],
+  "9": [
+   "Curve each top edge upwards. Repeat below for thickness.",
+   "قوّس حافّة كل برج لأعلى وكرّر القوس تحتها لإظهار السمك."
+  ],
+  "10": [
+   "Draw slim dark slots around the rims. Narrow them near the sides.",
+   "ارسم فتحات داكنة رفيعة حول الحواف. ضيّقها عند الجانبين."
+  ],
+  "11": [
+   "Shade the left third of each tower. Darken under each ledge.",
+   "ظلّل الثلث الأيسر لكلّ برج وغمّق أسفل الحافّة."
+  ],
+  "12": [
+   "Add stone joints. Curve them up near the top and down at the base.",
+   "أضف فواصل الحجر وقوّسها لأعلى قرب القمّة ولأسفل قرب القاعدة."
+  ],
+  "13": [
+   "Fly a flag on the left tower. Zigzag five white points on it.",
+   "ارسم علمًا يرفرف فوق البرج الأيسر وحدّد خمسة رؤوس بيضاء فيه."
+  ],
+  "14": [
+   "Follow the guides out from the gate. Widen the bridge and extend the rails.",
+   "اتبع الخطوط من البوّابة ووسّع الجسر ومدّ خطّي السياج."
+  ],
+  "15": [
+   "Draw boards across the bridge. Narrow the gaps as you near the gate.",
+   "ارسم ألواحًا بعرض الجسر. قلّل المسافات بينها كلما اقتربت من البوّابة."
+  ],
+  "16": [
+   "Raise posts just above the rail lines. Make near ones taller and wider.",
+   "ارسم أعمدة رأسية تتجاوز خطّي السياج قليلًا. اجعل القريبة أطول وأعرض."
+  ],
+  "17": [
+   "Join the posts towards the dot. Cross an X in each gap.",
+   "صِل الأعمدة نحو النقطة وارسم خطَّين متقاطعين في كلّ فراغ."
+  ],
+  "18": [
+   "Erase the guides. Stretch the right rail’s shadow left across the boards.",
+   "امسح خطوط المساعدة ومدّ ظلّ السياج الأيمن يسارًا على الألواح."
+  ],
+  "19": [
+   "Group rocks below both towers. Leave the tops bright.",
+   "ارسم صخورًا تحت البرجين واترك أعلاها فاتحًا."
+  ],
+  "20": [
+   "Draw the sun on the right, two clouds and three distant birds.",
+   "ارسم الشمس يمينًا وأضف سحابتين وثلاثة طيور بعيدة."
   ]
  }
 };

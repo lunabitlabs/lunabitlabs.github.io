@@ -33,7 +33,7 @@
   });
 
   register({
-    id:'whale',level:1,title:['Splashy whale','حوت مرح'],
+    id:'whale',level:2,title:['Splashy whale','حوت مرح'],
     steps:[
       ['Start with a big upside-down U. Make the right end dip like a slide.','ارسم قوساً كبيراً مقلوباً. اجعل طرفه الأيمن ينحدر مثل الزحليقة.',P('M55 273C55 132 235 97 306 212Q361 300 401 242')],
       ['Swing a long curve under the whale, from the nose to the tail.','ارسم منحنى طويلاً أسفل الحوت من الأنف إلى الذيل.',P('M55 273C55 132 235 97 306 212Q361 300 401 242C387 405 68 435 55 273Z','#56baf2',0)+P('M55 273C68 435 387 405 401 242')+shade('M61 287Q119 410 297 342Q369 314 395 256C367 395 88 425 61 287','#328fd7')],
@@ -47,7 +47,7 @@
   });
 
   register({
-    id:'snail',level:1,title:['Swirly snail','حلزون صغير'],
+    id:'snail',level:2,title:['Swirly snail','حلزون صغير'],
     steps:[
       ['Draw a big, almost round shell. Leave space on the right for the head.','ارسم صدفة كبيرة مستديرة تقريباً. اترك مكاناً للرأس على اليمين.',floor(261,383,193)+P('M193 351C115 355 62 302 62 230C62 152 111 91 193 91C274 91 333 152 333 230C333 304 274 350 193 351Z','#ff9c5b')+shade('M68 252Q86 328 181 325Q301 324 323 191C364 381 89 402 68 252','#ef7351')],
       ['Start in the middle. Slowly spiral out until your line meets the bottom of the shell.','ابدأ من الوسط وارسم خطّاً يلتفّ ويتّسع حتى يلامس أسفل الصدفة.',P('M196 216C218 192 243 246 201 255C146 267 131 182 195 169C289 151 314 293 200 310C76 329 51 114 211 116C361 119 366 350 193 351',null,6)],
@@ -115,7 +115,7 @@
   const bug=s=>tr('translate(10.4 9.3) scale(.96) rotate(22 260 234)',s);
   const pair=s=>bug(mirror(s));
   register({
-    id:'ladybug',level:2,title:['Little ladybug','دعسوقة صغيرة'],
+    id:'ladybug',level:1,title:['Little ladybug','دعسوقة صغيرة'],
     steps:[
       ['Tilt a large oval to one side. Leave room above it for the head.','ارسم شكلاً بيضاوياً كبيراً ومائلاً قليلاً. اترك مكاناً للرأس فوقه.',bug(E(260,267,134,146,'#ff6456')+shade('M130 260Q158 377 265 373Q357 369 386 310C353 460 125 440 130 260','#dc4052'))],
       ['Divide the wings with a line from the top to the bottom. Follow the tilt.','افصل بين الجناحين بخطّ من أعلى إلى أسفل يتبع ميل الشكل.',bug(P('M260 121V413'))],
