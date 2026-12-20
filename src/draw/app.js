@@ -680,7 +680,7 @@ function record(l,m){
 function credit(l,m){
  const base=pg(l);if(base.finished&&!base.tried)base.tried={0:true};base.finished=Date.now();base.latest=m;
  base.tried||={};base.tried[m]=true;
- if(!m)base.step=1;
+ if(!m){base.step=1;delete base.colouring}
  const tab=$('[data-do="mode:'+m+'"]');if(tab&&current===l)tab.textContent='✓ '+modeName(m);
 }
 const insight=l=>study[l.source||l.id];
@@ -888,7 +888,7 @@ document.addEventListener('change',e=>{
  if(e.target.id==='sort'){order=e.target.value;updateResults();libraryHash()}
 });
 function home(){
- current=null;ready=false;seq++;document.body.classList.remove('in-lesson');
+ current=null;ready=false;previewing=false;seq++;document.body.classList.remove('in-lesson');
  const list=gallery?Object.keys(state.progress).map(get).filter(l=>l&&pg(l).finished).sort((a,b)=>pg(b).finished-pg(a).finished):filteredLessons();
  const progress=tr(list.length+' saved','المحفوظة '+list.length);
  const library=()=>resumeCard()+'<div class="shelf-head"><h2>'+tr(copyShelf?'Pick a picture to copy':'Pick a picture',copyShelf?'اختر رسمة لتقلّدها':'اختر رسمة')+'</h2>'+btn('findmore',tr('Search and filters','بحث وتصفية'),openSearch?'x':'search','neutral',true,'aria-expanded="'+openSearch+'"')+'</div>'+
@@ -946,20 +946,62 @@ function saveDraft(){
  draft=write('ink:'+pageKey(current),strokes.slice());
 }
 function markProgress(){
- if(!current)return;
+ if(!current||mode||previewing)return;
  const p=state.progress[current.id]||={};
+ p.begun=true;p.colouring=n>current.steps.length;
  p.step=Math.min(n,current.steps.length);state.last=current.id;persist();
 }
-let pendingMode=0;
+let pendingMode=0,previewing=false;
 async function start(l){
  mode=pendingMode;pendingMode=0;
  const generation=++seq;
- 
+ previewing=mode===0;
  current=l;ready=false;trace=true;hidden=false;erase=false;colour=0;width=5;
- n=Math.min(pg(l).step||1,l.steps.length);if(stepsDone(l))n=1;
- strokes=[];redo=[];undoOps=[];renderLesson();if(!mode)markProgress();
+ n=Math.min(pg(l).step||1,l.steps.length);
+ if(stepsDone(l))n=1;
+ else if(previewing&&pg(l).colouring)n=l.steps.length+1;
+ strokes=[];redo=[];undoOps=[];renderLesson();
  const data=await read('ink:'+pageKey(l));if(generation!==seq)return;
- strokes=Array.isArray(data)?data:[];ready=true;tools();
+ strokes=Array.isArray(data)?data:[];ready=true;
+ if(previewing){
+  // An older version recorded step one just for looking at a picture.
+  if(strokes.length&&n===1&&!pg(l).begun&&!stepsDone(l))previewDirections();
+ }else tools();
+}
+function previewDirections(){
+ const l=current,count=l.steps.length;
+ const resume=!stepsDone(l)&&(pg(l).begun||n>1||strokes.length>0);
+ const line=!resume?tr('Draw on paper or on the screen.','ارسم على الورق أو على الشاشة.'):
+  n>count?tr('Ready to colour?','هل أنت مستعدّ للتلوين؟'):
+  tr('Pick up at step '+n+'.','تابع من الخطوة '+n+'.');
+ const label=resume?tr('Continue','تابع الرسم'):tr('Start drawing','ابدأ الرسم');
+ const section=$('.directions');
+ section.classList.add('guided');
+ section.innerHTML='<div class="step-head"><span class="preview-level">'+levelLabel(l.level)+'</span><span class="preview-count">'+stepsLabel(count)+'</span>'+speaker()+'</div>'+
+  '<div class="say"><p>'+line+'</p></div><div class="navrow">'+btn('begin',label,resume?'next':'pencil','primary')+'</div>';
+}
+function previewLesson(){
+ const art=$('.art');
+ art.setAttribute('class','art finished');
+ art.innerHTML=finalDrawing(current);
+ previewDirections();
+}
+function beginLesson(){
+ if(!current||!previewing)return;
+ const art=$('.art'),generation=seq;
+ const button=$('[data-do=begin]');
+ if(button.disabled)return;
+ const reveal=()=>{
+  if(generation!==seq||!previewing||art!==$('.art'))return;
+  previewing=false;
+  $('.studio').classList.remove('previewing');
+  hidden=n>current.steps.length&&strokes.length>0;
+  markProgress();tools();updateStep();
+  $('.directions').querySelector('.primary')?.focus({preventScroll:true});
+ };
+ if(!art.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return reveal();
+ button.disabled=true;
+ art.animate([{opacity:1},{opacity:0}],{duration:180,easing:'ease-out'}).finished.then(reveal,reveal);
 }
 function stepArt(l,k){
  if(l.draw)return l.draw(k);
@@ -969,7 +1011,7 @@ function stepArt(l,k){
 function renderLesson(animation=true){
  const l=current;document.body.classList.add('in-lesson');
  document.title=title(l)+' · Doodle Steps';
- root.innerHTML=`<div class="studio">
+ root.innerHTML=`<div class="studio${previewing?' previewing':''}">
  <header class="top">${btn('exit',tr('Lessons','الدروس'),'grid','neutral',false,'aria-label="'+tr('Back to pictures','العودة إلى الرسومات')+'"')}<h1>${mode===2?tr('Draw it your way','ارسم بطريقتك'):title(l)}</h1>${mode===2?'':`<button class="sample" data-do="target" aria-label="${tr('View picture','شاهد الرسمة')}">${thumb(l)}</button>`}</header>
  <main class="workspace">
  <section class="paper">
@@ -983,6 +1025,7 @@ function renderLesson(animation=true){
  board.addEventListener('pointerdown',beginStroke,{passive:false});
  board.addEventListener('pointermove',continueStroke,{passive:false});
  for(const ev of ['pointerup','pointercancel','lostpointercapture'])board.addEventListener(ev,finishStroke);
+ if(previewing)return previewLesson();
  updateStep(animation);tools();
 }
 function updateStep(animate=true){
@@ -1106,7 +1149,7 @@ function coords(e){
  return [Math.round(v.x*10)/10,Math.round(v.y*10)/10];
 }
 function beginStroke(e){
- if(!current||!trace||!ready||e.button!==0||pointer!==null)return;
+ if(!current||previewing||!trace||!ready||e.button!==0||pointer!==null)return;
  if(state.penOnly&&e.pointerType==='touch'){toast(tr('Pencil only is on. Tap the pencil to change it.','الرسم بالقلم فقط. اضغط على القلم لتغيير ذلك.'));return}
  const pos=coords(e);if(pos[0]<0||pos[0]>520||pos[1]<0||pos[1]>464)return;
  e.preventDefault();pointer=e.pointerId;e.currentTarget.setPointerCapture(pointer);sample=[];
@@ -1167,14 +1210,14 @@ function finishStroke(e){
  undoStatus();
 }
 function changeStep(k){
- if(mode)return;
+ if(mode||previewing)return;
  finishStroke();
  n=Math.max(1,Math.min(current.steps.length+1,k));
  hidden=n>current.steps.length&&strokes.length>0;
  markProgress();updateStep();
 }
 async function finishLesson(){
- if(!current||!ready)return;
+ if(!current||previewing||!ready)return;
  finishStroke();const p=record(current,mode),m=mode,generation=seq;
  const lesson=current;const hasInk=strokes.length>0;
  if(m===2&&!hasInk&&!p.savedInk&&!p.savedPhoto)return showArt(lesson,true,m);
@@ -1368,6 +1411,8 @@ function handle(action){
 
  if(k==='art')return showArt(l);
  if(k==='open'||k==='revisit'){if(k==='revisit')pendingMode=viewMode;if(!gallery&&!current)libraryHash();modal.close();return go(l.id)}
+ if(k==='begin')return beginLesson();
+ if(previewing)return;
  if(k==='photo')return choosePhoto(l);
  if(k==='download')return download(l).catch(()=>toast(tr('Could not save this picture.','تعذّر حفظ الرسمة.')));
  if(k==='swap'){const p=version(l);p.primary=wantsPhoto(p)?'ink':'photo';persist();if(!current)home();showArt(l,!!current,viewMode);return}

@@ -463,6 +463,13 @@ dialog.result .icononly{flex:0 0 50px}
 [lang=ar] .studio .guided .say p{letter-spacing:normal;line-height:1.5}
 .studio .guided .navrow{flex:none}
 .studio .guided .navrow button{min-height:58px;border-radius:18px}
+.studio.previewing .sample{visibility:hidden}
+.studio.previewing .worktools{min-height:0;padding:0}
+.previewing .board{pointer-events:none}
+.previewing .preview-level{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:16px;background:var(--accent);color:#3449be;font-weight:750}
+.previewing .preview-count{font-weight:650;color:var(--sub)}
+.previewing .navrow .primary:disabled{opacity:1}
+.previewing .navrow .primary:has(.pencil){flex-direction:row}
 .step-picker .dialog-head{position:sticky;top:-24px;z-index:1;background:var(--paper);padding-block:14px;margin:-14px 0 6px}
 .step-picker .jump{scroll-margin-top:86px}
 .step-picker .jump[aria-pressed=true]{background:#f5f6ff}
