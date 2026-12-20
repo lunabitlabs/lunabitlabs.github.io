@@ -525,3 +525,21 @@ dialog.result .icononly{flex:0 0 50px}
  .studio .sample svg{height:44px;width:50px}
  .studio .worktools{min-height:46px;padding-block:1px}
 }
+
+.mainbar .brand{display:flex;align-items:center}
+html[dir=rtl] .brand{margin-right:0;margin-left:auto}
+@media(max-width:420px){.mainbar .brand span{font-size:1.2rem}}
+/* A release has three lessons per level. Keep each set together on a tablet. */
+.filters:has(.lnew[aria-pressed=true])~#results .fresh{display:none}
+@media(min-width:741px){
+ .filters:has(.lnew[aria-pressed=true])~#results .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .filters:has(.lnew[aria-pressed=true])~#results .picture{aspect-ratio:1.55}
+}
+@media(min-height:641px) and (min-width:741px) and (orientation:landscape){
+ .step-head:has(.stepdots i:nth-child(10)) .stepdots{grid-column:1/-1;grid-row:2}
+ .step-head:has(.stepdots i:nth-child(10)) .listen{grid-column:3;grid-row:1}
+}
+@media(max-width:740px),(max-height:640px){
+ .step-head .stepdots:has(i:nth-child(10)){gap:0;border-radius:10px;overflow:hidden}
+ .step-head .stepdots:has(i:nth-child(10)) i{border-radius:0}
+}
