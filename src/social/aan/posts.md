@@ -223,3 +223,19 @@ Statuses: **posted** (gone out), **ready** (text and picture done, not posted), 
 > Your reminders stay in Apple's Reminders, and what Aan adds syncs through your own iCloud. I can't see any of it.
 
 **Alt text:** Private by design: no ads, no analytics, no server of its own, synced by your iCloud. Your reminders stay in Apple's Reminders, and what Aan adds syncs through your own iCloud.
+
+---
+
+## Day 13 · No subtasks or tags
+
+**Status:** posted on X, Bluesky, Mastodon and Threads (20 Dec)
+
+**Picture:** https://raw.githubusercontent.com/lunabitlabs/lunabitlabs.github.io/social/src/social/aan/day-13.png
+
+**Text:**
+
+> People ask why Aan has no subtasks or tags.
+>
+> Apple doesn't share them with other apps. If Aan made its own, they'd exist only in Aan: on your watch or with Siri, a subtask would be just another reminder. So Aan sticks to what works everywhere.
+
+**Alt text:** Why no subtasks or tags? Apple doesn't share them with other apps. Beside it, what Aan shows and changes: title, notes, list, date and time, alerts, repeat, priority and location; and what Apple keeps to itself: subtasks, tags, flags, sections, list groups and smart lists.
