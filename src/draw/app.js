@@ -44,7 +44,7 @@ const tr=(en,ar)=>state.ar?ar:en, lang=()=>Number(state.ar), title=l=>l.title[la
 const series=['cat','curious','sitting','portrait','window'];
 const levelName=['','Simple shapes','Curves & overlap','Form & proportion','Light & shade','Scenes & perspective'];
 const levelAr=['','أشكال بسيطة','المنحنيات والتداخل','الشكل والنِّسب','الضوء والظل','المشاهد والمنظور'];
-const bahrain=['fateh','bab','fort','skyline','flag','pearl','finjan','chest','falcon','palm','dhow','dallah'];
+const bahrain=['fateh','bab','fort','skyline','flag','pearl','finjan','chest','falcon','palm','dhow','dallah','souk'];
 const goals=[
  null,
  ['Join circles, triangles and simple lines to make a picture.','كوّن رسمة من دوائر ومثلّثات وخطوط بسيطة.'],
@@ -66,29 +66,35 @@ const get=id=>lessons.find(x=>x.id===id)||extraIdea(id), pg=l=>state.progress[l.
 const tones=['peach','lilac','sky','mint','lemon','blush'];
 // Within a level, teach a single technique before combining it with others.
 const priority=[
- 'chick','starfish','flower','berry','boat','flag','cat','fish','snail','house','whale','owl','bunny',
- 'ladybug','jelly','icecream','butterfly','crab','finjan','pearl','penguin','rocket','sailboat','lion','dinosaur','dolphin','giraffe','turtle','elephant','balloon','camel','curious',
- 'palm','manta','car','star','fanoos','teacup','castle','mosque','flamingo','sunflower','chair','chest','bicycle','sitting','falcon',
- 'rose','message','fountain','dhow','oud','eye','portrait','dallah','horse','bab',
- 'window','reef','lighthouse','skyline','room','street','tower','fateh','fort'
+ 'chick','panda','starfish','flower','watermelon','rain','berry','boat','flag','cat','fish','snail','house','whale','owl','bunny',
+ 'ladybug','cupcake','jelly','icecream','fox','toucan','butterfly','crab','finjan','pearl','penguin','rocket','sailboat','lion','dinosaur','dolphin','giraffe','turtle','elephant','balloon','camel','curious',
+ 'palm','robot','manta','car','sneaker','macaw','star','fanoos','teacup','castle','mosque','flamingo','sunflower','chair','chest','bicycle','sitting','falcon',
+ 'cherries','rose','vase','message','fountain','tiger','dhow','oud','eye','portrait','dallah','horse','bab',
+ 'cabin','window','reef','train','lighthouse','souk','skyline','room','street','tower','fateh','fort'
 ];
 const rank=l=>priority.indexOf(l.id)<0?100:priority.indexOf(l.id);
 lessons.sort((a,b)=>a.level-b.level||rank(a)-rank(b));
 // Membership is independent of difficulty. An illustration may teach several topics.
 const topics=[
  ['all','All topics','كل المواضيع','chick',priority,''],
- ['animals','Animals','الحيوانات','lion','chick cat fish whale owl bunny ladybug jelly butterfly crab penguin lion dinosaur dolphin giraffe turtle elephant camel curious manta flamingo sitting falcon portrait horse window starfish snail reef','animal animals حيوان حيوانات'],
+ ['animals','Animals','الحيوانات','lion','chick cat fish whale owl bunny ladybug jelly butterfly crab penguin lion dinosaur dolphin giraffe turtle elephant camel curious manta flamingo sitting falcon portrait horse window starfish snail reef panda fox toucan macaw tiger','animal animals حيوان حيوانات'],
  ['sea','Ocean','البحر','dolphin','starfish jelly manta message reef boat fish whale crab pearl penguin sailboat dolphin turtle dhow lighthouse window','ocean oceans sea marine beach coast بحر بحري محيط شاطئ ساحل'],
- ['nature','Nature','الطبيعة','sunflower','flower berry palm sunflower rose butterfly snail ladybug reef','nature outdoors طبيعة'],
- ['food','Food & drinks','الطعام والشراب','icecream','berry icecream teacup finjan dallah','food drink drinks طعام أكل شراب مشروبات'],
- ['places','Buildings & landmarks','المباني والمعالم','fateh','house castle mosque fountain bab lighthouse skyline street tower fateh fort window','landmark landmarks building buildings architecture مبنى مباني معالم عمارة'],
- ['travel','Vehicles','المركبات','car','boat rocket sailboat balloon car bicycle dhow','travel transport vehicle vehicles مواصلات نقل مركبات سفر'],
- ['things','Everyday objects','أشياء يومية','fanoos','flag finjan star fanoos teacup chair chest message oud dallah room eye pearl','object objects things أشياء أدوات'],
+ ['nature','Nature','الطبيعة','sunflower','flower berry palm sunflower rose butterfly snail ladybug reef rain cherries cabin','nature outdoors طبيعة'],
+ ['food','Food & drinks','الطعام والشراب','icecream','berry icecream teacup finjan dallah watermelon cherries cupcake','food drink drinks طعام أكل شراب مشروبات'],
+ ['places','Buildings & landmarks','المباني والمعالم','fateh','house castle mosque fountain bab lighthouse skyline street tower fateh fort window cabin souk','landmark landmarks building buildings architecture مبنى مباني معالم عمارة'],
+ ['travel','Vehicles','المركبات','car','boat rocket sailboat balloon car bicycle dhow train','travel transport vehicle vehicles مواصلات نقل مركبات سفر'],
+ ['things','Everyday objects','أشياء يومية','fanoos','flag finjan star fanoos teacup chair chest message oud dallah room eye pearl robot sneaker vase','object objects things أشياء أدوات'],
  ['bh','Bahrain','البحرين','bab',bahrain,'bahrain bahraini manama بحرين بحريني بحرينية منامة'],
  ['cats','Cat series','سلسلة القطط','curious',series,'cat cats kitten kittens kitty pet قط قطط قطة هر هرة هريرة بس بسة']
 ].map(([id,en,ar,cover,ids,words])=>({id,en,ar,cover,ids:typeof ids==='string'?ids.split(' '):ids,words}));
 const sorts=[['easy','Easiest first','الأسهل أولًا'],['hard','Hardest first','الأصعب أولًا'],['new','Newest first','الأحدث أولًا'],['short','Fewest steps','الأقل خطوات'],['az','Alphabetical','أبجديًا'],['todo','Unfinished first','غير المكتمل أولًا']];
 const aliases={
+ panda:'bear face دب باندا وجه',watermelon:'fruit melon slice فاكهة بطيخ جح رقي',rain:'rainy weather sky cloud clouds سماء مطر طقس سحاب غيمة',
+ fox:'foxes sleep ثعلب ثعالب',cupcake:'cake dessert cherry حلوى كعكة كيك كرز',toucan:'bird beak طائر طيور عصافير طوقان',
+ sneaker:'shoe shoes trainers حذاء أحذية رياضة',robot:'toy machine لعبة روبوت آلي',macaw:'parrot bird wings flying طائر ببغاء طيور جناح',
+ tiger:'cat stripes big cat نمر قط مخطط',cherries:'fruit cherry فاكهة كرز',vase:'pot pottery flowers فخار إناء مزهرية ورود',
+ cabin:'house mountains lake home trees بحيرة جبال كوخ منزل أشجار',train:'rail steam engine railway locomotive سكة بخار قطار قاطرة',souk:'suk souq shops street bazaar bahrain manama market سوق منامة البحرين محلات دكان',
+
  chick:'chicken hen bird طائر دجاج كتكوت صوص',owl:'bird night طائر بوم ليلة',bunny:'rabbit أرنب',falcon:'bird طائر صقور',flamingo:'bird pink طائر نحام',penguin:'bird طائر بطريق',fish:'fishes سمك أسماك سمكة',reef:'fish coral underwater سمك أسماك شعاب مرجان',manta:'stingray fish شفنين شيطان سمك',starfish:'star نجم',jelly:'jelly fish قنديل',dolphin:'dolphins دلافين',turtle:'tortoise سلحفاة',pearl:'oyster shell صدفة محار لؤلؤ',message:'bottle letter glass قنينة قارورة زجاج',crab:'كابوريا قبقب',whale:'حيتان',snail:'قوقع',lion:'king أسد',dinosaur:'dino ديناصور',elephant:'فيل',giraffe:'زرافة',camel:'ناقة إبل',horse:'pony خيل حصان فرس',butterfly:'insect حشرات فراشة',ladybug:'ladybird bug insect دعسوقة خنفساء حشرات',
  flower:'flowers blossom زهرة زهور ورد',sunflower:'flower flowers زهرة زهور دوار الشمس',rose:'flower flowers وردة زهرة زهور',palm:'tree dates نخلة نخل تمر شجرة',berry:'fruit strawberry فاكهة توت فراولة',icecream:'ice cream dessert آيس كريم مثلجات بوظة',
  finjan:'coffee cup قهوة كوب',dallah:'coffee pot قهوة دلة',teacup:'tea cup شاي كوب',fanoos:'ramadan eid lantern light رمضان عيد مصباح',star:'geometry pattern نجمة هندسة',oud:'music instrument موسيقى آلة',eye:'face human وجه إنسان',chair:'seat furniture أثاث مقعد',room:'books reading bedroom كتب غرفة قراءة',chest:'box صندوق',
@@ -98,16 +104,16 @@ const aliases={
 const fold=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670ـ]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^a-z0-9ء-ي]+/g,' ').trim().replace(/(^| )ال(?=[ء-ي]{2})/g,'$1');
 const terms=new Map(lessons.map(l=>[l.id,fold([l.id,...l.title,aliases[l.id]||'',...topics.filter(t=>t.ids.includes(l.id)).map(t=>t.words)].join(' ')).split(' ')]));
 // Newest release first. Within each release the teaching order breaks ties.
-const releases=['starfish jelly manta message reef','berry chick boat pearl dolphin finjan flamingo chest falcon dallah horse fateh bab fort flag skyline'].map(s=>s.split(' '));
+const releases=[Object.keys(practiceNotes).join(' '),'starfish jelly manta message reef','berry chick boat pearl dolphin finjan flamingo chest falcon dallah horse fateh bab fort flag skyline'].map(s=>s.split(' '));
 const release=l=>{const i=releases.findIndex(ids=>ids.includes(l.id));return i<0?releases.length:i};
-const isNew=l=>release(l)===0&&Date.now()<Date.parse('2027-01-01T00:00:00+03:00');
-let topic='all',query='',likedOnly=false,order='easy';
+const isNew=l=>release(l)===0&&Date.now()<Date.parse('2027-01-04T00:00:00+03:00');
+let topic='all',query='',likedOnly=false,order='easy',recentOnly=false;
 const liked=l=>!!state.hearts?.[l.id];
 const chosen=()=>topics.find(t=>t.id===topic)||topics[0];
 function filteredLessons(){
  const words=fold(query).split(' ').filter(Boolean);
  const ids=chosen().ids;
- const list=lessons.filter(l=>(!filter||filter===l.level)&&ids.includes(l.id)&&(!likedOnly||liked(l))&&
+ const list=lessons.filter(l=>(!recentOnly||release(l)===0)&&(!filter||filter===l.level)&&ids.includes(l.id)&&(!likedOnly||liked(l))&&
   words.every(w=>terms.get(l.id).some(term=>(w==='sea'?term===w:w==='بحر'?['بحر','بحري'].includes(term):term.startsWith(w)))));
  const compare={hard:(a,b)=>rank(b)-rank(a),new:(a,b)=>release(a)-release(b),
   short:(a,b)=>a.steps.length-b.steps.length,az:(a,b)=>title(a).localeCompare(title(b),tr('en','ar')),
@@ -605,6 +611,7 @@ const study={
   "ابتكر جسرًا متحرّكًا لقلعة عائمة. ضيّق المسافات قرب البوابة."
  ]
 };
+for(const [id,[skill,en,ar,ideaEn,ideaAr]] of Object.entries(practiceNotes))study[id]=[skill,en,ar,ideaEn,ideaAr];
 const modes=[['Steps','خطوات'],['Copy','تقليد'],['My idea','فكرتي']];
 const basics=[
  ['Building with shapes','تكوين الأشكال','Shape of the body','شكل الجسم','Stretch the oval. Which animal could this become if you changed the ears?','مدّ الشكل البيضاوي. أي حيوان يمكن أن يصبح إذا غيّرت الأذنين؟','chick'],
@@ -657,14 +664,15 @@ function record(l,m){
  base.pages||={};return base.pages[m]||={};
 }
 function credit(l,m){
- const base=pg(l);base.finished=Date.now();base.latest=m;
+ const base=pg(l);if(base.finished&&!base.tried)base.tried={0:true};base.finished=Date.now();base.latest=m;
  base.tried||={};base.tried[m]=true;
  if(!m)base.step=1;
  const tab=$('[data-do="mode:'+m+'"]');if(tab&&current===l)tab.textContent='✓ '+modeName(m);
 }
-const insight=l=>study[l.id];
+const insight=l=>study[l.source||l.id];
 const concept=l=>basics[insight(l)[0]][lang()];
 const littleIdeas={"chick": ["Draw a chick in a funny hat.", "ارسم كتكوتًا بقبعة مضحكة."], "starfish": ["Give a starfish funny shoes.", "ارسم نجم بحر بحذاء مضحك."], "flower": ["Draw a flower with heart petals.", "ارسم زهرة بتلاتها قلوب."], "berry": ["Draw a berry with a face.", "ارسم حبة توت لها وجه."], "boat": ["Draw a boat with a giant sail.", "ارسم قاربًا بشراع ضخم."], "flag": ["Make up your own flag.", "ارسم علمًا من خيالك."], "cat": ["Draw a cat with tiny ears.", "ارسم قطة بأذنين صغيرتين."], "fish": ["Draw a fish with wings.", "ارسم سمكة بجناحين."], "snail": ["Draw a snail with a square shell.", "ارسم حلزونًا بصدفة مربعة."], "house": ["Draw a house for a mouse.", "ارسم بيتًا لفأر."], "whale": ["Draw a whale blowing bubbles.", "ارسم حوتًا ينفخ فقاعات."], "owl": ["Draw an owl with glasses.", "ارسم بومة بنظارة."], "bunny": ["Draw a bunny with one floppy ear.", "ارسم أرنبًا بأذن واحدة متدلية."], "curious": ["Draw a kitten peeking out of a bag.", "ارسم قطة تطل من حقيبة."], "window": ["Draw a cat watching the rain.", "ارسم قطة تراقب المطر."], "portrait": ["Draw a cat with a crown.", "ارسم قطة بتاج."], "sitting": ["Draw a cat on a cushion.", "ارسم قطة على وسادة."], "penguin": ["Draw a penguin wearing a scarf.", "ارسم بطريقًا يلبس وشاحًا."], "lion": ["Draw a lion with a rainbow mane.", "ارسم أسدًا بشعر ملوّن كقوس قزح."], "elephant": ["Draw an elephant spraying stars.", "ارسم فيلًا يرشّ نجومًا."], "dinosaur": ["Draw a dinosaur in boots.", "ارسم ديناصورًا يلبس حذاءً."], "giraffe": ["Draw a giraffe eating a cloud.", "ارسم زرافة تأكل سحابة."], "icecream": ["Draw an ice cream taller than you.", "ارسم مثلجات أطول منك."], "butterfly": ["Draw a butterfly with spotty wings.", "ارسم فراشة بجناحين منقّطين."], "crab": ["Draw a crab holding a balloon.", "ارسم سلطعونًا يمسك بالونًا."], "ladybug": ["Draw a ladybug with heart spots.", "ارسم دعسوقة ببقع على شكل قلوب."], "turtle": ["Draw a turtle with a garden on its back.", "ارسم سلحفاة على ظهرها حديقة."], "rocket": ["Draw a rocket shaped like a carrot.", "ارسم صاروخًا على شكل جزرة."], "car": ["Draw a car with square wheels.", "ارسم سيارة بعجلات مربعة."], "balloon": ["Draw a balloon shaped like a pet.", "ارسم بالونًا على شكل حيوان تحبه."], "sailboat": ["Draw a boat with a leaf for a sail.", "ارسم قاربًا شراعه ورقة شجر."], "castle": ["Draw a castle in the clouds.", "ارسم قلعة فوق الغيوم."], "bicycle": ["Draw a bike with one huge wheel.", "ارسم دراجة لها عجلة ضخمة."], "camel": ["Draw a camel in sunglasses.", "ارسم جملًا بنظارة شمسية."], "mosque": ["Draw a mosque under the moon.", "ارسم مسجدًا تحت القمر."], "palm": ["Draw a palm tree growing sweets.", "ارسم نخلة تثمر حلوى."], "star": ["Draw a star taking a nap.", "ارسم نجمة نائمة."], "fanoos": ["Draw a lantern full of stars.", "ارسم فانوسًا مليئًا بالنجوم."], "dhow": ["Draw a wooden boat on purple waves.", "ارسم سفينة خشبية فوق أمواج بنفسجية."], "oud": ["Draw an oud with a smiling face.", "ارسم عودًا بوجه مبتسم."], "teacup": ["Draw a tiny dragon in a cup.", "ارسم تنينًا صغيرًا في كوب."], "chair": ["Draw a chair for a giant.", "ارسم كرسيًا لعملاق."], "sunflower": ["Draw a sunflower in a shoe.", "ارسم زهرة دوار الشمس في حذاء."], "eye": ["Draw a monster with three eyes.", "ارسم وحشًا بثلاث عيون."], "rose": ["Draw a rose as big as a tree.", "ارسم وردة بحجم شجرة."], "fountain": ["Draw a fountain of lemonade.", "ارسم نافورة عصير ليمون."], "street": ["Draw a street made of sweets.", "ارسم شارعًا من الحلوى."], "room": ["Draw a bedroom under the sea.", "ارسم غرفة نوم تحت البحر."], "tower": ["Draw a tower of toys.", "ارسم برجًا من الألعاب."], "lighthouse": ["Draw a lighthouse with a striped roof.", "ارسم منارة بسقف مخطط."], "pearl": ["Draw a glowing pearl in a shell.", "ارسم لؤلؤة مضيئة في صدفة."], "dolphin": ["Draw a dolphin jumping over the moon.", "ارسم دلفينًا يقفز فوق القمر."], "finjan": ["Draw a tiny cup with a big pattern.", "ارسم فنجانًا صغيرًا بنقشة كبيرة."], "flamingo": ["Draw a flamingo on roller skates.", "ارسم طائر فلامنغو بحذاء تزلج."], "chest": ["Draw a treasure box full of toys.", "ارسم صندوق كنز مليئًا بالألعاب."], "falcon": ["Draw a falcon above your home.", "ارسم صقرًا فوق بيتك."], "dallah": ["Draw a golden coffee pot.", "ارسم دلّة ذهبية."], "horse": ["Draw a horse with a rainbow tail.", "ارسم حصانًا بذيل ملوّن."], "fateh": ["Draw a mosque beside the sea.", "ارسم مسجدًا بجانب البحر."], "bab": ["Draw a gate to a secret garden.", "ارسم بوابة لحديقة سرية."], "fort": ["Draw a sand fort on the beach.", "ارسم قلعة رملية على الشاطئ."], "skyline": ["Draw a city on the moon.", "ارسم مدينة على القمر."], "jelly": ["Draw a jellyfish with curly arms.", "ارسم قنديل بحر بأذرع ملتفة."], "manta": ["Draw a ray with starry wings.", "ارسم سمكة مانتا بجناحين مليئين بالنجوم."], "message": ["Draw a tiny ship in a bottle.", "ارسم سفينة صغيرة داخل زجاجة."], "reef": ["Draw a playground for fish.", "ارسم ملعبًا للأسماك."]};
+for(const [id,notes] of Object.entries(practiceNotes))littleIdeas[id]=notes.slice(3);
 const twists={
  chick:['Draw your chick again. Make it sleepy!','ارسم كتكوتك مرة أخرى واجعله نعسانًا!','Sleepy chick','كتكوت نعسان'],
  flower:['Draw your flower again. Give it tiny petals!','ارسم زهرتك مرة أخرى ببتلات صغيرة!','Tiny petals','بتلات صغيرة'],
@@ -736,8 +744,8 @@ const speaker=()=>canRead()?btn('hear',tr('Read aloud','اقرأ لي'),'sound',
 function kidLine(l,index){
  if(mode===1)return tr('Draw what you see.','ارسم ما تراه.');
  if(mode===2)return idea(l);
- if(index>l.steps.length)return tr('Add your favourite colours!','لوّن بألوانك المفضّلة!');
- return words[l.id]?.[index-1]?.[lang()]||l.steps[index-1][lang()];
+ if(index>l.steps.length)return tr('Add colour, or tap Done.','لوّن رسمتك أو اضغط «تم».');
+ return shortPrompts[l.id]?.[index]?.[lang()]||words[l.id]?.[index-1]?.[lang()]||l.steps[index-1][lang()];
 }
 function playHub(){
  const cards=[
@@ -776,12 +784,11 @@ function challenge(afterDone=false){
 }
 function pencilBox(){
  const names=tr(['Ink','Blue','Red','Gold','Green','Purple'],['حبر','أزرق','أحمر','ذهبي','أخضر','بنفسجي']);
- popup(tr('My pencils','أقلامي'),'<div class="paintbox">'+palette.map((col,i)=>'<button data-do="colour:'+i+'" class="swatch" aria-label="'+names[i]+'" aria-pressed="'+(!erase&&i===colour)+'" style="--swatch:'+col+'"><span></span></button>').join('')+'</div><div class="extras">'+
- btn('eraser',tr('Eraser','ممحاة'),'eraser')+btn('width',tr('Size','الحجم'),'','weight',false,'style="--sample:'+Math.max(6,width*1.6)+'px"')+
- btn('redo',tr('Redo','إعادة'),'redo','',false,redo.length?'':'disabled')+
- (mode?'':btn('hide',hidden?tr('Show lines','أظهر الخطوط'):tr('Hide lines','أخفِ الخطوط'),hidden?'eye':'off'))+
- btn('pen',state.penOnly?tr('Use finger','استخدم إصبعك'):tr('Pencil only','القلم فقط'),'pencil')+
- btn('wipe',tr('Clear','امسح'),'clear','',false,strokes.length?'':'disabled')+'</div>');
+ const sizes=tr(['Fine','Medium','Thick'],['رفيع','متوسط','عريض']);
+ popup(tr('My pencils','أقلامي'),'<div class="paintbox">'+palette.map((col,i)=>'<button data-do="colour:'+i+'" class="swatch" aria-label="'+names[i]+'" aria-pressed="'+(!erase&&i===colour)+'" style="--swatch:'+col+'"><span></span></button>').join('')+'</div>'+
+ '<div class="weights">'+[2.5,5,10].map((v,i)=>btn('width:'+v,sizes[i],'','weight',false,'aria-pressed="'+(width===v)+'" style="--sample:'+(v*1.8)+'px"')).join('')+'</div>'+
+ '<div class="extras">'+btn('pen',tr('Pencil only','القلم فقط'),'pencil','',false,'aria-pressed="'+!!state.penOnly+'"')+
+ btn('wipe',tr('Clear drawing','مسح الرسمة'),'clear','',false,strokes.length?'':'disabled')+'</div>');
 }
 function header(){
  return '<header class="mainbar"><div class="brand" dir="ltr">'+logo+'<span>Doodle <b>Steps</b></span></div><nav>'+
@@ -791,14 +798,15 @@ function header(){
 }
 
 function languageButton(){return btn('language',tr('عربي','English'),'globe','language',false,'lang="'+tr('ar','en')+'"')}
+const stepsDone=l=>pg(l).tried?!!pg(l).tried[0]:!!pg(l).finished;
 function resumeCard(){
  const l=get(state.last);
- if(!l||pg(l).finished||!pg(l).step||copyShelf||openSearch||filter||topic!=='all'||likedOnly||query)return '';
+ if(!l||stepsDone(l)||!pg(l).step||copyShelf||openSearch||recentOnly||filter||topic!=='all'||likedOnly||query)return '';
  return '<button class="resume" data-do="open:'+l.id+'">'+thumb(l)+'<span>'+tr('Keep drawing','تابع الرسم')+'<b>'+title(l)+'</b></span>'+icon('next')+'</button>';
 }
 function statusFor(l){
  const s=pg(l);
- return s.finished?`<span class="complete">${icon('check')}${tr('Done','مكتمل')}</span>`:s.step?`<span class="partial">${tr('Step ','خطوة ')}${s.step}/${l.steps.length}</span>`:isNew(l)?'<span class="fresh">'+tr('New','جديد')+'</span>':'';
+ return (stepsDone(l)||s.finished&&!s.step)?`<span class="complete">${icon('check')}${tr('Done','مكتمل')}</span>`:s.step?`<span class="partial">${tr('Step ','خطوة ')}${s.step}/${l.steps.length}</span>`:isNew(l)?'<span class="fresh">'+tr('New','جديد')+'</span>':'';
 }
 function card(l,i,album){
  const s=album?version(l,pg(l).latest||0):pg(l);
@@ -823,8 +831,13 @@ function controls(){
  return '<div class="library-tools"><label class="find">'+icon('search')+'<input type="search" id="find" dir="auto" autocomplete="off" aria-label="'+hint+'" placeholder="'+hint+'" value="'+escape(query)+'"></label>'+
  btn('topics',tr(t.en,t.ar),'grid','subject',false,'aria-haspopup="dialog"')+
  btn('likes',tr('Favourites','المفضّلة'),'heart','likes',false,'aria-pressed="'+likedOnly+'"')+
- '<label class="sorting">'+icon('sort')+'<select aria-label="'+tr('Sort drawings','ترتيب الرسومات')+'" id="sort">'+sorts.map(([v,en,ar])=>'<option value="'+v+'" '+(order===v?'selected':'')+'>'+tr(en,ar)+'</option>').join('')+'</select></label></div>'+
- '<div class="filters" role="group" aria-label="'+tr('Difficulty','المستوى')+'">'+[0,1,2,3,4,5].map(i=>btn('filter:'+i,i?levelLabel(i):tr('All levels','كل المستويات'),'','filter l'+i,false,'aria-pressed="'+(i===filter)+'"')).join('')+'</div>';
+ '<label class="sorting">'+icon('sort')+'<select aria-label="'+tr('Sort drawings','ترتيب الرسومات')+'" id="sort">'+sorts.map(([v,en,ar])=>'<option value="'+v+'" '+(order===v?'selected':'')+'>'+tr(en,ar)+'</option>').join('')+'</select></label></div>';
+}
+function levelChoices(){
+ const pill=(i,text,active)=>btn('filter:'+i,text,'','filter l'+i,false,'aria-pressed="'+active+'"');
+ return '<div class="filters" role="group" aria-label="'+tr('Difficulty','المستوى')+'">'+
+  pill(0,tr('All','الكل'),!recentOnly&&!filter)+pill('new',tr('New','الجديد'),recentOnly)+
+  [1,2,3,4,5].map(i=>'<button class="filter l'+i+'" data-do="filter:'+i+'" aria-label="'+levelLabel(i)+'" aria-pressed="'+(filter===i)+'"><span class="prefix">'+tr('Level','المستوى')+'</span> '+i+'</button>').join('')+'</div>';
 }
 const resultCount=n=>tr(n+(n===1?' drawing':' drawings'),n===1?'رسمة واحدة':n===2?'رسمتان':n+(n>=3&&n<=10?' رسومات':' رسمة'));
 function results(list){
@@ -833,7 +846,7 @@ function results(list){
   return '<div class="empty">'+thumb(get(first?'cat':'owl'))+'<h2>'+tr(first?'No favourites yet':'No drawings found',first?'لم تضف مفضّلات بعد':'لم نجد رسومات')+'</h2><p>'+tr(first?'Tap the heart on a drawing to save it here.':'Try another word or clear the filters.',first?'اضغط على القلب بجانب الرسمة لحفظها هنا.':'جرّب كلمة أخرى أو أزل عوامل التصفية.')+'</p>'+btn('reset',tr('Show all drawings','عرض كل الرسومات'),'','primary')+'</div>';
  }
  const grid=items=>'<div class="cards">'+items.map(tile).join('')+'</div>';
- const section=(i,items)=>'<section class="tier l'+i+'"><h3>'+levelLabel(i)+'</h3>'+grid(items)+'</section>';
+ const section=(i,items)=>'<section class="tier l'+i+'"><h3>'+levelLabel(i)+'<span>'+skill(i)+'</span></h3>'+grid(items)+'</section>';
  if(filter)return section(filter,list);
  if(order!=='easy'&&order!=='hard')return grid(list);
  return [...new Set(list.map(l=>l.level))].map(i=>section(i,list.filter(l=>l.level===i))).join('');
@@ -842,12 +855,12 @@ function updateResults(){
  const list=filteredLessons();
  $('#total').textContent=resultCount(list.length);
  $('#results').innerHTML=results(list);
- $('#reset').hidden=!(query||filter||likedOnly||topic!=='all'||order!=='easy');
+ $('#reset').hidden=!(query||recentOnly||filter||likedOnly||topic!=='all'||order!=='easy');
 }
-function clearLibrary(){filter=0;query='';likedOnly=false;topic='all';order='easy'}
+function clearLibrary(){recentOnly=false;filter=0;query='';likedOnly=false;topic='all';order='easy'}
 function libraryHash(){
- const tag=filter?'level-'+filter:topic==='bh'?'bahrain':topic==='cats'?'level-6':'';
- try{history.replaceState({...history.state,library:{filter,topic,query,order,likedOnly}},'',location.href.split('#')[0]+(tag?'#'+tag:''))}catch{/* Local previews may restrict history changes. */}
+ const tag=recentOnly?'new':filter?'level-'+filter:topic==='bh'?'bahrain':topic==='cats'?'level-6':'';
+ try{history.replaceState({...history.state,library:{filter,topic,query,order,likedOnly,recentOnly,openSearch}},'',location.href.split('#')[0]+(tag?'#'+tag:''))}catch{/* Local previews may restrict history changes. */}
 }
 function rebuild(focus){
  libraryHash();home();
@@ -865,7 +878,7 @@ function home(){
  const list=gallery?Object.keys(state.progress).map(get).filter(l=>l&&pg(l).finished).sort((a,b)=>pg(b).finished-pg(a).finished):filteredLessons();
  const progress=tr(list.length+' saved','المحفوظة '+list.length);
  const library=()=>resumeCard()+'<div class="shelf-head"><h2>'+tr(copyShelf?'Pick a picture to copy':'Pick a picture',copyShelf?'اختر رسمة لتقلّدها':'اختر رسمة')+'</h2>'+btn('findmore',tr('Search and filters','بحث وتصفية'),openSearch?'x':'search','neutral',true,'aria-expanded="'+openSearch+'"')+'</div>'+
- '<div id="searchtray" '+(openSearch?'':'hidden')+'>'+controls()+'<div class="summary"><span id="total" role="status">'+resultCount(list.length)+'</span><button id="reset" data-do="reset" '+(!(query||filter||likedOnly||topic!=='all'||order!=='easy')?'hidden':'')+'>'+tr('Reset','مسح')+'</button></div></div>'+
+ levelChoices()+'<div id="searchtray" '+(openSearch?'':'hidden')+'>'+controls()+'<div class="summary"><span id="total" role="status">'+resultCount(list.length)+'</span><button id="reset" data-do="reset" '+(!(query||recentOnly||filter||likedOnly||topic!=='all'||order!=='easy')?'hidden':'')+'>'+tr('Reset','مسح')+'</button></div></div>'+
  '<div id="results">'+results(list)+'</div>';
  const album=()=>'<div class="shelf-head"><h2>'+tr('My gallery','معرضي')+'</h2><span>'+progress+'</span></div>'+ (list.length?'<div class="cards">'+list.map((l,i)=>card(l,i,true)).join('')+'</div>':`<div class="empty">${thumb(get('cat'))}<h2>${tr('Your first drawing goes here','هنا مكان رسمتك الأولى')}</h2><p>${tr('Finish a lesson to keep your tracing or add a photo of your paper drawing.','أكمل درساً لحفظ رسمتك أو أضف صورة لما رسمته على الورق.')}</p>${btn('home',tr('Choose a lesson','اختر درساً'),'grid','primary')}</div>`);
  root.innerHTML='<div class="wrap">'+header()+'<main>'+(gallery?album():library())+'</main></div>';
@@ -876,7 +889,7 @@ function setLanguage(){document.documentElement.dir=state.ar?'rtl':'ltr';documen
 function go(id){
  const hash=id?'#'+id:'';
  if(location.hash===hash){route();return}
- history.pushState({inside:true,idea:pendingMode===2},'',location.href.split('#')[0]+hash);route();
+ history.pushState({inside:true,idea:pendingMode===2,copy:pendingMode===1},'',location.href.split('#')[0]+hash);route();
 }
 function exitLesson(){
  if(history.state?.inside)history.back();else go(prevTab==='gallery'?'gallery':'');
@@ -887,7 +900,7 @@ function route(){
  const id=location.hash.slice(1);
  const l=get(id);
  if(l){
-  if(l.source||history.state?.idea)pendingMode=2;
+  if(l.source||history.state?.idea)pendingMode=2;else if(history.state?.copy)pendingMode=1;
   if(!current){scrollAt=window.scrollY;prevTab=gallery?'gallery':'lessons';filterBefore=filter}
   window.scrollTo(0,0);start(l);return;
  }
@@ -897,11 +910,12 @@ function route(){
  if(!gallery&&!returning){
   clearLibrary();
   const saved=history.state?.library;
-  if(saved)({query,topic,order,likedOnly,filter}=saved);
+  if(saved)({query,topic,order,likedOnly,filter,recentOnly=false,openSearch=false}=saved);
+  else if(id==='new')recentOnly=true;
   else if(id==='bahrain')topic='bh';
   else if(id==='level-6')topic='cats';
   else if(/^level-[1-5]$/.test(id))filter=+id.slice(-1);
-  if(filter||query||topic!=='all'||likedOnly||order!=='easy')openSearch=true;
+  if(query||topic!=='all'||likedOnly||order!=='easy')openSearch=true;
  }
  home();window.scrollTo(0,returning?scrollAt:0);
 }
@@ -928,7 +942,7 @@ async function start(l){
  const generation=++seq;
  
  current=l;ready=false;trace=true;hidden=false;erase=false;colour=0;width=5;
- n=Math.min(pg(l).step||1,l.steps.length);if(pg(l).tried?.[0]||(!pg(l).tried&&pg(l).finished))n=1;
+ n=Math.min(pg(l).step||1,l.steps.length);if(stepsDone(l))n=1;
  strokes=[];redo=[];undoOps=[];renderLesson();if(!mode)markProgress();
  const data=await read('ink:'+pageKey(l));if(generation!==seq)return;
  strokes=Array.isArray(data)?data:[];ready=true;tools();
@@ -942,12 +956,12 @@ function renderLesson(animation=true){
  const l=current;document.body.classList.add('in-lesson');
  document.title=title(l)+' · Doodle Steps';
  root.innerHTML=`<div class="studio">
- <header class="top">${btn('exit',tr('Back','رجوع'),'back','neutral',false)}<h1>${mode===2?tr('Draw it your way','ارسم بطريقتك'):title(l)}</h1>${mode===2?'':`<button class="sample" data-do="target" aria-label="${tr('View picture','شاهد الرسمة')}">${thumb(l)}</button>`}</header>
+ <header class="top">${btn('exit',tr('Lessons','الدروس'),'grid','neutral',false,'aria-label="'+tr('Back to pictures','العودة إلى الرسومات')+'"')}<h1>${mode===2?tr('Draw it your way','ارسم بطريقتك'):title(l)}</h1>${mode===2?'':`<button class="sample" data-do="target" aria-label="${tr('View picture','شاهد الرسمة')}">${thumb(l)}</button>`}</header>
  <main class="workspace">
  <section class="paper">
  <div class="worktools"></div>
  <div class="boardwrap">${artTag('<g class="art"></g><g class="ink" stroke="none"></g>','board',title(l))}</div>
- <div class="pens"></div>
+ <div class="spoken-step" aria-live="polite" aria-atomic="true"></div>
  </section>
  <aside class="directions"></aside>
  </main></div>`;
@@ -961,15 +975,35 @@ function updateStep(animate=true){
  const l=current,count=l.steps.length,end=mode!==0||n>count;
  const line=kidLine(l,n);
  const own=mode===2?'<div class="own-idea"><b>'+tr('Your idea','فكرتك')+'</b>'+btn('challenge',tr('Another idea','فكرة أخرى'),'shuffle','neutral')+'</div>':'';
- const progress=mode?'':'<div class="stepdots" aria-label="'+tr('Step ','خطوة ')+Math.min(n,count)+' / '+count+'">'+Array.from({length:count},(_,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</div>';
  const see=mode===1?'<div class="copy-example">'+thumb(l)+'</div>':'';
- $('.directions').innerHTML=see+own+'<div class="say">'+speaker()+'<p aria-live="polite">'+line+(mode===2?'<small> '+tr('You choose how it looks!','أنت تختار كيف تبدو رسمتك!')+'</small>':'')+'</p></div>'+progress+
- '<div class="navrow">'+(!mode&&n>1?btn('prev',tr('Back','السابق'),'back','neutral',true):'')+
- (end?btn('photo',tr('Add photo','إضافة صورة'),'photo','neutral',true):btn('again',tr('Show again','أرني مجددًا'),'repeat','neutral',true))+
+ const label=end?tr('Colour','التلوين'):tr('Step '+n+' of '+count,'الخطوة '+n+' من '+count);
+ const segments=Array.from({length:count},(_,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('');
+ const progress=mode?'':'<div class="step-head"><button class="step-index" data-do="steps" aria-haspopup="dialog" aria-label="'+label+' · '+tr('Choose a step','اختر خطوة')+'">'+icon('grid')+label+'</button>'+
+  '<div class="stepdots" aria-hidden="true">'+segments+'</div>'+speaker()+'</div>';
+ const before=document.activeElement?.dataset?.do;
+ const section=$('.directions');
+ section.classList.toggle('guided',!mode);
+ section.innerHTML=see+own+progress+'<div class="say">'+(mode?speaker():'')+'<p>'+line+(mode===2?'<small> '+tr('You choose how it looks!','أنت تختار كيف تبدو رسمتك!')+'</small>':'')+'</p></div>'+
+ '<div class="navrow">'+(!mode?btn('prev',tr('Previous step','الخطوة السابقة'),'back','neutral',true,n<=1?'disabled':''):'')+
+ (end?btn('photo',tr('Add photo','إضافة صورة'),'photo','neutral',true):btn('again',tr('Replay step','أعد الخطوة'),'repeat','neutral',true))+
  btn(end?'done':'next',end?tr('Done','تم'):tr('Next','التالي'),end?'check':'next','primary')+'</div>';
+ $('.spoken-step').textContent=(mode?'':label+'. ')+line;
+ if(['next','prev','steps','again','done'].includes(before)){
+  const b=section.querySelector('[data-do="'+before+'"]');
+  (b&&!b.disabled?b:section.querySelector('.primary'))?.focus({preventScroll:true});
+ }
  const art=$('.art');art.setAttribute('class','art '+(end?'finished':l.draw?'kitten':'lines'));
  art.innerHTML=mode?'':end?finalDrawing(l):stepArt(l,n);
- updateIdeaChoice();if(animate&&!end)play();
+ updateIdeaChoice();setGuide();
+ if(animate&&!end)play();
+}
+function chooseStep(){
+ const l=current;
+ const tile=(k,picture,label)=>'<button class="jump" data-do="jump:'+k+'" aria-pressed="'+(n===k)+'">'+picture+'<span>'+label+'</span></button>';
+ popup(tr('Choose a step','اختر خطوة'),'<div class="chooser">'+
+  l.steps.map((s,i)=>tile(i+1,artTag(stepArt(l,i+1),l.draw?'kitten':'lines'),tr('Step ','الخطوة ')+(i+1))).join('')+
+  tile(l.steps.length+1,thumb(l),tr('Colour','التلوين'))+'</div>','wide step-picker');
+ modal.querySelector('[aria-pressed="true"]')?.scrollIntoView?.({block:'nearest'});
 }
 const DRAWING_RATE=0.5;
 function play(){
@@ -977,7 +1011,7 @@ function play(){
  const board=$('.art');
  const elems=Array.from(board.querySelectorAll('.active :is(path,circle,rect,ellipse,line,polyline,polygon),.ks-new,.kitten path[stroke-dasharray="8 7"]')).filter(p=>getComputedStyle(p).display!=='none');
  const parts=elems.map(p=>{let len=0;try{len=p.getTotalLength()}catch{}return {p,len,duration:Math.min(1300,Math.max(190,len*2.85))}});
- let offset=0;const factor=Math.min(1,4600/(parts.reduce((a,s)=>a+s.duration,0)||1));
+ const segments=[];let offset=0;const factor=Math.min(1,4600/(parts.reduce((a,s)=>a+s.duration,0)||1));
  for(const {p,len,duration} of parts){
   if(!p.animate)continue;
   const time=duration*factor/DRAWING_RATE;
@@ -985,18 +1019,68 @@ function play(){
   const fade=!len||p.classList.contains('guide')||p.hasAttribute('stroke-dasharray')||getComputedStyle(p).stroke==='none';
   const before={strokeDashoffset:String(len),strokeDasharray:String(len+1),fillOpacity:p.classList.contains('mask')?1:0,opacity:0};
   const after={strokeDashoffset:'0',strokeDasharray:String(len+1),fillOpacity:1,opacity:1};
-  p.animate(fade?[{opacity:.04},{opacity:1}]:[before,{...before,opacity:1,offset:.01},after],{duration:time,delay:offset,fill:'backwards',easing:'ease-in-out'});
+  const anim=p.animate(fade?[{opacity:.04},{opacity:1}]:[before,{...before,opacity:1,offset:.01},after],{duration:time,delay:offset,fill:'backwards',easing:'ease-in-out'});
+  if(!fade&&len>20&&time>=220&&anim?.effect?.getComputedTiming&&p.getPointAtLength)segments.push({anim,p,len});
   offset+=time;
  }
+ followLine(board,segments);
+}
+// A yellow tip travels with the line. Use the same timing and local coordinates as the SVG stroke.
+function followLine(board,segments){
+ if(!segments.length)return;
+ const dot=document.createElementNS(ns,'circle');
+ dot.setAttribute('r','5.5');dot.setAttribute('class','tip-dot');
+ dot.setAttribute('aria-hidden','true');
+ board.append(dot);
+ let i=0;
+ function tick(){
+  if(!dot.isConnected)return;
+  while(i<segments.length&&segments[i].anim.playState==='finished')i++;
+  if(i===segments.length){dot.remove();return}
+  const {anim,p,len}=segments[i];
+  const progress=anim.effect.getComputedTiming().progress;
+  if(progress==null||progress<=0||progress>=1){dot.style.visibility='hidden'}
+  else{
+   const a=p.getCTM(),b=board.getCTM();
+   if(!a||!b){dot.remove();return}
+   const point=p.getPointAtLength(progress*len).matrixTransform(b.inverse().multiply(a));
+   dot.setAttribute('cx',point.x);dot.setAttribute('cy',point.y);
+   dot.style.visibility='visible';
+  }
+  requestAnimationFrame(tick);
+ }
+ dot.style.visibility='hidden';
+ requestAnimationFrame(tick);
+}
+function setGuide(){
+ if(mode)return;
+ $('.art').classList.toggle('hidden-guide',hidden);
+ const b=$('.worktools [data-do="hide"]');
+ if(!b)return;
+ const label=hidden?tr('Show guide','أظهر الدليل'):tr('Hide guide','أخفِ الدليل');
+ b.innerHTML=icon(hidden?'off':'eye');b.title=label;
+ b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(hidden));
+}
+function undoStatus(){
+ const u=$('[data-do=undo]'),r=$('[data-do=redo]');
+ if(u)u.disabled=!strokes.length&&!undoOps.length;
+ if(r)r.disabled=!redo.length;
 }
 function tools(){
  updateIdeaChoice();
- $('.worktools').innerHTML='<button class="pencils" data-do="pencils" style="color:'+palette[colour]+'" aria-label="'+tr('My pencils','أقلامي')+'">'+icon(erase?'eraser':'pencil')+'<i></i></button><div class="spacer"></div>'+btn('undo',tr('Undo','تراجع'),'undo','',true,strokes.length||undoOps.length?'':'disabled');
- $('.pens').hidden=true;
+ const prev=document.activeElement?.dataset?.do;
+ const bar=$('.worktools');
+ bar.innerHTML='<button class="pencils" data-do="pencils" style="color:'+palette[colour]+'" aria-label="'+tr('My pencils','أقلامي')+'" aria-haspopup="dialog">'+icon('pencil')+'<i></i></button>'+
+ btn('eraser',tr('Eraser','ممحاة'),'eraser','',true,'aria-pressed="'+erase+'"')+
+ '<div class="spacer"></div>'+(mode?'':btn('hide',tr('Hide guide','أخفِ الدليل'),'eye','',true))+
+ btn('undo',tr('Undo','تراجع'),'undo','',true)+btn('redo',tr('Redo','إعادة'),'redo','',true);
+ if(['pencils','hide','eraser','undo','redo'].includes(prev)){
+  const el=bar.querySelector('[data-do="'+prev+'"]');el?.focus({preventScroll:true});
+ }
  $('.board').classList.toggle('tracing',trace);
- $('.art').classList.toggle('hidden-guide',hidden);
- const layer=$('.ink');
- layer.innerHTML=inkHTML(strokes);
+ $('.board').classList.toggle('rubbing',erase);
+ $('.ink').innerHTML=inkHTML(strokes);
+ setGuide();undoStatus();
 }
 function inkHTML(a){
  return a.map(s=>`<path d="${s.d}" stroke="${s.col}" stroke-width="${s.w}" fill="none"/>`).join('');
@@ -1009,7 +1093,7 @@ function coords(e){
 }
 function beginStroke(e){
  if(!current||!trace||!ready||e.button!==0||pointer!==null)return;
- if(state.penOnly&&e.pointerType==='touch')return;
+ if(state.penOnly&&e.pointerType==='touch'){toast(tr('Pencil only is on. Tap the pencil to change it.','الرسم بالقلم فقط. اضغط على القلم لتغيير ذلك.'));return}
  const pos=coords(e);if(pos[0]<0||pos[0]>520||pos[1]<0||pos[1]>464)return;
  e.preventDefault();pointer=e.pointerId;e.currentTarget.setPointerCapture(pointer);sample=[];
  if(erase){beforeErase=strokes.slice();rub(coords(e));return}
@@ -1066,14 +1150,14 @@ function finishStroke(e){
   strokes.push({pts:sample,d:activePath.getAttribute('d'),w:width,col:palette[colour]});
  }else if(beforeErase&&beforeErase.length!==strokes.length)remember(beforeErase);
  beforeErase=null;activePath=null;pointer=null;saveDraft();
- const u=$('[data-do=undo]'),c=$('[data-do=clear]'),r=$('[data-do=redo]');
- if(u)u.disabled=!strokes.length&&!undoOps.length;
- if(u&&c&&r){u.disabled=!strokes.length&&!undoOps.length;c.disabled=!strokes.length;r.disabled=!redo.length}
+ undoStatus();
 }
 function changeStep(k){
  if(mode)return;
- finishStroke();n=Math.max(1,Math.min(current.steps.length+1,k));hidden=false;$('.art').classList.remove('hidden-guide');markProgress();updateStep();
- const b=$('[data-do=hide]');if(b?.getAttribute('aria-pressed')==='true')tools();
+ finishStroke();
+ n=Math.max(1,Math.min(current.steps.length+1,k));
+ hidden=n>current.steps.length&&strokes.length>0;
+ markProgress();updateStep();
 }
 async function finishLesson(){
  if(!current||!ready)return;
@@ -1237,7 +1321,7 @@ function handle(action){
  if(pointer!==null)finishStroke();
  hush();
  if(k==='hear')return listen((modal.open?modal.querySelector('.tip'):$('.say')?.querySelector('p'))?.textContent);
- if(k==='findmore'){openSearch=!openSearch;if(!openSearch)clearLibrary();rebuild('findmore');if(openSearch)$('#find').focus({preventScroll:true});return}
+ if(k==='findmore'){openSearch=!openSearch;if(!openSearch){query='';likedOnly=false;topic='all';order='easy'}rebuild('findmore');if(openSearch)$('#find').focus({preventScroll:true});return}
  if(k==='playhub')return playHub();
  if(k==='copies'){modal.close();copyShelf=true;clearLibrary();openSearch=false;if(!gallery&&!current)libraryHash();return go('')}
  if(k==='copy'){pendingMode=1;libraryHash();return go(id)}
@@ -1245,14 +1329,14 @@ function handle(action){
  if(k==='another')return drawAnother();
  if(k==='challenge')return challenge();
  if(k==='experiment')return miniLab(+id);
- if(k==='pencils')return pencilBox();
+ if(k==='pencils'){if(!erase)return pencilBox();erase=false;return tools()}
  if(k==='wipe')return popup(tr('Clear this drawing?','مسح هذه الرسمة؟'),'<div class="dialog-actions">'+btn('close',tr('Keep it','احتفظ بها'),'','primary')+btn('clear',tr('Clear','امسح'),'','danger')+'</div>');
  if(['pen','colour','clear','hide','redo','eraser','width'].includes(k))modal.close();
  if(k==='version')return showArt(current||get(modal.getAttribute("data-lesson")),!!current,+id);
  if(k==='close')return modal.close();
  if(k==='language'){state.ar=!state.ar;persist();setLanguage();return current?renderLesson(false):home()}
  if(k==='home'){copyShelf=false;openSearch=false;clearLibrary();if(!current&&!gallery){rebuild();window.scrollTo(0,0);return}return go('')}
- if(k==='reset'){clearLibrary();rebuild();$('#find').focus({preventScroll:true});return}
+ if(k==='reset'){clearLibrary();rebuild();if(openSearch)$('#find').focus({preventScroll:true});return}
  if(k==='topics')return collectionMenu();
  if(k==='topic'){topic=id;modal.close();rebuild('topics');return}
  if(k==='likes'){likedOnly=!likedOnly;rebuild('likes');return}
@@ -1266,7 +1350,7 @@ function handle(action){
  }
  if(k==='gallery'||k==='album'){copyShelf=false;if(!current&&!gallery)libraryHash();modal.close();return go('gallery')}
  if(k==='exit')return exitLesson();
- if(k==='filter'){filter=+id;rebuild('filter:'+id);return}
+ if(k==='filter'){recentOnly=id==='new';filter=recentOnly?0:+id;rebuild('filter:'+id);return}
 
  if(k==='art')return showArt(l);
  if(k==='open'||k==='revisit'){if(k==='revisit')pendingMode=viewMode;if(!gallery&&!current)libraryHash();modal.close();return go(l.id)}
@@ -1277,19 +1361,16 @@ function handle(action){
  if(k==='remove'){version(l).savedPhoto=false;write('photo:'+pageKey(l,viewMode),null);persist();if(!current)home();showArt(l,!!current,viewMode);return}
  if(!current)return;
  if(k==='next'||k==='prev')return changeStep(n+(k==='next'?1:-1));
- if(k==='again'){hidden=false;tools();return updateStep()}
+ if(k==='again'){hidden=false;return updateStep()}
  if(k==='done')return finishLesson();
  if(k==='target')return popup(title(l),'<div class="art-preview">'+thumb(l)+'</div><p class="tip">'+reason(l)+'</p><div class="dialog-actions">'+speaker()+btn('close',tr('Back to drawing','تابع الرسم'),'pencil','primary')+'</div>');
- if(k==='steps'){
-  popup(tr('Choose a step','اختر خطوة'),`<div class="chooser">${l.steps.map((s,i)=>`<button class="jump" data-do="jump:${i+1}" aria-pressed="${n===i+1}">${artTag(stepArt(l,i+1),l.draw?'kitten':'lines')}<span>${tr('Step ','خطوة ')}${i+1}</span></button>`).join('')}</div>`,'wide');
-  return;
- }
+ if(k==='steps'&&!mode)return chooseStep();
  if(k==='jump'){modal.close();changeStep(+id);return}
  if(k==='trace'){trace=!trace;if(!trace)hidden=false}
- if(k==='hide'){hidden=!hidden;if(hidden)trace=true}
+ if(k==='hide'&&!mode){hidden=!hidden;return setGuide()}
  if(k==='colour'){colour=+id;erase=false}
- if(k==='width'){width=width===5?10:width===10?2.5:5;erase=false;toast(tr('Line width · ','سمك الخط · ')+width)}
- if(k==='eraser')erase=!erase;
+ if(k==='width'&&[2.5,5,10].includes(+id)){width=+id;erase=false}
+ if(k==='eraser'){erase=!erase;toast(erase?tr('Tap a line to erase it.','المس خطًا لمسحه.'):tr('Pencil','قلم'))}
  if(k==='pen'){state.penOnly=!state.penOnly;persist();toast(state.penOnly?tr('Finger drawing off. Use your Pencil.','استخدم القلم الآن بدلاً من الإصبع.'):tr('Draw with a finger or Pencil.','ارسم بإصبعك أو بالقلم.'))}
  if(k==='undo'&&(strokes.length||undoOps.length)){redo.push(strokes.slice());strokes=undoOps.pop()||strokes.slice(0,-1);saveDraft()}
  if(k==='redo'&&redo.length){undoOps.push(strokes.slice());strokes=redo.pop();saveDraft()}
