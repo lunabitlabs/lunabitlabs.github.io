@@ -87,7 +87,11 @@ function shortcut(act,glyph,title,details,mode='',end=''){return btn(act,'<span 
 function lastTime(k){return btn('compare:'+k,ic('reset',17)+'<span class="grow"><strong>Last time</strong> · '+(k==='M'?'Tue, 8 Dec':'Wed, 9 Dec')+'</span>'+ic('next',15),'last flex ruled')}
 function stats(k){return numbers([plans[k][1],'Minutes'],[plans[k][3].length,'Exercises'],[count(k),'Sets'])}
 function heading(){return '<div class="phoneHead"><div><h1>Today</h1><div class="date">'+(scene===5?'Thursday, 17':'Wednesday, 16')+' December</div></div>'+circ('options','more','Today options')+'</div>'}
-function startBtn(k,text='Start Workout',l=false){if(live?.k===k)return btn('resume',ic('play',17)+'Resume workout');return btn('start:'+k+':'+(+l),ic('play',17)+text)}
+function startBtn(k,text='Start Workout',l=false){
+ const style=strengthPlan(k)||move(k)?'btn signature':'btn';
+ if(live?.k===k)return btn('resume',ic('play',17)+'Resume workout',style);
+ return btn('start:'+k+':'+(+l),ic('play',17)+text,style)
+}
 function hero(k){
  let any=scene===9,m=move(k),watch=scene===7,weak=scene===8;
  let label=any?'Next up · Day 2 of 3':m?'Move Better · Day 2 of 4':'3-Day Full Body · Level 2';
