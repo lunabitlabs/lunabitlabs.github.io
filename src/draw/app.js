@@ -53,7 +53,7 @@ const tr=(en,ar)=>state.ar?ar:en, lang=()=>Number(state.ar), title=l=>l.title[la
 const series=['cat','curious','sitting','portrait','window'];
 const levelName=['','Simple shapes','Curves & overlap','Form & proportion','Light & shade','Scenes & perspective'];
 const levelAr=['','أشكال بسيطة','المنحنيات والتداخل','الشكل والنِّسب','الضوء والظل','المشاهد والمنظور'];
-const bahrain=['fateh','bab','fort','skyline','flag','pearl','finjan','chest','falcon','palm','dhow','dallah','souk'];
+const bahrain=['fateh','bab','fort','skyline','flag','pearl','finjan','chest','falcon','palm','dhow','dallah','souk','dates','halwa','door','oryx','tree'];
 const goals=[
  null,
  ['Join circles, triangles and simple lines to make a picture.','كوّن رسمة من دوائر ومثلّثات وخطوط بسيطة.'],
@@ -75,29 +75,37 @@ const get=id=>lessons.find(x=>x.id===id)||extraIdea(id), pg=l=>state.progress[l.
 const tones=['peach','lilac','sky','mint','lemon','blush'];
 // Within a level, teach a single technique before combining it with others.
 const priority=[
- 'chick','panda','starfish','flower','watermelon','rain','berry','boat','flag','cat','fish','ladybug','house',
- 'snail','whale','cupcake','jelly','icecream','owl','bunny','fox','toucan','butterfly','crab','finjan','pearl','penguin','rocket','sailboat','lion','dinosaur','dolphin','giraffe','turtle','elephant','balloon','curious',
- 'palm','car','manta','robot','sneaker','camel','teacup','fanoos','castle','mosque','sunflower','chair','flamingo','chest','sitting','star','bicycle','macaw','falcon',
- 'cherries','rose','vase','message','fountain','tiger','dhow','oud','eye','dallah','portrait','horse',
- 'reef','window','lighthouse','cabin','train','souk','skyline','room','street','tower','bab','fateh','fort'
+ 'chick','moon','panda','starfish','flower','watermelon','rain','dates','berry','boat','boy','flag','cat','fish','monster','ladybug','house','bus',
+ 'snail','whale','cupcake','jelly','hatching','icecream','owl','bunny','fox','toucan','butterfly','crab','finjan','halwa','pearl','saturn','penguin','rocket','sailboat','curls','lion','racer','dinosaur','dolphin','giraffe','turtle','elephant','balloon','curious',
+ 'palm','car','manta','robot','astronaut','sneaker','camel','teacup','fanoos','castle','mosque','sunflower','chair','flamingo','chest','door','sitting','star','digger','bicycle','unicorn','macaw','football','falcon',
+ 'cherries','rose','vase','message','helmet','fountain','tiger','dhow','oud','dragon','eye','dallah','portrait','vintage','oryx','horse','face',
+ 'reef','window','lighthouse','tree','cabin','landing','train','airport','souk','skyline','castleflight','room','park','street','tower','bab','fateh','fort'
 ];
-const rank=l=>priority.indexOf(l.id)<0?100:priority.indexOf(l.id);
+const rank=l=>priority.indexOf(l.id)<0?priority.length:priority.indexOf(l.id);
 lessons.sort((a,b)=>a.level-b.level||rank(a)-rank(b));
 // Membership is independent of difficulty. An illustration may teach several topics.
 const topics=[
  ['all','All topics','كل المواضيع','chick',priority,''],
- ['animals','Animals','الحيوانات','lion','chick cat fish whale owl bunny ladybug jelly butterfly crab penguin lion dinosaur dolphin giraffe turtle elephant camel curious manta flamingo sitting falcon portrait horse window starfish snail reef panda fox toucan macaw tiger','animal animals حيوان حيوانات'],
+ ['animals','Animals','الحيوانات','lion','chick cat fish whale owl bunny ladybug jelly butterfly crab penguin lion dinosaur dolphin giraffe turtle elephant camel curious manta flamingo sitting falcon portrait horse window starfish snail reef panda fox toucan macaw tiger oryx','animal animals حيوان حيوانات'],
  ['sea','Ocean','البحر','dolphin','starfish jelly manta message reef boat fish whale crab pearl penguin sailboat dolphin turtle dhow lighthouse window','ocean oceans sea marine beach coast بحر بحري محيط شاطئ ساحل'],
- ['nature','Nature','الطبيعة','sunflower','flower berry palm sunflower rose butterfly snail ladybug reef rain cherries cabin','nature outdoors طبيعة'],
- ['food','Food & drinks','الطعام والشراب','icecream','berry icecream teacup finjan dallah watermelon cherries cupcake','food drink drinks طعام أكل شراب مشروبات'],
- ['places','Buildings & landmarks','المباني والمعالم','fateh','house castle mosque fountain bab lighthouse skyline street tower fateh fort window cabin souk','landmark landmarks building buildings architecture مبنى مباني معالم عمارة'],
- ['travel','Vehicles','المركبات','car','boat rocket sailboat balloon car bicycle dhow train','travel transport vehicle vehicles مواصلات نقل مركبات سفر'],
+ ['nature','Nature','الطبيعة','sunflower','flower berry palm sunflower rose butterfly snail ladybug reef rain cherries cabin moon tree oryx','nature outdoors طبيعة'],
+ ['food','Food & drinks','الطعام والشراب','icecream','berry icecream teacup finjan dallah watermelon cherries cupcake dates halwa','food drink drinks طعام أكل شراب مشروبات'],
+ ['places','Buildings & landmarks','المباني والمعالم','fateh','house castle mosque fountain bab lighthouse skyline street tower fateh fort window cabin souk door tree airport','landmark landmarks building buildings architecture مبنى مباني معالم عمارة'],
+ ['travel','Vehicles & machines','المركبات والآلات','bus','boat rocket sailboat balloon car bicycle dhow train bus racer digger vintage airport','travel transport vehicle vehicles machines مواصلات نقل مركبات سفر آلات'],
+ ['space','Space & planets','الفضاء والكواكب','saturn','moon saturn astronaut helmet landing rocket','space outer planets universe فضاء كواكب كون'],
+ ['magic','Fantasy & magic','الخيال والسحر','unicorn','monster hatching unicorn dragon castleflight','fantasy magic magical خيال خيالي سحر سحري'],
+ ['people','People & characters','الناس والشخصيات','curls','boy curls football face park','people characters person kids children ناس أشخاص شخصيات أطفال'],
  ['things','Everyday objects','أشياء يومية','fanoos','flag finjan star fanoos teacup chair chest message oud dallah room eye pearl robot sneaker vase','object objects things أشياء أدوات'],
  ['bh','Bahrain','البحرين','bab',bahrain,'bahrain bahraini manama بحرين بحريني بحرينية منامة'],
  ['cats','Cat series','سلسلة القطط','curious',series,'cat cats kitten kittens kitty pet قط قطط قطة هر هرة هريرة بس بسة']
 ].map(([id,en,ar,cover,ids,words])=>({id,en,ar,cover,ids:typeof ids==='string'?ids.split(' '):ids,words}));
 const sorts=[['easy','Easiest first','الأسهل أولًا'],['hard','Hardest first','الأصعب أولًا'],['new','Newest first','الأحدث أولًا'],['short','Fewest steps','الأقل خطوات'],['az','Alphabetical','أبجديًا'],['todo','Unfinished first','غير المكتمل أولًا']];
 const aliases={
+ moon:'luna lunar smile sky night crater قمر بدر مبتسم سماء ليل',saturn:'planet rings كوكب حلقة حلقات',astronaut:'spaceman cosmonaut رائد بدلة',helmet:'astronaut visor earth reflection رائد خوذة انعكاس أرض',landing:'moon earth lander lunar module spacecraft مركبة أرض قمر هبوط',
+ monster:'alien creature فضائي مخلوق وحش',hatching:'baby dragon egg تنين صغير بيضة',unicorn:'horse horn pony mane حصان مهر خيل يونيكورن',dragon:'scales head dragon تنين رأس حراشف',castleflight:'flying dragon castle mountains تنين قلعة قصر جبال يحلق',
+ boy:'child happy boy face smile ولد صبي طفل وجه سعيد',curls:'girl child hair glasses face بنت طفلة فتاة شعر نظارة وجه',football:'soccer ball player kick sport كرة قدم لاعب رياضة',face:'person head girl portrait face eyes بورتريه وجه إنسان فتاة بنت',park:'play catch ball friends park children حديقة لعب كرة أصدقاء',
+ bus:'autobus school باص حافلة مدرسة',racer:'race racing car formula one f1 sports سيارة سباق فورمولا',digger:'tractor construction excavator حفارة حفار بناء جرافة',vintage:'classic old car سيارة قديمة كلاسيكية',airport:'airplane plane aeroplane jet takeoff runway flight مطار طائرة طيران إقلاع مدرج',
+ dates:'date fruit palm تمر تمرة تمرتان رطب نخيل',halwa:'halva dessert almonds sweet bowl حلوى حلاوة شويطر حلويات لوز',door:'wooden carved door gate wood muharraq باب نقش خشب محرق',oryx:'arabian antelope horns gazelle maha مها المها ظبي غزال قرون',tree:'life sunset desert tree sand sun شجرة حياة غروب شمس صحراء',
  panda:'bear face دب باندا وجه',watermelon:'fruit melon slice فاكهة بطيخ جح رقي',rain:'rainy weather sky cloud clouds سماء مطر طقس سحاب غيمة',
  fox:'foxes sleep ثعلب ثعالب',cupcake:'cake dessert cherry حلوى كعكة كيك كرز',toucan:'bird beak طائر طيور عصافير طوقان',
  sneaker:'shoe shoes trainers حذاء أحذية رياضة',robot:'toy machine لعبة روبوت آلي',macaw:'parrot bird wings flying طائر ببغاء طيور جناح',
@@ -113,9 +121,11 @@ const aliases={
 const fold=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670ـ]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^a-z0-9ء-ي]+/g,' ').trim().replace(/(^| )ال(?=[ء-ي]{2})/g,'$1');
 const terms=new Map(lessons.map(l=>[l.id,fold([l.id,...l.title,aliases[l.id]||'',...topics.filter(t=>t.ids.includes(l.id)).map(t=>t.words)].join(' ')).split(' ')]));
 // Newest release first. Within each release the teaching order breaks ties.
-const releases=[Object.keys(practiceNotes).join(' '),'starfish jelly manta message reef','berry chick boat pearl dolphin finjan flamingo chest falcon dallah horse fateh bab fort flag skyline'].map(s=>s.split(' '));
+const latest=lessons.filter(l=>l.notes);
+const guidance={...practiceNotes,...Object.fromEntries(latest.map(l=>[l.id,l.notes]))};
+const releases=[latest.map(l=>l.id).join(' '),Object.keys(practiceNotes).join(' '),'starfish jelly manta message reef','berry chick boat pearl dolphin finjan flamingo chest falcon dallah horse fateh bab fort flag skyline'].map(s=>s.split(' '));
 const release=l=>{const i=releases.findIndex(ids=>ids.includes(l.id));return i<0?releases.length:i};
-const isNew=l=>release(l)===0&&Date.now()<Date.parse('2027-01-04T00:00:00+03:00');
+const isNew=l=>release(l)===0&&Date.now()<Date.parse('2027-01-11T00:00:00+03:00');
 let topic='all',query='',likedOnly=false,order='easy',recentOnly=false;
 const liked=l=>!!state.hearts?.[l.id];
 const chosen=()=>topics.find(t=>t.id===topic)||topics[0];
@@ -134,7 +144,10 @@ let paintingNumber=0;
 function finalDrawing(l){
  const svg=l.draw?l.draw(0):group(l)+(l.finish||'');
  // A thumbnail, a reference and a preview can share the same document.
- return (l.source||l.id)==='portrait'?svg.replaceAll('tabby-','tabby-'+(++paintingNumber)+'-'):svg;
+ if((l.source||l.id)==='portrait')return svg.replaceAll('tabby-','tabby-'+(++paintingNumber)+'-');
+ if(!svg.includes('<defs>'))return svg;
+ const prefix='paint-'+(++paintingNumber)+'-';
+ return svg.replaceAll('id="','id="'+prefix).replaceAll('url(#','url(#'+prefix);
 }
 const thumb=(l,c='illustration')=>artTag(finalDrawing(l),c+' finished');
 let timer;
@@ -625,7 +638,7 @@ const study={
   "ابتكر جسرًا متحرّكًا لقلعة عائمة. ضيّق المسافات قرب البوابة."
  ]
 };
-for(const [id,[skill,en,ar,ideaEn,ideaAr]] of Object.entries(practiceNotes))study[id]=[skill,en,ar,ideaEn,ideaAr];
+for(const [id,[skill,en,ar,ideaEn,ideaAr]] of Object.entries(guidance))study[id]=[skill,en,ar,ideaEn,ideaAr];
 const modes=[['Steps','خطوات'],['Copy','تقليد'],['My idea','فكرتي']];
 const basics=[
  ['Building with shapes','تكوين الأشكال','Shape of the body','شكل الجسم','Stretch the oval. Which animal could this become if you changed the ears?','مدّ الشكل البيضاوي. أي حيوان يمكن أن يصبح إذا غيّرت الأذنين؟','chick'],
@@ -686,7 +699,7 @@ function credit(l,m){
 const insight=l=>study[l.source||l.id];
 const concept=l=>basics[insight(l)[0]][lang()];
 const littleIdeas={"chick": ["Draw a chick in a funny hat.", "ارسم كتكوتًا بقبعة مضحكة."], "starfish": ["Give a starfish funny shoes.", "ارسم نجم بحر بحذاء مضحك."], "flower": ["Draw a flower with heart petals.", "ارسم زهرة بتلاتها قلوب."], "berry": ["Draw a berry with a face.", "ارسم حبة توت لها وجه."], "boat": ["Draw a boat with a giant sail.", "ارسم قاربًا بشراع ضخم."], "flag": ["Make up your own flag.", "ارسم علمًا من خيالك."], "cat": ["Draw a cat with tiny ears.", "ارسم قطة بأذنين صغيرتين."], "fish": ["Draw a fish with wings.", "ارسم سمكة بجناحين."], "snail": ["Draw a snail with a square shell.", "ارسم حلزونًا بصدفة مربعة."], "house": ["Draw a house for a mouse.", "ارسم بيتًا لفأر."], "whale": ["Draw a whale blowing bubbles.", "ارسم حوتًا ينفخ فقاعات."], "owl": ["Draw an owl with glasses.", "ارسم بومة بنظارة."], "bunny": ["Draw a bunny with one floppy ear.", "ارسم أرنبًا بأذن واحدة متدلية."], "curious": ["Draw a kitten peeking out of a bag.", "ارسم قطة تطل من حقيبة."], "window": ["Draw a cat watching the rain.", "ارسم قطة تراقب المطر."], "portrait": ["Draw a cat with a crown.", "ارسم قطة بتاج."], "sitting": ["Draw a cat on a cushion.", "ارسم قطة على وسادة."], "penguin": ["Draw a penguin wearing a scarf.", "ارسم بطريقًا يلبس وشاحًا."], "lion": ["Draw a lion with a rainbow mane.", "ارسم أسدًا بشعر ملوّن كقوس قزح."], "elephant": ["Draw an elephant spraying stars.", "ارسم فيلًا يرشّ نجومًا."], "dinosaur": ["Draw a dinosaur in boots.", "ارسم ديناصورًا يلبس حذاءً."], "giraffe": ["Draw a giraffe eating a cloud.", "ارسم زرافة تأكل سحابة."], "icecream": ["Draw an ice cream taller than you.", "ارسم مثلجات أطول منك."], "butterfly": ["Draw a butterfly with spotty wings.", "ارسم فراشة بجناحين منقّطين."], "crab": ["Draw a crab holding a balloon.", "ارسم سلطعونًا يمسك بالونًا."], "ladybug": ["Draw a ladybug with heart spots.", "ارسم دعسوقة ببقع على شكل قلوب."], "turtle": ["Draw a turtle with a garden on its back.", "ارسم سلحفاة على ظهرها حديقة."], "rocket": ["Draw a rocket shaped like a carrot.", "ارسم صاروخًا على شكل جزرة."], "car": ["Draw a car with square wheels.", "ارسم سيارة بعجلات مربعة."], "balloon": ["Draw a balloon shaped like a pet.", "ارسم بالونًا على شكل حيوان تحبه."], "sailboat": ["Draw a boat with a leaf for a sail.", "ارسم قاربًا شراعه ورقة شجر."], "castle": ["Draw a castle in the clouds.", "ارسم قلعة فوق الغيوم."], "bicycle": ["Draw a bike with one huge wheel.", "ارسم دراجة لها عجلة ضخمة."], "camel": ["Draw a camel in sunglasses.", "ارسم جملًا بنظارة شمسية."], "mosque": ["Draw a mosque under the moon.", "ارسم مسجدًا تحت القمر."], "palm": ["Draw a palm tree growing sweets.", "ارسم نخلة تثمر حلوى."], "star": ["Draw a star taking a nap.", "ارسم نجمة نائمة."], "fanoos": ["Draw a lantern full of stars.", "ارسم فانوسًا مليئًا بالنجوم."], "dhow": ["Draw a wooden boat on purple waves.", "ارسم سفينة خشبية فوق أمواج بنفسجية."], "oud": ["Draw an oud with a smiling face.", "ارسم عودًا بوجه مبتسم."], "teacup": ["Draw a tiny dragon in a cup.", "ارسم تنينًا صغيرًا في كوب."], "chair": ["Draw a chair for a giant.", "ارسم كرسيًا لعملاق."], "sunflower": ["Draw a sunflower in a shoe.", "ارسم زهرة دوار الشمس في حذاء."], "eye": ["Draw a monster with three eyes.", "ارسم وحشًا بثلاث عيون."], "rose": ["Draw a rose as big as a tree.", "ارسم وردة بحجم شجرة."], "fountain": ["Draw a fountain of lemonade.", "ارسم نافورة عصير ليمون."], "street": ["Draw a street made of sweets.", "ارسم شارعًا من الحلوى."], "room": ["Draw a bedroom under the sea.", "ارسم غرفة نوم تحت البحر."], "tower": ["Draw a tower of toys.", "ارسم برجًا من الألعاب."], "lighthouse": ["Draw a lighthouse with a striped roof.", "ارسم منارة بسقف مخطط."], "pearl": ["Draw a glowing pearl in a shell.", "ارسم لؤلؤة مضيئة في صدفة."], "dolphin": ["Draw a dolphin jumping over the moon.", "ارسم دلفينًا يقفز فوق القمر."], "finjan": ["Draw a tiny cup with a big pattern.", "ارسم فنجانًا صغيرًا بنقشة كبيرة."], "flamingo": ["Draw a flamingo on roller skates.", "ارسم طائر فلامنغو بحذاء تزلج."], "chest": ["Draw a treasure box full of toys.", "ارسم صندوق كنز مليئًا بالألعاب."], "falcon": ["Draw a falcon above your home.", "ارسم صقرًا فوق بيتك."], "dallah": ["Draw a golden coffee pot.", "ارسم دلّة ذهبية."], "horse": ["Draw a horse with a rainbow tail.", "ارسم حصانًا بذيل ملوّن."], "fateh": ["Draw a mosque beside the sea.", "ارسم مسجدًا بجانب البحر."], "bab": ["Draw a gate to a secret garden.", "ارسم بوابة لحديقة سرية."], "fort": ["Draw a sand fort on the beach.", "ارسم قلعة رملية على الشاطئ."], "skyline": ["Draw a city on the moon.", "ارسم مدينة على القمر."], "jelly": ["Draw a jellyfish with curly arms.", "ارسم قنديل بحر بأذرع ملتفة."], "manta": ["Draw a ray with starry wings.", "ارسم سمكة مانتا بجناحين مليئين بالنجوم."], "message": ["Draw a tiny ship in a bottle.", "ارسم سفينة صغيرة داخل زجاجة."], "reef": ["Draw a playground for fish.", "ارسم ملعبًا للأسماك."]};
-for(const [id,notes] of Object.entries(practiceNotes))littleIdeas[id]=notes.slice(3);
+for(const [id,notes] of Object.entries(guidance))littleIdeas[id]=notes.slice(3);
 const twists={
  chick:['Draw your chick again. Make it sleepy!','ارسم كتكوتك مرة أخرى واجعله نعسانًا!','Sleepy chick','كتكوت نعسان'],
  flower:['Draw your flower again. Give it tiny petals!','ارسم زهرتك مرة أخرى ببتلات صغيرة!','Tiny petals','بتلات صغيرة'],
@@ -951,7 +964,7 @@ function markProgress(){
  p.begun=true;p.colouring=n>current.steps.length;
  p.step=Math.min(n,current.steps.length);state.last=current.id;persist();
 }
-let pendingMode=0,previewing=false;
+let pendingMode=0,previewing=false,inkReady;
 async function start(l){
  mode=pendingMode;pendingMode=0;
  const generation=++seq;
@@ -961,11 +974,12 @@ async function start(l){
  if(stepsDone(l))n=1;
  else if(previewing&&pg(l).colouring)n=l.steps.length+1;
  strokes=[];redo=[];undoOps=[];renderLesson();
- const data=await read('ink:'+pageKey(l));if(generation!==seq)return;
+ inkReady=read('ink:'+pageKey(l));
+ const data=await inkReady;if(generation!==seq)return;
  strokes=Array.isArray(data)?data:[];ready=true;
  if(previewing){
   // An older version recorded step one just for looking at a picture.
-  if(strokes.length&&n===1&&!pg(l).begun&&!stepsDone(l))previewDirections();
+  if(strokes.length&&n===1&&!pg(l).begun&&!stepsDone(l)&&!$('[data-do=begin]').disabled)previewDirections();
  }else tools();
 }
 function previewDirections(){
@@ -986,11 +1000,18 @@ function previewLesson(){
  art.innerHTML=finalDrawing(current);
  previewDirections();
 }
-function beginLesson(){
+async function beginLesson(){
  if(!current||!previewing)return;
  const art=$('.art'),generation=seq;
  const button=$('[data-do=begin]');
  if(button.disabled)return;
+ // A fast Start tap must wait for the same artwork as start(), even with reduced motion.
+ button.disabled=true;
+ if(!ready){
+  button.setAttribute('aria-busy','true');
+  await inkReady;
+  if(generation!==seq||!previewing||art!==$('.art'))return;
+ }
  const reveal=()=>{
   if(generation!==seq||!previewing||art!==$('.art'))return;
   previewing=false;
@@ -1000,13 +1021,13 @@ function beginLesson(){
   $('.directions').querySelector('.primary')?.focus({preventScroll:true});
  };
  if(!art.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return reveal();
- button.disabled=true;
  art.animate([{opacity:1},{opacity:0}],{duration:180,easing:'ease-out'}).finished.then(reveal,reveal);
 }
 function stepArt(l,k){
  if(l.draw)return l.draw(k);
+ const outline=s=>l.notes?s[2].replace(/fill="url\(#[^"]+\)"/g,'fill="white"'):s[2];
  const hideGuides=k===l.steps.length||l.steps.slice(0,k).some(s=>/\b(erase|remove)\b/i.test(s[0]));
- return l.steps.slice(0,k).map((s,i)=>`<g class="${i===k-1?'active':hideGuides?'old clean':'old'}">${s[2]}</g>`).join('');
+ return l.steps.slice(0,k).map((s,i)=>`<g class="${i===k-1?'active':hideGuides?'old clean':'old'}">${outline(s)}</g>`).join('');
 }
 function renderLesson(animation=true){
  const l=current;document.body.classList.add('in-lesson');

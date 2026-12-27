@@ -494,7 +494,7 @@ dialog.result .icononly{flex:0 0 50px}
  .studio .guided .navrow button{min-height:54px}
 }
 @media(orientation:portrait) and (min-width:741px){
- .studio .guided{display:grid;grid-template-columns:minmax(0,1fr) minmax(252px,38%);grid-template-rows:46px minmax(0,1fr);gap:12px 28px;height:clamp(148px,15.5dvh,186px)}
+ .studio .guided{display:grid;grid-template-columns:minmax(0,1fr) minmax(252px,38%);grid-template-rows:46px minmax(0,1fr);gap:12px 28px;height:clamp(172px,15.5dvh,186px)}
  .studio .guided .step-head{grid-column:1/-1}
  .studio .guided .say{grid-row:2;grid-column:1;margin-block:auto;max-height:100%}
  .studio .guided .navrow{grid-column:2;grid-row:2;align-self:center}
@@ -536,11 +536,11 @@ dialog.result .icononly{flex:0 0 50px}
 .mainbar .brand{display:flex;align-items:center}
 html[dir=rtl] .brand{margin-right:0;margin-left:auto}
 @media(max-width:420px){.mainbar .brand span{font-size:1.2rem}}
-/* A release has three lessons per level. Keep each set together on a tablet. */
+/* Keep the five new lessons for each level together on iPad. */
 .filters:has(.lnew[aria-pressed=true])~#results .fresh{display:none}
 @media(min-width:741px){
- .filters:has(.lnew[aria-pressed=true])~#results .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
- .filters:has(.lnew[aria-pressed=true])~#results .picture{aspect-ratio:1.55}
+ .filters:has(.lnew[aria-pressed=true])~#results .cards{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .filters:has(.lnew[aria-pressed=true])~#results .picture{aspect-ratio:1.13}
 }
 @media(min-height:641px) and (min-width:741px) and (orientation:landscape){
  .step-head:has(.stepdots i:nth-child(10)) .stepdots{grid-column:1/-1;grid-row:2}
