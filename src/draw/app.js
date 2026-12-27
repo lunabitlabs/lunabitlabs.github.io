@@ -964,7 +964,7 @@ function markProgress(){
  p.begun=true;p.colouring=n>current.steps.length;
  p.step=Math.min(n,current.steps.length);state.last=current.id;persist();
 }
-let pendingMode=0,previewing=false;
+let pendingMode=0,previewing=false,inkReady;
 async function start(l){
  mode=pendingMode;pendingMode=0;
  const generation=++seq;
@@ -974,11 +974,12 @@ async function start(l){
  if(stepsDone(l))n=1;
  else if(previewing&&pg(l).colouring)n=l.steps.length+1;
  strokes=[];redo=[];undoOps=[];renderLesson();
- const data=await read('ink:'+pageKey(l));if(generation!==seq)return;
+ inkReady=read('ink:'+pageKey(l));
+ const data=await inkReady;if(generation!==seq)return;
  strokes=Array.isArray(data)?data:[];ready=true;
  if(previewing){
   // An older version recorded step one just for looking at a picture.
-  if(strokes.length&&n===1&&!pg(l).begun&&!stepsDone(l))previewDirections();
+  if(strokes.length&&n===1&&!pg(l).begun&&!stepsDone(l)&&!$('[data-do=begin]').disabled)previewDirections();
  }else tools();
 }
 function previewDirections(){
@@ -999,11 +1000,18 @@ function previewLesson(){
  art.innerHTML=finalDrawing(current);
  previewDirections();
 }
-function beginLesson(){
+async function beginLesson(){
  if(!current||!previewing)return;
  const art=$('.art'),generation=seq;
  const button=$('[data-do=begin]');
  if(button.disabled)return;
+ // A fast Start tap must wait for the same artwork as start(), even with reduced motion.
+ button.disabled=true;
+ if(!ready){
+  button.setAttribute('aria-busy','true');
+  await inkReady;
+  if(generation!==seq||!previewing||art!==$('.art'))return;
+ }
  const reveal=()=>{
   if(generation!==seq||!previewing||art!==$('.art'))return;
   previewing=false;
@@ -1013,7 +1021,6 @@ function beginLesson(){
   $('.directions').querySelector('.primary')?.focus({preventScroll:true});
  };
  if(!art.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return reveal();
- button.disabled=true;
  art.animate([{opacity:1},{opacity:0}],{duration:180,easing:'ease-out'}).finished.then(reveal,reveal);
 }
 function stepArt(l,k){

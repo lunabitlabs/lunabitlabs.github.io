@@ -4,6 +4,45 @@ const fs=require('fs'),assert=require('node:assert/strict');
  const browser=await chromium.launch({channel:'chrome',headless:true});
  try{
  const base='http://127.0.0.1:8765/draw/';
+ for(const lang of ['en','ar']){
+  const context=await browser.newContext({viewport:{width:820,height:1180},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
+  const p=await context.newPage();
+  p.setDefaultTimeout(6000);
+  await p.addInitScript(()=>{
+    const read=IDBObjectStore.prototype.get;
+    IDBObjectStore.prototype.get=function(key){
+     const request=read.call(this,key);
+     if(!String(key).startsWith('ink:'))return request;
+     const delayed={};
+     request.onsuccess=()=>{delayed.result=request.result;setTimeout(()=>delayed.onsuccess(),550)};
+     request.onerror=()=>delayed.onerror();
+     return delayed;
+    }
+  });
+  await p.goto(base+'#new');
+  const tap=async action=>p.locator('[data-do="'+action+'"]').first().tap();
+  if(lang==='ar')await tap('language');
+  await tap('open:bus');
+  await tap('begin');
+  await p.waitForSelector('[data-do=begin][aria-busy=true]');
+  await tap('exit');
+  await tap('open:moon');
+  await p.locator('[data-do=begin]').evaluate(b=>{b.click();b.click()});
+  await p.waitForSelector('.step-index');
+  assert.equal(await p.locator('.stepdots i.on').count(),1);
+  await p.waitForSelector('.art .active');
+  const r=await p.locator('.board').boundingBox();
+  await p.mouse.move(r.x+200,r.y+240);await p.mouse.down();await p.mouse.move(r.x+310,r.y+240,{steps:12});await p.mouse.up();
+  await p.waitForSelector('.ink path',{state:'attached'});
+  await tap('steps');await tap('jump:8');
+  await p.waitForSelector('.art.finished.hidden-guide',{state:'attached'});
+  await p.reload();await tap('begin');await p.waitForSelector('[data-do=begin][aria-busy=true]');
+  await p.waitForSelector('.art.finished.hidden-guide',{state:'attached'});
+  await p.waitForSelector('.ink path',{state:'attached'});
+  await tap('done');await p.waitForSelector('dialog[open] .art-preview');
+  console.log('Delayed storage, rapid start, early exit, saved colour and completion passed',lang);
+  await context.close();
+ }
  for(const [width,height] of [[820,1180],[1180,820]]){
   const context=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true});
   const page=await context.newPage(),errors=[];
