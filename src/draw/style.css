@@ -494,7 +494,7 @@ dialog.result .icononly{flex:0 0 50px}
  .studio .guided .navrow button{min-height:54px}
 }
 @media(orientation:portrait) and (min-width:741px){
- .studio .guided{display:grid;grid-template-columns:minmax(0,1fr) minmax(252px,38%);grid-template-rows:46px minmax(0,1fr);gap:12px 28px;height:clamp(148px,15.5dvh,186px)}
+ .studio .guided{display:grid;grid-template-columns:minmax(0,1fr) minmax(252px,38%);grid-template-rows:46px minmax(0,1fr);gap:12px 28px;height:clamp(172px,15.5dvh,186px)}
  .studio .guided .step-head{grid-column:1/-1}
  .studio .guided .say{grid-row:2;grid-column:1;margin-block:auto;max-height:100%}
  .studio .guided .navrow{grid-column:2;grid-row:2;align-self:center}

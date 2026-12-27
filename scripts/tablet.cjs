@@ -43,7 +43,7 @@ const fs=require('fs'),assert=require('node:assert/strict');
   console.log('Delayed storage, rapid start, early exit, saved colour and completion passed',lang);
   await context.close();
  }
- for(const [width,height] of [[820,1180],[1180,820]]){
+ for(const [width,height] of [[820,1180],[1180,820],[768,1024],[1024,768],[744,1133],[1133,744],[1024,1366],[1366,1024]]){
   const context=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true});
   const page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));

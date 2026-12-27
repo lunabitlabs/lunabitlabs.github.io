@@ -163,7 +163,7 @@ const turn=(a,x,y,s)=>group('rotate('+a+' '+x+' '+y+')',s);
   repeat(n,i=>group('translate('+(i*24)+' 0)',fill('M2 -1Q9 3 12 13Q17 3 22 -1Q11 -12 2 -1','#48bea3')+fill('M4 -2Q13 -11 19 -2Q12 -4 7 3Z',light))));
  const hatch=(n,x,y,a,b,dx,dy)=>repeat(n,i=>l('M'+(x+i*dx)+' '+(y+i*dy)+'q'+(a*.3)+' '+(b*.7)+' '+a+' '+b,1.8));
  lesson('dragon',4,['Jade dragon','تنين اليشم'],[
-  ['Sketch a big circle and a smaller one down to the left. Join their centres lightly.','ارسم دائرة كبيرة وأخرى أصغر أسفل اليسار. صِل المركزين بخط خفيف.',first],
+  ['Sketch a big circle and a smaller one below left. Join their centres.','ارسم دائرة كبيرة وأخرى أصغر أسفل اليسار. صِل المركزين بخط خفيف.',first],
   ['Round the forehead. Dip down to the little circle and curve round the nose.','قوّس الجبهة. انزل نحو الدائرة الصغيرة ثم التفّ حول الأنف.',l(face,4.8)],
   ['Bend the jaw below the circles. Round the cheek up on the right.','قوّس الفك أسفل الدائرتين. استدر بالخدّ إلى الأعلى يمينًا.',
    fill(face+jaw+'Z',jade)+fill('M44 259Q44 214 105 211Q132 205 151 143Q215 69 277 110Q209 95 176 148L133 225L97 230Q71 213 44 259',mint)+
@@ -192,9 +192,9 @@ const turn=(a,x,y,s)=>group('rotate('+a+' '+x+' '+y+')',s);
    p(iris,'#ffefb5',4.5)+solid('M151 196Q184 138 255 180Q248 187 239 190Q197 150 151 196Z')+l('M151 168Q192 117 258 162',4.5)],
   ['Curve the iris inside the eye. Darken a narrow pupil and leave a white glint.','ارسم القزحية داخل العين. ظلّل بؤبؤًا ضيّقًا واترك لمعة بيضاء.',
    p(irisClip,'#ffa62f',3.2)+solid('M193 174C182 186 181 208 194 220Q208 195 193 174Z')+c(183,186,7.4,'#fff',1.6)],
-  ['Erase the guides. Stagger two rows of scales on the neck like roof tiles.','امسح خطوط المساعدة. ارسم صفّين من الحراشف، وضع كل حرشفة بين اثنتين فوقها.',
+  ['Erase the guides. Fit each scale between two in the row above.','امسح الدليل. ارسم صفّين وضع كل حرشفة بين اثنتين فوقها.',
    scales(293,321,4)+scales(312,341,4)],
-  ['Light comes from the left. Slant short strokes under the jaw, then shade the right side.','الضوء من اليسار. ارسم خطوطًا مائلة تحت الفك ثمّ ظلّل الجانب الأيمن.',
+  ['Light comes from the left. Shade under the jaw and down the right side.','الضوء من اليسار. ارسم خطوطًا مائلة تحت الفك ثمّ ظلّل الجانب الأيمن.',
    shade('M215 300Q260 296 286 266L324 273Q276 287 249 319Z','#175e77')+
    shade('M383 247Q414 288 414 339Q419 404 436 422L329 432Q400 368 383 247',deep)+
    hatch(9,229,298,12,13,5,-2)+hatch(8,407,339,-24,15,1,8)],
@@ -257,7 +257,7 @@ const turn=(a,x,y,s)=>group('rotate('+a+' '+x+' '+y+')',s);
  const light='#ffce64';
  const fly=s=>group('translate(0 -9)',s);
  lesson('castleflight',5,['Flight over the castle','التحليق فوق القلعة'],[
-  ['Arch the top of a frame. Mark a dot on a light horizon below the middle.','ارسم إطارًا مقوّسًا من الأعلى. ضع نقطة على خط أفق خفيف أسفل الوسط.',
+  ['Arch the top of a frame. Mark a dot on a light horizon below the middle.','قوّس أعلى الإطار. ضع نقطة على خط أفق منخفض وخفيف.',
    p(frame,'#fcb782',3.7)+fill('M26 183Q27 28 191 28H330Q493 28 494 183L432 152L364 133L213 152L103 124Z','#9186d1')+
    fill('M27 184L102 122Q196 147 306 125Q420 107 493 172V209Q283 158 26 212Z','#e99397')+horizon],
   ['Above the horizon on the right, draw a round setting sun.','ارسم شمسًا مستديرة تغرب فوق الأفق جهة اليمين.',c(401,198,53,'#fff3b0',2.6)],
@@ -282,11 +282,11 @@ const turn=(a,x,y,s)=>group('rotate('+a+' '+x+' '+y+')',s);
    win(261,253,1.05)+win(223,258,.7)+win(298,258,.7)+win(183,288,1.1)+win(343,288,1.1)],
   ['Cross the path with paving lines. Widen the spaces as you come closer.','ارسم خطوط البلاط عبر الطريق وباعِد بينها كلّما اقتربت منك.',
    l('M228 317H298M218 329H309M199 348H327M171 378H355M135 417H392',2.6)],
-  ['Draw a small pine on each side of the path. Stack three pointed layers.','ارسم شجرة صنوبر صغيرة على كلّ جانب من الطريق. اجعل لها ثلاث طبقات مدبّبة.',
+  ['Draw a small pine on each side of the path. Stack three pointed layers.','ارسم صنوبرة بثلاث طبقات مدبّبة على كل جانب.',
    leftPine(129,360,.58,'#24647d')+leftPine(401,369,.64,'#24647d')],
   ['Repeat the trees at the front. Make them twice as tall.','كرّر رسم الشجرتين في الأمام واجعل ارتفاعهما ضعف الارتفاع السابق.',
    leftPine(73,436,1.16,navy)+leftPine(441,436,1.28,navy)],
-  ['High in the sky, sketch a curving flight path. Mark a head circle and a body oval.','ارسم مسار طيران منحنيًا بخفّة في السماء. حدّد الرأس بدائرة والجسم بشكل بيضاوي.',fly(flight)],
+  ['Sketch a flight curve. Add a round head and an oval body.','ارسم قوسًا للطيران ورأسًا دائريًا وجسمًا بيضاويًا بخفّة.',fly(flight)],
   ['Sweep the far wing up behind the body. Curl its tip to the left.','مدّ الجناح البعيد للأعلى خلف الجسم. لفّ طرفه نحو اليسار.',fly(p(farWing,brick,3.3))],
   ['Follow the guide around the body. Taper the tail up to a leaf-shaped tip.','اتبع الخطّ حول الجسم. ضيّق الذيل وارفعه نحو طرف يشبه الورقة.',
    fly(p(body,jade,3.6)+p(tail,red,3.4))],
@@ -294,7 +294,7 @@ const turn=(a,x,y,s)=>group('rotate('+a+' '+x+' '+y+')',s);
    fly(p(arm,jade,3.2)+p(leg,jade,3.3))],
   ['Give the head a long nose, two spikes and a bright eye.','أضف إلى الرأس أنفًا طويلًا وشوكتين وعينًا لامعة.',
    fly(p(head,jade,3.5)+p('M111 102L143 78L126 106Z',light,2.8)+e(100,119,6,7,ink,0,'solid')+c(98,116,2.5,'white',1)+c(69,127,2.6,ink,0,'solid')+l('M66 139Q81 143 89 133',2.6))],
-  ['Stretch the nearer wing out to the right. Draw ribs from the bend to each point.','مدّ الجناح الأقرب نحو اليمين. ارسم خطوطًا من ثنيته إلى أطرافه.',
+  ['Stretch the near wing to the right. Join the bend to each tip.','مدّ الجناح الأقرب نحو اليمين. ارسم خطوطًا من ثنيته إلى أطرافه.',
    fly(p(wing,'#ff8852',3.8)+l(ribs,3))],
   ['Erase the guides. Shade the belly and the right side of the path.','امسح خطوط المساعدة. ظلّل البطن والجانب الأيمن للطريق.',
    fly(shade('M187 153Q220 159 250 144L253 156Q223 175 187 153Z',blue))+

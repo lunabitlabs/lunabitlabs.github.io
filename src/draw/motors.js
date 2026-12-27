@@ -50,7 +50,7 @@ const base='M47 246H282Q297 246 297 262V302H48Q27 302 27 281V266Q27 246 47 246Z'
 const cab='M143 246V145Q143 132 156 132H219Q232 132 237 149L263 246Z';
 
 lesson('digger',3,['Big yellow excavator','الحفّارة الصفراء'],[
- ['On a low line, draw equal wheels. Leave two wheel widths between them.','ارسم عجلتين متساويتين على خطّ منخفض يسارًا واترك فراغًا بعرض عجلتين.',ground(176,401,151)+fill(tracks,ink)+fill('M84 327H255A29 29 0 0 1 255 385H84A29 29 0 0 1 84 327Z',cool)+guide('M19 356H320')+[84,255].map(x=>c(x,356,27,steel,4)).join('')],
+ ['On a low line, draw equal wheels. Leave two wheel widths between them.','ارسم عجلتين أسفل اليسار واترك بينهما عرض عجلتين.',ground(176,401,151)+fill(tracks,ink)+fill('M84 327H255A29 29 0 0 1 255 385H84A29 29 0 0 1 84 327Z',cool)+guide('M19 356H320')+[84,255].map(x=>c(x,356,27,steel,4)).join('')],
  ['Wrap a long loop around the wheels. Keep the top and bottom flat.','ارسم إطارًا طويلاً حول العجلتين واجعل أعلاه وأسفله مستقيمين.',l(tracks,5)],
  ['Fit three smaller wheels between them. Dot the two big wheels.','ضع ثلاث عجلات أصغر بينهما. أضف نقطة وسط كل عجلة كبيرة.',[127,169,211].map(x=>c(x,356,15,chrome,3.4)+c(x,356,6,steel,0)).join('')+[84,255].map(x=>c(x,356,8,navy,0,'solid')).join('')],
  ['Set a low box on a thin platform just above the wheels.','ارسم صندوقًا منخفضًا على قاعدة رفيعة فوق العجلات مباشرة.',r(75,298,191,15,4,steel,4)+p(base,gold,5)+fill('M31 279H294V299H50Q32 299 31 279Z',ochre)],
@@ -103,7 +103,7 @@ lesson('vintage',4,['Vintage motor car','سيّارة كلاسيكية'],[
  ['Inside each tyre, draw a white ring around an oval hubcap.','في كل إطار ارسم غطاءً بيضاويًا للعجلة وحوله حلقة بيضاء.',rim(105,298,.82)+rim(286,336,1)],
  ['Wrap an arch over each wheel. Thicken the shadow on the right.','ارسم قوسًا فوق كل عجلة. زِد سمك الظلّ يمين كل قوس.',p(wheelShadow,wine,3.3)],
  ['Add two round headlights. Put the far one slightly higher.','ارسم مصباحين دائريين وارفع البعيد قليلًا.',lamp(347,273,1)+lamp(458,258,.86)],
- ['Add a small grille below the lights. Add three sloping bars.','ارسم شبكًا صغيرًا مستدير الزوايا أسفل المصباحين. أضف ثلاثة قضبان مائلة.',p(grille,navy,3.4)+l('M372 299L436 290M373 306L434 297M375 313L433 304',2.3)],
+ ['Add a small grille below the lights. Add three sloping bars.','ارسم شبكة تحت المصباحين وأضف ثلاثة خطوط مائلة.',p(grille,navy,3.4)+l('M372 299L436 290M373 306L434 297M375 313L433 304',2.3)],
  ['Curve the bumper under the grille. Mark a narrow band of light.','قوّس الصدّام تحت الشبك وحدّد شريطًا رفيعًا للضوء.',p(bumper,steel,3.7)+fill('M340 340Q403 333 485 312L483 319Q395 344 344 352Z',chrome)+l('M342 349Q397 342 484 318',1.9)],
  ['Outline the door below the middle window. Add a short handle.','حدّد الباب تحت النافذة الوسطى وأضف مقبضًا قصيرًا.',l(door,2.5)+r(180,233,26,6,3,chrome,2.5)],
  ['Erase the guides. Shade the glass at the top. Leave bright streaks.','امسح خطوط المساعدة. ظلّل أعلى النوافذ واترك لمعة في كلّ منها.',shade('M85 184Q100 139 151 124L153 147Q120 143 85 184ZM173 120Q207 116 222 122L236 150Q196 140 174 144ZM246 122Q292 112 333 121L341 136Q310 128 253 133Z',navy)+l('M107 187L138 148M121 187L144 157M187 194L221 144M205 194L230 155M310 196L339 149M328 193L345 165',2.2)],
@@ -150,12 +150,12 @@ lesson('airport',5,['Ready for takeoff','لحظة الإقلاع'],[
  ['Draw a frame. Place a low horizon with a dot in the middle.','ارسم إطارًا وخطّ أفق منخفضًا. ضع نقطة في منتصف الخطّ.',skyPaint+groundStripes+l(frame,3.7)+l('M22 295H498',2)+c(260,295,3,'none',2,'guide')+guide('M260 295V444')],
  ['From the dot, spread two light lines down to the runway corners.','من النقطة، مدّ خطّين خفيفين إلى ركني المدرج في الأسفل.',guide('M56 444L260 295L464 444')],
  ['Trace the runway. Stop just below the dot and join the sides.','تتبّع جانبي المدرج وتوقّف أسفل النقطة بقليل ثم صِل بينهما.',runway],
- ['Make six centre stripes. Shorten them and shrink the gaps towards the dot.','ارسم ستّ شرطات في الوسط. قصّرها وضيّق الفراغات كلّما اقتربت من النقطة.',marks],
+ ['Make six centre stripes. Shorten them and shrink the gaps towards the dot.','ارسم ستّ شرطات تصغر وتتقارب نحو النقطة.',marks],
  ['Add a row of round lights on each side. Draw the closest ones biggest.','أضف صفّ مصابيح دائرية على كل جانب. اجعل أقربها إليك أكبرها.',markerLights],
  ['On the left, taper a tower upwards. Widen its top into a platform.','ارسم برجًا على اليسار يضيق في الأعلى. وسّع قمّته لتشكّل منصّة.',tower],
  ['Balance a wide room on the platform. Divide its glass into four panes.','ضع غرفة عريضة على المنصّة. اقسم الواجهة الزجاجية إلى أربعة ألواح.',deck],
  ['Cap the tower with a flat roof. Put a thin aerial on top.','أضف سقفًا مسطّحًا للبرج وارسم فوقه هوائيًا رفيعًا.',r(38,150,99,9,3,cream,3.2)+l('M88 150V127',3)+c(88,127,3.7,coral,2.6)],
- ['Across the runway, arch a roof over a wide hangar door.','على الجانب الآخر من المدرج، قوّس سقفًا فوق باب عريض لحظيرة الطائرات.',hangar],
+ ['Across the runway, arch a roof over a wide hangar door.','ارسم بابًا عريضًا بسقف مقوّس يمين المدرج.',hangar],
  ['Tilt a long guide up to the right. Lightly mark the width of the plane.','أمِل خطًّا طويلاً إلى أعلى اليمين. حدّد بخفّة عرض جسم الطائرة.',plane(guide('M-10 0H357M85 -26H280M85 27H280'))],
  ['From the middle, sweep the far wing up and back. Flatten its tip.','من الوسط مدّ الجناح البعيد إلى الأعلى والخلف واجعل طرفه مسطّحًا.',farJet],
  ['Hang a small engine under that wing. Curve an oval around its mouth.','علّق محرّكًا صغيرًا أسفل الجناح وارسم فتحة بيضاوية في مقدّمته.',farEngine],

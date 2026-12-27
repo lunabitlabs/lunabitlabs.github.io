@@ -77,7 +77,7 @@ lesson('football',3,['Football kick','ركلة كرة القدم'],[
  ['Follow the arm guides. Round each hand and add a little thumb.','تتبّع خطّي الذراعين ودوّر اليدين. أضف إبهامًا لكل يد.',p('M139 148L87 166L54 150Q47 132 41 139L43 146Q21 135 23 150Q28 161 48 166L83 190Q91 197 151 173Z',light,4)+p('M247 124L273 132L294 104Q291 90 299 93L301 99Q315 75 323 92Q326 103 311 115L284 153Q277 160 239 151Z',light,4)],
  ['Sweep the hair back. Put a small ear beside the cheek.','اسحب الشعر إلى الخلف وارسم أذنًا صغيرة بجانب الخدّ.',p(hair,cocoa,4)+p('M155 84C132 70 132 106 156 104',light,3.5)],
  ['Look towards the ball. Add eyes, a nose and a smile.','وجّه العينين نحو الكرة. أضف أنفًا وابتسامة.',dot(184,81,4.7,ink)+dot(208,78,4.5,ink)+l('M174 71L184 73M200 70L208 67M197 83L201 88L196 90M181 97Q192 104 202 95',3.1)],
- ['Erase the guides. Draw a five-sided patch on the ball and join it to five edge patches.','امسح خطوط المساعدة. ارسم شكلًا خماسيًا على الكرة وصِل زواياه بخمس بقع على الحافة.',patches+l('M433 207L421 193M453 214L463 201M453 233L468 245M434 238L420 257M422 220L402 226',2.8)]
+ ['Erase the guides. Join a five-sided patch to five spots on the ball’s rim.','امسح الدليل. صِل زوايا شكل خماسي بخمس بقع على طرف الكرة.',patches+l('M433 207L421 193M453 214L463 201M453 233L468 245M434 238L420 257M422 220L402 226',2.8)]
 ],e(191,427,100,7,'#efdfc7',0)+
  paint('M183 163L192 205Q209 216 241 209Q204 220 184 216Z','#c82e48')+
  paint('M177 154L207 145L210 153L204 190L193 193L199 157L180 163Z','#fff9de')+
@@ -133,7 +133,7 @@ const shirt=p('M197 388Q258 461 323 388C357 410 401 388 442 433Q351 458 260 458Q
  paint('M117 427Q148 405 195 400Q177 417 163 441Z','#5bc2b1')+
  paint('M409 435Q357 420 346 404Q399 408 430 431Z','#2a6f81');
 lesson('face',4,['Portrait in soft light','وجه في ضوء ناعم'],[
- ['Draw a light oval and centre line. Mark eyes halfway down, then nose and mouth.','ارسم بخفّة شكلًا بيضاويًا وخطًّا في وسطه. حدّد العينين في المنتصف ثم الأنف والفم.',axes],
+ ['Draw a light oval and centre line. Mark eyes halfway down, then nose and mouth.','ارسم بيضاويًا بخفّة. حدّد الوسط والعينين ثم الأنف والفم.',axes],
  ['Trace the forehead. Narrow the cheeks towards a rounded chin.','تتبّع الجبهة. ضيّق الخدّين باتجاه ذقن مستديرة.',p(head,skin,3.2)+cheeks+guide('M260 47V360M145 198H375M201 262H319M204 299H316')],
  ['Draw the neck behind the jaw. Slope the shoulders down gently.','ارسم الرقبة خلف الفكّ وأمِل الكتفين قليلًا إلى الأسفل.',neck],
  ['Part the hair just left of centre. Curve the left side down to the shoulder.','افرُق الشعر يسار الوسط قليلًا. قوّس الجانب الأيسر حتى الكتف.',p(hairL,hair,3.1)],
@@ -180,7 +180,7 @@ const leaves=paint('M21 120Q58 159 110 122Q134 151 180 118Q211 115 214 98Q225 11
  paint('M30 98Q31 68 74 72Q106 25 142 50Q104 45 86 85Q56 73 30 98Z','#d3e77e')+
  paint('M149 48Q190 32 193 73Q172 53 149 48Z','#d3e77e');
 lesson('park',5,['Catch in the park','لعبة الكرة في الحديقة'],[
- ['Sketch a light horizon. Add a low line on the left and a higher one on the right.','ارسم أفقًا خفيفًا فوق الوسط. حدّد الأرض بخطّ منخفض يسارًا وآخر أعلى منه يمينًا.',paint(arch,sky)+paint(field,'#b7d86d')+guide('M35 194H484M70 401H209M311 313H426')],
+ ['Sketch the horizon. Mark the ground lower on the left than on the right.','ارسم الأفق بخفّة. حدّد الأرض بخطّ يسارًا وآخر أعلى يمينًا.',paint(arch,sky)+paint(field,'#b7d86d')+guide('M35 194H484M70 401H209M311 313H426')],
  ['Start a winding path at the horizon. Widen the curves as they come closer.','ابدأ ممرًّا متعرّجًا عند الأفق ووسّع منحنياته كلّما اقترب.',p(path,'#ffd896',3)+paint('M273 265Q328 227 270 195Q355 219 283 274Q199 348 202 421L188 421Q189 347 273 265Z','#f2b76b')],
  ['Line the horizon with small round treetops. Leave the path in front.','ارسم قمم أشجار صغيرة مستديرة على الأفق واترك الممرّ أمامها.',p(far,'#72bfa4',2.6)+paint('M72 196Q153 155 198 179Q254 168 261 190Q175 191 72 196ZM314 192Q354 168 392 180Q445 150 476 201Z','#399d85')],
  ['On the left, draw a broad trunk. Split the top into two branches.','ارسم جذعًا عريضًا على اليسار واقسم أعلاه إلى فرعين.',p(trunk,'#b46e46',3.6)+paint('M57 180L69 193L98 152L113 168L88 211Q77 270 108 313L82 306L73 319L62 313Q84 241 57 180Z','#874037')],
@@ -196,7 +196,7 @@ lesson('park',5,['Catch in the park','لعبة الكرة في الحديقة'],
  ['Reach both arms up to catch the ball. Round the hands.','مدّ الذراعين إلى الأعلى لالتقاط الكرة ودوّر اليدين.',outline(girlArms,3.2)+outline(nearArm,3.2)],
  ['Draw one leg down to the lower line. Bend the other leg back.','مدّ ساقًا إلى الخطّ السفلي واثنِ الأخرى للخلف.',outline('M113 315L105 343L70 332L66 345L111 363Q118 364 123 357L138 323ZM148 326L163 358L168 393L182 392L182 350L168 326Z',3.5)+p('M69 329L58 325L47 352Q52 364 65 345ZM166 389L183 385Q205 389 203 400L166 401Z',night,3.7)],
  ['Put the ball between the children, above their hands. Add a curved stripe.','ضع الكرة بين الطفلين فوق اليدين وارسم شريطًا منحنيًا حولها.',c(257,142,26,yellow,3.6)+p('M235 129Q258 126 278 156L283 141Q265 119 244 120Z',coral,2.6)+spot(255,134,4,'#ffffdc')],
- ['Erase the guides. Add flat shadows under the children. Make the nearer one larger.','امسح خطوط المساعدة. أضف ظلّين تحت الطفلين واجعل الظلّ القريب أكبر.',shade('M76 402Q84 391 164 400L203 401Q186 412 115 411Q89 409 76 402ZM319 313Q345 308 386 313Q365 324 319 313Z','#5ead7c')],
+ ['Erase the guides. Draw two flat shadows. Make the nearer one bigger.','امسح خطوط المساعدة. أضف ظلّين تحت الطفلين واجعل الظلّ القريب أكبر.',shade('M76 402Q84 391 164 400L203 401Q186 412 115 411Q89 409 76 402ZM319 313Q345 308 386 313Q365 324 319 313Z','#5ead7c')],
  ['Add flowers on both sides. Keep the flowers far away small.','أضف زهورًا على الجانبين وصغّر الزهور البعيدة.',flower(432,354,1.1)+blade(461,344,.84)+flower(33,398,1.2)+blade(62,390,.77)+flower(254,244,.52)+flower(470,258,.49)]
 ],l('M355 135Q357 123 369 125M355 135Q351 128 341 130M280 157Q290 161 293 166M286 148Q299 151 304 160',2.3)+
  paint('M353 235L375 231L377 240L352 244Z','#71c7e9')+paint('M120 293Q144 303 164 296L167 302Q145 309 117 299Z','#ffd28b')+
