@@ -1,0 +1,28 @@
+name: Check 25 new bilingual Doodle Steps lessons
+on:
+  push:
+    branches: ['checks/doodle-steps-131-5f2a52d']
+permissions:
+  contents: read
+jobs:
+  tablet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      matrix:
+        panel: [820x1180, 1180x820, 768x1024, 1024x768, 744x1133, 1133x744, 1024x1366, 1366x1024]
+    env:
+      PANEL: ${{ matrix.panel }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+      - run: npm ci && npm run build && npm run check
+      - run: npm install --ignore-scripts --no-save --package-lock=false playwright-core@1.56.1
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory _site > /dev/null 2>&1 &
+          node scripts/tablet.cjs
