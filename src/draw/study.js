@@ -17,10 +17,10 @@ const fmt=x=>+x.toFixed(1);
 const rim='M72 146 C72 81 394 81 394 146 C394 211 72 211 72 146Z';
 const handle='M392 156C484 85 514 236 391 260Q367 264 346 276L371 240C457 226 461 144 389 182Z';
 const bowl='M72 146 C78 257 128 325 232 325 C336 325 387 257 394 146 C394 211 72 211 72 146Z';
-const motif=many(7,i=>{
+const motif=[3,2,4,1,5,0,6].map(i=>{
  let x=107+42*i,y=242-(i-3)**2*2.15;
  return spin((3-i)*-8,x,y,m('M'+x+' '+(y-13)+'q18 13 0 26q-18 -13 0 -26Z',i%2?gold:cream,2.6))
-});
+}).join('');
 register({id:'teacup',level:3,title:['Porcelain teacup','فنجان شاي'],steps:[
  ['Draw a faint centre line. Mark the width of the rim and the height of the cup.','ارسم محوراً خفيفاً وحدّد عرض الفوّهة وارتفاع الفنجان.',g('M233 76V385M59 146H408M145 325H321')],
  ['Draw a low, wide oval around the top line. Match the curves on both sides.','ارسم شكلاً بيضاوياً عريضاً حول الخطّ العلوي واجعل الجانبين متماثلين.',m(rim,cream,5)],
@@ -31,7 +31,7 @@ register({id:'teacup',level:3,title:['Porcelain teacup','فنجان شاي'],ste
  ['Draw a wider oval for the saucer. Leave the part behind the cup hidden.','ارسم شكلاً بيضاوياً أعرض للصحن واترك الجزء المخفي خلف الفنجان.',m('M117 279C-13 304 16 381 233 381C450 381 479 304 349 279Q327 303 297 314L297 332C292 352 174 352 169 332L169 314Q139 302 117 279Z','#bde6df',4.5)],
  ['Give the saucer thickness. Follow the front curve a little lower down.','أظهر سماكة الصحن بخطّ يتبع منحنى الحافّة الأمامية من الأسفل.',m('M40 325C57 419 408 419 426 325C415 400 50 400 40 325Z',turquoise,3.8)],
  ['Wrap a band around the cup. Curve both lines like the rim.','أحط الفنجان بشريط يتبع خطّاه انحناءة الفوّهة.',m('M75 180C124 231 342 231 391 180Q384 222 362 257C295 288 170 288 104 257Q82 221 75 180Z',turquoise,4)],
- ['Start at the middle of the band. Repeat a little diamond on each side.','ابدأ من وسط الشريط وكرّر شكل المعيّن الصغير على الجانبين.',motif],
+ ['Start with one diamond in the middle. Add three on each side.','ارسم معيّنًا في الوسط وأضف ثلاثة على كلّ جانب.',motif],
  ['Lift two wisps of steam above the tea. Erase the guides.','ارسم خيطين متعرّجين من البخار فوق الشاي ثم امسح خطوط المساعدة.',line('M207 132C242 88 178 76 209 34M264 130C285 89 244 74 264 56',3.5)]
 ],finish:color('M94 146C125 107 339 104 374 151C324 121 150 127 94 156Z','#8f4427')+line('M207 132Q213 125 215 114M264 130Q270 119 271 111',3.5)+
 color('M333 190Q370 181 387 164L384 180Q364 195 328 201ZM316 276Q335 272 349 265Q318 316 246 321Q295 307 316 276','#70b8b7')+
@@ -68,6 +68,7 @@ color('M112 267L126 272L122 292L109 285ZM251 304L264 305L264 322L252 320Z',wood)
 const petal=(i,outer)=>spin(i*30+(outer?15:0),260,172,
  m(outer?'M237 115Q224 65 260 32Q296 63 283 115Q260 148 237 115Z':'M238 116C221 81 245 45 260 18C285 52 297 82 282 116L260 134Z',outer?'#f4a32d':'#ffda57',3.8));
 const ring=(n,outer,start)=>many(n,i=>petal(i+start,outer));
+const seeds=indices=>indices.map(i=>spin(i*18,260,172,e(260,119,3,5,gold,1.9,'solid'))).join('');
 register({id:'sunflower',level:3,title:['Sunflower','دوّار الشمس'],steps:[
  ['Sketch a circle above the middle of the page. Add a smaller circle inside.','ارسم دائرة خفيفة فوق وسط الصفحة وداخلها دائرة أصغر.',ge(260,172,147,147)+ge(260,172,64,64)],
  ['Divide the circles into quarters. The crossing point is the centre of the flower.','قسّم الدائرتين إلى أرباع. نقطة التقاطع هي مركز الزهرة.',g('M101 172H419M260 16V329')],
@@ -79,7 +80,9 @@ register({id:'sunflower',level:3,title:['Sunflower','دوّار الشمس'],ste
  ['Repeat on the left to complete the back row.','كرّر الخطوة على اليسار ليكتمل الصفّ الخلفي.',ring(6,true,6)],
  ['In each gap across the top half, add a longer, pointed petal.','ضع بتلة أطول ومدبّبة في كلّ فراغ في النصف العلوي.',ring(6,false,-2)],
  ['Complete the lower petals. Trace the smaller circle over their bases.','أكمل البتلات السفلية ثم تتبّع الدائرة الصغيرة فوق قواعدها.',ring(6,false,4)+oval(260,172,67,67,'#9f5233',5)],
- ['Draw a second ring in the centre. Add little seed marks around it.','ارسم حلقة ثانية في الوسط وأضف حولها علامات صغيرة للبذور.',oval(260,172,41,41,'#6d3940',3.7)+many(20,i=>spin(i*18,260,172,e(260,119,3,5,gold,1.9,'solid')))],
+ ['Draw a smaller circle. Put one seed above, below and on each side.','ارسم دائرة أصغر. ضع بذرة فوقها وأخرى تحتها وبذرة على كلّ جانب.',oval(260,172,41,41,'#6d3940',3.7)+seeds([0,5,10,15])],
+ ['For extra seeds, try four in each gap on the right.','إن أردت بذورًا أكثر، جرّب رسم أربع بذور في كلّ فراغ على اليمين.',seeds([1,2,3,4,6,7,8,9])],
+ ['If you like, fill the gaps on the left in the same way.','إن أردت، املأ الفراغات على اليسار بالطريقة نفسها.',seeds([11,12,13,14,16,17,18,19])],
  ['Erase your guides. Put a short crease down the centre of each long petal.','امسح خطوط المساعدة ثم ارسم طيّة قصيرة في وسط كلّ بتلة طويلة.',many(12,i=>spin(i*30,260,172,line('M260 97Q255 80 260 56',2.6)))]
 ],finish:many(12,i=>spin(i*30,260,172,color('M245 91Q237 73 257 34Q246 70 251 94Z','#fff09a')+color('M268 91Q276 77 270 51Q279 76 273 90Z','#ffc03d')))+
 many(47,i=>{const t=i*2.4,r=5.1*Math.sqrt(i);return dot(fmt(260+Math.sin(t)*r),fmt(172+Math.cos(t)*r),2.85,i%3?'#ca7740':'#efb85e')})+
@@ -92,12 +95,19 @@ const shape='M47 258C105 212 158 156 257 155C349 154 419 202 475 233C404 285 354
 const iris='M184 169C171 189 163 211 166 239C171 290 215 322 263 321C319 320 357 276 356 226C355 202 346 183 338 170Q261 140 184 169Z';
 const center=[261,227];
 const radial=(i,r1,r2)=>{const t=i*2.3999632;const pt=(r,a)=>fmt(center[0]+r*Math.cos(a))+' '+fmt(center[1]+r*Math.sin(a));return 'M'+pt(r1,t)+'Q'+pt(.5*(r1+r2),t+.022)+' '+pt(r2,t-.008)};
-const ring=many(34,i=>spin(i*360/34,261,227,line('M261 '+(178-i%3)+'Q263 169 261 '+(157+i%10),1.9)));
-const lashRoots=[[110,206],[137,186],[157,174],[177,166],[199,158],[220,154],[243,152],[267,152],[287,154],[310,159],[332,165],[351,172],[367,180],[382,188],[397,196],[412,204],[426,213],[438,218],[451,222]];
+const rays=(start,count)=>many(count,j=>{
+ const i=start+j;
+ return spin(i*360/24,261,227,line('M261 '+(178-i%3)+'Q263 169 261 '+(158+i%10),2.1));
+});
+// Points follow the upper lid. The lashes lean towards the outer corner in little fans.
+const lashRoots=[[108,207],[132,190],[155,177],[179,166],[200,159],[219,156],[236,153],[258,153],[273,153],[298,156],[312,160],[331,165],[352,174],[362,178],[381,187],[392,192],[402,197],[419,205],[429,209]];
 const lashes=lashRoots.map(([x,y],i)=>{
- const l=15+Math.sin(Math.PI*i/22)*13+4*Math.sin(i*1.8),a=i*2.5-12;
- return p('M'+x+' '+(y+1)+'q'+fmt(a*.9-1)+' '+fmt(-l*.3)+' '+fmt(a)+' '+fmt(-l)+'q'+fmt(3-a*.12)+' '+fmt(l*.69)+' '+fmt(5-a)+' '+fmt(l+1)+'Z',K,1.3,'solid')
-}).join('');
+ const length=[11,14,15,18,19,23,20,24,21,25,22,27,26,21,27,24,19,24,18][i];
+ const lean=[-9,-8,-6,-4,-3,-5,1,1,6,5,11,10,13,17,19,24,26,25,29][i];
+ const tipX=x+lean,tipY=y-length;
+ return p('M'+x+' '+y+'Q'+(x+lean*.15)+' '+(y-length*.65)+' '+tipX+' '+tipY+
+  'Q'+(x+lean*.25+4)+' '+(y-length*.5)+' '+(x+4)+' '+(y+1)+'Z',K,1.1,'solid');
+});
 const hatches=lashRoots.slice(3,16).map(([x,y],i)=>line('M'+x+' '+(y+7)+'l-6 '+(7+i%4),1.7)).join('');
 const brow='M54 173C114 68 230 35 341 79Q398 100 457 140Q400 123 331 111Q209 77 86 169Q57 190 54 173Z';
 register({id:'eye',level:4,title:['Light in the eye','بريق العين'],steps:[
@@ -107,9 +117,13 @@ register({id:'eye',level:4,title:['Light in the eye','بريق العين'],step
  ['Use a faint circle to plan the iris. It tucks behind the upper lid.','حدّد مكان القزحية بدائرة خفيفة. يختفي طرفها العلوي خلف الجفن.',ge(261,227,95,95)],
  ['Trace only the visible part of the iris. Let its bottom touch the lower lid.','تتبّع الجزء الظاهر من القزحية فقط. اجعل أسفلها يلامس الجفن السفلي.',m(iris,'#45aeaa',5.6)],
  ['Draw the pupil in the centre. Outline a round reflection at its upper left before shading.','ارسم البؤبؤ في الوسط. حدّد لمعة دائرية أعلى اليسار قبل التظليل.',e(261,227,43,43,K,4,'solid')+oval(232,198,16,16,'white',2.7)+oval(252,218,6,6,'white',2.2)],
- ['Add short spokes around the pupil. Vary their lengths so the texture feels natural.','أضف خطوطاً قصيرة حول البؤبؤ. نوّع أطوالها ليبدو النسيج طبيعياً.',ring],
+ ['Draw five short rays from the pupil. Make some longer.','ارسم خمسة خطوط قصيرة تخرج من البؤبؤ كالأشعّة. أطِل بعضها.',rays(0,5)],
+ ['Continue down the right side. Leave tiny gaps.','تابع حول الجانب الأيمن واترك فراغات صغيرة.',rays(5,7)],
+ ['Add as many rays as you like on the left. Keep the glint white.','أضف ما تشاء من الأشعّة على اليسار. اترك اللمعة بيضاء.',rays(12,12)],
  ['Darken the upper lash line. Add the crease above it with a lighter stroke.','غلّظ خطّ الرموش العلوي وأضف ثنية الجفن فوقه بخطّ أخفّ.',p('M51 254C129 173 183 143 260 145C372 146 434 216 487 219L475 236C412 213 357 158 258 158C164 158 113 210 51 254Z',K,2.4,'solid')+line('M91 201C189 93 317 97 415 179',3.5)],
- ['Curve upper lashes away from the lid. Tip the outer ones toward the temple.','اثنِ الرموش العلوية بعيداً عن الجفن وأمِل الخارجية نحو الصدغ.',lashes],
+ ['Start near the left corner. Curl a few lashes upwards.','ابدأ قرب الزاوية اليسرى. قوّس بضعة رموش إلى أعلى.',lashes.slice(0,5).join('')],
+ ['Make the middle lashes longer. Leave small gaps.','أطِل رموش الوسط واترك فراغات صغيرة.',lashes.slice(5,12).join('')],
+ ['Bend the last lashes to the right in little groups.','أمِل الرموش الأخيرة إلى اليمين في مجموعات صغيرة.',lashes.slice(12).join('')],
  ['Draw a second curve just under the eye. Add a few finer lashes along the outside.','أضف منحنى تحت العين مباشرةً وارسم رموشاً رفيعة عند الطرف الخارجي.',line('M92 291Q252 398 457 254',2.9)+many(9,i=>line('M'+(311+i*15)+' '+fmt(317-i*2.5-i*i*.53)+'q'+(3+i)+' 10 '+(7+i)+' '+(13-(i%3)*2),2.4))],
  ['Build the brow with a broad arch. Taper the end and shade in the direction of the hairs.','ارسم الحاجب بقوس عريض يضيق عند طرفه وظلّله باتجاه نموّ الشعر.',m(brow,'#764335',3.7)+line('M65 168L88 135M80 165L104 132M105 145L139 113M157 110Q200 83 228 84M284 86Q349 92 388 117',2.4)],
  ['Erase the guides. Hatch the shadow below the upper lid and keep the reflections white.','امسح خطوط المساعدة. ظلّل تحت الجفن العلوي بخطوط مائلة واترك اللمعتين بيضاوين.',hatches]
@@ -133,15 +147,18 @@ register({id:'rose',level:4,title:['Garden rose','وردة جورية'],steps:[
  ['Follow the guide with two gently bending lines. Leave space at the top for the petals.','اتبع الخطّ بخطّين ينحنيان برفق واترك مكاناً للبتلات في الأعلى.',m('M249 243C249 320 195 331 235 431L253 426C214 329 270 327 267 242Z','#83af6d',4.5)],
  ['Grow one leaf from each side. Pinch each wide curve into a pointed tip.','ارسم ورقة على كلّ جانب. أغلِق كلّ منحنى عريض بطرف مدبّب.',m(left,'#5ca472')+m(right,'#3d9275')],
  ['Bend a vein toward each tip and branch off into smaller veins.','ارسم عرقاً ينحني نحو طرف كلّ ورقة ثم أضف عروقاً متفرّعة منه.',line('M220 368Q133 366 49 309M168 362L133 329M144 354L112 371M253 333Q350 325 441 251M316 319L347 283M349 308L390 317',3)],
- ['Add three narrow points beneath the flower and two small thorns along the stem.','أضف ثلاثة أطراف رفيعة تحت الزهرة وشوكتين صغيرتين على الساق.',m(calyx,leaf,3.7)+m('M230 327L208 315L225 342ZM239 397L260 376L235 380Z',leaf,3.2)],
+ ['Draw three points under the rose. Add two thorns to the stem.','ارسم ثلاثة رؤوس مدبّبة تحت الوردة. أضف شوكتين على الساق.',m(calyx,leaf,3.7)+m('M230 327L208 315L225 342ZM239 397L260 376L235 380Z',leaf,3.2)],
  ['Trace a loose, uneven bowl around the oval. Break the top edge into soft waves.','تتبّع محيط الشكل البيضاوي كوعاء غير منتظم واجعل حافّته العليا متموّجة.',m(bloom,scarlet,4.8)],
  ['Cup a side petal around each edge. Overlap their tips at the bottom.','لفّ بتلة حول كلّ جانب ودع طرفيهما يتداخلان في الأسفل.',m('M108 109Q172 129 188 175Q216 218 305 241L262 273Q116 264 107 166Q79 137 108 109Z',deep)+m('M407 135Q359 132 331 183Q305 220 215 249L257 273Q371 261 382 216Q442 190 407 135Z','#d33a56')],
  ['Wrap a pair of softer petals around the middle. Let their inner edges curl back.','ارسم بتلتين حول الوسط واجعل حافتيهما الداخليتين تلتفّان إلى الخلف.',m('M176 70Q152 113 216 164L275 188L231 237Q172 211 154 166Q127 125 108 109Q123 62 176 70Z',coral)+m('M308 46C368 69 340 161 241 172L269 226Q338 207 363 149L380 92Q366 37 308 46Z',coral)],
  ['Turn a short spiral into a tightly folded bud at the centre.','حوّل خطّاً حلزونياً قصيراً إلى برعم ملتفّ في الوسط.',m('M186 127C169 64 293 38 329 98C352 153 244 196 186 127Z','#de415d')+m('M210 121C207 78 281 65 304 110Q279 144 237 138Q219 137 210 121Z',coral,3.5)+m('M233 130C226 93 281 86 285 122Q263 102 247 126Z',deep,3.2)],
  ['Bring one broad petal forward. Fold its top edge outward like a ribbon.','أضف بتلة عريضة في المقدّمة واثنِ حافّتها العليا إلى الخارج كشريط.',m('M165 153C239 170 237 97 315 136Q338 151 321 174Q287 194 243 222Q182 207 165 153Z',scarlet)+m('M165 153C239 170 237 97 315 136Q272 128 231 176Q194 200 165 153Z',blush,3.4)],
  ['Bend the last petal down over the base. Keep its rim light.','اثنِ البتلة الأخيرة إلى أسفل فوق قاعدة الزهرة واترك حافّتها فاتحة.',m('M108 166C167 200 212 168 262 193Q303 215 382 216Q366 282 238 273Q129 252 108 166Z',scarlet)+m('M108 166C167 200 212 168 262 193Q303 215 382 216Q341 241 249 208Q223 194 171 201Q134 205 108 166Z',blush,3.2)],
- ['Erase the oval. Hatch under the left fold. Shorten the strokes as you approach the light.','امسح الشكل البيضاوي. ظلّل تحت الطيّة اليسرى بخطوط تقصر كلّما اقتربت من الضوء.',many(8,i=>line('M'+(177+i*8)+' '+(212-i*.25)+'l-6 '+(16-i*1.6),2.1))],
- ['Deepen the shadow below the right fold with longer strokes. Keep the curled lip white.','عمّق الظلّ أسفل الطيّة اليمنى بخطوط أطول. اترك حافّتها الملتفّة بيضاء.',many(7,i=>line('M'+(266+i*7)+' '+(225+i*1.9)+'l-8 '+(24-i*2),2))]
+ ['Erase the oval. Hatch under the left fold. Shorten the strokes as you approach the light.','امسح الشكل البيضاوي. ظلّل تحت الطيّة اليسرى بخطوط تقصر كلّما اقتربت من الضوء.',many(8,i=>line('M'+(174+i*8)+' '+[204,204,203,203,203,203,203,204][i]+'l-6 '+fmt(15-i*1.45),2.1))],
+ ['Deepen the shadow below the right fold with longer strokes. Keep the curled lip white.','عمّق الظلّ أسفل الطيّة اليمنى بخطوط أطول. اترك حافّتها الملتفّة بيضاء.',many(8,i=>line('M'+(259+i*6)+' '+[214,216,218,220,222,224,225,227][i]+'l-8 '+(23-i*1.4),2))],
+ ['Shade the small curl in the centre. Keep its top edge light.','ظلّل الطيّة الصغيرة في وسط الوردة واترك حافّتها العليا فاتحة.',
+  p('M236 128Q249 117 269 116L252 124Q244 128 236 128Z','#91203e',0,'tone')+
+  line('M242 124l-2 3M248 121l-3 5M254 119l-3 5M260 118l-2 3',1.45)]
 ],finish:color('M264 334Q327 332 445 252Q421 327 365 342Q315 350 275 332Z','#217965')+
 color('M65 319Q127 319 180 350L130 331Z','#9ec16b')+line('M220 368Q133 366 49 309M168 362L133 329M144 354L112 371M253 333Q350 325 441 251M316 319L347 283M349 308L390 317',2.5)+
 color('M207 255Q299 289 359 229Q290 281 207 255Z',deep)+

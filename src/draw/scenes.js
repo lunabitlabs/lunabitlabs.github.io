@@ -35,13 +35,13 @@ const lesson=(id,title,steps,finish='')=>register({id,level:5,title,steps,finish
  const house=(dir,d0,d1,t,c)=>block(dir,d0,d1,t,.608,c)+roof(dir,d0,d1,t);
  const mid=(dir)=>opening(dir,108,133,-.69,-.29,deep,true)+opening(dir,92,115,-.06,.608,teal)+opening(dir,62,76,-.68,-.25,deep)+opening(dir,65,79,.01,.608,plum);
  const flags=()=>{
-  let out=l('M70 93Q260 194 450 118',2.4);
-  const pos=t=>[70+380*t,93+202*t-177*t*t];
-  for(let i=0;i<11;i++){
-   let d=.05+i*.082;
+  let out=l('M64 80Q274 136 484 78',2.4);
+  const pos=t=>[64+420*t,80+112*t-114*t*t];
+  for(let i=0;i<9;i++){
+   let d=.14+i*.071;
    const A=pos(d),B=pos(d+.068),C=pos(d+.034);
-   out+=poly([A,B,[C[0]+(B[1]-A[1])*.55,C[1]+27]], [rose,gold,teal,cream][i%4],2);
-  }return out+e(70,93,3.6,3.6,plum,2)+e(450,118,3.6,3.6,plum,2);
+   out+=poly([A,B,[C[0]+(B[1]-A[1])*.55,C[1]+19]], [rose,gold,teal,cream][i%4],2);
+  }return out+e(64,80,3.6,3.6,plum,2)+e(484,78,3.6,3.6,plum,2);
  };
  lesson('street',['Seaside lane','زقاق على البحر'],[
   ['Draw a square frame and a horizon just below the middle. Mark the vanishing point at its centre.','ارسم إطاراً مربعاً وخط الأفق أسفل المنتصف بقليل. ضع نقطة التلاشي في وسط الخط.',r(21,20,478,424,blue,0)+frame()+guide('M21 250H499')+vp(260,250)],
@@ -55,9 +55,10 @@ const lesson=(id,title,steps,finish='')=>register({id,level:5,title,steps,finish
   ['Repeat the arches farther away. Shrink both their width and height.','كرّر الأقواس في البيوت الأبعد. قلّل العرض والارتفاع معاً.',mid(-1)+mid(1)],
   ['Hang a curved string across the lane. Space small triangular flags along it.','علّق حبلاً منحنياً بين جانبي الزقاق. وزّع عليه أعلاماً مثلثة صغيرة.',flags()],
   ['Draw the sea at the horizon. Add a tiny sailboat inside the opening.','ارسم البحر عند الأفق. أضف قارباً شراعياً صغيراً في الفراغ بين البيوت.',r(204,250,112,34,'#3db7bf',2)+p('M238 261H281L274 269H245Z',rose,2)+p('M257 257V224L238 257ZM262 257V230L277 257Z',white,2)+l('M216 266h13M273 275h23M292 257h10',1.6)],
-  ['Add the sun, a cloud and two birds. Keep the sky open around the boat.','أضف الشمس وسحابة وطائرين. اترك السماء حول القارب واسعة.',sun(275,77,32)+cloud(214,104,.83)+gull(253,209,.73)+gull(282,197,.6)],
+  ['Add the sun, a cloud and two birds. Keep the sky open around the boat.','أضف الشمس وسحابة وطائرين. اترك السماء حول القارب واسعة.',sun(275,66,29)+cloud(219,88,.83)+gull(253,209,.73)+gull(282,197,.6)],
   ['Draw paving lines across the road. Leave larger gaps between them as you come closer.','ارسم خطوط البلاط عبر الطريق. زِد المسافات بينها كلما اقتربت منك.',l('M183 309H337M147 337H373M92 378H428M34 423H486M242 284L158 444M278 284L362 444',1.65)],
-  ['Cast a diagonal shadow from the right wall. Hatch it lightly and erase your guides.','مدّ ظلّاً مائلاً من الجدار الأيمن. ظلّله بخطوط خفيفة وامسح خطوط المساعدة.',tint('M316 284L499 395V442H421L243 284Z','#634978',.26)+loop(9,i=>l('M'+(333+7*i)+' '+(350+3*i)+'l-8 10',1.3))],
+  ['Erase the guides. Trace the right wall’s base. Slant a line beside it.','امسح خطوط المساعدة. تتبّع أسفل الجدار الأيمن وارسم بجانبه خطًّا مائلًا.',l('M316 284L499 395',2.7)+l('M243 284L421 442',1.4).replace('stroke-width','stroke="#aa796a" stroke-width')],
+  ['Shade between the two lines with short slanting strokes.','ظلّل بين الخطّين بخطوط قصيرة مائلة.',p('M316 284L499 395V442H421L243 284Z','#634978',0,'tone').replace('fill=', 'opacity=".26" fill=')+loop(9,i=>l('M'+(333+7*i)+' '+(350+3*i)+'l-8 10',1.3))],
   ['Add a pot of leaves by each doorway. Make the farther pot smaller.','أضف أصيصاً بأوراق قرب كل باب. اجعل الأصيص الأبعد أصغر.',e(108,400,53,8,'#b6785e',0)+e(377,351,36,6,'#9a7374',0)+plant(92,370,1.02)+plant(383,333,.6)]
  ],frame());
 }
@@ -121,12 +122,12 @@ const lesson=(id,title,steps,finish='')=>register({id,level:5,title,steps,finish
 // A layered coastal landscape. Far forms stay quieter and less detailed than the foreground.
 {
  const light=(y,w,h)=>poly([[351-w,y],[351+w,y],[351+w+h*.114,y+h],[351-w-h*.114,y+h]],rose,3.1);
- const grass=(x,y,s)=>g(p('M-29 0Q-33 -18 -9 -2Q-34 -44 -6 -14Q-6 -55 4 -19Q19 -40 14 -12Q27 -24 30 -15Q32 -7 20 0Z',teal,2.8),x,y,s);
+ const grass=(x,y,s)=>g(q('M-29 0Q-33 -18 -9 -2Q-34 -44 -6 -14Q-6 -55 4 -19Q19 -40 14 -12Q27 -24 30 -15Q32 -7 20 0Z',teal),x,y,s);
  const bloom=(x,y,s)=>g(l('M0 3Q5 -19 0 -32',2.8)+p('M2 -15Q24 -28 17 -18Q14 -11 2 -15M2 -8Q-24 -29 -14 -14Q-11 -8 2 -8Z',mint,2.7)+e(0,-34,8,8,gold,2.3)+e(0,-34,3,3,rose,0),x,y,s);
  const wave=(x,y,s)=>g(l('M0 0q7 5 14 0q7 5 14 0',2.5),x,y,s);
  lesson('lighthouse',['Lighthouse bay','خليج المنارة'],[
   ['Frame your view. Set the horizon a little below centre and sketch a faint vertical line on the right third.','حدّد إطار المشهد. ارسم الأفق أسفل المنتصف بقليل وخطّاً عمودياً خفيفاً عند الثلث الأيمن.',r(21,20,478,424,'#93e1e8',0)+frame()+guide('M21 239H499M351 20V444')+r(21,239,478,205,'#3cbbbf',2.8)],
-  ['Draw a large morning sun in the open sky on the left. Overlap one edge with a cloud.','ارسم شمس الصباح كبيرة في سماء الجهة اليسرى. اجعل سحابة تغطّي جزءاً منها.',sun(140,118,52)+cloud(87,141,1.03)+cloud(223,78,.71)],
+  ['Draw a large morning sun in the open sky on the left. Overlap one edge with a cloud.','ارسم شمس الصباح كبيرة في سماء الجهة اليسرى. اجعل سحابة تغطّي جزءاً منها.',sun(137,92,46)+cloud(87,126,1.03)+cloud(223,78,.71)],
   ['Sketch distant peaks. Keep the outlines soft and let them meet the sea.','ارسم قمماً بعيدة بخطوط رقيقة تنتهي عند البحر.',p('M21 206L51 183L76 193L130 151L157 166L176 163L272 239H21Z','#92afc7',2.3)+q('M130 154L135 175L118 172L75 195Z',cream)+p('M499 148L446 189L432 178L372 239H499Z','#92afc7',2.3)],
   ['Bring a darker headland in from the left. Stop just below the horizon to make it look closer.','ارسم رأساً صخرياً أغمق من اليسار. توقّف أسفل الأفق بقليل ليبدو أقرب.',p('M21 207Q62 198 93 224L133 230L156 255H21Z','#487e94',3)+p('M21 203Q61 180 100 215L130 220L136 230L91 225Q54 202 21 213Z',mint,2.6)],
   ['Build the near cliff with large broken angles. Set its base well below the distant shore.','شكّل الجرف القريب بزوايا كبيرة غير منتظمة. اجعل قاعدته أخفض بكثير من الشاطئ البعيد.',p('M499 210L422 226L386 216L323 225L273 237L258 265L263 285L232 321L192 336L181 360H499Z','#8e6270',3.8)+p('M274 238L298 254L284 311L301 320L270 360H181L192 336L232 321L263 285L258 265Z','#d5836c',3.3)],
@@ -138,7 +139,9 @@ const lesson=(id,title,steps,finish='')=>register({id,level:5,title,steps,finish
   ['Curve the path away from the door. Widen it gradually as it comes toward you.','مدّ الممرّ من الباب بخطوط منحنية. زِد عرضه تدريجياً كلما اقترب منك.',p('M345 236Q417 243 427 262L497 287Q463 240 359 235Z','#ffdc96',2.3)],
   ['Draw a tiny boat in the bay. Use two uneven triangles to show the sails catching the wind.','ارسم قارباً صغيراً في الخليج. شكّل الشراعين بمثلثين مختلفين كأنّ الريح تدفعهما.',p('M92 317H170L157 329H106Z',rose,3)+p('M130 312V260L98 312ZM136 312V273Q154 284 161 312Z',cream,3)],
   ['Add short ripples near the boat and two curved birds above the cliffs.','أضف تموّجات قصيرة قرب القارب وطائرين بخطوط منحنية فوق الجروف.',wave(59,287,.68)+wave(175,281,.54)+wave(202,302,.75)+wave(76,336,1.1)+wave(115,355,1.4)+wave(166,371,1.25)+wave(189,264,.51)+gull(232,145,1.15)+gull(270,117,.84)],
-  ['Draw the nearest bank across the lower edge. Add tall flowers to give the view depth.','ارسم الضفّة الأقرب عند الحافة السفلى. أضف أزهاراً طويلة لإبراز العمق.',p('M21 349Q79 351 139 397Q212 396 304 339Q399 275 499 298V444H21Z','#72be85',3.7)+p('M21 411Q71 375 152 414Q265 466 380 383Q446 349 499 369V444H21Z','#35988b',3.5)+grass(64,398,1.05)+grass(455,354,.98)+bloom(94,408,1.17)+bloom(47,397,.74)+bloom(405,381,1.4)+bloom(437,388,1.08)+bloom(466,396,1.25)],
+  ['Draw two curvy banks across the bottom. Keep the boat in view.','ارسم ضفّتين منحنِيَتَين أسفل المشهد. اترك القارب ظاهرًا.',p('M21 349Q79 351 139 397Q212 396 304 339Q399 275 499 298V444H21Z','#72be85',3.7)+p('M21 411Q71 375 152 414Q265 466 380 383Q446 349 499 369V444H21Z','#35988b',3.5)],
+  ['Draw a flower on the left. Give it two leaves and a round top.','ارسم زهرة يسارًا بساق وورقتين ودائرة في الأعلى.',grass(64,398,1.05)+grass(455,354,.98)+bloom(94,408,1.17)],
+  ['Add a smaller flower beside it. Put three on the right.','أضف زهرة أصغر بجانبها. ارسم ثلاث زهرات على اليمين.',bloom(47,397,.74)+bloom(405,381,1.4)+bloom(437,388,1.08)+bloom(466,396,1.25)],
   ['Remove the guides. Shade the right edge of the lighthouse and add slanting cracks to the rocks.','امسح خطوط المساعدة. ظلّل الجانب الأيمن من المنارة وأضف شقوقاً مائلة في الصخر.',tint('M365 114H378L392 230L373 233Z','#514975',.24)+loop(9,i=>l('M'+(373+i*1.24)+' '+(128+i*11)+'l-7 6',1.5))+l('M272 271L277 286L268 307M208 342L233 336L247 323M330 268L317 298M373 270L356 299L359 308',2.7)]
  ],q('M171 242H251V246H171ZM33 311H70V315H33ZM140 340H173V344H140ZM124 364H144V367H124Z','#bdfff3')+tint('M362 233L393 231L451 215L420 211Z',teal,.28)+frame());
 }

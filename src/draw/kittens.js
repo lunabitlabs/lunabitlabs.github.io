@@ -23,9 +23,9 @@ const decks=[
  ['Plant one paw','ثبّت كفّاً','From under the chin, curve down to the ground. Round the paw and bring the line back up.','من تحت الذقن انزل بخطّ منحنٍ إلى الأرض. دوّر الكفّ ثم اصعد بالخطّ.'],
  ['Reach up','ارفع الكفّ','Stretch the other leg up toward the butterfly. Round the toes like three little bumps.','مدّ الساق الأخرى نحو الفراشة. ارسم الأصابع مثل ثلاثة تلال صغيرة.'],
  ['Curl the tail','لفّ الذيل','Start behind the back foot. Sweep the tail up, curl the tip and follow the curve back.','ابدأ من خلف القدم وارفع الذيل ثم لفّ طرفه. عُد بخطّ يتبع المنحنى.'],
- ['Add whiskers','أضف الشوارب','Flick two lines out from each cheek. On the raised paw, draw a pad and three little dots.','ارسم خطّين على كلّ خدّ. أضف وسادة صغيرة وثلاث نقاط على الكفّ المرفوعة.'],
+ ['Add whiskers','أضف الشوارب','Try an oval and three dots on the paw. Add two whiskers on each cheek.','إن شئت، ارسم بقعة بيضاويّة وثلاث نقاط على الكفّ. ثم ارسم شعرتين على كلّ خدّ.'],
  ['Draw the wings','ارسم الجناحين','Draw one big loop and one small loop on each side of the butterfly’s body.','ارسم جسم الفراشة، ثم ارسم على كلّ جانب حلقة كبيرة وأخرى صغيرة.'],
- ['Little tufts','خصل صغيرة','Erase the guides. Make a row of short strokes under the chin, then follow the curve of the tail.','امسح خطوط المساعدة. ارسم صفّاً من الخطوط القصيرة تحت الذقن ثم اتبع انحناءة الذيل بخطوط مماثلة.']
+ ['Little tufts','خصل صغيرة','Erase the guides. If you like, add short fur under the chin and on the tail.','امسح خطوط المساعدة. إن شئت، أضف شعرًا قصيرًا تحت الذقن وعلى الذيل.']
  ]];
 
 decks.forEach((deck,level)=>{

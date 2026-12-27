@@ -31,7 +31,7 @@
  const lancet=(y,h)=>at(0,y,p('M-2.7 '+h+'V4Q-2.7 1 0 0Q2.7 1 2.7 4V'+h+'Z',recess,1.35)+
    at(0,h,p('M-4 1H4L2 6H-2Z',ochre,1.2)+l('M-4 3H4',1)));
  const slots=lancet(122,62)+lancet(219,47)+
-   mirror(p('M12 184H14.5V188L12 192Z',sand,1.25));
+   p('M12 184H14.5V188L12 192Z M-12 184H-14.5V188L-12 192Z',sand,1.25);
  const mesh=(y,n)=>run(n,i=>at(0,y+4.75*i,wash('M-1.7 0L0 -2L1.7 0L0 2Z',sand)));
  // Fluted brackets, projecting circular balcony, one ring of short arches.
  const ledge=p('M-18 95Q0 92 18 95V101L13 107Q0 105 -13 107L-18 101Z',stone,1.9)+
@@ -62,7 +62,7 @@
     mirror(wash('M17 288H28V372H17ZM199 282H215V374H199Z',sand)+
      l('M29 288V374M199 289V374',1.55));
  const sideDome=mirror(p('M36 273C36 244 80 244 80 273Z',stone,2.05)+finial(58,251,.68)+r(32,271,52,5,sand,1.6));
- const windows=b=>mirror(row([45,72,99,126,153,180],b));
+ const leftWindows=[45,72,99,126,153,180],rightWindows=leftWindows.map(x=>520-x);
  const screen=p('M-10 374V309Q-10 297 0 294Q10 297 10 309V374Z',ochre,1.85)+
     p('M-7 360V309Q-7 301 0 298Q7 301 7 309V360Z',recess,1.35)+
     wash('M-6 359V309Q-6 304 0 300Q-4 308 -3 314V359Z',shade)+
@@ -147,9 +147,12 @@
  add('Draw one low wall in front of the towers. Add a small half dome at each end.',
  'ارسم جداراً منخفضاً أمام المئذنتين. أضف قبّة صغيرة على كلّ طرف.',
  wing+sideDome,'The outer wall','الجدار الخارجيّ');
- add('Leave space for the entrance. Draw six tall arched recesses on each side, matching the gaps between them.',
- 'اترك فراغاً للمدخل. ارسم ستّ فتحات مقوّسة طويلة على كلّ جانب مع تساوي المسافات بينها.',
- windows(screen),'Repeat the arches','كرّر العقود');
+ add('Draw six tall arches on the left. Leave equal gaps.',
+ 'ارسم ستة أقواس طويلة يسارًا. اترك فراغات متساوية بينها.',
+ row(leftWindows,screen),'Six arches','ستة أقواس');
+ add('Copy the six arches on the right. Keep the middle clear.',
+ 'كرّر الأقواس الستّة يمينًا. اترك الوسط فارغًا.',
+ row(rightWindows,screen),'Matching arches','أقواس متماثلة');
  add('Bring the entrance forward with a tall rectangular block. Let its smaller dome hide the bottom of the large one.',
  'أبرز المدخل بكتلة مستطيلة عالية. اجعل قبّته الأصغر تحجب أسفل القبّة الكبرى.',
  porchDome+porch,'The entrance dome','قبّة المدخل');
@@ -159,9 +162,19 @@
  add('Divide the door down the middle. Hang a lantern above the seam and add a band of square patterns on each side.',
  'اقسم الباب من المنتصف وعلّق فانوساً فوق الخطّ الفاصل. أضف شريطاً بزخارف مربّعة على كلّ جانب.',
  doors+lamp+bands,'Door and lantern','الباب والفانوس');
- add('Cross diagonal lines to make diamonds in the screens. Add smaller points around the main dome.',
- 'قاطع خطوطاً مائلة لتشكّل معيّنات في النوافذ، وأضف رؤوساً أصغر حول القبّة الكبرى.',
- windows(pattern+trellis)+ornament,'Geometric details','الزخارف الهندسيّة');
+ // The inset is a temporary guide. The dotted frame and enlarged pattern disappear together.
+ const lattice=pattern+trellis;
+ const inset=dot(176,89,42,null,2,'guide')+
+   guide('M165 55L187 77L165 99L187 121M187 55L165 77L187 99L165 121').replace('stroke-width','style="stroke-dasharray:none" stroke-width');
+ add('Look at the big example. Cross two zigzags in the first window.',
+ 'انظر إلى المثال المكبّر. ارسم خطّين متعرّجين يتقاطعان في أوّل نافذة.',
+ inset+at(45,0,lattice),'Cross two zigzags','خطّان متعرّجان');
+ add('If you like, copy the diamonds in the other windows.',
+ 'إن أحببت، كرّر المعيّنات في النوافذ الأخرى.',
+ row(leftWindows.slice(1).concat(rightWindows.slice().reverse()),lattice),'Extra patterns','زخارف إضافيّة');
+ add('Add three little points on each side of the big dome.',
+ 'أضف ثلاثة رؤوس صغيرة على كلّ جانب من القبّة الكبيرة.',
+ ornament,'Dome details','زخرفة القبّة');
  add('Make the steps wider as they come towards you. Keep the joints pointing towards the vanishing point.',
  'وسّع الدرجات كلّما اقتربت منك ووجّه فواصلها نحو نقطة التلاشي.',
  steps,'Widen the steps','وسّع الدرج');
@@ -187,7 +200,8 @@ const g=(x,y,s,body)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+body
 const pair=body=>body+'<g transform="translate(520 0) scale(-1 1)">'+body+'</g>';
 const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const tone=(d,col)=>p(d,col,0,'tone');
-const arch='M199 317V285Q196 272 207 269Q207 257 220 255Q223 243 237 243Q245 235 260 230Q275 235 283 243Q297 243 300 255Q313 257 313 269Q324 272 321 285V317';
+const leftArch='M260 230Q245 235 237 243Q223 243 220 255Q207 257 207 269Q196 272 199 285V317';
+const rightArch='M260 230Q275 235 283 243Q297 243 300 255Q313 257 313 269Q324 272 321 285V317';
 const sky=flat('M35 283C24 171 85 39 230 33C397 12 477 125 482 283Z','#8cdbea')+
  flat('M40 229Q174 134 309 177Q433 214 461 171L481 278H40Z','#b4ebea')+
  flat('M70 130Q74 112 96 115C104 83 156 86 159 116Q185 112 192 130Z',white)+
@@ -229,8 +243,10 @@ register({id:'bab',level:5,title:['Bab Al Bahrain','باب البحرين'],step
  ['Build matching pairs of narrow piers at the sides. Check the gaps before adding their caps.','أضف دعامتين ضيّقتين على كلّ جانب. قارن المسافات ثم ارسم أعلى كلّ دعامة.',
  pair(buttress(91,144,16)+buttress(157,144,12))+
  l('M169 138V317M351 138V317M199 130V228M321 130V228M108 154H156M364 154H412M170 141H198M322 141H350M200 136H320',2.5)],
- ['Mark the peak under the centre of the roof. Join each upright to it with four rounded lobes.','ضع قمة العقد تحت منتصف السقف. صِل كلّ جانب بالقمة بأربعة أقواس صغيرة.',
- p(arch+'Z',dark,4)+tone(arch+'Z',dark)],
+ ['Start at the peak in the middle. Curve down the left in four bumps.','ابدأ من القمّة في الوسط. انزل بأربعة أقواس صغيرة على اليسار.',
+ l(leftArch,4)],
+ ['Start at the peak again. Match the curves on the right.','عُد إلى القمّة. كرّر الأقواس على اليمين.',
+ l(rightArch,4)+tone(leftArch+'H321V285Q324 272 313 269Q313 257 300 255Q297 243 283 243Q275 235 260 230Z',dark)],
  ['Repeat the arch just inside. Widen the shadow on the left where the sun cannot reach.','كرّر العقد من الداخل. وسّع الظلّ على اليسار حيث لا يصل ضوء الشمس.',
  p('M215 316V290Q213 279 222 276Q223 267 233 265Q236 256 249 256L266 247L284 256Q295 256 298 266Q309 268 309 278Q318 281 316 293V316Z',shade,2.7)+
  flat('M215 311H316V316H215Z','#64506c')+
@@ -400,14 +416,23 @@ register({id:'bab',level:5,title:['Bab Al Bahrain','باب البحرين'],step
   fill('M'+z(x+w*.05,y+1)+'h'+n(w*.31)+'V'+n(255+d-3)+'h-'+n(w*.31)+'Z',beam);
  }).join('')));
  const rail=(s,a,b)=>p('M'+pt(s,34,a)+side(s,186,a)+side(s,186,b)+side(s,34,b)+'Z',beam,2.2);
- step('Cross the braces','ارسم دعامات متقاطعة',
- 'Join the posts along the converging lines. Cross each pair of braces within its own shrinking gap.',
- 'صِل القوائم على امتداد الخطوط المتلاقية. ارسم دعامتين متقاطعتين في كلّ فراغ حسب عرضه.',
- atBoth(s=>depths.slice(1).map((d,i)=>{
-  const a=depths[i]+depths[i]*.05,b=d*.95;
-  const x='M'+pt(s,a,.49)+side(s,b,.94)+'M'+pt(s,a,.94)+side(s,b,.49);
+ const brace=(s,i)=>{
+  const d=depths[i+1],a=depths[i]*1.05,b=d*.95;
+  const x='M'+pt(s,a,.49)+side(s,b,.88)+'M'+pt(s,a,.88)+side(s,b,.49);
   return ink(x,1.1+d*.042)+p(x,'none',.7+d*.02).replace('fill="none"','fill="none" stroke="'+wood+'"');
- }).join('')+rail(s,.36,.45)+rail(s,.89,.96)+depths.slice(3).map(d=>dot(299+s*.8*d,255+d*.40,d*.013)).join('')));
+ };
+ step('Join the posts','صِل القوائم',
+ 'Join the tops of the posts on each side. Add a low rail too.',
+ 'صِل قمم الأعمدة على كلّ جانب. ارسم حاجزًا ثانيًا أسفل الأوّل.',
+ atBoth(s=>rail(s,.36,.45)+rail(s,.89,.96)+depths.slice(3).map(d=>dot(299+s*.8*d,255+d*.40,d*.013)).join('')));
+ step('The first X','أوّل تقاطع',
+ 'Cross two lines in the nearest gap on the left.',
+ 'ارسم خطّين متقاطعين في أقرب فراغ على اليسار.',
+ brace(-1,4));
+ step('Towards the gate','نحو البوّابة',
+ 'Repeat on both sides. Leave the tiniest gaps empty.',
+ 'كرّر التقاطع على الجانبين. اترك أصغر الفراغات فارغة.',
+ brace(-1,3)+brace(-1,2)+brace(1,4)+brace(1,3)+brace(1,2));
  step('Cast diagonal shadows','ألقِ ظلالاً مائلة',
  'Erase the construction lines. Cast the right rail’s shadow across the planks to the left, widening it towards you.',
  'امسح خطوط البناء. مُدّ ظلّ الدرابزين الأيمن إلى اليسار فوق الألواح، ووسّعه باتجاهك.',

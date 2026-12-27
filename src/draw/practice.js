@@ -118,7 +118,7 @@ add('fox',['Sleepy fox','الثعلب النعسان'],[
   mirror(182,line('M111 192Q131 215 151 192',7))+p('M168 256Q182 251 196 256Q199 263 182 272Q165 263 168 256Z',ink,2,'solid')],
  ['Start behind the right ear and arch down for the back.','ابدأ خلف الأذن اليمنى وارسم قوسًا ينزل ليشكّل الظهر.',
   line(foxBack,7)],
- ['Curl the tail under the face and up to a point.','لفّ الذيل تحت الوجه وارفع طرفه للأعلى.',
+ ['From the back, curl the tail past the left cheek. Stop at chin height.','من الظهر لفّ الذيل إلى ما بعد الخدّ الأيسر. توقّف عند مستوى الذقن.',
   line('M454 281'+tailEdge,7)],
  ['From the tip, brush past the chin and curl up.','ارسم من طرف الذيل خطًّا يلامس الذقن ثم ينحني للأعلى.',
   line('M48 284'+tailTop,6)],
@@ -187,7 +187,7 @@ add('toucan',['Perched toucan','طائر الطوقان'],[
   line(tail,6)+line('M84 364Q99 384 129 384',5)],
  ['Put a long branch just below the bird.','ارسم غصنًا طويلًا تحت الطائر مباشرةً.',
   p(branch,'#d8905f',6)+flat('M169 353Q299 364 440 350L436 361H176Z','#b36756')],
- ['Curl two little toes over the branch on each foot.','ارسم إصبعين منحنيين فوق الغصن لكلّ قدم.',
+ ['Draw two short legs. Curl two toes over the branch on each foot.','ارسم ساقين قصيرتين. ارسم لكلّ قدم إصبعين يلتفّان حول الغصن.',
   line('M215 315L211 331M251 301L261 331',7)+foot+'<g transform="translate(48 0)">'+foot+'</g>']
 ],flat('M367 339Q330 320 334 283Q372 285 375 322Q377 263 431 263Q428 312 386 325Q415 306 438 323Q415 344 367 339Z',mint)+
  flat('M354 301Q370 326 373 339H382Q400 324 418 325Q401 319 382 332Q393 299 416 276Q393 287 378 324Q377 334 376 334Z',teal)+
@@ -233,8 +233,16 @@ const box=p('M230 202L280 200V215H230Z',deep,4)+p('M182 213L303 209L338 219L331 
  wash('M209 303L329 294L328 304L208 313Z','#ee8931');
 const heart=p('M272 292C266 284 240 273 241 257C243 240 264 240 272 253C280 237 304 239 304 256Q303 273 272 292Z',red,4)+
  wash('M272 288Q300 263 297 248Q311 262 272 288Z',ruby);
-const arms=p('M336 229L380 251L371 271L334 251Z',sky,4)+link(375,261,413,222,12,sky)+pivot(375,261)+
- link(184,244,116,247,13,sky)+link(116,247,95,295,13,sky)+pivot(116,247)+c(184,244,20,blue,4)+c(184,244,8,sky,3);
+// The bars stop at the elbows, leaving the two pivot circles visible.
+const elbows=pivot(116,247)+pivot(375,261);
+const leftArm=p('M183 231L123 234A15 15 0 0 1 124 260L185 257Z',sky,4)+
+ wash('M133 236L176 234L175 239L133 241Z','#6684cb')+
+ p('M125 259L107 300L83 290L101 249A15 15 0 0 0 125 259Z',sky,4)+
+ wash('M103 254L87 289L92 291L107 257Z','#6684cb')+
+ c(184,244,20,blue,4)+c(184,244,8,sky,3);
+const rightArm=p('M336 229L371 247A15 15 0 0 0 361 266L334 251Z',sky,4)+
+ p('M373 246L404 214L422 230L390 263A15 15 0 0 0 373 246Z',sky,4)+
+ wash('M390 259L417 231L413 227L388 252Z','#6684cb');
 const legs=p('M216 315L247 313L222 366L197 353Z',sky,4)+link(209,358,152,350,14,sky)+pivot(209,358)+
  p('M281 311L323 308L355 334L338 356Z',sky,4)+link(347,345,343,399,14,sky)+pivot(347,345);
 const boots=p('M147 316L166 323L147 379Q143 392 130 388L107 380L113 355Q116 343 129 344L135 323Q138 315 147 316Z',blue,5)+
@@ -249,7 +257,9 @@ add('robot',['Marching robot','روبوت يمشي'],[
  ['Add a smile and a ball on a short antenna.','ارسم ابتسامة وهوائيًّا قصيرًا ينتهي بكرة.',say+aerial],
  ['Show the front, side and top of the chest box.','ارسم واجهة صندوق الصدر وجانبه وسطحه.',box],
  ['Centre a heart on the front of the box.','ارسم قلبًا وسط واجهة الصندوق.',heart],
- ['Bend the arms in opposite directions at round elbows.','اثنِ الذراعين باتجاهين متعاكسين عند مرفقين مستديرين.',arms],
+ ['Draw a round elbow on each side. Put a small circle inside each.','ارسم مرفقًا مستديرًا على كلّ جانب. ضع دائرة صغيرة داخل كلّ مرفق.',elbows],
+ ['Join the left elbow to the box. Bend the arm down.','صِل المرفق الأيسر بالصندوق. اثنِ الذراع إلى أسفل.',leftArm],
+ ['Join the right elbow to the box. Bend this arm up.','صِل المرفق الأيمن بالصندوق. اثنِ هذه الذراع إلى أعلى.',rightArm],
  ['Draw two C-shaped claws. Turn one up.','ارسم مخلبين كالهلال ووجّه أحدهما للأعلى.',claw(95,295,18)+claw(413,222,-139)],
  ['Bend one leg back. Step forward with the other.','اثنِ ساقًا للخلف ومدّ الأخرى للأمام.',legs],
  ['Rest one boot flat. Tip the lifted boot down.','ضع حذاءً على الأرض وأمِل الآخر نحو الأسفل.',boots],
@@ -300,7 +310,7 @@ add('sneaker',['Lightning high-top','حذاء البرق'],[
  ['Wrap one panel around the heel and one around the toe.','ارسم رقعة حول الكعب وأخرى على مقدّمة الحذاء.',heel+toe],
  ['Draw a curved strip down the front for the laces.','ارسم شريطًا منحنيًا على طول فتحة الرباط.',facing],
  ['Space five circles along the strip. Tilt each lace a little more.','وزّع خمس دوائر على الشريط وزِد ميل الرباط تدريجيًّا.',clips+laces],
- ['Erase the guides. Fit a lightning bolt on the side.','امسح خطوط المساعدة وارسم صاعقة على الجانب.',g('translate(46 72) scale(.76)',side)],
+ ['Erase the guides. Fit a lightning bolt on the side.','امسح خطوط المساعدة وارسم صاعقة على الجانب.',g('translate(43 65) scale(.72)',side)],
  ['Add two air holes and a seam above the tread.','أضف ثقبين للتهوية وخطّ خياطة على النعل.',eyelets+seam]
 ],holesToe+wash('M268 244Q300 268 341 279L321 293Q281 271 268 244Z','#dae6fa')+
  wash('M75 208L81 208L90 245L79 243Z',sky)+
@@ -385,8 +395,9 @@ add('macaw',['Flying macaw','ببغاء المكاو الطائر'],[
  const central=solid('M249 68L271 68Q260 94 260 127Q252 109 249 68Z')+
    both(solid('M196 76Q218 78 240 99Q220 93 176 82ZM138 103Q198 97 245 128L214 121L230 142Q173 107 123 117Z')+
    solid('M209 148Q241 151 260 169Q238 161 209 148Z'));
- const sides=both(solid('M105 139Q142 126 173 144Q138 139 92 172ZM87 187Q112 192 133 210Q105 199 76 200Z')+
-   solid('M73 227Q97 215 134 218Q91 233 58 255ZM65 280Q102 251 162 260Q116 270 64 309Z')+
+ const temples=both(solid('M105 139Q142 126 173 144Q138 139 92 172Z')+solid('M87 187Q112 192 133 210Q105 199 76 200Z'));
+ const sides=both(
+   solid('M73 227Q97 215 134 218Q91 233 58 255Z')+solid('M65 280Q102 251 162 260Q116 270 64 309Z')+
    solid('M80 331Q102 294 159 288Q126 303 103 344L89 322Z'));
  const bridge=both(l('M219 227Q220 247 235 267L240 284',3)+solid('M151 222Q187 239 210 219Q203 240 188 256Q190 243 183 239Z'));
  const shadows='<g opacity=".62">'+tone('M362 99Q406 122 426 185L402 167Q381 135 362 99ZM305 228Q289 258 282 286L295 291L319 249Z',dark)+'</g>'+
@@ -406,7 +417,8 @@ add('macaw',['Flying macaw','ببغاء المكاو الطائر'],[
   ['Join two round cheeks. Add a dark curve below them.','صِل خدّين مستديرين وأضف منحنى داكنًا تحتهما.',muzzle],
   ['Round the corners of a triangle for the nose. Darken the nostrils.','دوّر زوايا مثلّث للأنف وغمّق فتحتيه.',nose],
   ['Erase the guides. Taper the forehead stripes towards the middle.','امسح خطوط المساعدة. ضيّق خطوط الجبهة نحو الوسط.',central],
-  ['Curve the side stripes inwards. Vary their widths.','احنِ الخطوط الجانبيّة نحو الداخل وغيّر عرضها.',sides],
+  ['Draw two pointed stripes beside each eye.','ارسم خطّين مدبّبين بجانب كلّ عين.',temples],
+  ['Add three stripes on each cheek. Make some wider.','أضف ثلاثة خطوط على كلّ خدّ. اجعل بعضها أعرض.',sides],
   ['Shade the right side of the face. Keep the left side bright.','ظلّل يمين الوجه واترك يساره مضيئًا.',shadows],
   ['Add tiny dots and sweep the whiskers out in long strokes.','أضف نقاطًا صغيرة ومدّ الشوارب بخطوط طويلة.',whiskers]
  ]);
@@ -471,12 +483,12 @@ add('macaw',['Flying macaw','ببغاء المكاو الطائر'],[
    flat('M130 220Q255 261 393 219L396 224Q259 266 125 224Z','#ffda65');
  const low=p('M121 310Q260 356 399 310Q393 324 381 342Q260 381 139 342Q127 325 121 310Z',clay,3.3)+
    l('M129 325Q260 367 391 325',2.5);
- const petals=both(p('M253 321Q198 317 190 270Q228 272 253 321Z',teal,3.1)+
-   p('M219 310Q171 305 161 267Q183 268 192 284Q199 300 219 310Z',aqua,2.7))+
-   p('M260 252Q300 288 260 323Q220 288 260 252Z',sea,3.5)+e(260,290,7,15,gold,2.6);
+ const petals=p('M260 252Q300 288 260 323Q220 288 260 252Z',sea,3.5)+e(260,290,7,15,gold,2.6)+
+   both(p('M253 321Q198 317 190 270Q228 272 253 321Z',teal,3.1)+
+   p('M219 310Q171 305 161 267Q183 268 192 284Q199 300 219 310Z',aqua,2.7));
  const drops=both(p('M151 247Q160 268 147 292Q125 279 151 247Z',sea,3)+e(178,249,6,6,ivory,2.5)+
    e(225,263,5,5,ivory,2.5))+l('M197 280L232 306M323 280L288 306',2.3);
- const diamonds=repeat(7,i=>{const x=(i-3)*36,y=234-2.1*(i-3)**2;return g('translate('+(260+x)+' '+y+') rotate('+((3-i)*6.5)+')',p('M-11 0L0 -7L11 0L0 7Z',ivory,2.2))});
+ const diamonds=[3,2,4,1,5,0,6].map(i=>{const x=(i-3)*36,y=234-2.1*(i-3)**2;return g('translate('+(260+x)+' '+y+') rotate('+((3-i)*6.5)+')',p('M-11 0L0 -7L11 0L0 7Z',ivory,2.2))}).join('');
  const mid='<g opacity=".55">'+tone('M288 86Q282 154 327 186C385 250 358 351 261 398Q292 398 325 391C426 326 412 205 345 167Q290 130 318 81Z',teal)+'</g>'+
    l('M317 167Q338 180 345 195M330 165Q354 183 357 192M341 165Q361 178 369 191',2.3);
  const deep='<g opacity=".40">'+tone('M355 175C427 261 362 359 299 395L323 391C434 322 416 206 355 175Z M200 80Q211 100 208 111Q240 92 310 111L316 81Q250 95 200 80Z',sea)+'</g>'+
@@ -543,7 +555,9 @@ registerScene('cabin','Cabin on the lake','كوخ على البحيرة',[
  ['The roof','السقف','Join the roof ridge to the far corner. Give the front a thick rim.','صِل قمّة السقف بالزاوية البعيدة وأضف حافّة سميكة من الأمام.',p('M289 159L372 178L429 234L356 229Z',red,3.5)+fill('M300 166L371 181L386 197L322 188Z','#ff8160')+l('M314 166L379 230M343 172L403 231',2.1)+p('M217 225L289 154L361 225L353 232L289 170L225 233Z',cream,3.4)],
  ['The chimney','المدخنة','Stand the chimney upright. Curl a ribbon of smoke above it.','ارسم مدخنة عموديّة وفوقها شريط دخان ملتفّاً.',smoke+p('M370 189V154H391V205Z',clay,2.8)+r(366,149,29,10,sand,2.6,2)],
  ['Warm windows','نوافذ مضيئة','Add the door and windows. Tilt the side window to match the wall.','ارسم الباب والنوافذ. أمِل النافذة الجانبية مع الجدار.',r(249,233,36,61,clay,2.8,2)+e(277,267,2.6,2.6,honey,1.6)+r(300,233,32,33,lemon,2.8)+p('M365 239L397 242V265L365 267Z',lemon,2.7)+e(289,206,11,11,lemon,2.7)+l('M316 234V265M301 250H331M381 241V266M365 253H397M289 196V216',1.9)],
- ['A mirror image','صورة معكوسة','Flip the cabin below the shore. Shorten the walls but keep their width.','اقلب الكوخ أسفل الشاطئ. قصّر الجدران وحافظ على عرضها.',shadow+l('M38 336L55 367H60L75 403L93 360L105 359L99 346M151 342L174 378L191 348M434 343L454 385L476 336',2.25)+p('M231 316H347L415 323V355L347 360L289 399L231 360Z','#d88a67',2.6)+p('M231 360L289 399L367 389L415 355L347 360L289 394Z','#ea6956',2.4)+l('M347 316V360L289 399M250 317V354H284V317M301 331H331V352H301Z',2.15)+fill('M302 332H329V350H302Z',honey)],
+ ['A mirror image','صورة معكوسة','Draw the cabin in the water. Make the walls shorter and the roof point down.','ارسم انعكاس الكوخ في الماء بجدران أقصر وقمّة سقف تتّجه لأسفل.',shadow+p('M231 316H347L415 323V355L347 360L289 399L231 360Z','#d88a67',2.6)+p('M231 360L289 399L367 389L415 355L347 360L289 394Z','#ea6956',2.4)+l('M347 316V360L289 399',2.15)],
+ ['Door and window','الباب والنافذة','Draw the door and window directly below the ones above.','ارسم انعكاس الباب تحته مباشرةً. كرّر ذلك مع النافذة.',l('M250 317V354H284V317M301 331H331V352H301Z',2.15)+fill('M302 332H329V350H302Z',honey)],
+ ['Reflected trees','انعكاس الأشجار','Draw upside-down tree tips in the water. Put two on the left and one on the right.','ارسم قمم أشجار مقلوبة في الماء. ارسم اثنتين يسارًا وواحدة يمينًا.',l('M38 336L55 367H60L75 403L93 360L105 359L99 346M151 342L174 378L191 348M434 343L454 385L476 336',2.25)],
  ['Ripples','تموّجات الماء','Erase the guides. Break up the reflection with short horizontal strokes.','امسح خطوط المساعدة. قطّع الانعكاس بخطوط أفقيّة قصيرة.',fill('M196 328H256L229 332H182ZM281 345H379L359 350H258ZM208 363H277L256 369H218ZM302 375H417L397 381H287ZM239 391H305L279 396H226Z',blue)+ripples],
  ['Last light','آخر ضوء','Spread pools of sunlight below the sun. Leave water between them.','وزّع بقعاً من الضوء تحت الشمس واترك ماءً بينها.',glint+l('M130 326H168M116 342H157M132 351H175M104 369H164M84 395H169M144 412H192',2.3)],
  ['Birds in flight','طيور محلّقة','Draw two birds with paired curves. Make the distant one smaller.','استخدم قوسين لكل طائر واجعل الطائر البعيد أصغر.',l('M54 74Q70 68 77 81Q87 64 105 66M117 49Q127 44 135 54Q142 44 154 45',3)]
@@ -554,14 +568,19 @@ registerScene('cabin','Cabin on the lake','كوخ على البحيرة',[
 {
 const van=[410,228],rail=(x,y)=>[410+(x-410)*(y-228)/116,y];
 const sleeper=(y,h)=>poly([[Math.max(21,rail(85,y)[0]),y],rail(321,y),rail(323,y+h),[Math.max(21,rail(85,y+h)[0]),y+h]],wood,2.1);
-const wheel=(x,y,s)=>group(x,y,s,e(0,0,34,45,deep,3.5)+e(0,0,26,37,red,3)+l('M0 -36V36M-25 0H25M-18 -26L18 26M-19 26L19 -26',3.1)+e(0,0,8,10,honey,2.6));
+const hubs=[[286,305,1],[329,277,.71],[357,259,.50]];
+const wheels=draw=>hubs.map(([x,y,s])=>group(x,y,s,draw(s))).join('');
+const hub=e(0,0,6,7,honey,2.5);
+const rims=p('M-25 -2C-27 61 31 65 25 -30',deep,3)+
+ p('M-19 -6C-20 48 21 51 19 -26',red,2.6);
+const spokes=s=>l('M0 6V34M-4 4L-13 23M4 4L14 21'+(s>.6?'M-5 2L-18 8M6 0H19':''),2.2);
 const car=(x,y,s)=>group(x,y,s,e(22,52,9,14,deep,2.6)+e(61,30,7,10,deep,2.4)+
   p('M0 -73L72 -30V28L0 64Z','#f8b344',2.7)+p('M0 -75L74 -31V-20L0 -58Z',red,2.8)+
   p('M13 -40L34 -32V0L13 3ZM42 -29L59 -22V-2L42 0Z',teal,2.7)+l('M2 29L71 14',2.6));
 const cap=p('M224 114Q251 74 306 91L379 139Q378 149 368 150L293 116Q257 106 224 130Z',red,3.2)+fill('M230 113Q257 92 303 98L371 143L307 113Q262 96 230 122Z','#ff8260');
 const steam=p('M200 90C184 67 226 47 255 60C266 35 315 30 336 52C355 31 399 37 411 61Q447 44 461 72Q480 71 498 83L498 107Q477 96 449 102Q426 108 407 88Q390 104 360 90Q333 108 311 82Q297 94 271 87Q253 103 237 86Q219 83 216 90Z',paper,3)+
   fill('M206 86Q221 71 239 77Q256 90 270 77Q292 86 315 71Q331 94 361 80Q389 91 408 76Q426 97 449 93Q472 86 496 96V105Q474 94 449 100Q424 106 407 85Q386 102 360 87Q337 105 311 79Q287 94 271 84Q255 99 238 83Q217 81 214 89Z','#c2e7e5');
-const ribs=each(8,i=>l('M'+(94+i*23)+' 335L'+(81+i*26)+' 369',2.5));
+const ribs=each(7,i=>l('M'+(112+i*20)+' 335L'+(95+i*27)+' 369',2.5));
 registerScene('train','Steam express','القطار البخاري',[
  ['Vanishing point','نقطة التلاشي','Frame the view. Mark a point on the horizon near the right edge.','ارسم إطاراً وحدّد نقطة على الأفق قرب الحافّة اليمنى.',sky('#94dfea')+fill('M22 150Q248 103 498 122V241H22Z','#c2edf1')+fill('M22 228H498V442H22Z','#c1d976')+guide('M22 228H498')+e(...van,4,4,null,2,'guide')],
  ['Rail guides','خطوط السكّة','Draw two light lines from the dot, one to the left edge and one to the bottom.','ارسم من النقطة خطّين خفيفين، أحدهما للحافّة اليسرى والآخر للسفليّة.',guide('M21 383L410 228L192 444')],
@@ -569,14 +588,16 @@ registerScene('train','Steam express','القطار البخاري',[
  ['Steel rails','القضبان','Thicken each guide into a rail that tapers to the dot.','حوّل كلّ خطّ إلى قضيب يضيق باتجاه النقطة.',p('M21 378L410 228L21 388Z',cream,2.7)+p('M181 443L410 228L204 443Z',cream,2.7)+fill('M200 440L350 287L190 440Z',sand)],
  ['Rolling fields','الحقول','Add low hills and a long green bank beside the track.','ارسم تلالاً منخفضة وضفّة خضراء بمحاذاة السكّة.',p('M21 170Q118 130 196 174Q251 204 339 169Q435 131 499 178V228H21Z','#6cac9c',2.8)+p('M22 209Q158 171 267 214Q357 227 434 198L499 187V228H21Z','#5d9a72',2.3)+l('M277 443L410 228M21 367L410 228',2.2)],
  ['Carriages','العربات','Fit two carriages on the track. Shrink the distant one.','ضع عربتين على السكّة واجعل الأبعد أصغر.',car(380,228,.37)+car(337,228,.76)],
- ['Drive wheels','عجلات القطار','Draw three upright ovals along the near rail. Add spokes like a star.','ارسم ثلاث عجلات بيضاويّة على القضيب القريب. ارسم أسلاكها مثل نجمة.',wheel(349,267,.47)+wheel(316,277,.68)+wheel(270,286,1)],
- ['The frame','الهيكل','Connect the wheels with a sloping platform and a thin rod.','صِل العجلات بمنصّة مائلة وقضيب رفيع.',p('M188 231L367 226V252L192 294Z',plum,3.3)+p('M261 286L351 263Q358 267 351 272L267 297Q255 297 261 286Z',cream,2.5)+e(268,291,3.6,4,red,1.8)],
+ ['Wheel centres','مراكز العجلات','Draw three small circles above the rail. Make each one smaller to the right.','ارسم ثلاث دوائر صغيرة فوق السكّة. صغّرها نحو اليمين.',wheels(()=>hub)],
+ ['Wheel rims','حوافّ العجلات','Curve two U shapes around each circle. Leave the tops open.','ارسم قوسين حول كلّ دائرة من أسفل. اترك الأعلى مفتوحًا.',wheels(()=>rims+hub)],
+ ['Wheel spokes','أسلاك العجلات','Fan short lines down from each centre to the inner rim.','مدّ خطوطًا قصيرة من كلّ مركز إلى الحافّة الداخليّة أسفله.',wheels(spokes)],
+ ['The frame','الهيكل','Set the platform across the wheel tops. Join the centres with a rod.','ضع المنصّة فوق العجلات. صِل مراكزها بقضيب.',p('M188 231L367 226V246L192 350Z',plum,3.3)+p('M283 301L354 255Q362 253 360 263L289 309Q280 311 283 301Z',cream,2.5)+e(286,305,3.5,3.7,red,1.8)],
  ['Driver’s cab','مقصورة السائق','Build a tall cab. Lower the roof towards the far end.','ارسم مقصورة عالية ينخفض سقفها نحو الخلف.',p('M233 108H304L368 143V242L304 256H233Z',red,3.3)+fill('M305 114L366 144V238L305 253Z','#bc4243')+l('M304 110V255',2.5)+cap],
  ['Cab windows','نوافذ المقصورة','Fit a wide front window and two narrow side windows beneath the roof.','ارسم نافذة أماميّة عريضة ونافذتين جانبيّتين ضيّقتين تحت السقف.',r(248,127,42,56,deep,3.2,5)+p('M314 134L333 145V194L314 190ZM341 149L359 158V198L341 195Z',navy,2.8)+fill('M251 158L281 130H287V139L251 175ZM316 160L330 147V160L316 175ZM344 173L356 159V170L344 184Z',blue)+l('M269 128V183',2.4)],
  ['The boiler','المرجل','Join the cab to the round boiler. Its front edge is a tall oval.','صِل المقصورة بالمرجل المستدير. ارسم وجهه الأماميّ بيضاويّاً.',p('M177 137L285 160Q319 170 319 211Q319 253 284 267L177 303Z',teal,3.4)+fill('M189 142L279 161Q300 167 308 185L249 172Z',mint)+l('M238 150C295 166 297 250 249 277M267 157C315 172 315 243 273 270',3)+e(177,220,80,83,navy,3.6)],
  ['Steam stack','المدخنة','Widen the chimney at the top. Add a brass band around the rim.','وسّع أعلى المدخنة. أضف شريطاً نحاسيّاً حول حافّتها.',p('M188 138V125L173 100H238L223 125V147Z',deep,3.3)+r(169,90,73,15,honey,3.1,4)+l('M189 125H223',2.7)+p('M239 149V140Q253 124 266 142V154Z',honey,2.7)],
  ['Round plates','الأقراص الدائريّة','Nest two ovals inside the front. Place the lamp above them.','ارسم شكلين بيضاويّين متداخلين في الأمام وضع المصباح فوقهما.',e(177,222,67,69,teal,3.1)+e(177,222,50,52,deep,3.1)+e(177,222,21,22,honey,3.2)+e(177,222,9,10,red,2.2)+e(174,141,20,21,red,3.2)+e(174,141,13,14,lemon,2.5)+e(170,137,5,5,paper,0)],
- ['The guard','حاجز المقدّمة','Flare the guard out over the rails. Spread its bars like a fan.','وسّع الحاجز فوق القضبان وباعد بين أضلاعه مثل المروحة.',p('M83 325H268L300 374H56Z',red,3.4)+p('M94 334H254L277 369H76Z',plum,2.6)+ribs+r(73,288,206,40,red,3.2,6)+e(106,307,19,13,deep,3.2)+e(247,307,19,13,deep,3.2)+r(156,302,42,24,honey,2.8,4)],
+ ['The guard','حاجز المقدّمة','Flare the guard out over the rails. Spread its bars like a fan.','وسّع الحاجز فوق القضبان وباعد بين أضلاعه مثل المروحة.',p('M83 325H258L293 374H56Z',red,3.4)+p('M94 334H247L272 369H76Z',plum,2.6)+ribs+r(73,288,187,40,red,3.2,6)+e(105,307,19,13,deep,3.2)+e(230,307,19,13,deep,3.2)+r(146,296,42,24,honey,2.8,4)],
  ['A trail of steam','سحابة بخار','Erase the guides. Curl steam from the chimney back over the carriages.','امسح خطوط المساعدة. ارسم بخاراً متموّجاً يمتدّ من المدخنة فوق العربات.',steam+l('M267 62Q283 47 302 59M359 63Q375 50 393 63M426 80Q438 72 451 83',2.3)],
  ['Deep shadows','ظلال داكنة','Shade the underside of the boiler and the ground below the wheels.','ظلّل أسفل المرجل والأرض تحت العجلات.',tone('M251 252L308 235Q304 253 279 264L239 277Z','#12526a')+'<g opacity=".49">'+tone('M303 372L280 332L324 298L367 278L325 334Z',deep)+'</g>'+l('M280 250L294 246M271 259L284 255M319 321L338 310M307 338L326 327',2)],
  ['Meadow flowers','زهور المرج','Finish with flowers beside the track. Vary their size to show distance.','ارسم زهوراً قرب السكّة. غيّر أحجامها ليظهر البعد.',[[431,333,1],[376,407,.8],[468,294,.56],[458,392,1.23],[397,377,.64]].map(([x,y,s])=>group(x,y,s,l('M0 0V35M0 28L-10 19M0 32L12 22',2.8)+p('M0 -6C15 -24 24 -2 10 2C24 16 1 22 0 9C-13 20 -23 4 -9 0C-20 -14 -1 -21 0 -6Z',cream,2.8)+e(1,2,5,5,honey,2))).join('')]
@@ -644,7 +665,7 @@ const practiceNotes={
  vase:[5,'Follow the decoration as it bends around the vase. Find the darkest edge.','تتبّع الزخرفة وهي تلتفّ حول المزهريّة. ابحث عن أغمق طرف.','Fill a patterned vase with wildflowers.','املأ مزهريّة مزخرفة بأزهار بريّة.'],
  cabin:[6,'Compare the cabin with its reflection. Which way does the roof point in the water?','قارن الكوخ بانعكاسه. أين تتّجه قمّة السقف في الماء؟','Build a tiny cabin on a floating island.','ارسم كوخًا صغيرًا على جزيرة عائمة.'],
  train:[6,'Follow the rails away from you. See how the space between them gets smaller?','تتبّع السكّتين نحو البعيد. هل تلاحظ كيف تضيق المسافة بينهما؟','Draw a train crossing a bridge in the clouds.','ارسم قطارًا يعبر جسرًا بين السحب.'],
- souk:[6,'Choose two lanterns, one near and one far away. Which did you draw smaller?','اختر فانوسين، أحدهما قريب والآخر بعيد. أيّهما رسمت أصغر؟','Open a little shop in the old souq. What will you sell?','ارسم دكّانك في السوق القديم. ماذا ستبيع؟']
+ souk:[6,'Find the shutters on one wall. Which is smaller, the one near you or the one by the gate?','انظر إلى المصراعين على جدار واحد. أيّهما أصغر، القريب منك أم القريب من البوّابة؟','Open a little shop in the old souq. What will you sell?','ارسم دكّانك في السوق القديم. ماذا ستبيع؟']
 };
 
 const shortPrompts={
@@ -673,6 +694,10 @@ const shortPrompts={
   ]
  },
  "starfish": {
+  "1": [
+   "Draw a tall, round hill.",
+   "ارسم تلّة عالية مستديرة."
+  ],
   "2": [
    "Stretch an arm out to each side. Round the tips.",
    "مدّ ذراعًا إلى كلّ جانب ودوّر الطرفين."
@@ -680,6 +705,14 @@ const shortPrompts={
   "3": [
    "Curve down for two feet. Bring them up to meet in the middle.",
    "انزل بمنحنى لكلّ قدم، ثم اصعد بهما حتى تلتقيا في الوسط."
+  ],
+  "4": [
+   "Draw two oval eyes.",
+   "ارسم عينين بيضاويتين."
+  ],
+  "5": [
+   "Add a smile and two cheeks.",
+   "أضف ابتسامة وخدّين."
   ]
  },
  "flower": {
@@ -719,9 +752,17 @@ const shortPrompts={
    "Draw a wide U that narrows at the bottom.",
    "ارسم قوسًا مفتوحًا من الأعلى يضيق في الأسفل."
   ],
-  "3": [
-   "Draw two leaves on top and a triangle pointing down.",
-   "ارسم ورقتين في الأعلى ومثلّثًا يتّجه إلى أسفل."
+  "2": [
+   "Close the top with a curve.",
+   "أغلق الأعلى بقوس."
+  ],
+  "4": [
+   "Add two shiny eyes.",
+   "أضف عينين لامعتين."
+  ],
+  "5": [
+   "Draw a little smile.",
+   "ارسم ابتسامة صغيرة."
   ],
   "6": [
    "Draw three little oval seeds, then two below.",
@@ -821,11 +862,11 @@ const shortPrompts={
    "Draw a line from the top right to the bottom left of the oval.",
    "ارسم خطًّا من أعلى يمين الشكل البيضاوي إلى أسفل يساره."
   ],
-  "6": [
+  "7": [
    "Draw three spots on the left wing. Make the middle one biggest.",
    "ارسم ثلاث بقع على الجناح الأيسر وكبّر البقعة الوسطى."
   ],
-  "7": [
+  "8": [
    "Put three spots on the right wing too. Make the middle one biggest.",
    "أضف ثلاث بقع على الجناح الأيمن أيضًا وكبّر الوسطى."
   ]
@@ -843,15 +884,15 @@ const shortPrompts={
    "Draw a second peak above it. Join the ends.",
    "ارسم قمّة ثانية فوق الأولى وصِل الطرفين."
   ],
+  "4": [
+   "Add a chimney behind the roof.",
+   "أضف مدخنة خلف السقف."
+  ],
   "5": [
    "Draw a door with a round top and a dot for a knob.",
    "ارسم بابًا أعلاه قوس وأضف نقطة للمقبض."
   ],
-  "6": [
-   "Draw two square windows. Put a plus in each.",
-   "ارسم نافذتين مربّعتين وعلامة جمع في كلّ نافذة."
-  ],
-  "7": [
+  "8": [
    "Draw a circle under the roof peak. Add a plus inside.",
    "ارسم دائرة تحت قمّة السقف وعلامة جمع داخلها."
   ]
@@ -911,10 +952,6 @@ const shortPrompts={
    "Join the ends with four little waves. Put the middle point under the top.",
    "صِل الطرفين بأربع موجات صغيرة واجعل نقطة الوسط تحت القمّة."
   ],
-  "3": [
-   "Under the first wave on the left, draw a wavy ribbon. Curve back beside it.",
-   "تحت الموجة الأولى يسارًا، ارسم شريطًا متموّجًا وعُد بخطّ بجانبه."
-  ],
   "6": [
    "Add a thin wavy line on each side with a tiny circle at the end.",
    "ارسم خطًّا رفيعًا متموّجًا على كلّ جانب ودائرة صغيرة عند طرفه."
@@ -928,10 +965,6 @@ const shortPrompts={
   "4": [
    "Draw a round scoop with a wavy edge over the top of the cone.",
    "ارسم كرة بحافّة متموّجة تغطّي أعلى البسكويت."
-  ],
-  "5": [
-   "Add a smaller scoop in front of the first. Let one drip hang down.",
-   "ضع كرة أصغر فوق الأولى واترك قطرة تتدلّى منها."
   ],
   "7": [
    "Scatter short lines in all directions on both scoops.",
@@ -977,10 +1010,6 @@ const shortPrompts={
    "Draw a big U under the head for the body.",
    "ارسم قوسًا واسعًا تحت الرأس وصِل طرفيه بالرأس."
   ],
-  "7": [
-   "Let a fluffy tail peek out on the left.",
-   "ارسم ذيلًا منفوشًا يطلّ من اليسار."
-  ],
   "8": [
    "Beside the bunny, draw a long triangle with three leaves.",
    "بجانب الأرنب، ارسم مثلّثًا طويلًا وفوقه ثلاث ورقات."
@@ -990,10 +1019,6 @@ const shortPrompts={
   "1": [
    "On the left, draw a round face with a little point at the chin.",
    "على اليسار، ارسم وجهًا مستديرًا يضيق عند الذقن."
-  ],
-  "7": [
-   "Sweep down from the back and curl left. End just left of the chin.",
-   "من الظهر، انحنِ إلى أسفل ثم يسارًا وانتهِ على يسار الذقن."
   ]
  },
  "toucan": {
@@ -1125,19 +1150,15 @@ const shortPrompts={
   ]
  },
  "lion": {
-  "3": [
-   "Draw two round ears. Add a curve inside each.",
-   "ارسم أذنين مستديرتين وقوسًا داخل كل أذن."
-  ],
-  "6": [
+  "7": [
    "Draw two round cheeks over the mouth. Add a dark triangle nose.",
    "ارسم خدّين مستديرين فوق الفم وأضف أنفًا مثلّثًا داكنًا."
   ],
-  "7": [
+  "8": [
    "Add three dots per cheek and tufts around the mane.",
    "أضف ثلاث نقاط لكل خدّ وخصلات حول لبدة الأسد."
   ],
-  "8": [
+  "9": [
    "Tilt a three-point crown on the mane. Hide the lines inside it.",
    "ارسم تاجًا مائلاً بثلاث قمم فوق اللّبدة وامسح الخطوط داخله."
   ]
@@ -1147,19 +1168,11 @@ const shortPrompts={
    "Start at the top right. Draw a round head and snout, open below.",
    "ابدأ أعلى اليمين. ارسم رأسًا وأنفًا مستديرين واترك فتحة في الأسفل."
   ],
-  "2": [
-   "Draw both sides of the neck. Curve left over the back to the tail.",
-   "ارسم جانبَي الرقبة ثم انحنِ يسارًا فوق الظهر إلى الذيل."
-  ],
-  "3": [
-   "Draw two big feet and a curved belly from tail to neck.",
-   "ارسم من الذيل قدمين كبيرتين وبطنًا مقوّسًا يصل إلى الرقبة."
-  ],
-  "4": [
+  "7": [
    "Add an eye and a brow, a smile and a tiny nostril.",
    "أضف عينًا وحاجبًا وابتسامة وفتحة أنف صغيرة."
   ],
-  "5": [
+  "8": [
    "Add three soft triangles pointing out from the neck.",
    "أضف ثلاثة مثلثات مستديرة الأطراف تبرز من الرقبة."
   ]
@@ -1191,10 +1204,6 @@ const shortPrompts={
   ]
  },
  "giraffe": {
-  "1": [
-   "Sketch a light oval near the top. Tilt the eye line up to the right.",
-   "ارسم شكلاً بيضاويًا خفيفًا قرب الأعلى وأمِل خط العينين لأعلى اليمين."
-  ],
   "3": [
    "Draw a wide oval across the lower half of the face.",
    "ارسم شكلاً بيضاويًا عريضًا في النصف السفلي من الوجه."
@@ -1221,10 +1230,6 @@ const shortPrompts={
    "Round the head on the right. Curve back under the shell for the belly.",
    "دوّر الرأس على اليمين وعُد بقوس تحت الصدفة لرسم البطن."
   ],
-  "4": [
-   "Draw a long, leaf-shaped flipper over the belly. Point it down and right.",
-   "ارسم زعنفة طويلة مثل ورقة تغطّي جزءًا من البطن وتتّجه أسفل اليمين."
-  ],
   "8": [
    "Add a shiny eye, a smile and a dot for the nose.",
    "أضف عينًا لامعة وابتسامة ونقطة للأنف."
@@ -1235,27 +1240,23 @@ const shortPrompts={
    "Start in the middle. Round the head and curl the trunk up on the right.",
    "ابدأ من الوسط. دوّر الرأس وارفع الخرطوم بقوس إلى اليمين."
   ],
-  "3": [
-   "Curve from back to leg. Add a belly and a leg under the chin.",
-   "انحنِ من الظهر إلى الساق ثم ارسم البطن وساقًا تحت الذقن."
-  ],
-  "4": [
+  "6": [
    "Draw two shorter legs behind the belly.",
    "ارسم ساقين أقصر خلف البطن."
   ],
-  "5": [
+  "7": [
    "Draw a big oval ear over the cheek. Hide the lines inside it.",
    "ارسم أذنًا بيضاويّة كبيرة فوق الخدّ وامسح الخطوط داخلها."
   ],
-  "6": [
+  "8": [
    "Draw an eye, a short brow and a smile beside the trunk.",
    "ارسم عينًا وحاجبًا قصيرًا وابتسامة بجانب الخرطوم."
   ],
-  "8": [
+  "10": [
    "Draw two small arches on each of the two bigger feet.",
    "ارسم قوسين صغيرين على كلّ من القدمين الكبيرتين."
   ],
-  "9": [
+  "11": [
    "Draw three drops above the trunk. Point their tips at it.",
    "ارسم ثلاث قطرات فوق الخرطوم ووجّه أطرافها نحوه."
   ]
@@ -1323,17 +1324,9 @@ const shortPrompts={
    "Curl the tail up behind the foot. Follow it back down.",
    "ارفع الذيل خلف القدم ولفّ طرفه ثم عُد إلى الأسفل."
   ],
-  "10": [
-   "Add two whiskers per cheek and a pad with three dots on the paw.",
-   "أضف شعرتين لكل خدّ، ووسادة بثلاث نقاط على الكفّ."
-  ],
   "11": [
    "Above the paw, draw a butterfly with two big loops and two small ones.",
    "فوق الكفّ، ارسم فراشة بحلقتين كبيرتين وحلقتين صغيرتين."
-  ],
-  "12": [
-   "Erase the guides. Add short fur under the chin and on the tail.",
-   "امسح الخطوط الخفيفة وأضف شعرًا قصيرًا تحت الذقن وعلى الذيل."
   ]
  },
  "palm": {
@@ -1375,23 +1368,19 @@ const shortPrompts={
    "Join the wheels low down. Curve over each tyre.",
    "صِل العجلتين قرب الأسفل وارسم قوسًا فوق كلّ إطار."
   ],
-  "4": [
-   "Draw the roof about two wheel widths above the wheel centres. Slope down to the right.",
-   "ارسم السقف فوق مركزَي العجلتين بمقدار عرض عجلتين تقريبًا، ثم انزل بميل نحو اليمين."
-  ],
-  "5": [
+  "6": [
    "Curve the windows like the roof. Leave a small gap.",
    "قوّس النافذتين مثل السقف واترك فراغًا صغيرًا بينهما."
   ],
-  "6": [
+  "7": [
    "Draw the door below the right window. Add a small handle.",
    "ارسم الباب تحت النافذة اليمنى وأضف مقبضًا صغيرًا."
   ],
-  "8": [
+  "9": [
    "Rest a surfboard on two roof bars. Curve its tip up.",
    "ضع لوح تزلّج على دعامتين فوق السقف وارفع طرفه بقوس."
   ],
-  "9": [
+  "10": [
    "Erase the guides. Add a triangle fin and straps over both bars.",
    "امسح الخطوط الخفيفة وأضف زعنفة مثلّثة وحزامًا فوق كلّ دعامة."
   ]
@@ -1431,11 +1420,7 @@ const shortPrompts={
    "Draw a short neck. Add a box below it showing its top and left side.",
    "ارسم رقبة قصيرة. أضف تحتها صندوقًا يظهر منه السطح والجانب الأيسر."
   ],
-  "8": [
-   "Start with round elbows. Bend the left arm down and the right one up.",
-   "ابدأ بمرفقين مستديرين. اثنِ الذراع على اليسار لأسفل والأخرى على اليمين لأعلى."
-  ],
-  "11": [
+  "13": [
    "Rest the right boot flat. Tilt the left boot so its toe points down.",
    "ضع الحذاء على اليمين أفقيًا وأمِل الحذاء على اليسار لتتّجه مقدّمته لأسفل."
   ]
@@ -1455,29 +1440,17 @@ const shortPrompts={
   ]
  },
  "camel": {
-  "1": [
-   "Start high on the right. Round the cheek and stretch the nose to the right.",
-   "ابدأ أعلى اليمين. دوّر الخدّ ومدّ الأنف نحو اليمين."
-  ],
-  "4": [
+  "5": [
    "Curve both sides of the neck down to the left. Make the front line longer.",
    "احنِ جانبَي الرقبة إلى أسفل اليسار وأطِل الخطّ الأمامي."
   ],
-  "5": [
-   "Draw a high hump and a round rump. Curve the belly back to the neck.",
-   "ارسم سنامًا عاليًا ومؤخّرة مستديرة. صِل البطن بالرقبة بقوس."
-  ],
-  "7": [
-   "Add two legs in front of the belly line. Hide the line inside each leg.",
-   "ارسم ساقين أمام خطّ البطن وامسح الجزء من الخطّ داخل كلّ ساق."
-  ],
-  "9": [
-   "Lay a rug just below the hump. Round its lower corners.",
-   "ارسم بساطًا تحت قمّة السنام بقليل ودوّر ركنيه السفليّين."
-  ],
-  "6": [
+  "8": [
    "Draw the two far legs. Make each as long as the head is tall.",
    "ارسم الساقين البعيدتين. اجعل طول كل ساق قريبًا من ارتفاع الرأس."
+  ],
+  "9": [
+   "Add two legs in front of the belly line. Hide the line inside each leg.",
+   "ارسم ساقين أمام خطّ البطن وامسح الجزء من الخطّ داخل كلّ ساق."
   ]
  },
  "teacup": {
@@ -1500,10 +1473,6 @@ const shortPrompts={
   "8": [
    "Copy the front curve just below it to thicken the saucer.",
    "كرّر القوس الأمامي تحته مباشرة لإظهار سُمك الطبق."
-  ],
-  "10": [
-   "Start with one diamond in the middle. Add three on each side.",
-   "ارسم معيّنًا في الوسط وأضف ثلاثة على كلّ جانب."
   ]
  },
  "fanoos": {
@@ -1515,29 +1484,21 @@ const shortPrompts={
    "Above the top line, draw a small circle inside a larger one.",
    "فوق الخطّ العلوي، ارسم دائرة صغيرة داخل دائرة أكبر."
   ],
-  "3": [
-   "Draw a short bar under the ring. Curve four lines out to form the roof.",
-   "ارسم شريطًا قصيرًا تحت الحلقة، ثم مدّ أربعة خطوط منحنية للخارج لتصنع الغطاء."
-  ],
-  "5": [
+  "6": [
    "Join the rims with four slanted lines. Leave the middle panel wide.",
    "صِل الحافّتين بأربعة خطوط مائلة واترك الجزء الأوسط عريضًا."
   ],
-  "6": [
+  "7": [
    "Draw a pointed arch in the middle. Tilt its sides in.",
    "ارسم قوسًا مدبّبًا في الوسط وأمِل جانبيه إلى الداخل."
   ],
-  "7": [
+  "8": [
    "Add a five-point star inside and a slim diamond on each side.",
    "ارسم نجمة خماسية في القوس ومعيّنًا رفيعًا على كلّ جانب."
   ],
-  "8": [
+  "9": [
    "Narrow the bottom into a small bar below the rim.",
    "ضيّق القاعدة حتى تصل إلى شريط صغير تحت الحافّة السفلى."
-  ],
-  "10": [
-   "Start in the middle. Add seven dots on the top rim and five on the bottom.",
-   "ابدأ من الوسط. ارسم سبع نقاط على الحافّة العليا وخمسًا على السفلى."
   ]
  },
  "castle": {
@@ -1568,10 +1529,6 @@ const shortPrompts={
   "9": [
    "Point both flags the same way. Add a strip under each side tower.",
    "وجّه العَلَمين في اتجاه واحد وارسم شريطًا عند قاعدة كلّ برج جانبي."
-  ],
-  "10": [
-   "Erase the guides. Add corner bricks and shade each right edge.",
-   "امسح الخطوط الخفيفة وأضف طوبًا عند الأركان وظلّل الحوافّ اليمنى."
   ]
  },
  "mosque": {
@@ -1590,10 +1547,6 @@ const shortPrompts={
   "9": [
    "Nest two pointed arches. Split the door down the middle and add two handles.",
    "ارسم قوسين مدبّبين أحدهما داخل الآخر. اقسم الباب من الوسط وأضف مقبضين."
-  ],
-  "10": [
-   "Match the two large windows. Add a tiny window on each tower.",
-   "ارسم نافذتين كبيرتين متساويتين، ثم نافذة صغيرة في كلّ مئذنة."
   ],
   "11": [
    "Match the diamonds on both towers. Erase the guides.",
@@ -1625,7 +1578,7 @@ const shortPrompts={
    "Finish the bottom petals. Trace the small circle and tidy the lines inside it.",
    "أكمل البتلات السفلية. تتبّع الدائرة الصغيرة وامسح الخطوط داخلها."
   ],
-  "12": [
+  "14": [
    "Erase guides and hidden edges. Draw a short line on each long petal.",
    "امسح خطوط المساعدة والحوافّ المخفيّة، ثم ارسم خطًّا قصيرًا على كلّ بتلة طويلة."
   ]
@@ -1665,10 +1618,6 @@ const shortPrompts={
   ]
  },
  "flamingo": {
-  "1": [
-   "Lightly draw a wide oval in the middle. Drop a straight line from its centre to the water.",
-   "ارسم بخفّة شكلًا بيضاويًا عريضًا في الوسط. أنزل خطًّا مستقيمًا من مركزه إلى الماء."
-  ],
   "2": [
    "Circle the head above the left side. Join it with a backward S.",
    "ارسم دائرة للرأس أعلى اليسار وصِلها بالصدر بحرف S معكوس."
@@ -1734,10 +1683,6 @@ const shortPrompts={
   "10": [
    "Draw three diamonds under the lock, each a little lower than the last. Dot their centres.",
    "ارسم ثلاثة معيّنات تحت القفل، كلّ واحد أخفض قليلًا من السابق. ضع نقطة في وسط كلّ منها."
-  ],
-  "11": [
-   "Erase the guides. Add two sloping rows of dots below the diamonds.",
-   "امسح خطوط المساعدة. ارسم صفّين مائلين من النقاط تحت المعيّنات."
   ]
  },
  "sitting": {
@@ -1876,10 +1821,6 @@ const shortPrompts={
   "11": [
    "Draw a basket above the right wheel. Narrow the base and add a grid.",
    "ارسم سلّة فوق العجلة اليمنى. ضيّق قاعدتها وأضف خطوطًا متقاطعة."
-  ],
-  "12": [
-   "Erase guides and lines behind the frame. Add three flowers on stems.",
-   "امسح خطوط المساعدة وما يختفي خلف الهيكل. ارسم ثلاث زهرات بسيقانها."
   ]
  },
  "macaw": {
@@ -1917,47 +1858,43 @@ const shortPrompts={
    "Lightly slant a line down to the right. Sketch an oval along it.",
    "ارسم بخفّة خطًّا مائلًا لأسفل اليمين وشكلًا بيضاويًا على امتداده."
   ],
-  "2": [
-   "At the lower right, draw a head circle about a third as wide as the body is long.",
-   "عند الطرف الأيمن السفلي ارسم دائرة للرأس بعرض يقارب ثلث طول الجسم."
-  ],
-  "3": [
+  "4": [
    "Sketch a bent line for each wing. Keep the upper wing shorter.",
    "ارسم خطًّا خفيفًا ينثني عند كلّ جناح، واجعل الجناح العلوي أقصر."
   ],
-  "4": [
+  "5": [
    "Curve the upper wing into two points. Keep its base light.",
    "ارسم الجناح العلوي منحنيًا بطرفين مدبّبين واترك قاعدته خفيفة."
   ],
-  "5": [
+  "6": [
    "Fan three tail feathers to the upper left. Keep the ends near the body light.",
    "ارسم ثلاث ريشات للذيل كالمروحة نحو أعلى اليسار، بخطوط خفيفة قرب الجسم."
   ],
-  "6": [
+  "7": [
    "Round the chest under the head. Narrow the body at the tail.",
    "دوّر الصدر تحت الرأس وضيّق الجسم عند الذيل."
   ],
-  "7": [
+  "8": [
    "Sweep the near wing out to the left. Give it three pointed tips.",
    "مدّ الجناح القريب إلى اليسار وارسم له ثلاثة أطراف مدبّبة."
   ],
-  "8": [
+  "9": [
    "Layer short feathers over long ones along the wing’s curve.",
    "ضع ريشًا قصيرًا فوق الطويل واتبع انحناءة الجناح."
   ],
-  "9": [
+  "10": [
    "Round the head. Draw a cap that dips to a point on the cheek.",
    "دوّر الرأس. ارسم غطاءً ينزل بطرف مدبّب على الخدّ."
   ],
-  "10": [
+  "11": [
    "Hook the beak down and back towards the neck.",
    "اثنِ المنقار لأسفل ثم عُد بطرفه نحو الرقبة."
   ],
-  "11": [
+  "12": [
    "Draw a round eye under the slanted brow. Leave a glint.",
    "ارسم عينًا مستديرة تحت الحاجب المائل واترك لمعة صغيرة."
   ],
-  "12": [
+  "13": [
    "Erase guides and hidden lines. Add little marks to the chest and upper wing.",
    "امسح خطوط المساعدة والخطوط المخفيّة. أضف علامات صغيرة على الصدر والجناح العلوي."
   ]
@@ -2016,10 +1953,6 @@ const shortPrompts={
   "3": [
    "Add a leaf on each side. Bring the wide curves to a point.",
    "ارسم ورقة على كل جانب. اجمع القوسين العريضين في طرف مدبّب."
-  ],
-  "5": [
-   "Put three pointed tips under the flower. Add two thorns on the stem.",
-   "ارسم ثلاث رؤوس مدبّبة تحت الزهرة. أضف شوكتين على الساق."
   ],
   "6": [
    "Draw a wavy outline around the oval. Keep the lower edge smooth.",
@@ -2085,10 +2018,6 @@ const shortPrompts={
   ]
  },
  "message": {
-  "1": [
-   "Tilt a light line to the right. Cross it at the top, middle and bottom.",
-   "أمِل خطًّا خفيفًا نحو اليمين. اقطعه بثلاثة خطوط عند الأعلى والوسط والأسفل."
-  ],
   "2": [
    "Draw an oval above the top mark. Narrow the cork below it.",
    "ارسم شكلًا بيضاويًّا فوق العلامة العليا وضيّق السدّادة تحته."
@@ -2120,10 +2049,6 @@ const shortPrompts={
   "10": [
    "Shade down the right side of the bottle. Leave a white streak on the left.",
    "ظلّل الزجاجة على طول جانبها الأيمن. اترك شريطًا أبيض على اليسار."
-  ],
-  "11": [
-   "Erase the guides. Draw a shell on the left and short lines for sand.",
-   "امسح خطوط المساعدة. ارسم صدفة يسارًا وخطوطًا قصيرة للرمل."
   ]
  },
  "fountain": {
@@ -2217,15 +2142,11 @@ const shortPrompts={
    "Erase the guides. Draw the middle stripe first, then match the pairs.",
    "امسح خطوط المساعدة. ابدأ بخطّ الجبهة الأوسط ثم طابق الخطوط على جانبيه."
   ],
-  "12": [
-   "Draw three pointed stripes on each cheek. Change their widths.",
-   "ارسم ثلاثة خطوط مدبّبة على كلّ خدّ وغيّر عرضها."
-  ],
-  "13": [
+  "14": [
    "Shade the right cheek with short lines. Add a shadow under the chin.",
    "ظلّل الخدّ الأيمن بخطوط قصيرة. أضف ظلًّا تحت الذقن."
   ],
-  "14": [
+  "15": [
    "Add dots by the nose. Sweep three whiskers out on each side.",
    "أضف نقاطًا قرب الأنف. مدّ ثلاث شعرات طويلة على كلّ جانب."
   ]
@@ -2263,29 +2184,25 @@ const shortPrompts={
    "Join the pole ends to the boat with ropes. Add short ropes below the sail.",
    "صِل طرفَي العارضة بالقارب بحبلين. أضف حبالًا قصيرة تحت الشراع."
   ],
-  "9": [
-   "Put a short pole on the right. Draw a wavy flag at its tip.",
-   "ارسم سارية قصيرة يمينًا. أضف علمًا متموّجًا عند قمّتها."
-  ],
-  "10": [
+  "11": [
    "Draw two rows of waves along the waterline. Leave gaps for reflections.",
    "ارسم صفّين من الأمواج عند سطح الماء. اترك فراغات للانعكاسات."
   ],
   "12": [
+   "Draw the sun on the left. Make three birds with two curves each.",
+   "ارسم الشمس على اليسار. ارسم ثلاثة طيور بقوسين متّصلين لكلّ طائر."
+  ],
+  "13": [
    "Curve a line just inside the right edge of the sail for a shadow.",
    "ارسم خطًّا مقوّسًا قرب طرف الشراع الأيمن من الداخل لتحدّد الظلّ."
   ],
-  "13": [
+  "14": [
    "Shade the narrow fold. Shorten your slanted lines near the bottom.",
    "ظلّل الثنيّة الضيّقة بخطوط مائلة تقصر كلّما نزلت."
   ],
-  "14": [
+  "15": [
    "Erase the guide. Add short lines under the boat with bright gaps between.",
    "امسح خطّ المساعدة. ارسم خطوطًا قصيرة تحت المركب واترك بينها فراغات مضيئة."
-  ],
-  "11": [
-   "Draw the sun on the left. Make three birds with two curves each.",
-   "ارسم الشمس على اليسار. ارسم ثلاثة طيور بقوسين متّصلين لكلّ طائر."
   ]
  },
  "oud": {
@@ -2313,27 +2230,19 @@ const shortPrompts={
    "Draw one large circle above two small ones. Give each a narrow rim.",
    "ارسم دائرة كبيرة فوق دائرتين صغيرتين. أضف حافّة رفيعة لكلّ منها."
   ],
-  "7": [
-   "Draw four petals in the big circle. Tuck four more into the gaps.",
-   "ارسم أربع بتلات في الدائرة الكبيرة. أضف أربعًا أخرى في الفراغات."
-  ],
-  "8": [
-   "Repeat the flower in each small circle. Dot the centres.",
-   "كرّر الزهرة داخل كلّ دائرة صغيرة. ضع نقطة في وسط كلّ زهرة."
-  ],
-  "9": [
+  "11": [
    "Draw a little arch below the holes. Put a thin bar below it at the same tilt.",
    "ارسم قوسًا صغيرًا تحت الفتحات. ضع تحته شريطًا رفيعًا بالميل نفسه."
   ],
-  "10": [
+  "12": [
    "Draw six thin strings down to the bar. Spread them slightly at the bottom.",
    "مدّ ستّة أوتار رفيعة إلى الشريط. باعد بينها قليلًا في الأسفل."
   ],
-  "11": [
+  "13": [
    "Erase the guides. Curve a shadow around the bottom of the oud.",
    "امسح خطوط المساعدة. ارسم ظلًّا يتبع استدارة أسفل العود."
   ],
-  "12": [
+  "14": [
    "Shade with slanted lines. Make them longer near the middle of the curve.",
    "ظلّل بخطوط مائلة واجعلها أطول قرب منتصف القوس."
   ]
@@ -2363,27 +2272,19 @@ const shortPrompts={
    "Draw a dark pupil. Leave one large and one tiny white dot near the top left.",
    "ارسم بؤبؤًا داكنًا واترك نقطتين بيضاوين أعلى اليسار، كبيرة وصغيرة."
   ],
-  "7": [
-   "Draw short lines like sun rays around the pupil. Vary their lengths.",
-   "ارسم خطوطًا قصيرة حول البؤبؤ كأشعّة الشمس. نوّع أطوالها."
-  ],
-  "8": [
+  "10": [
    "Darken the upper lash line. Draw a lighter fold above it.",
    "غمّق خط الرموش العليا. ارسم ثنيّة أفتح فوقه."
   ],
-  "9": [
-   "Curl the top lashes up. Bend the last ones towards the right.",
-   "قوّس الرموش العليا إلى أعلى وأمِل آخرها نحو اليمين."
-  ],
-  "10": [
+  "14": [
    "Add a curve under the eye and short lashes along the lower right edge.",
    "ارسم قوسًا تحت العين ورموشًا قصيرة على الطرف السفليّ الأيمن."
   ],
-  "11": [
+  "15": [
    "Draw a thick, curved eyebrow. Narrow its right end and add fine hairs.",
    "ارسم حاجبًا عريضًا مقوّسًا. ضيّق طرفه الأيمن وأضف شعيرات رفيعة."
   ],
-  "12": [
+  "16": [
    "Erase the guides. Shade under the top lid with lines. Keep glints white.",
    "امسح خطوط المساعدة. ظلّل تحت الجفن العلوي بخطوط واترك اللمعات بيضاء."
   ]
@@ -2459,47 +2360,43 @@ const shortPrompts={
    "Sketch a big arch on the right for the neck. Add an inward curve for the throat.",
    "ارسم بخفّة قوسًا كبيرًا يمينًا للرقبة. أضف منحنى للداخل عند الحلق."
   ],
-  "6": [
-   "Follow the guides around the neck and face. Round the nose and curve up to the jaw.",
-   "اتبع خطوط الرقبة والوجه. دوّر الأنف واصعد بقوس نحو الفكّ."
-  ],
-  "7": [
+  "8": [
    "Draw a tall ear above the cheek. Put a smaller curve inside it.",
    "ارسم أذنًا طويلة فوق الخدّ وأضف داخلها قوسًا أصغر."
   ],
-  "8": [
+  "9": [
    "Round the cheek. Add a long curve on the neck and a short one by the jaw.",
    "دوّر الخدّ. أضف منحنى طويلًا على الرقبة وآخر قصيرًا عند الفكّ."
   ],
-  "9": [
+  "10": [
    "Draw an almond eye high on the cheek. Thicken the top lid and leave a glint.",
    "ارسم عينًا لوزيّة أعلى الخدّ. غلّظ الجفن العلويّ واترك لمعة."
   ],
-  "10": [
+  "11": [
    "Shade the nose. Draw a curled nostril and curve a line between the lips.",
    "ظلّل الأنف. ارسم فتحة أنف ملتفّة وخطًّا مقوّسًا بين الشفتين."
   ],
-  "11": [
+  "12": [
    "Erase guides. Light is on the left. Shade the neck and jaw on the right.",
    "امسح خطوط المساعدة. الضوء من اليسار. ظلّل يمين الرقبة والفك بدرجة وسطى."
   ],
-  "12": [
+  "13": [
    "Darken the shadow under the jaw with short slanted lines.",
    "غمّق الظلّ تحت الفكّ بخطوط قصيرة مائلة."
   ],
-  "13": [
+  "14": [
    "Leave a white streak from brow to nose. Add a glint on the cheek.",
    "اترك شريطًا أبيض من الجبهة إلى الأنف ولمعة على الخدّ."
   ],
-  "14": [
+  "15": [
    "Sweep hair between the ears. Add thin shadows under its tips on the brow.",
    "ارسم خصلة شعر بين الأذنين. أضف ظلالًا رفيعة لأطرافها على الجبهة."
   ],
-  "15": [
+  "16": [
    "Curve long lines along the top of the mane. Add shorter ones below.",
    "ارسم خطوطًا طويلة منحنية أعلى العُرف وأضف خطوطًا أقصر أسفلها."
   ],
-  "16": [
+  "17": [
    "Add tiny strokes of fur on the cheek and nose. Lift the pencil at each tip.",
    "أضف شعيرات قصيرة على الخدّ والأنف. ارفع القلم عند نهاية كلّ شعرة."
   ]
@@ -2537,21 +2434,17 @@ const shortPrompts={
    "Draw a fin between the stripes and three bubbles near the mouth.",
    "ارسم زعنفة بين الشريطين وثلاث فقاعات قرب الفم."
   ],
-  "9": [
-   "On the left, draw coral like a tree with round-tipped branches.",
-   "ارسم المرجان يسارًا كشجرة بأغصان مستديرة الأطراف."
-  ],
-  "10": [
+  "12": [
    "Grow three long leaves on the right. Bend their tips apart.",
    "ارسم ثلاث أوراق طويلة على اليمين واثنِ أطرافها في اتجاهات مختلفة."
   ],
-  "12": [
+  "14": [
    "Shade below the left rocks. Shrink the pebbles up the path.",
    "ظلّل أسفل الصخور اليسرى وصغّر الحصى كلما ابتعد الممرّ."
   ],
-  "13": [
+  "15": [
    "Erase the guides. Add four ripples at the top and two slanting rays.",
-   "امسح خطوط المساعدة وارسم أربع تموّجات في الأعلى وشعاعين مائلين."
+   "امسح خطوط المساعدة وارسم أربعة تموّجات في الأعلى وشعاعين مائلين."
   ]
  },
  "window": {
@@ -2575,17 +2468,13 @@ const shortPrompts={
    "Set the sun high on the right. Draw a level horizon across the window.",
    "ضع الشمس أعلى اليمين. ارسم أفق البحر بخط أفقي مستقيم عبر النافذة."
   ],
-  "6": [
-   "Line the far shore with small rectangles. Vary their heights.",
-   "صفّ مستطيلات صغيرة بارتفاعات مختلفة على خط الأفق للشاطئ البعيد."
-  ],
   "7": [
    "Draw a boat below the sun. Lift both ends and tilt the mast.",
    "ارسم قاربًا أسفل الشمس وارفع طرفيه وأمِل الصاري."
   ],
   "8": [
    "Draw a sail on each side of the mast. Curve the edges out.",
-   "ارسم شراعًا على جانبي الصاري وقوّس الحوافّ للخارج."
+   "ارسم شراعًا على كلّ جانب من الصاري وقوّس الحوافّ للخارج."
   ],
   "9": [
    "Draw short, flat ripples around the boat. Leave gaps for light.",
@@ -2598,10 +2487,6 @@ const shortPrompts={
   "11": [
    "Widen the cat’s body at the hips. Narrow it at the neck.",
    "وسّع جسم القطّة عند الوركين وضيّقه عند الرقبة."
-  ],
-  "12": [
-   "Trace the head. Add pointed ears and whiskers on both cheeks.",
-   "حدّد الرأس وأضف أذنين مدبّبتين وشوارب على الجانبين."
   ],
   "13": [
    "Curl the tail over the sill and back. Hide the lines inside it.",
@@ -2661,11 +2546,7 @@ const shortPrompts={
    "Add a tiny boat with two triangle sails on the left.",
    "ارسم قاربًا صغيرًا بشراعين مثلّثين يسار الخليج."
   ],
-  "14": [
-   "Curve two banks along the bottom. Add flowers at both ends.",
-   "ارسم منحنيين أسفل المشهد وأضف أزهارًا عند الطرفين."
-  ],
-  "15": [
+  "17": [
    "Erase guides. Shade the tower’s right side. Slant cracks across the rocks.",
    "امسح خطوط المساعدة. ظلّل يمين المنارة وارسم شقوقًا مائلة في الصخور."
   ]
@@ -2699,11 +2580,7 @@ const shortPrompts={
    "Add a door, two front windows and a tilted side window.",
    "ارسم بابًا ونافذتين في الأمام ونافذة مائلة على الجانب."
   ],
-  "14": [
-   "Flip the cabin below, with shorter walls. Add upside-down trees.",
-   "اعكس الكوخ في الماء بجدران أقصر وأضف قمم أشجار مقلوبة."
-  ],
-  "16": [
+  "18": [
    "Draw patches of light under the sun. Leave water between them.",
    "ارسم بقعًا مضيئة تحت الشمس واترك فراغات بينها."
   ]
@@ -2733,35 +2610,27 @@ const shortPrompts={
    "Draw two carriages by the dot. Make the far one tiny.",
    "ارسم عربتين قرب النقطة وصغّر البعيدة كثيرًا."
   ],
-  "7": [
-   "Sketch three spoked wheels lightly. Shrink them to the right.",
-   "ارسم بخفّة ثلاث عجلات بأسلاك وصغّرها بالتدريج نحو اليمين."
-  ],
-  "8": [
-   "Cover the wheel tops with a platform. Link the centres with a rod.",
-   "غطّ أعلى العجلات بمنصّة مائلة وصِل مراكزها بقضيب."
-  ],
-  "9": [
+  "11": [
    "Stand a tall cab on the platform. Curve the roof down to the right.",
    "ارسم مقصورة طويلة على المنصّة وقوّس السقف نزولًا نحو اليمين."
   ],
-  "11": [
+  "13": [
    "Draw a large oval in front. Curve the boiler back to the cab.",
    "ارسم بيضاويًا كبيرًا في الأمام وصِل المرجل بالمقصورة بأقواس."
   ],
-  "13": [
+  "15": [
    "Draw four rings, each smaller. Add a round lamp above.",
    "ارسم أربع حلقات تصغر تدريجيًا وأضف مصباحًا مستديرًا فوقها."
   ],
-  "14": [
+  "16": [
    "Add a wide bumper. Spread the bars below it like a fan.",
    "ارسم حاجزًا عريضًا وافرد القضبان تحته مثل المروحة."
   ],
-  "15": [
+  "17": [
    "Erase the guides. Curl steam back from the chimney over the train.",
    "امسح خطوط المساعدة ومدّ بخارًا متعرّجًا من المدخنة فوق القطار."
   ],
-  "17": [
+  "19": [
    "Add flowers on the right. Make those farther away smaller.",
    "أضف أزهارًا يمينًا وصغّر الأزهار البعيدة."
   ]
@@ -2977,11 +2846,7 @@ const shortPrompts={
    "Aim two lines at the dot. Add cross lines closer together far away.",
    "وجّه خطّين نحو النقطة ثم ارسم خطوطًا عرضية تتقارب كلما ابتعدت."
   ],
-  "14": [
-   "Erase the guides. Shade a slanting strip from the right wall.",
-   "امسح خطوط المساعدة وظلّل شريطًا مائلًا من الجدار الأيمن."
-  ],
-  "15": [
+  "16": [
    "Draw a big pot on the left and a smaller one farther right.",
    "ارسم أصيصًا كبيرًا يسارًا وآخر أصغر وأبعد يمينًا."
   ]
@@ -3049,51 +2914,47 @@ const shortPrompts={
    "Stand two thin pillars on each side. Add a small cap on top of each.",
    "ارسم عمودين رفيعين على كلّ جانب وضع فوق كلّ عمود تاجًا صغيرًا."
   ],
-  "5": [
-   "Mark the peak of the arch in the middle. Draw four small curves down each side.",
-   "حدّد قمّة العقد في الوسط. انزل بأربعة أقواس صغيرة على كلّ جانب."
-  ],
-  "6": [
+  "7": [
    "Repeat the arch inside. Shade the wider gap on the left.",
    "كرّر القوس من الداخل وظلّل الفراغ الأوسع على اليسار."
   ],
-  "7": [
+  "8": [
    "Add a small arch at the back. Join its sides to the front arch with slanted lines.",
    "ارسم قوسًا صغيرًا في الخلف. صِل جانبيه بالقوس الأماميّ بخطوط مائلة."
   ],
-  "8": [
-   "Draw four windows above the arch. Curve the tops to a point.",
-   "ارسم أربع نوافذ فوق العقد. قوّس أعلى كلّ نافذة حتى يلتقي الجانبان في قمّة."
-  ],
   "9": [
+   "Draw four windows above the arch. Curve the tops to a point.",
+   "ارسم أربع نوافذ فوق القوس. قوّس أعلى كلّ نافذة حتى يلتقي الجانبان في قمّة."
+  ],
+  "10": [
    "Add a narrow balcony. Space its bars evenly and darken the bottom.",
    "أضف شرفة ضيّقة. باعد بين قضبانها بالتساوي وغمّق أسفلها."
   ],
-  "10": [
+  "11": [
    "Draw three tall windows on each side. Line up the bottoms of each pair.",
    "ارسم ثلاث نوافذ طويلة على كلّ جانب. حاذِ أسفل كلّ نافذتين متجاورتين."
   ],
-  "11": [
+  "12": [
    "Put a pointed door under each window. Shade the openings.",
    "ارسم بابًا مقوّسًا مدبّبًا تحت كلّ نافذة وظلّل الفتحات."
   ],
-  "12": [
+  "13": [
    "Erase the guides. Shade under the ledges and on the right of each pillar.",
    "امسح خطوط المساعدة. ظلّل تحت الحوافّ وعلى يمين كلّ عمود."
   ],
-  "13": [
+  "14": [
    "Centre the clock and flagpole. Draw five white points on Bahrain’s flag.",
    "ارسم الساعة وسارية العلم في الوسط. أضف خمسة رؤوس بيضاء إلى علم البحرين."
   ],
-  "16": [
+  "17": [
    "Draw a wide oval pool in front. Cast its shadow to the right.",
    "ارسم حوضًا بيضاويًّا عريضًا في المقدّمة ومدّ ظلّه إلى اليمين."
   ],
-  "17": [
+  "18": [
    "Put a smaller bowl on a short stand. Shade the underside with curves.",
    "ارسم حوضًا أصغر فوق قاعدة قصيرة. ظلّل أسفله بخطوط منحنية."
   ],
-  "18": [
+  "19": [
    "Curve the water jets into the pool. Draw short ripples where they land.",
    "قوّس دفقتَي الماء نحو الحوض وارسم تموّجات قصيرة حيث تلامسان الماء."
   ]
@@ -3147,35 +3008,27 @@ const shortPrompts={
    "Draw a low wall in front of both towers, with a small dome at each end.",
    "ارسم جدارًا منخفضًا أمام المئذنتين وقبّة صغيرة عند كل طرف."
   ],
-  "13": [
-   "Leave a gap in the middle. Draw six tall arches on each side.",
-   "اترك فراغًا في الوسط وارسم ستة أقواس طويلة على كل جانب."
-  ],
-  "14": [
+  "15": [
    "Draw a tall entrance rectangle. Let its dome cover the big dome’s base.",
    "ارسم مستطيلًا عاليًا للمدخل. اجعل قبّته الصغيرة تحجب أسفل القبّة الكبيرة."
   ],
-  "15": [
+  "16": [
    "Draw a pointed arch in the entrance. Draw a smaller one inside.",
    "ارسم قوسًا مدبّبًا في المدخل وآخر أصغر داخله."
   ],
-  "16": [
+  "17": [
    "Draw double doors and a lamp above. Add squares on both sides.",
    "ارسم بابًا بضلفتين وفانوسًا فوقه ومربّعات على الجانبين."
   ],
-  "17": [
-   "Draw diamonds in one window. Repeat in the rest. Add dome points.",
-   "ارسم معيّنات في نافذة وكرّرها في الباقي. أضف رؤوسًا على القبّة."
-  ],
-  "18": [
+  "21": [
    "Widen three steps towards you. Follow the slope of the tile lines.",
    "وسّع الدرجات الثلاث نحوك وأمِل فواصلها مثل خطوط البلاط."
   ],
-  "19": [
+  "22": [
    "Erase the guides. Add a lamp on each side and bushes in the corners.",
    "امسح خطوط المساعدة. أضف مصباحًا في كلّ جانب وشجيرات في الركنين."
   ],
-  "20": [
+  "23": [
    "Shade the right of the dome. Cast shadows to the right.",
    "ظلّل يمين القبّة ومدّ ظلال المصباحين والمدخل إلى اليمين."
   ]
@@ -3245,19 +3098,15 @@ const shortPrompts={
    "Raise posts just above the rail lines. Make near ones taller and wider.",
    "ارسم أعمدة رأسية تتجاوز خطّي السياج قليلًا. اجعل القريبة أطول وأعرض."
   ],
-  "17": [
-   "Join the posts towards the dot. Cross an X in each gap.",
-   "صِل الأعمدة نحو النقطة وارسم خطَّين متقاطعين في كلّ فراغ."
-  ],
-  "18": [
+  "20": [
    "Erase the guides. Stretch the right rail’s shadow left across the boards.",
    "امسح خطوط المساعدة ومدّ ظلّ السياج الأيمن يسارًا على الألواح."
   ],
-  "19": [
+  "21": [
    "Group rocks below both towers. Leave the tops bright.",
    "ارسم صخورًا تحت البرجين واترك أعلاها فاتحًا."
   ],
-  "20": [
+  "22": [
    "Draw the sun on the right, two clouds and three distant birds.",
    "ارسم الشمس يمينًا وأضف سحابتين وثلاثة طيور بعيدة."
   ]

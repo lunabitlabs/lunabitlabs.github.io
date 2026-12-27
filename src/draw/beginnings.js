@@ -16,7 +16,7 @@ add('berry',1,['Smiling strawberry','فراولة مبتسمة'],[
   +flat('M127 292Q279 463 421 217C411 302 315 404 260 404Q198 400 127 292','#da3660')
   +line('M95 199C95 282 191 408 260 408C329 408 425 282 425 199',7)],
  ['Close the top with a round arch.','صِل الطرفين بقوسٍ مستدير في الأعلى.',line('M95 199C96 45 424 45 425 199',7)],
- ['Give it a leafy hat with three points.','ارسم فوقها قبّعة من الأوراق لها ثلاثة أطراف.',
+ ['Add two leaves with a point between them. Rub out the line inside.','ارسم ورقتين بينهما طرف مدبّب. امسح الخطّ داخل الأوراق.',
   mask('M260 90Q220 42 153 68Q172 116 230 111L260 161L290 111Q348 116 367 68Q300 42 260 90Z',mint)
   +flat('M167 75Q224 76 250 99L252 132L233 107Q189 109 167 75M274 101Q306 81 355 74Q335 106 287 107L267 141Z','#1ca17d')],
  ['Add two dark eyes. Leave a tiny white spot in each.','ارسم عينين داكنتين، واترك نقطة بيضاء في كلّ عين.',eye(189,215,17)+eye(331,215,17)],
@@ -47,14 +47,14 @@ add('chick',1,['Fluffy chick','صوص صغير'],[
 add('boat',1,['Triangle sails','شراعان مثلّثان'],[
  ['Draw a long, straight line across the lower part of the page.','ابدأ بخطّ مستقيم طويل بعرض الورقة، قريباً من الأسفل.',line('M61 302H453',7)],
  ['Slant both ends in. Join them with a shorter line for the base.','ارسم خطّين مائلين إلى الداخل من الطرفين، ثم صِل بينهما بخطّ أقصر.',
-  p('M61 302L131 385H382L453 302',red,7)+flat('M91 332H423L381 381H133Z','#d83757')],
+  p('M61 302L144 405H369L453 302',red,7)+flat('M91 333H424L367 402H146Z','#d83757')],
  ['Stand a tall mast in the middle.','ارسم سارية طويلة في الوسط تتّجه إلى الأعلى.',line('M258 302V48',8)],
  ['On the left, draw a big triangle for a sail.','ارسم مثلّثاً كبيراً على اليسار ليكون شراعاً.',p('M234 80L234 277H64Z',cream,6)+flat('M102 237H231V259H83Z','#ffb932')],
  ['Draw a shorter triangle on the other side.','ارسم مثلّثاً أقصر على الجانب الآخر.',p('M283 126V277H431Z',teal,6)+flat('M286 148L385 271H286Z','#54cdb8')],
  ['Draw a little triangle flag at the top of the pole.','ارسم علمًا مثلّثًا صغيرًا أعلى العمود.',p('M258 48L345 70L258 94Z',honey,5)],
  ['Draw three round windows along the boat.','ارسم ثلاث نوافذ دائرية على جانب القارب.',[174,258,342].map(x=>c(x,343,20,cream,5)+c(x,343,12,blue,0)+c(x-4,338,4,'#a2ebf1',0)).join('')],
  ['Make a row of waves with little dips that touch.','ارسم صفّاً من الأمواج بأقواس صغيرة متّصلة.',
-  p('M48 393q35 35 70 0q35 35 70 0q35 35 70 0q35 35 70 0q35 35 70 0q35 35 70 0','#43beda',6)]
+  flat('M48 388Q83 422 118 388Q153 422 188 388Q223 422 258 388Q293 422 328 388Q363 422 398 388Q433 422 468 388C461 445 55 445 48 388Z','#43beda')+line('M48 388q35 34 70 0q35 34 70 0q35 34 70 0q35 34 70 0q35 34 70 0q35 34 70 0',6)]
 ],c(108,112,40,'#ffcd4d',0)+c(94,96,9,'#ffed9f',0)
  +flat('M368 130Q356 119 376 113Q387 82 415 105Q447 94 450 119Q483 130 446 135H379Z','#c2e9ee')
  +e(87,424,34,4,'#62c9d6',0)+e(429,424,28,4,'#62c9d6',0));

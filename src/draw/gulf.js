@@ -14,7 +14,9 @@ const sparkle=(x,y,k)=>g('translate('+x+' '+y+') scale('+k+')',paint('M0 -14Q2 -
 const dots=(x,y,col)=>e(x,y,6,2.7,col,0)+e(x+13,y-3,3,2,col,0);
 
 register({id:'camel',level:3,title:['Desert camel','جمل الصحراء'],steps:[
- ['Draw a round cheek. Stretch the nose out to the right.','ارسم خدّاً مستديراً ومدّ الأنف نحو اليمين.',
+ ['Lightly draw a wide oval. Add a smaller oval high on the right.','ارسم بخفّة شكلًا بيضاويًّا عريضًا. أضف شكلًا أصغر أعلى اليمين.',
+  e(210,259,114,65,'none',2.4,'guide')+g('rotate(17 390 118)',e(390,118,75,48,'none',2.4,'guide'))],
+ ['Follow the small oval. Round the cheek and stretch the nose to the right.','اتبع الشكل الصغير. دوّر الخدّ ومدّ الأنف نحو اليمين.',
   e(248,404,197,18,'#f3dfbe',0)+p('M327 136C309 113 318 71 354 66Q391 58 405 95C422 106 455 95 462 121Q473 163 423 168Q363 177 327 136Z',sand)+paint('M397 111C415 99 452 104 459 123Q466 156 426 165Q396 168 386 153Q378 128 397 111',cream)],
  ['Give the camel a small ear and a tuft of hair.','أضف أذناً صغيرة وخصلة شعر فوق الرأس.',
   mask('M343 95Q308 99 303 63Q332 52 349 83',sand,5)+paint('M313 70Q332 69 339 88Q321 89 313 70','#e88762')+mask('M349 69Q342 53 332 51Q351 44 363 56Q365 45 363 39Q386 43 383 68','#ad6241',5)],
@@ -22,15 +24,18 @@ register({id:'camel',level:3,title:['Desert camel','جمل الصحراء'],step
   e(372,113,13,16,ink,0,'solid')+circ(376,107,4.5,ivory,0)+e(354,134,12,6,'#fc8e72',0)+line('M360 90Q365 86 372 88M361 107Q356 106 354 102M426 124Q430 119 435 122M404 146Q412 157 427 147',4.5)],
  ['Sweep two curves down from the head for a long neck.','ابدأ من الرأس وارسم خطّين منحنِيَين طويلين للرقبة.',
   p('M327 136C318 177 322 211 279 215L299 310Q378 299 374 162',sand,0)+paint('M355 157Q357 253 317 269L310 305Q378 289 374 162Z','#d48647')+line('M327 136C318 177 322 211 279 215M374 163Q379 276 322 303',6)],
- ['Make one high, rounded hump and a lower curve for the rump.','ارسم سناماً واحداً مرتفعاً ومستديراً، ثم انزل بقوس أصغر عند المؤخرة.',
-  p('M113 302Q67 226 132 204C169 195 167 129 217 135C260 138 247 212 287 215L322 303Q229 346 113 302Z',sand,0)+paint('M97 263Q138 307 224 291Q304 289 340 262L322 302Q249 345 113 302Z','#d48647')+line('M113 302Q67 226 132 204C169 195 167 129 217 135C260 138 247 212 287 215M113 302Q229 346 322 303',6)],
+ ['From the neck, curve up for the hump. Round the back of the big oval.','ابدأ من الرقبة وارتفع بقوس للسنام. ثم انزل حول الطرف الأيسر للشكل الكبير.',
+  p('M113 302Q67 226 132 204C169 195 167 129 217 135C260 138 247 212 287 215L322 303Q229 346 113 302Z',sand,0)+paint('M97 263Q138 307 224 291Q304 289 340 262L322 302Q249 345 113 302Z','#d48647')+
+  line('M287 215C247 212 260 138 217 135C167 129 169 195 132 204Q67 226 113 302',6)],
+ ['Follow the bottom of the oval back to the neck for the belly.','اتبع أسفل الشكل البيضاوي حتى تعود إلى الرقبة لترسم البطن.',
+  line('M113 302Q229 346 322 303',6)],
  ['Draw the two far legs first. Bend each knee a little.','ارسم الساقين البعيدتين أولاً، مع ثنية صغيرة عند كلّ ركبة.',
   p('M157 316L167 347L162 389Q156 404 177 404H209Q217 386 192 381L201 349L192 323Z','#c07949',5)+p('M248 323L253 352L251 391Q250 403 261 403H297Q302 386 279 381L284 317Z','#c07949',5)],
  ['Add the nearer legs. Let each foot spread out on the sand.','أضف الساقين القريبتين ووسّع الخفّين عند ملامسة الرمل.',
   mask('M120 277Q119 322 98 343L107 391Q100 412 120 412H153Q159 394 135 390L131 354Q161 328 166 288',sand,6)+mask('M282 290Q298 319 300 348L314 394Q310 410 323 410H360Q360 392 337 388L333 350Q340 322 338 285',sand,6)+paint('M110 389L134 387L134 371L107 372Z M314 389L336 386L334 369L309 371Z',cream)+line('M107 391L135 390M314 394L337 388',4)],
  ['Hang a curved tail behind the back legs. Finish with a dark tuft.','ارسم ذيلاً منحنياً خلف الساقين وأنهِه بخصلة داكنة.',
   line('M102 226Q68 236 67 281',6)+p('M67 277Q85 291 56 318Q46 290 67 277Z',plum,4)],
- ['Drape a small rug over the hump. Round both bottom corners.','ضع بساطاً صغيراً على السنام واجعل ركنيه السفليين مستديرين.',
+ ['Erase the guides. Draw a rug below the hump with round bottom corners.','امسح خطوط المساعدة. ارسم بساطًا تحت السنام ودوّر ركنيه السفليّين.',
   mask('M143 201Q206 225 271 205L277 258Q277 279 260 282Q206 296 155 280Q137 277 137 260Z',coral,5.8)+paint('M142 253Q210 270 272 255L273 264Q267 291 158 278Q142 273 142 263Z','#c13c54')],
  ['Follow the curve of the rug with stripes and three diamonds.','اتبع انحناءة البساط بخطوط متوازية وثلاثة أشكال معيّنة.',
   p('M141 217Q208 238 273 221L276 257Q205 274 137 253Z',teal,4)+repeat(3,i=>g('translate('+(166+i*41)+' '+[241,245,243][i]+')',p('M-14 0L0 -12L14 0L0 12Z',sun,3)))]
@@ -56,7 +61,7 @@ register({id:'mosque',level:3,title:['The turquoise dome','القبّة الفي
   pair(p('M59 113Q62 94 84 68Q106 94 110 113Z',teal,4.5)+circ(84,65,6,gold,3))],
  ['On the middle line, draw a tall doorway shaped like a pointed arch. Add a smaller arch inside.','ارسم باباً عالياً بعقد مدبّب على خطّ الوسط، ثم أضف عقداً أصغر داخله.',
   arch(199,400,122,128,sand,5)+arch(215,400,90,109,sea,4)+paint('M218 397V339Q218 313 260 294Q302 312 302 339V397H286V339Q286 322 260 309Q232 322 232 339V397Z','#28536b')+line('M260 292V400',3.5)+pair(circ(249,361,4,gold,1.8))],
- ['Repeat the arch on both sides for the windows. Keep their bases level.','كرّر شكل العقد على الجانبين للنوافذ، وحافظ على ارتفاع واحد لقواعدها.',
+ ['Draw two matching windows beside the door. Add a tiny one below each balcony.','ارسم نافذتين متماثلتين على جانبَي الباب، ثم نافذة صغيرة تحت كلّ شرفة.',
   pair(arch(134,359,39,65,sea,4)+line('M153.5 295V358M135 332H172',3)+r(127,357,52,10,sand,2,3,'mask')+arch(77,252,16,36,sea,3))],
  ['Match the two rows of small diamonds on the minarets. Erase the guides.','زيّن المئذنتين بصفّين متطابقين من المعيّنات الصغيرة، ثم امسح خطوط المساعدة.',
   pair(repeat(3,i=>g('translate(84 '+(284+i*32)+')',p('M0 -10L9 0L0 10L-9 0Z',ivory,3))))]
@@ -117,8 +122,11 @@ register({id:'fanoos',level:3,title:['Ramadan lantern','فانوس رمضان'],
   guide('M260 25V439M124 166H396M124 324H396')],
  ['Hang two circles around the same point to make a metal ring.','ارسم دائرتين لهما المركز نفسه لتكوين حلقة معدنية.',
   circ(260,61,30,gold,5)+circ(260,61,18,ivory,4)],
- ['Flare both sides of the roof out from the ring to the top guide.','وسّع جانبَي الغطاء من الحلقة إلى خطّ المساعدة العلوي.',
-  p('M147 155Q206 138 234 85H286Q314 138 373 155Z',teal,5.5)+paint('M267 88L284 88Q304 125 360 153H305Z',sea)+p('M207 155Q239 120 249 85H271Q280 126 313 155Z',gold,4)+r(226,78,68,16,orange,7,4,'mask')],
+ ['Draw a short bar across the bottom of the ring.','ارسم شريطًا قصيرًا يمرّ بأسفل الحلقة.',
+  r(226,78,68,16,orange,7,4,'mask')],
+ ['From the bar, curve four lines out to the top guide.','ابدأ من الشريط ومدّ أربعة خطوط منحنية للخارج نحو خطّ المساعدة العلوي.',
+  paint('M229 94H291Q320 140 373 155H147Q200 140 229 94Z',teal)+paint('M270 94H289Q315 137 360 153H305Z',sea)+paint('M246 94H274Q285 130 313 155H207Q235 130 246 94Z',gold)+
+  pair(line('M229 94Q200 140 147 155',5.5)+line('M246 94Q235 130 207 155',4))],
  ['Add a wide rim. Draw a smaller parallel rim on the lower guide.','أضف حافّة عريضة ثم ارسم حافّة موازية أصغر عند الخطّ السفلي.',
   r(131,153,258,24,gold,8,5,'mask')+r(153,312,214,24,gold,8,5)],
  ['Connect the rims with sloping lines. Mark a wide glass panel in the middle.','صِل الحافّتين بخطّين مائلين وحدّد لوحاً زجاجيّاً عريضاً في الوسط.',
@@ -131,8 +139,10 @@ register({id:'fanoos',level:3,title:['Ramadan lantern','فانوس رمضان'],
   p('M167 336H353Q305 351 276 383H244Q215 351 167 336Z',sea,5)+p('M222 336L251 383H269L298 336Z',teal,4)+r(237,379,46,15,gold,6,4,'mask')],
  ['Hang a bead and a tassel from the tip. Remove the guides.','علّق خرزة وشرّابة صغيرة عند الطرف، ثم امسح خطوط المساعدة.',
   circ(260,401,8,orange,4)+p('M260 409Q245 417 244 431Q260 438 276 431Q275 417 260 409Z',coral,4)],
- ['Space a row of round studs along each rim. Begin in the middle and work outwards.','زيّن كلّ حافّة بصفّ من المسامير الدائرية. ابدأ من الوسط واتّجه نحو الطرفين.',
-  repeat(7,i=>circ(155+35*i,165,3.6,ivory,2.4))+repeat(5,i=>circ(188+36*i,324,3.6,ivory,2.4))]
+ ['Put a dot in the middle of the top rim. Add three more on each side.','ضع نقطة في وسط الحافّة العليا. أضف ثلاث نقاط على كلّ جانب.',
+  [0,-1,1,-2,2,-3,3].map(i=>circ(260+35*i,165,3.6,ivory,2.4)).join('')],
+ ['Put a dot in the middle of the lower rim. Add two dots on each side.','ضع نقطة في وسط الحافّة السفلى، ثم نقطتين على كلّ جانب.',
+  [0,-1,1,-2,2].map(i=>circ(260+36*i,324,3.6,ivory,2.4)).join('')]
 ],finish:pair(sparkle(90,254,1.2)+sparkle(132,106,.6)+sparkle(141,365,.75))});
 register({id:'dhow',level:4,title:['Dhow at sunset','محمل عند الغروب'],steps:[
  ['Mark the waterline. Draw a shallow curve along it for the bottom of the hull.','حدّد سطح الماء وارسم بمحاذاته خطّاً منحنياً قليلاً لقاع المحمل.',
@@ -151,8 +161,11 @@ register({id:'dhow',level:4,title:['Dhow at sunset','محمل عند الغرو�
   line('M170 179Q218 247 294 283M284 112Q280 213 294 283',3.3)+paint('M110 219L163 188Q197 244 269 272Q175 262 110 219M178 180L273 125Q246 171 253 232Q214 220 178 180',ivory)],
  ['Pull one rope from each end of the spar to the hull. Tie the low corner to the deck.','صِل طرفَي العارضة بالحبل إلى المركب واربط الركن السفلي للشراع بالسطح.',
   line('M84 226L60 274M399 39L425 274M294 283L334 298',3)+line('M256 281L272 300M244 280L237 304',2.6)],
- ['Add a short pole at the stern. Let the flag curl away from the mast.','ارسم سارية قصيرة عند المؤخّرة، ثم أضف علماً يرفرف بعيداً عن الصاري.',
-  line('M428 273L453 202',4)+p('M452 205Q469 206 490 195Q486 213 486 225Q461 238 442 234Z',coral,3)+paint('M452 207L462 207L457 212L462 217L454 222L458 227L450 232H445Z',ivory)],
+ ['Add a short pole on the right. Wave the flag out from its tip.','ارسم سارية قصيرة على اليمين. أضف علمًا يرفرف من أعلاها.',
+  line('M428 273L446 183',4)+p('M445 188Q460 185 474 190Q486 194 504 185L496 223Q482 232 466 228Q452 223 437 226Z','#dc1743',3)],
+ ['Start at the top. Make five little points facing right.','ابدأ من الأعلى. ارسم خمسة رؤوس صغيرة تتّجه إلى اليمين.',
+  paint('M446 189Q451 188 456 188L463 191.8L454.4 195.6L461.4 199.4L452.8 203.2L459.8 207L451.2 210.8L458.2 214.6L449.6 218.4L456.6 222.2L448 225L439 225Z',ivory)+
+  line('M456 188L463 191.8L454.4 195.6L461.4 199.4L452.8 203.2L459.8 207L451.2 210.8L458.2 214.6L449.6 218.4L456.6 222.2L448 225',1.4)],
  ['Draw two loose rows of waves along the waterline. Leave gaps for reflections.','ارسم صفّين من الأمواج على سطح الماء، واترك بعض الفراغات للانعكاسات.',
   paint('M36 358Q82 380 128 358Q174 380 215 362Q258 380 305 362Q344 375 386 354Q430 375 481 353Q452 421 257 422Q74 418 36 358','#b8ede3')+line('M36 358Q82 380 128 358Q174 380 215 362Q258 380 305 362Q344 375 386 354Q430 375 481 353',4)+line('M92 387Q130 404 169 388Q200 401 251 388M320 388Q357 401 399 382',4)],
  ['Draw a round sun on the left. Pair two curves for each of three birds.','ارسم شمسًا مستديرة يسارًا. أضف ثلاثة طيور بقوسين لكلّ طائر.',
@@ -165,7 +178,8 @@ register({id:'dhow',level:4,title:['Dhow at sunset','محمل عند الغرو�
 ],finish: e(153,414,21,2.7,teal,0)+e(322,398,19,3,sea,0)+e(66,386,16,3,teal,0)+e(298,398,11,2.4,ivory,0)+e(100,375,21,3,ivory,0)+e(347,383,22,2.3,ivory,0)+e(377,378,7,2.3,ivory,0)});
 
 const lean=svg=>g('rotate(24 260 232)',svg);
-const rosette=(x,y,s)=>g('translate('+x+' '+y+') scale('+s+')',repeat(8,i=>g('rotate('+i*45+')',p('M0 -37Q23 -19 0 0Q-23 -19 0 -37Z',cream,2.5)))+circ(0,0,9,gold,2.5,'mask'));
+const petals=offset=>repeat(4,i=>g('rotate('+(i*90+offset)+')',p('M0 -37Q23 -19 0 0Q-23 -19 0 -37Z',cream,2.5)));
+const rosette=(x,y,s,art=petals(0)+petals(45)+circ(0,0,9,gold,2.5,'mask'))=>g('translate('+x+' '+y+') scale('+s+')',art);
 register({id:'oud',level:4,title:['The oud','آلة العود'],steps:[
  ['Draw a light slanting axis. Mark a broad circle low on the line for the round bowl.','ارسم محوراً مائلاً بخطّ خفيف وحدّد دائرة واسعة في أسفله لجسم العود.',
   lean(guide('M260 25V442M140 314H380')+circ(260,314,119,'none',null,'guide'))],
@@ -179,10 +193,12 @@ register({id:'oud',level:4,title:['The oud','آلة العود'],steps:[
   lean(p('M246 81L236 25Q243 16 257 19L273 81Z','#804138',4)+repeat(3,i=>g('translate('+(237+i*3.4)+' '+(32+i*16)+') rotate(-11)',line('M-12 0H35',3)+e(-12,0,6.5,4.5,orange,2.8)+e(35,0,6.5,4.5,orange,2.8))))],
  ['Set a large sound hole on the axis. Draw two smaller ones just below it at equal distances.','ارسم فتحة صوت كبيرة على المحور وفتحتين صغيرتين أسفلها على بُعدين متساويين.',
   lean(circ(260,247,46,plum,4)+circ(260,247,41,sand,2)+pair(circ(195,304,21,plum,3.5)+circ(195,304,18,sand,2)))],
- ['Imagine eight equal slices in the large circle. Add one curved petal in each slice.','تخيّل أنّ الدائرة الكبيرة مقسّمة إلى ثمانية أقسام متساوية. ارسم بتلة منحنية في كلّ قسم.',
-  lean(rosette(260,247,1))],
- ['Repeat the pattern in the two smaller circles. A tiny central dot will hide where the lines meet.','كرّر الزخرفة داخل الدائرتين الصغيرتين. أضف نقطة في الوسط لإخفاء ملتقى الخطوط.',
-  lean(pair(rosette(195,304,.43)))],
+ ['In the big circle, draw four petals like a plus sign. Tilt it with the oud.','ارسم أربع بتلات كعلامة جمع في الدائرة الكبيرة. أمِلها مع العود.',
+  lean(rosette(260,247,1,petals(0)))],
+ ['Tuck a petal in each gap. Draw a small circle in the middle.','ارسم بتلة في كلّ فراغ. أضف دائرة صغيرة في الوسط.',
+  lean(rosette(260,247,1,petals(45)+circ(0,0,9,gold,2.5,'mask')))],
+ ['Copy the flower in the small circle on the left.','ارسم الزهرة نفسها في الدائرة الصغيرة على اليسار.',lean(rosette(195,304,.43))],
+ ['Add a matching flower on the right.','ارسم زهرة مثلها على اليمين.',lean(rosette(325,304,.43))],
  ['Below the holes, draw a curved pickguard. Add a horizontal bridge across the strings’ path.','ارسم واقية منحنية تحت الفتحات، ثم أضف فرساً خشبيّاً يعترض مسار الأوتار.',
   lean(p('M210 342Q226 308 260 308Q294 308 310 342Q260 333 210 342Z','#8d473a',3.7)+r(212,365,96,17,plum,6,4)+r(227,362,66,10,ivory,2,2.5,'mask'))],
  ['Pull fine straight strings from the top of the neck down to the bridge. Spread them slightly as you go.','ارسم الأوتار بخطوط مستقيمة رفيعة من أعلى الرقبة إلى الفرس وباعِد بينها تدريجيّاً.',

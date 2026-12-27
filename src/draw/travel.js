@@ -31,16 +31,19 @@ register({id:'house',level:1,title:['Little cottage','بيت صغير'],steps:[
  ['Draw a second peak above the first one. Connect the ends to make a thick roof.','ارسم قمّة ثانية أعلى الأولى ثم صِل الأطراف لتجعل السقف سميكاً.',p('M68 215L53 196L251 33Q260 26 269 33L467 196L452 215L260 56Z',coral,5.5)],
  ['Add a chimney behind the roof. Cap it with a small rectangle.','أضف مدخنة خلف السقف وارسم على رأسها مستطيلاً صغيراً.',p('M357 105L357 57H399V140','#e88853',5)+r(350,40,56,20,5,coral,5,'mask')],
  ['Draw a tall door with a rounded top. Add a dot for the handle.','ارسم باباً طويلاً له قمّة مستديرة وضع نقطة للمقبض.',p('M221 389V300A39 39 0 0 1 299 300V389Z',teal)+dot(282,338,5.5)],
- ['Draw a square window on each side. Cross two lines inside each window.','ارسم نافذة مربّعة على كل جانب وارسم داخل كلّ نافذة خطّين متقاطعين.',houseWindow(132)+houseWindow(324)],
+ ['Draw a window on the left. Put a plus sign inside.','ارسم نافذة على اليسار وضع علامة جمع داخلها.',houseWindow(132)],
+ ['Copy the window on the right at the same height.','ارسم نافذة مثلها على اليمين وعلى الارتفاع نفسه.',houseWindow(324)],
  ['Add a round attic window just below the peak. Divide it into four.','أضف نافذة مستديرة تحت قمّة السقف وقسّمها إلى أربعة أجزاء.',c(260,152,31,sky,5.5)+line('M260 121V183M229 152H291',4.5)]
 ],finish:color('M109 219H411V236H109Z','#edac62')+color('M224 328V300A36 36 0 0 1 295 297Q269 268 243 297L242 386H224Z','#159499')+rep([132,324],x=>group('translate('+x+' 0)',r(-7,334,78,10,4,coral,3.6)+color('M4 284L21 262H30L4 290M35 283L51 262H59L35 289',white)))+r(200,389,120,14,6,'#c39574',4)+grass(78,390,.84)+grass(434,392,.93)+grass(106,397,.6)+grass(407,397,.6)+rep([77,434],x=>c(x,354,9,coral,0)+c(x,354,4,sun,0))+cloud(100,90,.65)});
-const carShape='M82 338H58Q43 338 43 318C43 273 64 241 88 223C118 200 131 131 220 131C312 131 332 183 361 226Q474 233 474 312Q474 338 458 338H437';
+const carRoof='M82 338H58Q43 338 43 318C43 273 64 241 88 223C118 200 131 131 220 131C312 131 332 183 361 226';
+const carNose='Q474 233 474 312Q474 338 458 338H437';
 const wheels=fn=>rep([137,382],fn);
 register({id:'car',level:3,title:['Surf trip','رحلة إلى الشاطئ'],steps:[
  ['Draw two equal circles on the same baseline. Leave just over a wheel’s width between them.','ارسم دائرتين متساويتين على الخطّ نفسه واترك بينهما مسافة تزيد قليلاً عن عرض إحداهما.',ground(260,386,219,13)+p('M44 384H474M62 329H458M137 257V390M382 257V390','none',2,'guide')+wheels(x=>c(x,329,55,navy,6))],
  ['Use the crosses to centre two smaller circles in each tyre.','استخدم تقاطع الخطّين لتحديد مركز دائرتين أصغر داخل كلّ إطار.',wheels(x=>c(x,329,34,cream,5)+c(x,329,14,coral,4.5))],
  ['Join the wheels near the bottom. Draw a curve around the top of each tyre.','صِل بين العجلتين من الأسفل ثم ارسم قوساً فوق كلّ إطار.',line('M191 338H328',6)+wheels(x=>p('M'+(x-67)+' 338a67 67 0 1 1 134 0','none',5))],
- ['Raise the roof nearly two wheel widths above the axle. Slope the bonnet down on the right.','اجعل ارتفاع السقف عن المحور نحو مرّتين قطر العجلة. أمِل مقدّمة السيّارة يميناً إلى أسفل.',color(carShape+'A55 55 0 1 0 327 338H192A55 55 0 1 0 82 338Z',sun)+line(carShape,6)],
+ ['Start at the left wheel. Arch the roof two wheels high.','ابدأ عند العجلة اليسرى. قوّس السقف بارتفاع عجلتين.',color(carRoof+carNose+'A55 55 0 1 0 327 338H192A55 55 0 1 0 82 338Z',sun)+line(carRoof,6)],
+ ['From the end of the roof, curve the bonnet down to the right wheel.','من نهاية السقف، قوّس مقدّمة السيّارة حتى تصل إلى العجلة اليمنى.',line('M361 226'+carNose,6)],
  ['Curve the windows to match the roof. Leave a narrow strip between them.','اجعل النوافذ تتبع انحناء السقف واترك شريطاً ضيّقاً بينهما.',p('M129 223Q165 153 219 154V223Z',sky,5)+p('M238 154Q295 153 333 223H238Z',sky,5)],
  ['Draw a door below the front window and add a little handle.','ارسم باباً تحت النافذة الأمامية وأضف مقبضاً صغيراً.',line('M229 223V306Q229 316 240 316H298Q307 316 308 306L338 232',4.6)+r(243,244,30,8,4,cream,4)],
  ['Add a headlight, a tail light and two short bumpers.','أضف مصباحاً أمامياً وآخر خلفياً ثم ارسم مصدّين قصيرين.',p('M452 256Q471 272 472 294H460Q441 284 452 256Z',white,4.6,'mask')+r(48,266,13,27,6,coral,4.5,'mask')+r(35,311,39,17,7,cream,5,'mask')+r(446,311,39,17,7,cream,5,'mask')],
@@ -51,11 +54,11 @@ const balloonBody='M207 298C158 252 103 201 127 117C160 0 360 0 393 117C417 201 
 const belly='M207 298C151 217 157 62 244 30C187 103 217 248 244 298ZM313 298C369 217 363 62 276 30C333 103 303 248 276 298Z';
 register({id:'balloon',level:2,title:['Sky explorer','مستكشف السماء'],steps:[
  ['Draw a big upside-down pear. Keep its bottom flat and leave space below for the basket.','ارسم كمثرى كبيرة مقلوبة بقاعدة مسطّحة واترك مكاناً للسلّة تحتها.',p(balloonBody,coral,6.5)],
- ['Start near the top and bow two long curves out to the corners at the base.','ابدأ قرب القمّة وارسم منحنيين طويلين يتّجهان إلى زاويتي القاعدة.',p('M207 298C151 217 157 62 244 30M313 298C369 217 363 62 276 30','none',5)],
+ ['Start near the top and bow two long curves out to the corners at the base.','ابدأ قرب القمّة وارسم منحنيين طويلين يتّجهان إلى زاويتي القاعدة.',line('M244 30C157 62 151 217 207 298',5)+line('M276 30C363 62 369 217 313 298',5)],
  ['Draw two more curves closer to the middle. Keep the wide parts at the same height.','ارسم منحنيين أقرب إلى الوسط واجعل أعرض أجزائهما على الارتفاع نفسه.',color(belly,sun)+line('M244 30C187 103 217 248 244 298M276 30C333 103 303 248 276 298',5)],
  ['Wrap a short band around the base of the balloon.','ارسم شريطاً قصيراً حول قاعدة المنطاد.',r(201,285,118,23,8,teal,5,'mask')],
  ['Hang the basket from two ropes. Make the bottom a little narrower.','علّق السلّة بحبلين واجعل قاعدتها أضيق قليلاً.',line('M213 308L205 369M307 308L315 369',5)+p('M203 369H317L303 424Q301 431 291 431H229Q219 431 217 424Z','#eaa453',5)],
- ['Add a thick rim. Weave a diamond pattern on the basket with sloping lines.','أضف حافّة سميكة ثم ارسم خطوطاً مائلة متقاطعة على السلّة لتكوين أشكال معيّنة.',line('M212 395L246 430M228 381L275 430M257 381L301 426M286 381L308 404M308 395L274 430M292 381L245 430M263 381L219 426M234 381L212 404',3.1)+r(195,362,130,18,8,'#ffcd7c',5,'mask')],
+ ['Add a thick rim. Weave a diamond pattern on the basket with sloping lines.','أضف حافّة سميكة ثم ارسم خطوطاً مائلة متقاطعة على السلّة لتكوين أشكال معيّنة.',r(195,362,130,18,8,'#ffcd7c',5,'mask')+line('M212 395L246 430M228 381L275 430M257 381L301 426M286 381L308 404',3.1)+line('M308 395L274 430M292 381L245 430M263 381L219 426M234 381L212 404',3.1)],
  ['Draw a little bear peeking over the rim. Start with a rounded head, then add two ears.','ارسم رأس دبّ صغير يطلّ من السلّة. اجعل رأسه مستديراً وأضف أذنين.',p('M228 362Q221 345 231 335C217 318 238 309 245 324Q260 318 275 324C284 309 303 318 289 335Q299 345 292 362Z','#b77a51',4.6)],
  ['Give the bear two dot eyes and an oval muzzle with a tiny nose.','ارسم نقطتين للعينين وشكلاً بيضاوياً للفم تتوسّطه نقطة للأنف.',dot(245,342,3.4)+dot(275,342,3.4)+p('M248 361Q246 345 260 345Q274 345 272 361Z',cream,2.7)+dot(260,351,3.5)],
  ['Add a paw on each side. Draw three birds far away.','أضف كفّاً على كلّ جانب وارسم ثلاثة طيور بعيدة.',c(225,366,9,'#d4996a',4,'mask')+c(295,366,9,'#d4996a',4,'mask')+bird(67,123,.96)+bird(103,96,.7)+bird(81,77,.54)]
@@ -75,6 +78,7 @@ register({id:'sailboat',level:2,title:['Wind in the sails','رياح في الأ
 const both=fn=>rep([112,408],fn);
 const battlements='M166 259V224H193V240H222V224H246V240H274V224H298V240H327V224H354V259Z';
 const slit=(x,y,w,h)=>group('translate('+x+' '+y+')',p('M-'+w+' '+h+'V0Q-'+w+' -'+w+' 0 -'+(w*1.6)+'Q'+w+' -'+w+' '+w+' 0V'+h+'Z',navy,4.5));
+const towerShade=x=>group('translate('+x+' 0)',rep([210,223,236,249,262,275,288,301],y=>line('M31 '+(y+10)+'l18 -12',2.2)));
 register({id:'castle',level:3,title:['Castle on the hill','قلعة على التلّ'],steps:[
  ['Sketch a light centre line and a baseline. Mark equal distances from the centre for the two towers.','ارسم بخطّ خفيف محوراً عموديّاً وخطّاً للأرض. حدّد موضعي البرجين على بُعد متساوٍ من المحور.',p('M260 38V415M31 398H489M112 391V408M408 391V408','none',3,'guide')],
  ['Draw two matching towers. Their height is about twice their width.','ارسم برجين متماثلين يكون ارتفاع كلّ منهما نحو ضعف عرضه.',ground(260,401,230,18)+both(x=>r(x-54,181,108,216,3,'#ffdda1',5.5))],
@@ -85,7 +89,9 @@ register({id:'castle',level:3,title:['Castle on the hill','قلعة على ال�
  ['Centre an arched gate. Divide the doors down the middle and add a pair of handles.','ارسم بوّابة مقوّسة في الوسط. افصل مصراعَيها بخطّ عموديّ وأضف مقبضين.',p('M210 397V331A50 50 0 0 1 310 331V397Z','#b57353',5.5)+line('M260 281V396',4)+dot(245,354,5)+dot(275,354,5)],
  ['Add a pointed window to each side tower and two smaller ones in the middle.','أضف نافذة مدبّبة على كلّ برج جانبي ونافذتين أصغر في الوسط.',both(x=>slit(x,239,14,32))+slit(235,170,10,25)+slit(285,170,10,25)],
  ['Fly two flags in the same direction. Draw a band around the base of each tower.','ارسم علمين يرفرفان في اتّجاه واحد ثم أضف شريطاً حول قاعدة كلّ برج.',both(x=>group('translate('+x+' 0)',line('M0 62V28',4.6)+p('M0 28Q33 16 57 41Q31 29 0 53Z',coral,4)+r(-60,374,120,23,4,'#e6a564',5,'mask')))],
- ['Erase the guides. Add short rows of bricks near the corners, then darken the right edge of each tower.','امسح خطوط المساعدة. أضف صفوفاً قصيرة من الحجارة عند الزوايا وظلّل الحافّة اليمنى لكلّ برج.',both(x=>group('translate('+x+' 0)',line('M-53 291H-25V307H-53M-25 307H-14M53 333H23V317H53M23 333H13',3.2)+rep([210,223,236,249,262,275,288,301],y=>line('M31 '+(y+10)+'l18 -12',2.2))))]
+ ['Erase the guides. Draw a few bricks at the corners of both towers.','امسح خطوط المساعدة. ارسم بعض الطوب عند زوايا البرجين.',both(x=>group('translate('+x+' 0)',line('M-53 291H-25V307H-53M-25 307H-14M53 333H23V317H53M23 333H13',3.2)))],
+ ['Try short slanting lines for shade on the right edge of the left tower.','جرّب تظليل الحافّة اليمنى للبرج الأيسر بخطوط مائلة قصيرة.',towerShade(112)],
+ ['If you like, shade the same edge of the other tower.','إن أردت، ظلّل الحافّة نفسها من البرج الآخر.',towerShade(408)]
 ],finish:both(x=>group('translate('+x+' 0)',color('M-50 185H50V370H29V201H-50Z','#efb970')+color('M-59 179Q-19 131 -4 85Q-7 143 -31 179Z',mint)+color('M6 89Q31 144 60 179H32Q11 140 6 89','#198c91')+r(-62,179,124,17,6,'#ffc370',4.5)+line('M53 333H23V317H53M23 333H13',3.2)+rep([210,223,236,249,262,275,288,301],y=>line('M31 '+(y+10)+'l18 -12',2.2))))+color('M264 41Q291 94 330 126H296Q273 95 264 41','#db5348')+color('M198 134H322V148H198ZM169 262H351V275H169Z','#f4c485')+rep([225,238,280,292],x=>r(x,315,3,77,1,'#91533f',0))+grass(41,395,.91)+grass(479,395,.75)+grass(177,406,.77)+grass(355,405,.75)+cloud(50,110,.5)+cloud(463,103,.45)});
 const bikeW=fn=>rep([126,394],fn);
 const spokeSet=(x,angle)=>group('translate('+x+' 319) rotate('+angle+')',line('M-78 0H78M0 -78V78',2.3));
@@ -106,6 +112,8 @@ register({id:'bicycle',level:3,title:['Flower delivery','درّاجة الزهو
  ['Raise the handlebars above the saddle. Curve the grip back towards the rider.','ارفع المقود فوق مستوى المقعد واجعل طرفه ينحني نحو الراكب.',p('M329 156L317 122Q287 122 287 90H298Q299 112 323 111L342 156Z',sky,4.3,'mask')+r(265,82,38,15,7,'#b86a45',4.5,'mask')],
  ['Add a round gear at the bottom of the frame. Give it a sloping arm and a flat pedal.','عند قاعدة الهيكل ارسم ترساً مستديراً. أضف ذراعاً مائلة ودوّاسة أفقيّة.',c(236,319,30,cream,5,'mask')+c(236,319,21,teal,3.5)+tube(236,319,269,356,7,'#b5dbe4')+r(252,351,35,11,5,coral,4,'mask')],
  ['Hang a basket above the front wheel. Make the bottom narrower than the rim.','علّق سلّة فوق العجلة الأماميّة. اجعل قاعدتها أضيق من حافّتها.',line('M335 146H366M350 191L378 190',5)+p('M354 132H465L451 196Q449 204 443 204H380Q374 204 372 196Z','#efad56',5,'mask')+r(347,123,124,16,7,'#ffce7f',4.5,'mask')+line('M363 163H458M370 184H453M382 140L392 203M409 140L411 203M438 140L430 203',3.1)],
- ['Erase the guides. Place three flowers at different heights and connect them to the basket with stems.','امسح خطوط المساعدة. ارسم ثلاث زهرات على ارتفاعات مختلفة وصِلها بالسلّة بسيقان.',line('M401 122L377 87M411 122L413 60M420 122L452 90',4)+daisy(377,88,.93,coral)+daisy(413,59,1.04,cream)+daisy(452,88,.84,'#ff99af')]
+ ['Erase guides and hidden lines. Draw three flower stems, tallest in the middle.','امسح خطوط المساعدة والخطوط المخفيّة. ارسم ثلاث سيقان للزهور وأطِل الوسطى.',line('M401 122L377 87M411 122L413 60M420 122L452 90',4)],
+ ['Draw five petals on the tall stem. Add a small circle in the middle.','ارسم خمس بتلات على الساق الطويلة. أضف دائرة صغيرة في الوسط.',daisy(413,59,1.04,cream)],
+ ['Draw a smaller flower on each short stem.','ارسم زهرة أصغر على كلّ ساق قصيرة.',daisy(377,88,.93,coral)+daisy(452,88,.84,'#ff99af')]
 ],finish:color('M406 120Q380 127 380 115Q391 110 406 120M416 119Q435 107 444 116Q431 126 416 119M417 110Q426 87 433 86Q432 98 417 110',teal)+bikeW(x=>group('translate('+x+' 319)',color('M-87 0Q-85 -54 -31 -81Q-77 -53 -87 0','#aec9ec')))+grass(43,411,.64)+grass(475,411,.77)+grass(457,418,.34)+cloud(80,155,.77)});
 })();

@@ -48,6 +48,49 @@ if(!state.splitSteps20261220){
  }
  state.splitSteps20261220=true;
 }
+// Values are the original step numbers. Repeats mark additional pauses in one step.
+// Resume at the first part of a split. Finished outlines stay ready for colouring.
+if(!state.splitSteps20261227){
+ const splits={
+  bab:[5],
+  bicycle:[12, 12],
+  cabin:[14, 14],
+  camel:[1, 5],
+  car:[4],
+  castle:[10, 10],
+  chest:[11],
+  dhow:[9],
+  dinosaur:[2, 2, 3],
+  elephant:[3, 3],
+  eye:[7, 7, 9, 9],
+  falcon:[2],
+  fanoos:[3, 10],
+  fateh:[13, 17, 17],
+  fort:[17, 17],
+  horse:[6],
+  house:[6],
+  ladybug:[5],
+  lighthouse:[14, 14],
+  lion:[2],
+  message:[11],
+  oud:[7, 8],
+  reef:[9, 9],
+  robot:[8, 8],
+  rose:[13],
+  starfish:[6, 6],
+  street:[14],
+  sunflower:[11, 11],
+  tiger:[12],
+  train:[7, 7]
+ };
+ for(const [id,after] of Object.entries(splits)){
+  const saved=state.progress[id];
+  if(Number.isInteger(saved?.step)){
+   saved.step+=saved.colouring?after.length:after.filter(n=>n<saved.step).length;
+  }
+ }
+ state.splitSteps20261227=true;
+}
 function persist(){try{localStorage.setItem(storeKey,JSON.stringify(state))}catch{temporary=true;toast(tr('Changes will last for this session only.','ستبقى التغييرات لهذه الجلسة فقط.'))}}
 const tr=(en,ar)=>state.ar?ar:en, lang=()=>Number(state.ar), title=l=>l.title[lang()];
 const series=['cat','curious','sitting','portrait','window'];
@@ -219,8 +262,8 @@ const study={
  ],
  "flower": [
   3,
-  "The middle circle is a wheel. Petals spread from it like spokes. Mark the top and bottom petals first to share the space.",
-  "تخيّل الدائرة الوسطى عجلة. وزّع البتلات حولها وابدأ ببتلتين متقابلتين لتقسيم المساحة.",
+  "Four petals go around the top. How many more fit around the bottom?",
+  "ارسم أربع بتلات حول النصف العلويّ. كم بتلة تتّسع لها الجهة السفليّة؟",
   "Invent a flower with alternating long and short petals. What shape fits between them?",
   "ابتكر زهرة تتناوب فيها بتلات طويلة وقصيرة. أي شكل يناسب الفراغ بينها؟"
  ],
@@ -233,15 +276,15 @@ const study={
  ],
  "boat": [
   0,
-  "The long straight edge keeps the boat level. Compare the triangles above it to see how folded paper makes corners.",
-  "الحافّة المستقيمة تحفظ توازن القارب. قارن المثلثات فوقها لترى زوايا الورق المطوي.",
+  "Look at the two triangles. Which sail reaches higher up the pole?",
+  "انظر إلى المثلّثين. أيّ الشراعين يصل إلى مكان أعلى على العمود؟",
   "Fold a paper boat and draw it from the side. Who is sailing inside?",
   "اطوِ قاربًا ورقيًا وارسمه من الجانب. من يسافر فيه؟"
  ],
  "flag": [
   7,
-  "Find the stiff pole first. The cloth can bend while the pole stays straight. Carry that bend through the inside pattern.",
-  "لاحظ السارية الصلبة. ينثني القماش وتبقى السارية مستقيمة. كرّر الانحناء داخل النقش.",
+  "Count the first two white points. How many more make five?",
+  "عُدّ أوّل رأسين أبيضين. كم رأسًا نضيف ليصبح المجموع خمسة؟",
   "Invent a flag for a windy island. Draw it once in still air and once in a gust.",
   "ابتكر علمًا لجزيرة. ارسمه مرّة في السكون ومرّة في هبّة ريح."
  ],
@@ -254,8 +297,8 @@ const study={
  ],
  "fish": [
   7,
-  "The oval tells us which way the fish points. Tilt its long axis up to make it swim towards the surface.",
-  "اتجاه الشكل البيضاوي يدلّ على مسار السمكة. أمِل محوره الطويل لأعلى لتسبح نحو السطح.",
+  "Lift the end with the smile to make the fish swim up. Which way does the tail point now?",
+  "ارفع الطرف الذي عليه الابتسامة لتسبح السمكة إلى أعلى. إلى أين يتّجه الذيل الآن؟",
   "Draw a fish diving for a key. Leave a trail of bubbles showing where it came from.",
   "ارسم سمكة تغوص بحثًا عن مفتاح. اترك وراءها فقاعات تدلّ على مسارها."
  ],
@@ -331,8 +374,8 @@ const study={
  ],
  "pearl": [
   4,
-  "The front lip of the shell covers the bottom of the pearl. That missing arc makes the pearl look tucked inside.",
-  "تحجب حافّة الصدفة الأمامية أسفل اللؤلؤة. اختفاء القوس يجعلها تبدو داخل الصدفة.",
+  "Follow the pearl all the way around. Can you see where it hides the back edge of the shell?",
+  "تتبّع دائرة اللؤلؤة كاملة. أين تخفي جزءًا من حافّة الصدفة الخلفيّة؟",
   "Hide a tiny moon inside a shell. Show just enough for someone to guess what it is.",
   "أخفِ قمرًا صغيرًا داخل صدفة. أظهر منه ما يكفي لتخمينه."
  ],
@@ -352,8 +395,8 @@ const study={
  ],
  "sailboat": [
   4,
-  "Look for the triangle of sky between the sails. Drawing that empty space helps position both sails.",
-  "ابحث عن مثلث السماء بين الشراعين. رسم الفراغ يساعدك على تحديد مكان كل شراع.",
+  "Can you spot the two narrow gaps? Leave a little sky between each sail and the mast.",
+  "هل ترى الفراغين الضيّقين؟ اترك قليلًا من السماء بين كلّ شراع والسارية.",
   "Draw a sailing race. Let the closer sail hide part of the other boat.",
   "ارسم سباقًا شراعيًا. اجعل الشراع الأقرب يحجب جزءًا من القارب الآخر."
  ],
@@ -387,8 +430,8 @@ const study={
  ],
  "turtle": [
   4,
-  "The shell sits in front of part of each leg. Let the legs disappear at the shell edge.",
-  "تغطّي الصدفة جزءًا من كل رجل. اجعل الأرجل تختفي عند حافّة الصدفة.",
+  "The flippers start below the shell. Which part of the belly line does each one hide?",
+  "تبدأ الزعنفتان تحت الصدفة. أيّ جزء من خطّ البطن تخفيه كلّ زعنفة؟",
   "Draw a turtle hiding behind a rock. How little of its shell can you show and still recognise it?",
   "ارسم سلحفاة خلف صخرة. ما أصغر جزء من الصدفة يكفي للتعرّف عليها؟"
  ],
@@ -478,8 +521,8 @@ const study={
  ],
  "sunflower": [
   4,
-  "A second ring of petals peeks through the gaps in the first. Draw the front petals before the hidden ones.",
-  "تظهر بتلات الصفّ الثاني بين فراغات الأوّل. ارسم البتلات الأمامية قبل المحجوبة.",
+  "Draw the short petals first. Then draw long petals over the gaps. Which tips still peek out?",
+  "ارسم البتلات القصيرة أوّلًا. ثم أضف بتلات طويلة فوق الفراغات بينها. أيّ أطراف ما زالت ظاهرة؟",
   "Add a bee behind one petal. Leave only the wings and a striped tail in sight.",
   "أضف نحلة خلف بتلة. أظهر الجناحين وطرف الجسم المخطّط فقط."
  ],
@@ -506,8 +549,8 @@ const study={
  ],
  "sitting": [
   2,
-  "Compare the head circle with the larger body oval. Their overlap decides how much neck you see.",
-  "قارن دائرة الرأس بالشكل البيضاوي الأكبر للجسم. يحدّد التداخل مقدار ما يظهر من الرقبة.",
+  "Leave a gap between the head and the body for the neck. A wider gap gives the cat a longer neck.",
+  "اترك فراغًا بين الرأس والجسم للرقبة. كلّما اتّسع الفراغ طالت رقبة القطّ.",
   "Draw a proud cat and a shy cat. Change how high the head sits above the shoulders.",
   "ارسم قطّة فخورة وأخرى خجولة. غيّر ارتفاع الرأس فوق الكتفين."
  ],
@@ -583,8 +626,8 @@ const study={
  ],
  "window": [
   6,
-  "The window is a frame inside the picture. Compare the size of the nearby kitten with the distant boats.",
-  "النافذة إطار داخل اللوحة. قارن حجم القطّة القريبة بالقوارب البعيدة.",
+  "The window frames the view. Which looks bigger, the kitten up close or the boat far away?",
+  "النافذة إطار للمشهد. أيّهما يبدو أكبر، القطّة القريبة أم القارب البعيد؟",
   "Change the harbour into a moonlit city. Keep the kitten closest to you.",
   "حوّل المرفأ إلى مدينة تحت ضوء القمر. أبقِ القطّة أقرب شيء إليك."
  ],
@@ -756,7 +799,7 @@ function drawAnother(){
  return challenge(true);
 }
 const reason=l=>insight(l)[1+lang()];
-const words={"chick": [["Draw one big egg.", "ارسم بيضة كبيرة."], ["Add two little loops on top.", "أضف ريشتين فوق الرأس."], ["Draw two eyes like little hills.", "ارسم عينين مثل تلّتين."], ["A tiny triangle makes the beak.", "ارسم مثلثًا صغيرًا للمنقار."], ["Add two wings. Wave hello!", "ارسم جناحين. لوّح بواحد منهما!"], ["Give each foot three toes.", "ارسم قدمين بثلاثة أصابع لكل قدم."]], "starfish": [["Draw a tall, round hill.", "ارسم تلّة عالية مستديرة."], ["Stretch two arms out wide.", "مدّ ذراعين إلى الجانبين."], ["Join the two feet in the middle.", "صِل القدمين في الوسط."], ["Draw two oval eyes.", "ارسم عينين بيضاويتين."], ["Add a smile and two cheeks.", "أضف ابتسامة وخدّين."], ["Put two dots on each tip.", "ضع نقطتين على كل طرف."]], "flower": [["Start with a big circle.", "ابدأ بدائرة كبيرة."], ["Add four round petals.", "ارسم أربع بتلات مستديرة."], ["Fill the gaps with four more.", "املأ الفراغات بأربع بتلات أخرى."], ["Draw two lines for the stem.", "ارسم خطّين للساق."], ["Add a leaf on each side.", "أضف ورقة على كل جانب."], ["Give your flower a happy face.", "ارسم وجهًا سعيدًا للزهرة."]], "berry": [["Draw a big U with a narrow bottom.", "ارسم كيسًا مفتوحًا يضيق في الأسفل."], ["Close the top with a curve.", "أغلق الأعلى بقوس."], ["Make a leafy hat with three tips.", "ارسم قبّعة من أوراق بثلاثة أطراف."], ["Add two shiny eyes.", "أضف عينين لامعتين."], ["Draw a little smile.", "ارسم ابتسامة صغيرة."], ["Add tiny seeds like little eggs.", "ارسم بذورًا مثل بيض صغير."]], "flag": [["Draw a tall pole.", "ارسم سارية طويلة."], ["Put a little circle on top.", "ضع دائرة صغيرة فوقها."], ["Draw a wide rectangle for the flag.", "ارسم مستطيلًا عريضًا للعلم."], ["Make two points like teeth.", "ارسم سنّين مدبّبتين."], ["Add three more. Count all five!", "أضف ثلاثًا أخرى. عُدّ الخمس!"]], "cat": [["Draw a wide circle for the head.", "ارسم دائرة عريضة للرأس."], ["Add two triangle ears.", "أضف أذنين مثلثتين."], ["Make two happy eyes.", "ارسم عينين ضاحكتين."], ["Add a tiny nose and a smile.", "أضف أنفًا صغيرًا وابتسامة."], ["Curve down to make the body.", "انزل بخط منحنٍ لترسم الجسم."], ["Add two little paws.", "أضف كفّين صغيرين."], ["Curl the tail like a hook.", "اثنِ الذيل مثل الخطّاف."]], "snail": [["Draw a big round shell.", "ارسم صدفة كبيرة مستديرة."], ["Curl out from the middle.", "ارسم لولبًا من الوسط إلى الخارج."], ["Draw a tall arch for the head.", "ارسم قوسًا عاليًا للرأس."], ["Slide a curve under the shell.", "مدّ منحنى تحت الصدفة."], ["Add two feelers with round tips.", "أضف قرنين بطرفين مستديرين."], ["Two dots and a smile make a face.", "نقطتان وابتسامة تصنع وجهًا."]], "house": [["Draw a wide box.", "ارسم مستطيلًا عريضًا."], ["Meet in the middle for the roof.", "صِل جانبي السقف في الوسط."], ["Draw another peak above it.", "ارسم قمّة ثانية فوق الأولى."], ["Add a chimney behind the roof.", "أضف مدخنة خلف السقف."], ["Draw a door with a round top.", "ارسم بابًا أعلاه قوس."], ["Add two square windows.", "أضف نافذتين مربّعتين."], ["Put a round window up high.", "ارسم نافذة دائرية في الأعلى."]], "whale": [["Draw a big arch for the back.", "ارسم قوسًا كبيرًا للظهر."], ["Swing a curve under the belly.", "ارسم منحنى للبطن."], ["Add a tail at the thin end.", "أضف ذيلًا عند الطرف الرفيع."], ["Give the whale a long smile.", "ارسم للحوت ابتسامة طويلة."], ["Add a little flipper.", "أضف زعنفة صغيرة."], ["Draw a bright eye and a brow.", "ارسم عينًا لامعة وحاجبًا."], ["Splash! Add two water drops.", "أضف قطرتين من الماء!"]]};
+const words={"chick": [["Draw one big egg.", "ارسم بيضة كبيرة."], ["Add two little loops on top.", "أضف ريشتين فوق الرأس."], ["Draw two eyes like little hills.", "ارسم عينين مثل تلّتين."], ["A tiny triangle makes the beak.", "ارسم مثلثًا صغيرًا للمنقار."], ["Add two wings. Wave hello!", "ارسم جناحين. لوّح بواحد منهما!"], ["Give each foot three toes.", "ارسم قدمين بثلاثة أصابع لكل قدم."]], "flower": [["Start with a big circle.", "ابدأ بدائرة كبيرة."], ["Add four round petals.", "ارسم أربع بتلات مستديرة."], ["Fill the gaps with four more.", "املأ الفراغات بأربع بتلات أخرى."], ["Draw two lines for the stem.", "ارسم خطّين للساق."], ["Add a leaf on each side.", "أضف ورقة على كل جانب."], ["Give your flower a happy face.", "ارسم وجهًا سعيدًا للزهرة."]], "flag": [["Draw a tall pole.", "ارسم سارية طويلة."], ["Put a little circle on top.", "ضع دائرة صغيرة فوقها."], ["Draw a wide rectangle for the flag.", "ارسم مستطيلًا عريضًا للعلم."], ["Make two points like teeth.", "ارسم سنّين مدبّبتين."], ["Add three more. Count all five!", "أضف ثلاثًا أخرى. عُدّ الخمس!"]], "cat": [["Draw a wide circle for the head.", "ارسم دائرة عريضة للرأس."], ["Add two triangle ears.", "أضف أذنين مثلثتين."], ["Make two happy eyes.", "ارسم عينين ضاحكتين."], ["Add a tiny nose and a smile.", "أضف أنفًا صغيرًا وابتسامة."], ["Curve down to make the body.", "انزل بخط منحنٍ لترسم الجسم."], ["Add two little paws.", "أضف كفّين صغيرين."], ["Curl the tail like a hook.", "اثنِ الذيل مثل الخطّاف."]], "snail": [["Draw a big round shell.", "ارسم صدفة كبيرة مستديرة."], ["Curl out from the middle.", "ارسم لولبًا من الوسط إلى الخارج."], ["Draw a tall arch for the head.", "ارسم قوسًا عاليًا للرأس."], ["Slide a curve under the shell.", "مدّ منحنى تحت الصدفة."], ["Add two feelers with round tips.", "أضف قرنين بطرفين مستديرين."], ["Two dots and a smile make a face.", "نقطتان وابتسامة تصنع وجهًا."]], "whale": [["Draw a big arch for the back.", "ارسم قوسًا كبيرًا للظهر."], ["Swing a curve under the belly.", "ارسم منحنى للبطن."], ["Add a tail at the thin end.", "أضف ذيلًا عند الطرف الرفيع."], ["Give the whale a long smile.", "ارسم للحوت ابتسامة طويلة."], ["Add a little flipper.", "أضف زعنفة صغيرة."], ["Draw a bright eye and a brow.", "ارسم عينًا لامعة وحاجبًا."], ["Splash! Add two water drops.", "أضف قطرتين من الماء!"]]};
 let openSearch=false,copyShelf=false;
 const canRead=()=>!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
 function hush(){if(canRead())window.speechSynthesis.cancel()}

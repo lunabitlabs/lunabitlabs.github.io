@@ -73,7 +73,7 @@
       ['Draw slanting stripes across the cone. Stop each line at the edge.','ارسم خطوطاً مائلة على البسكويت. توقّف عند حافة المثلث.',coneTilt(P(lattice,null,3.6))],
       ['Slant a second set of lines the other way to make little diamonds.','أضف خطوطاً مائلة بالاتجاه الآخر لتحصل على معيّنات صغيرة.',coneTilt(tr('translate(520 0) scale(-1 1)',P(lattice,null,3.6)))],
       ['Draw a mint scoop on the cone. Make a wavy edge where it starts to melt.','ارسم طبقة بالنعناع فوق البسكويت. اجعل حافتها متموّجة كأنّها تذوب.',coneTilt(M('M157 230C157 109 363 109 363 230C400 262 345 281 328 256Q306 285 275 259C248 281 221 274 214 258C181 287 120 258 157 230Z','#70ddba')+shade('M155 251Q184 263 215 246Q243 267 274 247Q306 269 327 245Q352 260 371 244Q367 274 327 252Q304 280 275 255Q236 279 214 254Q185 277 155 251','#37b698'))],
-      ['Balance a smaller scoop on top. Give it a long drip on one side.','ضع طبقة أصغر فوق الأولى. ارسم قطرة طويلة تتدلّى من أحد الجانبين.',coneTilt(M('M173 147C182 42 329 38 344 137C377 169 331 194 313 174C308 202 317 219 302 219C281 220 302 164 279 179Q246 202 226 177C190 198 135 177 173 147Z','#ff99ad')+shade('M175 171Q203 180 227 163Q252 184 278 165Q310 156 302 212Q307 210 309 167Q346 181 350 150Q365 183 311 171Q304 223 298 210Q301 161 277 177Q250 193 225 174Q194 192 175 171','#f56e95'))],
+      ['Add a smaller scoop on top. Let a drip cover part of the first scoop.','ضع كرة أصغر فوق الأولى. اجعل قطرة منها تغطّي جزءًا من الكرة الأولى.',coneTilt(M('M173 147C182 42 329 38 344 137C377 169 331 194 313 174C308 202 317 219 302 219C281 220 302 164 279 179Q246 202 226 177C190 198 135 177 173 147Z','#ff99ad')+shade('M175 171Q203 180 227 163Q252 184 278 165Q310 156 302 212Q307 210 309 167Q346 181 350 150Q365 183 311 171Q304 223 298 210Q301 161 277 177Q250 193 225 174Q194 192 175 171','#f56e95'))],
       ['Top it with a small cherry and a curved stem.','أضف حبّة كرز صغيرة وساقاً منحنية فوقها.',coneTilt(E(256,70,26,25,'#ed465c',5,'mask')+P('M257 60Q263 31 289 30',null,5)+glow(244,63,5))],
       ['Scatter short sprinkles over both scoops. Point them in different directions.','وزّع خطوطاً قصيرة فوق الطبقتين للزينة وغيّر اتجاه كلّ خطّ.',coneTilt(P('M203 125l10 -8M227 147l12 5M251 116l6 9M284 117l9 -9M308 144l12 3M186 214l11 5M224 231l6 -11M260 213l11 6M330 213l8 10',null,5))]
     ],
@@ -88,10 +88,10 @@
       ['Tilt a long narrow oval to one side. This is the body.','ارسم شكلاً بيضاوياً طويلاً ورفيعاً يميل قليلاً إلى أحد الجانبين.',flutter(E(260,268,23,111,'#87527d'))],
       ['Draw one big wing. Sweep up and out, then curl back to the middle.','ارسم جناحاً كبيراً. اصعد نحو الخارج، ثم عُد بخطّ دائري إلى الوسط.',flutter(P('M246 181C125 7 42 58 58 143Q74 249 238 245','#ff967d'))],
       ['Match that wing on the other side. Use the body as a mirror line.','ارسم جناحاً مماثلاً في الجهة الأخرى وكأنّ الجسم مرآة.',flutter(tr('translate(520 0) scale(-1 1)',P('M246 181C125 7 42 58 58 143Q74 249 238 245','#ff967d')))],
-      ['Add two smaller, rounder wings below. Leave the tip of the body showing.','أضف جناحين أصغر وأكثر استدارة أسفل الجناحين الكبيرين. اترك طرف الجسم ظاهراً.',both(shade('M166 239L238 245L241 325Z','#f9ba52')+P('M166 239C70 255 82 395 168 387Q222 382 241 325','#f9ba52')+shade('M113 326Q141 397 222 349Q151 432 113 326','#f08851'))],
+      ['Add two smaller, rounder wings below. Leave the tip of the body showing.','أضف جناحين أصغر وأكثر استدارة أسفل الجناحين الكبيرين. اترك طرف الجسم ظاهراً.',both(shade('M166 239C70 255 82 395 168 387Q222 382 241 325Q236 288 238 245Z','#f9ba52')+P('M166 239C70 255 82 395 168 387Q222 382 241 325',null)+shade('M113 326Q141 397 222 349Q151 432 113 326','#f08851'))],
       ['Draw a curved band inside each top wing.','ارسم شريطاً منحنياً داخل كلّ جناح علوي.',both(P('M77 188C58 58 162 106 241 211Q209 120 131 79Q28 41 77 188','#cf517c',0)+P('M77 188C58 58 162 106 241 211',null,5)+P('M109 158Q143 123 221 226Q119 217 109 158Z',gold,4))],
       ['Give each lower wing a big spot with a little circle inside.','أضف بقعة كبيرة إلى كلّ جناح سفلي، وارسم دائرة صغيرة بداخلها.',both(E(172,309,41,44,teal,5)+E(172,309,19,20,cream,4))],
-      ['Add the head and two long feelers that curl away from each other.','أضف الرأس وقرني استشعار يلتفّ كلّ منهما بعيداً عن الآخر.',both(P('M248 130C241 60 193 57 202 94Q206 104 214 96',null,5))+flutter(E(260,158,39,37,'#ffbc69',6,'mask'))],
+      ['Add the head and two long feelers that curl away from each other.','أضف الرأس وقرني استشعار يلتفّ كلّ منهما بعيداً عن الآخر.',flutter(E(260,158,39,37,'#ffbc69',6,'mask'))+both(P('M247 123C237 60 193 57 202 94Q206 104 214 96',null,5))],
       ['Add a smile and two eyes. Curve three stripes across the body.','أضف ابتسامة وعينين. ارسم ثلاثة خطوط منحنية على الجسم.',flutter(eye(244,155,5)+eye(276,155,5)+P('M253 168Q260 176 267 168',null,4)+P('M239 227Q260 242 281 227M237 268Q260 283 283 268M239 310Q260 325 281 310',null,4))]
     ],
     finish:both(P('M58 143Q74 249 238 245',null,5)+P('M238 245Q236 288 241 325',null,5)+dot(130,96,7,cream)+dot(104,91,6,cream)+dot(82,99,4,cream)+dot(145,261,5,cream)+dot(130,273,3.5,cream)+dot(138,359,5,cream)+dot(153,367,4,cream))
@@ -114,6 +114,7 @@
 
   const bug=s=>tr('translate(10.4 9.3) scale(.96) rotate(22 260 234)',s);
   const pair=s=>bug(mirror(s));
+  const legs=['M145 192Q106 174 100 143','M126 258L90 258L73 240','M140 332L106 351L107 380'].map(d=>P(d,null,8)).join('');
   register({
     id:'ladybug',level:1,title:['Little ladybug','دعسوقة صغيرة'],
     steps:[
@@ -121,7 +122,8 @@
       ['Divide the wings with a line from the top to the bottom. Follow the tilt.','افصل بين الجناحين بخطّ من أعلى إلى أسفل يتبع ميل الشكل.',bug(P('M260 121V413'))],
       ['Draw a small dome on top for the head.','ارسم قبّة صغيرة في الأعلى لتشكّل الرأس.',bug(P('M184 147C176 29 344 29 336 147Q260 99 184 147Z','#554362',5))],
       ['Draw two feelers with round tips.','ارسم قرني استشعار بطرفين مستديرين.',pair(P('M232 64Q222 52 196 42',null,5)+E(190,41,9,9,ink,4,'solid'))],
-      ['Add three short, bent legs on each side.','أضف ثلاث أرجل قصيرة ومثنية على كل جانب.',pair(P('M145 192Q106 174 100 143M126 258L90 258L73 240M140 332L106 351L107 380',null,8))],
+      ['Add three little legs on the left. Bend the ends.','ارسم ثلاث أرجل قصيرة على اليسار واثنِ أطرافها.',bug(legs)],
+      ['Copy the three legs on the right.','ارسم ثلاث أرجل مثلها على اليمين.',bug(tr('translate(520 0) scale(-1 1)',legs))],
       ['Draw three round spots on the left wing. Make the middle one the biggest.','ارسم ثلاث بقع مستديرة على الجناح الأيسر واجعل الوسطى أكبرها.',bug(E(215,182,22,22,ink,3,'solid')+E(179,265,29,29,ink,3,'solid')+E(217,353,19,19,ink,3,'solid'))],
       ['Match the spots on the right wing, like a reflection.','كرّر البقع على الجناح الأيمن كأنّها انعكاس في مرآة.',bug(E(305,182,22,22,ink,3,'solid')+E(341,265,29,29,ink,3,'solid')+E(303,353,19,19,ink,3,'solid'))],
       ['Add two little eyes to the head. Leave a dot of white in each one.','أضف عينين صغيرتين للرأس واترك نقطة بيضاء في كلّ منهما.',pair(E(229,101,15,16,'#fff8e8',3)+eye(231,101,8))]
@@ -135,8 +137,8 @@
       ['Draw a broad arch, like a hill. Let it slope down to the right.','ارسم قوساً عريضاً كالتلّ، يميل قليلاً إلى الأسفل من اليمين.',P('M87 290C82 91 338 67 357 266')],
       ['Join both ends with a low curve. Repeat it just below for the shell rim.','صِل الطرفين بمنحنى خفيف. كرّره أسفل الخطّ بقليل لتشكّل حافّة الصدفة.',shade('M87 290C82 91 338 67 357 266Q217 305 87 290Z','#50c796')+P('M87 290Q217 305 357 266Q370 274 359 286Q219 330 88 310Q76 302 87 290Z','#a2db79',5)],
       ['From the rim, draw a round head reaching up. Curve back under the shell for the belly.','من حافّة الصدفة، ارسم رأساً مستديراً يرتفع قليلاً. عُد بمنحنى تحت الصدفة للبطن.',P('M350 230C372 134 474 154 478 225Q481 269 433 277C377 282 392 337 267 348Q150 353 104 313Q242 321 359 286Q370 275 357 266L350 230','#b9df72',5)+shade('M113 314Q267 353 390 294Q294 387 113 314','#fff0b7')],
-      ['Draw the front flipper like a long, curved leaf, pointing down.','ارسم الزعنفة الأمامية كورقة طويلة منحنية نحو الأسفل.',M('M262 323C249 370 297 411 380 406Q399 403 368 385Q328 362 320 320','#79cd87')+shade('M266 349Q288 399 381 401Q284 412 266 349','#41b593')],
-      ['Add a smaller flipper at the back and a tiny pointed tail.','أضف زعنفة أصغر في الخلف وذيلاً صغيراً مدبّباً.',M('M139 323Q104 338 71 380Q69 394 116 380Q160 369 182 333','#79cd87',5)+P('M82 301Q44 314 37 292Q59 292 87 277','#a1dc75',5)],
+      ['Draw a leaf-shaped flipper down to the right. Hide the belly line inside.','ارسم زعنفة مثل ورقة تتّجه لأسفل اليمين. امسح خطّ البطن داخلها.',M('M262 323C249 370 297 411 380 406Q399 403 368 385Q328 362 320 320','#79cd87')+shade('M266 349Q288 399 381 401Q284 412 266 349','#41b593')],
+      ['Add a smaller flipper over the belly on the left. Draw a tiny tail.','أضف زعنفة أصغر تغطّي جزءًا من البطن يسارًا. ارسم ذيلًا صغيرًا.',M('M139 323Q104 338 71 380Q69 394 116 380Q160 369 182 333','#79cd87',5)+P('M82 301Q44 314 37 292Q59 292 87 277','#a1dc75',5)],
       ['Draw a six-sided patch near the centre of the shell.','ارسم شكلاً سداسياً قرب وسط الصدفة.',P('M181 184L228 165L279 202L267 254L208 269L163 233Z','#249c88',5)],
       ['Extend a line from each corner out to the rim or the arch.','مُدّ خطّاً من كل زاوية إلى الحافّة أو القوس.',P('M181 184L159 148M228 165L231 128M279 202L325 184M267 254L296 281M208 269L201 293M163 233L100 215',null,5)],
       ['Give your turtle a bright eye and a smile. Add a tiny dot for the nostril.','أضف عيناً لامعة وابتسامة للسلحفاة، ونقطة صغيرة للأنف.',eye(409,214,13)+P('M436 242Q455 257 476 235',null,5)+E(462,216,3,3,ink,1,'solid')+blush(396,238,14)],

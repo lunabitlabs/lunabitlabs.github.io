@@ -18,10 +18,10 @@ const blush='#ffa59e',pink='#ff736f',rose='#dc3957',peach='#ffd8bb';
 const pool=e(258,402,193,26,'#b4eae0',0)+e(218,428,54,6,'#b4eae0',0)+e(417,386,33,6,'#b4eae0',0);
 const body='M184 188C205 144 282 140 339 175Q367 194 398 204L379 209L398 220Q381 225 356 220C300 283 199 257 184 211Z';
 register({id:'flamingo',level:3,title:['Balancing flamingo','نحام على ساق واحدة'],steps:[
- ['Balance a wide body oval over one long vertical line. Leave a third of the page above it.','ارسم شكلاً بيضاوياً عريضاً فوق خط رأسي طويل. اترك ثلث الصفحة فارغاً في الأعلى.',pool+ge(274,205,94,51)+g('M256 145V406M201 404H313')],
+ ['Sketch a wide oval halfway down. Drop a line just left of its centre.','ارسم شكلًا بيضاويًّا عريضًا وسط الورقة. أنزِل خطًّا مستقيمًا يسار مركزه بقليل.',pool+ge(274,205,94,51)+g('M256 145V406M201 404H313')],
  ['Place a head circle above the left end. Connect it to the chest with a backward S.','ضع دائرة الرأس فوق الطرف الأيسر. صِلها بالصدر بمنحنيين متعاكسين.',ge(190,73,35,35)+g('M190 73C292 55 273 123 205 147Q124 188 211 227')],
  ['Follow the straight guide down from the belly. Widen the leg at the joint just below halfway.','اتبع الخط الرأسي من البطن إلى الأسفل. وسّع الساق عند المفصل أسفل المنتصف بقليل.',m('M246 240L250 322Q240 334 251 341L251 401Q256 407 262 401L261 340Q272 331 262 322L265 241Z',pink,4)+l('M253 329Q257 326 260 330',2.5)],
- ['Angle the second leg back. Fold it forward across the standing leg, ending in three toes.','ارسم الساق الأخرى مائلة للخلف ثم اثنِها للأمام فوق الساق المستقيمة. أضف ثلاثة أصابع.',m('M278 240L314 307Q323 312 326 302L292 235Z',rose,4)+m('M316 296Q333 291 331 305Q330 316 318 313L219 285L203 279L187 263L208 270L191 251L222 272Z',blush,4)+l('M205 270L215 277M312 302L321 305',2.5)],
+ ['Angle the second leg back. Fold it forward across the standing leg, ending in three toes.','ارسم الساق الأخرى مائلة للخلف ثم اثنِها للأمام فوق الساق المستقيمة. أضف ثلاثة أصابع.',m('M278 240L314 307Q323 312 326 302L292 235Z',rose,4)+m('M316 296Q333 291 331 305Q330 316 318 313L219 285L188 282Q183 280 189 278L206 276L182 265Q178 261 185 261L210 268L194 251Q192 246 198 248L222 272Z',blush,4)+l('M312 302L321 305',2.5)],
  ['Round the chest over both legs. Taper the oval to two points at the tail.','دوّر الصدر فوق الساقين وضيّق الجسم لينتهي بريشتين مدبّبتين عند الذيل.',m(body,blush)+c('M198 222Q283 268 357 201L381 211L396 220Q373 224 356 219Q296 286 198 222',pink)],
  ['Draw the two edges of the curved neck. Widen them where they join the chest.','ارسم حافّتَي الرقبة على جانبي المنحنى ووسّعهما عند الصدر.',m('M219 236C137 222 140 165 197 134C255 104 257 76 209 88L207 56C298 41 309 119 220 162Q178 186 223 207',blush,5)+c('M213 60Q269 48 278 85Q265 66 214 71ZM169 213Q136 165 220 126Q148 173 190 211Z',peach)],
  ['Round the top of the head into the neck. Keep the cheek fuller than the forehead.','صِل استدارة الرأس بالرقبة واجعل الخد أكثر امتلاءً من الجبهة.',m('M226 85C205 123 146 108 153 66C158 39 199 28 221 56',blush,5)+e(184,79,27,22,peach,0)],
@@ -45,8 +45,9 @@ register({id:'chest',level:3,title:['Bahraini wedding chest','صندوق الم�
  ['Draw two brass bands across the lid. Continue them down the front.','ارسم شريطين نحاسيّين فوق الغطاء ومدّهما نزولاً على الواجهة.',m('M85 163L213 92L230 95L102 166ZM270 196L402 121L420 124L288 200Z',brass,3)+upright(85)+upright(270)],
  ['Centre a lock plate between the bands. Put a small keyhole in it.','وسّط صفيحة القفل بين الشريطين وضع فيها ثقباً صغيراً للمفتاح.',m('M168 179L215 187L215 246L192 260L168 238Z',brass,4)+mark('M187 227A6 6 0 1 1 196 229L199 240L184 237Z')],
  ['Hang a curved handle on the side. Its far end sits higher.','علّق مقبضاً مقوّساً على الجانب واجعل طرفه البعيد أعلى.',m('M369 270L433 233Q441 278 401 303Q369 318 369 270ZM380 274Q387 302 404 288Q420 277 423 249Z',brass,3.5)+o(374,269,7,9,gold,3)+o(429,237,7,9,gold,3)],
- ['Repeat three diamonds along a sloping line. Follow the angle of the lid.','كرّر ثلاثة معيّنات على خط مائل يوازي الغطاء.',rep(3,i=>tr('translate('+(137+52*i)+' '+(266+11*i)+')',m('M0 -22L22 5L0 22L-22 -5Z',brass,3)+o(0,0,5,5,teal,2)))],
- ['Erase the guides. Frame the diamonds with two rows of small brass studs.','امسح الخطوط المساعدة وأحِط المعيّنات بصفّين من المسامير النحاسية.',rep(9,i=>o(119+i*17,303+i*3.6,3.4,3.4,gold,1.8)+o(119+i*17,317+i*3.6,3.4,3.4,gold,1.8))]
+ ['Repeat three diamonds along a sloping line. Follow the angle of the lid.','كرّر ثلاثة معيّنات على خط مائل يوازي الغطاء.',rep(3,i=>tr('translate('+(137+52*i)+' '+(276+11*i)+')',m('M0 -22L22 5L0 22L-22 -5Z',brass,3)+o(0,0,5,5,teal,2)))],
+ ['Erase the guides. Add nine dots in a sloping row below the diamonds.','امسح خطوط المساعدة. ارسم تسع نقاط في صفّ مائل تحت المعيّنات.',rep(9,i=>o(119+i*17,309+i*3.6,3.4,3.4,gold,1.8))],
+ ['Copy the row. Put one dot below each dot you just drew.','كرّر الصفّ بوضع نقطة تحت كلّ نقطة رسمتها.',rep(9,i=>o(119+i*17,323+i*3.6,3.4,3.4,gold,1.8))]
 ],finish:l('M126 151L231 170M169 134L263 148M270 123L351 137M373 214L446 171M367 352L450 302',1.7)+c('M56 183L337 237V247L56 193Z','#54293944')});
 }
 
@@ -54,7 +55,8 @@ register({id:'chest',level:3,title:['Bahraini wedding chest','صندوق الم�
 const slate='#596585',deep='#354461',tan='#bf793b',light='#edcf91';
 register({id:'falcon',level:3,title:['Falcon in a dive','صقر ينقضّ'],steps:[
  ['Aim a diagonal line at the lower right. Build an egg shape along it for the body.','ارسم محوراً نحو أسفل اليمين وارسم حوله جسماً بيضاوياً.',g('M67 74L448 388')+rot(40,281,250,ge(281,250,118,62))],
- ['Set the head circle at the broad end. It is about a third as wide as the body is long.','ضع دائرة الرأس عند الطرف العريض. اجعل قطرها نحو ثلث طول الجسم.',ge(372,319,48,48)+g('M327 308L422 325')],
+ ['Sketch a head circle at the lower right, a little over a third as long as the body.','ارسم دائرة للرأس أسفل اليمين. اجعل عرضها أكبر قليلًا من ثلث طول الجسم.',ge(372,319,48,48)],
+ ['Tilt a line slightly down across the circle. Its right end marks the beak.','ارسم خطًّا يميل قليلًا لأسفل عبر الدائرة. طرفه الأيمن يحدّد مكان المنقار.',g('M327 308L422 325')],
  ['Map each wing with two straight strokes. Shorten the wing on the far side.','حدّد كل جناح بخطّين مستقيمين واجعل الجناح البعيد أقصر.',g('M323 236L337 124L218 37M245 270L121 302L42 131')],
  ['Sweep the far wing up from the shoulder. Taper the flight feathers to narrow points.','ارفع الجناح البعيد من الكتف وضيّق ريش الطيران حتى ينتهي بأطراف مدبّبة.',m('M266 235Q308 171 294 141L202 28Q261 44 305 92L269 42Q334 82 356 143Q375 193 350 289Z',slate)+c('M204 30Q269 52 306 96L332 159L293 140Z',deep)],
  ['Spread the short tail behind the body. Fan the tips apart.','انشر ريش الذيل القصير خلف الجسم وباعد بين أطرافه.',m('M253 200L137 74L110 84L118 103L98 103L88 124L106 137L94 145L221 229Z',slate)+l('M118 103L210 195M106 137L191 193')+c('M120 157L161 105L168 114L130 163Z',light)],
@@ -86,21 +88,24 @@ register({id:'dallah',level:4,title:['Polished brass dallah','دلّة نحاس�
  ['Deepen the contact shadows under the lid, inside the handle and below the bottom band.','عمّق الظل تحت الغطاء وداخل المقبض وأسفل الشريط السفلي.',tone('M215 169Q260 180 307 169L306 179Q262 191 216 179ZM155 322Q259 365 366 323L364 335Q265 381 157 335Z',dark)+l('M308 193C440 88 472 269 367 301M156 329Q259 374 365 329M218 175Q263 185 302 175',3)],
  ['Show reflected light with a narrow strip along the dark side. Hatch beside it.','اترك شريطاً رفيعاً للضوء المنعكس على الجانب الداكن وظلّل بجواره بخطوط متوازية.',c('M314 259L334 275L351 294L338 298ZM340 335L353 332Q351 359 324 372Z',gold)+l('M307 267L320 283M313 267L326 283M320 268L332 281M312 362L325 349M310 371L331 350M314 373L333 355',2)],
  ['Reserve a wide bright reflection on the left. Break it at every raised band.','اترك انعكاساً عريضاً فاتحاً يساراً واقطعه عند كل شريط بارز.',c('M213 140Q240 116 253 92L246 129L237 142ZM227 211L249 214L227 308L179 296Q196 258 227 211ZM182 340L220 349L235 383L204 373Z',shine)+l('M248 98L229 134M232 222L201 289M193 347L207 369',2)+d(254,55,6,shine)+c('M81 141Q122 184 188 193L170 201Q120 194 81 141',shine)],
- ['Fit engraved diamonds to the band. Squeeze the pattern towards both edges.','ارسم معيّنات محفورة على الشريط وضيّقها كلّما اقتربت من الطرفين.',rep(9,i=>{const a=i-4,x=260+27*a-.2*a*a*a,y=330-1.32*a*a,w=11-.28*a*a;return m('M'+x+' '+(y-7)+'l'+w+' 7 -'+w+' 7 -'+w+' -7Z',i%2?bronze:teal,2.1)})],
+ ['Fit engraved diamonds to the band. Squeeze the pattern towards both edges.','ارسم معيّنات محفورة على الشريط وضيّقها كلّما اقتربت من الطرفين.',[4,3,5,2,6,1,7,0,8].map(i=>{const a=i-4,x=260+27*a-.2*a*a*a,y=330-1.32*a*a,w=11-.28*a*a;return m('M'+x+' '+(y-7)+'l'+w+' 7 -'+w+' 7 -'+w+' -7Z',i%2?bronze:teal,2.1)}).join('')],
  ['Cast a low shadow to the right. Press hardest directly under the foot.','مدّ ظلاً مسطّحاً نحو اليمين وزِد قتامة الظل تحت القاعدة مباشرةً.',tone('M165 398Q251 425 351 395Q449 390 487 413Q296 454 165 406Z','#b69b8c')+l('M169 402Q253 437 351 402Q415 394 467 411M224 422Q312 442 468 419M275 425Q323 427 357 418',2.8)]
 ],finish:c('M99 57Q102 85 122 87Q103 92 99 112Q96 90 77 87Q98 83 99 57ZM392 33Q394 58 413 59Q396 61 392 84Q387 62 371 59Q391 53 392 33Z',gold)});
 }
 
 {
 const coat='#cf7349',lit='#f3a55e',dark='#864032',mane='#392840',lock='#643c49';
-const horse='M386 418Q439 229 303 125L253 106Q174 74 154 163Q153 208 99 267Q62 288 75 332Q79 354 115 348Q145 373 171 322L236 252Q275 255 291 223C323 315 221 327 225 394Q289 438 386 418Z';
+const profile='M253 106Q174 74 154 163Q153 208 99 267Q62 288 75 332Q79 354 115 348Q145 373 171 322L236 252Q275 255 291 223';
+const neck='C323 315 221 327 225 394Q289 438 386 418Q439 229 303 125L253 106';
 register({id:'horse',level:4,title:['Arabian horse','رأس حصان عربي'],steps:[
  ['Tilt a long axis down to the left. Place a large cheek circle just below the top of the axis.','ارسم محوراً طويلاً مائلاً نحو أسفل اليسار وضع دائرة خد كبيرة قرب طرفه العلوي.',g('M256 69L83 355M156 134L287 229')+ge(226,179,78,78)],
  ['Place the muzzle about one cheek diameter away. Make it a little over half the size.','ضع الخطم على بُعد قطر الخد تقريباً. اجعله أكبر قليلاً من نصف حجم الخد.',ge(119,310,47,42)+g('M87 271L163 338M155 155Q136 230 80 286M176 316L240 255')],
  ['Map the high arch of the neck. The throat turns inward before the chest opens out.','حدّد تقوّس الرقبة العالي. ينحني الحلق إلى الداخل قبل أن يتّسع الصدر.',g('M251 98Q424 155 389 419M284 204Q333 271 236 362')],
  ['Draw the far ear above the cheek circle. Make its tip point left.','ارسم الأذن البعيدة فوق دائرة الخدّ واجعل طرفها يميل يسارًا.',m('M218 126Q181 75 195 34Q244 72 244 118Z',dark)],
  ['Sweep the mane over the neck. End three long locks in points.','مدّ العُرف بقوس فوق الرقبة. اجعل أطراف الخصلات الثلاث مدبّبة.',p('M231 117C365 53 462 191 458 287Q442 259 425 253Q479 315 438 391L423 343Q424 398 388 419',mane,5)],
- ['Follow the forehead into a gently hollow bridge. Round the muzzle, then rise to the jaw.','اتبع الجبهة بانحناءة خفيفة إلى الداخل ثم دوّر الخطم واصعد إلى الفك.',m(horse,coat,5.5)],
+ ['Start below the ear. Round the nose and curve up to the jaw.','ابدأ تحت الأذن. ارسم الأنف بقوس ثم اصعد إلى الفكّ.',
+  c(profile+neck+'Z',coat)+l(profile,5.5)],
+ ['From the jaw, curve down the neck. Sweep back up to the ear.','من الفكّ، ارسم قوسًا نزولًا على طول الرقبة ثم عُد إلى الأذن.',l('M291 223'+neck,5.5)],
  ['Add the near ear above the cheek. Cup its inner edge and turn the tip forward.','ارسم الأذن القريبة فوق الخد واجعل باطنها مقعّراً وطرفها مائلاً للأمام.',m('M259 115Q240 77 287 27Q306 80 282 124',coat,5)+m('M271 106Q261 82 284 49Q291 87 271 106Z',dark,2.8)],
  ['Curve the near cheek over the throat. Give the neck muscle a long taper towards the chest.','دوّر الخد القريب فوق الحلق وضيّق عضلة الرقبة تدريجياً باتجاه الصدر.',l('M209 220Q247 286 291 223Q313 181 280 154M329 246Q330 298 275 348M156 322L215 252',4)],
  ['Keep the eye above the cheek centre. Build an almond with a heavy upper lid and a bright glint.','ضع العين فوق مركز الخد وارسمها كاللوزة بجفن علوي ثقيل ولمعة واضحة.',m('M172 178Q183 142 220 161Q203 191 172 178Z',cream,3.8)+o(194,168,12,13,'#693835',2.2)+o(194,169,8,10,ink,2)+d(190,163,4.2,ivory)+l('M170 177Q183 147 222 161L228 158M178 146Q197 134 214 146M189 188Q204 188 213 180',3.5)],
