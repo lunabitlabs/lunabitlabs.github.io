@@ -96,7 +96,7 @@ const tr=(en,ar)=>state.ar?ar:en, lang=()=>Number(state.ar), title=l=>l.title[la
 const series=['cat','curious','sitting','portrait','window'];
 const levelName=['','Simple shapes','Curves & overlap','Form & proportion','Light & shade','Scenes & perspective'];
 const levelAr=['','أشكال بسيطة','المنحنيات والتداخل','الشكل والنِّسب','الضوء والظل','المشاهد والمنظور'];
-const bahrain=['fateh','bab','fort','skyline','flag','pearl','finjan','chest','falcon','palm','dhow','dallah','souk','dates','halwa','door','oryx','tree'];
+const bahrain=['fateh','bab','fort','skyline','flag','pearl','finjan','chest','falcon','palm','dhow','dallah','souk','dates','halwa','door','oryx','tree','circuit'];
 const goals=[
  null,
  ['Join circles, triangles and simple lines to make a picture.','كوّن رسمة من دوائر ومثلّثات وخطوط بسيطة.'],
@@ -118,32 +118,43 @@ const get=id=>lessons.find(x=>x.id===id)||extraIdea(id), pg=l=>state.progress[l.
 const tones=['peach','lilac','sky','mint','lemon','blush'];
 // Within a level, teach a single technique before combining it with others.
 const priority=[
- 'chick','moon','panda','starfish','flower','watermelon','rain','dates','berry','boat','boy','flag','cat','fish','monster','ladybug','house','bus',
- 'snail','whale','cupcake','jelly','hatching','icecream','owl','bunny','fox','toucan','butterfly','crab','finjan','halwa','pearl','saturn','penguin','rocket','sailboat','curls','lion','racer','dinosaur','dolphin','giraffe','turtle','elephant','balloon','curious',
- 'palm','car','manta','robot','astronaut','sneaker','camel','teacup','fanoos','castle','mosque','sunflower','chair','flamingo','chest','door','sitting','star','digger','bicycle','unicorn','macaw','football','falcon',
- 'cherries','rose','vase','message','helmet','fountain','tiger','dhow','oud','dragon','eye','dallah','portrait','vintage','oryx','horse','face',
- 'reef','window','lighthouse','tree','cabin','landing','train','airport','souk','skyline','castleflight','room','park','street','tower','bab','fateh','fort'
+ 'chick','moon','doughnut','panda','starfish','footprint','flower','mushroom','watermelon','rain','dates','berry','boat','boy','flag','medal','cat','puppy','fish','monster','ladybug','house','bus',
+ 'snail','whale','bee','cupcake','cake','jelly','hatching','icecream','owl','bunny','fox','toucan','butterfly','crab','finjan','halwa','pearl','saturn','penguin','rocket','visor','sailboat','curls','lion','racer','dinosaur','stego','dolphin','giraffe','turtle','elephant','corgi','balloon','curious',
+ 'palm','car','manta','dragonfly','robot','astronaut','sneaker','camel','teacup','pancakes','fanoos','castle','mosque','sunflower','chair','flamingo','chest','door','sitting','star','digger','kart','bicycle','unicorn','pteranodon','macaw','beagle','football','falcon',
+ 'cherries','caramel','rose','dewdrops','vase','message','helmet','trophy','fountain','tiger','dhow','oud','dragon','eye','dallah','portrait','retriever','vintage','oryx','horse','trex','face',
+ 'reef','window','village','lighthouse','tree','cabin','landing','train','airport','souk','skyline','castleflight','valley','room','park','beachdogs','street','bakery','tower','bab','fateh','circuit','fort'
 ];
 const rank=l=>priority.indexOf(l.id)<0?priority.length:priority.indexOf(l.id);
 lessons.sort((a,b)=>a.level-b.level||rank(a)-rank(b));
 // Membership is independent of difficulty. An illustration may teach several topics.
 const topics=[
  ['all','All topics','كل المواضيع','chick',priority,''],
- ['animals','Animals','الحيوانات','lion','chick cat fish whale owl bunny ladybug jelly butterfly crab penguin lion dinosaur dolphin giraffe turtle elephant camel curious manta flamingo sitting falcon portrait horse window starfish snail reef panda fox toucan macaw tiger oryx','animal animals حيوان حيوانات'],
- ['sea','Ocean','البحر','dolphin','starfish jelly manta message reef boat fish whale crab pearl penguin sailboat dolphin turtle dhow lighthouse window','ocean oceans sea marine beach coast بحر بحري محيط شاطئ ساحل'],
- ['nature','Nature','الطبيعة','sunflower','flower berry palm sunflower rose butterfly snail ladybug reef rain cherries cabin moon tree oryx','nature outdoors طبيعة'],
- ['food','Food & drinks','الطعام والشراب','icecream','berry icecream teacup finjan dallah watermelon cherries cupcake dates halwa','food drink drinks طعام أكل شراب مشروبات'],
- ['places','Buildings & landmarks','المباني والمعالم','fateh','house castle mosque fountain bab lighthouse skyline street tower fateh fort window cabin souk door tree airport','landmark landmarks building buildings architecture مبنى مباني معالم عمارة'],
- ['travel','Vehicles & machines','المركبات والآلات','bus','boat rocket sailboat balloon car bicycle dhow train bus racer digger vintage airport','travel transport vehicle vehicles machines مواصلات نقل مركبات سفر آلات'],
+ ['animals','Animals','الحيوانات','lion','chick cat fish whale owl bunny ladybug jelly butterfly crab penguin lion dinosaur dolphin giraffe turtle elephant camel curious manta flamingo sitting falcon portrait horse window starfish snail reef panda fox toucan macaw tiger oryx puppy corgi beagle retriever beachdogs stego pteranodon trex valley bee dragonfly','animal animals حيوان حيوانات'],
+ ['sea','Ocean','البحر','dolphin','starfish jelly manta message reef boat fish whale crab pearl penguin sailboat dolphin turtle dhow lighthouse window beachdogs','ocean oceans sea marine beach coast بحر بحري محيط شاطئ ساحل'],
+ ['nature','Nature','الطبيعة','sunflower','flower berry palm sunflower rose butterfly snail ladybug reef rain cherries cabin moon tree oryx mushroom bee dragonfly dewdrops village valley','nature outdoors طبيعة'],
+ ['food','Food & drinks','الطعام والشراب','icecream','berry icecream teacup finjan dallah watermelon cherries cupcake dates halwa doughnut cake pancakes caramel bakery','food drink drinks طعام أكل شراب مشروبات'],
+ ['places','Buildings & landmarks','المباني والمعالم','fateh','house castle mosque fountain bab lighthouse skyline street tower fateh fort window cabin souk door tree airport bakery circuit village','landmark landmarks building buildings architecture مبنى مباني معالم عمارة'],
+ ['travel','Vehicles & machines','المركبات والآلات','bus','boat rocket sailboat balloon car bicycle dhow train bus racer digger vintage airport kart','travel transport vehicle vehicles machines مواصلات نقل مركبات سفر آلات'],
  ['space','Space & planets','الفضاء والكواكب','saturn','moon saturn astronaut helmet landing rocket','space outer planets universe فضاء كواكب كون'],
- ['magic','Fantasy & magic','الخيال والسحر','unicorn','monster hatching unicorn dragon castleflight','fantasy magic magical خيال خيالي سحر سحري'],
+ ['magic','Fantasy & magic','الخيال والسحر','unicorn','monster hatching unicorn dragon castleflight village','fantasy magic magical خيال خيالي سحر سحري'],
  ['people','People & characters','الناس والشخصيات','curls','boy curls football face park','people characters person kids children ناس أشخاص شخصيات أطفال'],
- ['things','Everyday objects','أشياء يومية','fanoos','flag finjan star fanoos teacup chair chest message oud dallah room eye pearl robot sneaker vase','object objects things أشياء أدوات'],
+ ['things','Everyday objects','أشياء يومية','fanoos','flag finjan star fanoos teacup chair chest message oud dallah room eye pearl robot sneaker vase medal visor trophy','object objects things أشياء أدوات'],
  ['bh','Bahrain','البحرين','bab',bahrain,'bahrain bahraini manama بحرين بحريني بحرينية منامة'],
+ ['dinosaurs','Dinosaur World','عالم الديناصورات','stego','footprint stego pteranodon trex valley','dino dinosaurs dinosaur prehistoric jurassic ديناصور ديناصورات'],
+ ['dogs','Dogs','الكلاب','corgi','puppy corgi beagle retriever beachdogs','dog dogs puppies puppy pet كلب كلاب جرو جراء'],
+ ['sweets','Sweet Treats','الحلويات','doughnut','doughnut cake pancakes caramel bakery','sweets dessert treats sweet حلوى حلويات'],
+ ['garden','Little Garden','الحديقة الصغيرة','mushroom','mushroom bee dragonfly dewdrops village','garden حديقة'],
+ ['racing','Race Day','يوم السباق','kart','medal visor kart trophy circuit','race racing sports racetrack سباق سباقات رياضة'],
  ['cats','Cat series','سلسلة القطط','curious',series,'cat cats kitten kittens kitty pet قط قطط قطة هر هرة هريرة بس بسة']
 ].map(([id,en,ar,cover,ids,words])=>({id,en,ar,cover,ids:typeof ids==='string'?ids.split(' '):ids,words}));
 const sorts=[['easy','Easiest first','الأسهل أولًا'],['hard','Hardest first','الأصعب أولًا'],['new','Newest first','الأحدث أولًا'],['short','Fewest steps','الأقل خطوات'],['az','Alphabetical','أبجديًا'],['todo','Unfinished first','غير المكتمل أولًا']];
 const aliases={
+ footprint:'foot toe paw tracks قدم اثر اثار',stego:'stegosaurus baby ستيغوسورس صغير',pteranodon:'flying reptile wings pterosaur طائر زاحف جناح',trex:'t rex tyrannosaurus teeth head تي ركس تيرانوصور اسنان',valley:'volcano mountains بركان جبال وادي',
+ puppy:'face puppy smile وجه جرو سعيد',corgi:'welsh sitting كورجي كورغي',beagle:'ball running beagle كلب كرة بيجل بيغل',retriever:'golden portrait face غولدن جولدن ريتريفر ذهبي',beachdogs:'disc fetch sand beach شاطئ رمل قرص',
+ doughnut:'donut doughnut sprinkles icing دونت دونات',cake:'birthday candle كيك عيد ميلاد شمعة',pancakes:'pancake syrup بانكيك فطائر عسل',caramel:'fruit candy apple تفاح تفاحة كراميل',bakery:'baker corner bread shop croissant خبز مخبز محل دكان',
+ mushroom:'toadstool fungi فطر مشروم',bee:'bee bumble honey wings insect عسل نحلة نحل حشرة',dragonfly:'insect reed wings حشرة يعسوب قصب',dewdrops:'dew drops raindrops water leaf ندى ماء ورقة قطرة قطرات',village:'mushroom village houses bridge river night قمر منزل بيوت نهر جسر ليل قرية',
+ medal:'winner prize gold ribbon وسام ذهب ميدالية',visor:'safety racing helmet خوذة',kart:'go kart gokart go-kart car driver كارتنج كارتنغ كارتينج كارتينغ سيارة سائق',trophy:'gold cup winner prize كأس ذهبي جائزة بطل',circuit:'Sakhir BIC F1 formula one grand prix tower race track فورمولا حلبة الصخير صخير برج البحرين',
+
  moon:'luna lunar smile sky night crater قمر بدر مبتسم سماء ليل',saturn:'planet rings كوكب حلقة حلقات',astronaut:'spaceman cosmonaut رائد بدلة',helmet:'astronaut visor earth reflection رائد خوذة انعكاس أرض',landing:'moon earth lander lunar module spacecraft مركبة أرض قمر هبوط',
  monster:'alien creature فضائي مخلوق وحش',hatching:'baby dragon egg تنين صغير بيضة',unicorn:'horse horn pony mane حصان مهر خيل يونيكورن',dragon:'scales head dragon تنين رأس حراشف',castleflight:'flying dragon castle mountains تنين قلعة قصر جبال يحلق',
  boy:'child happy boy face smile ولد صبي طفل وجه سعيد',curls:'girl child hair glasses face بنت طفلة فتاة شعر نظارة وجه',football:'soccer ball player kick sport كرة قدم لاعب رياضة',face:'person head girl portrait face eyes بورتريه وجه إنسان فتاة بنت',park:'play catch ball friends park children حديقة لعب كرة أصدقاء',
@@ -164,9 +175,12 @@ const aliases={
 const fold=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670ـ]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^a-z0-9ء-ي]+/g,' ').trim().replace(/(^| )ال(?=[ء-ي]{2})/g,'$1');
 const terms=new Map(lessons.map(l=>[l.id,fold([l.id,...l.title,aliases[l.id]||'',...topics.filter(t=>t.ids.includes(l.id)).map(t=>t.words)].join(' ')).split(' ')]));
 // Newest release first. Within each release the teaching order breaks ties.
-const latest=lessons.filter(l=>l.notes);
-const guidance={...practiceNotes,...Object.fromEntries(latest.map(l=>[l.id,l.notes]))};
-const releases=[latest.map(l=>l.id).join(' '),Object.keys(practiceNotes).join(' '),'starfish jelly manta message reef','berry chick boat pearl dolphin finjan flamingo chest falcon dallah horse fateh bab fort flag skyline'].map(s=>s.split(' '));
+const newCollections=['dinosaurs','dogs','sweets','garden','racing'];
+const newestIds=new Set(topics.filter(t=>newCollections.includes(t.id)).flatMap(t=>t.ids));
+const latest=lessons.filter(l=>newestIds.has(l.id));
+const previous=lessons.filter(l=>l.notes&&!newestIds.has(l.id));
+const guidance={...practiceNotes,...Object.fromEntries([...previous,...latest].map(l=>[l.id,l.notes]))};
+const releases=[latest.map(l=>l.id).join(' '),previous.map(l=>l.id).join(' '),Object.keys(practiceNotes).join(' '),'starfish jelly manta message reef','berry chick boat pearl dolphin finjan flamingo chest falcon dallah horse fateh bab fort flag skyline'].map(s=>s.split(' '));
 const release=l=>{const i=releases.findIndex(ids=>ids.includes(l.id));return i<0?releases.length:i};
 const isNew=l=>release(l)===0&&Date.now()<Date.parse('2027-01-11T00:00:00+03:00');
 let topic='all',query='',likedOnly=false,order='easy',recentOnly=false;
