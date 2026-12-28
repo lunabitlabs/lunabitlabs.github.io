@@ -218,6 +218,8 @@ html[dir="rtl"] .p-duo .front { transform: translate(-27%, 6%) rotate(-3deg); }
 .p-feat { padding: clamp(56px, 7vw, 96px) 0; }
 .p-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(36px, 7vw, 96px); align-items: center; }
 .p-row.flip .p-text { order: 2; }
+/* The pictures have the wider side whichever side they're on. */
+@media (min-width: 861px) { .p-row.flip { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
 .p-text { max-width: 30em; }
 .p-text h2 { font-size: clamp(30px, 3.8vw, 44px); margin-bottom: 18px; }
 .p-text p { color: var(--ink-2); }
