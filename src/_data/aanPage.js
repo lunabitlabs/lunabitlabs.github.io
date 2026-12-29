@@ -68,7 +68,7 @@ export default {
       upcoming: "Upcoming: tomorrow and Thursday, each with its events and reminders.",
       prayer: "Today grouped by prayer times, in dark mode: Duha, Dhuhr and Asr.",
       myLists: "Your lists from Apple’s Reminders, in Aan: Personal, Home, Work, Groceries, Family and Errands.",
-      widget: "The Today widget on a Home Screen, with the day’s events and its five reminders.",
+      widget: "The Today widget on a Home Screen, in dark mode, with the day’s events and its five reminders.",
       menuBar: "Aan’s menu bar panel on the Mac: a field for a new reminder, today’s events and reminders, Open Aan and Settings.",
     },
     helpPage: {
@@ -157,7 +157,7 @@ export default {
       upcoming: "«القادم»: الغد والخميس، كل يوم بمواعيده وتذكيراته.",
       prayer: "«اليوم» حسب أوقات الصلاة، بالوضع الداكن: الضحى والظهر والعصر.",
       myLists: "قوائمك من تطبيق التذكيرات في «آن»: شخصي والمنزل والعمل والبقالة والعائلة والمشاوير.",
-      widget: "أداة «اليوم» على الشاشة الرئيسية، بمواعيد اليوم وتذكيراته الخمسة.",
+      widget: "أداة «اليوم» على الشاشة الرئيسية، بالوضع الداكن، بمواعيد اليوم وتذكيراته الخمسة.",
       menuBar: "لوحة «آن» في شريط القوائم على Mac: حقل لتذكير جديد، ومواعيد اليوم وتذكيراته، وفتح «آن» والإعدادات.",
     },
     helpPage: {

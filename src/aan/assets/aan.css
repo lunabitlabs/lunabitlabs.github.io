@@ -1,10 +1,9 @@
-/* Aan's page and its Help page (src/_includes/layouts/aan.njk), in the app's own colours, light and dark.
+/* Aan's page and its Help page (src/_includes/layouts/aan.njk), light and dark.
    The page is a day in Aan (lab X167, 29 Dec 2026): a feature is a reminder with its ring and its time, and the ground goes from the
    morning's pale blue to white by the afternoon and navy by the evening. Rings mark what you do, bars what is there to know. */
-:root {
-  color-scheme: light dark;
-  --page: #FFFFFF;
-  --band: #F2F2F7;
+/* The app's own colours. Its parts in the page (.card) stay light in dark mode too, like its pictures; the ones under Evening
+   and the widget are dark in both. */
+:root, .part:not(.evening) .card {
   --ink: #000000;
   --ink-2: #6B6B70;
   --hair: rgba(60, 60, 67, 0.17);
@@ -12,16 +11,21 @@
   --late: #D70015;
   --priority: #C93400;
   --due: #E3F2FF;           /* inside a ring that's due */
-  --quiet: #8DA3B8;         /* a device's ring, not chosen */
   --card: #FFFFFF;
   --menu: rgba(252, 252, 253, 0.97);
   --edge: rgba(20, 50, 85, 0.10);
   --shadow: 0 24px 50px -22px rgba(15, 50, 90, 0.30), 0 3px 10px rgba(15, 50, 90, 0.06);
   --chip: #E1ECF6;
   --chip-ink: #11629C;
+  --lists: #F2F2F7;         /* the drawer's own ground */
+}
+:root {
+  color-scheme: light dark;
+  --page: #FFFFFF;
+  --band: #F2F2F7;
+  --quiet: #8DA3B8;         /* a device's ring, not chosen */
   --notice: rgba(255, 255, 255, 0.94);
   --notice-button: rgba(120, 130, 150, 0.14);
-  --lists: #F2F2F7;         /* the drawer's own ground */
   --top: linear-gradient(180deg, #FAFDFF, #E4F0FB);
   --morning: linear-gradient(180deg, #E4F0FB, #FFFFFF 92%);
   --evening: linear-gradient(180deg, #123A5E, #08192A);
@@ -47,7 +51,6 @@
     --chip-ink: #6CC0EE;
     --notice: rgba(58, 62, 72, 0.94);
     --notice-button: rgba(255, 255, 255, 0.14);
-    --lists: #1C1C1E;
     --top: linear-gradient(180deg, #050B12, #0C2236);
     --morning: linear-gradient(180deg, #0C2236, #000000 92%);
     --evening: linear-gradient(180deg, #0E2D4A, #061320);
@@ -158,11 +161,10 @@ html[lang="ar"] .aan main .feat-text h2, html[lang="ar"] .aan main .private h2 {
 .feat-text .late { color: var(--late); }
 
 /* A card: the one a reminder opens in, in Aan. */
-.card { position: relative; background: var(--card); border-radius: 30px; box-shadow: 0 0 0 1px var(--edge), var(--shadow); }
+.card { position: relative; background: var(--card); color: var(--ink); border-radius: 30px; box-shadow: 0 0 0 1px var(--edge), var(--shadow); }
 .shot { overflow: hidden; padding: 24px 14px 14px; }
 .shot-list { width: 500px; margin-inline-start: auto; padding: 26px 14px 20px; }
 .evening .shot { padding: 22px 14px; }
-@media (prefers-color-scheme: dark) { .shot { background: #000000; } }
 
 /* Snooze: rows as in the app, a third larger, and the menu its clock opens. data-state: rest, menu, later (moved down the list),
    moved (its time changed, or gone to another day). Without the script it stands with the menu open. */

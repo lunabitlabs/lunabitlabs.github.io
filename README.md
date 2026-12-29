@@ -103,12 +103,14 @@ published and the live site stays as it was.
   once (never with Reduce Motion), then works. Nothing is hidden until it plays, and the
   script measures nothing at the start: on a first visit Safari can run it before the
   styles are in. The rest are parts of the app's screens,
-  `src/aan/img/<en|ar>/part-*.webp`. Every picture is 1.2's, and the `-dark` ones are the
-  same screens in dark mode (Prayer times' is dark in both, the Watch has only one). The Mac's window and menu bar panel are cut out of the desktop, on a
-  clear ground. The price is written in `aanPage.js` (the top, the close and Help).
-  `img/link-preview.jpg` and `img/link-preview-ar.jpg` are its link previews, with the
-  page's own headline; give them a new name when they change, since apps keep the
-  picture they already have for an address.
+  `src/aan/img/<en|ar>/part-*.webp`. Every picture is 1.2's. They stay the
+  same in light and dark mode, and so do the parts drawn in the page: all light, but for
+  Prayer times, the alerts and the widget, which are dark, so both looks show. The Mac's
+  window and menu bar panel are cut out of the desktop, on a clear ground. The price is
+  written in `aanPage.js` (the top, the close and Help). `img/link-preview.jpg` and
+  `img/link-preview-ar.jpg` are its link previews, with the page's own headline; give
+  them a new name when they change, since apps keep the picture they already have for an
+  address.
 - **Policies** were moved from the old one-page sites word for word. When an
   app's policy changes, change it here and in the app (Thaqib also shows its
   terms and policy inside the app, in `LegalDocuments.swift`).
