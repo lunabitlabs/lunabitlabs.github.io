@@ -1,0 +1,162 @@
+{#- Aan's page: a day in Aan (lab X167). Every feature is a reminder, with its ring (its list's color) and its time, under the day's
+    parts; what has no hour is under Anytime. Snooze, typing and alerts are drawn in the page and move (assets/aan.js); the
+    rest are parts of the app's real screens (img/<en|ar>/part-*.webp). The `-dark` ones are the light screens in the app's dark
+    colors, until real dark ones are taken; Prayer times' is a real dark one in both. Words: src/_data/aanPage.js. #}
+{%- from "partials/aan-icons.njk" import icon, ring -%}
+{%- set img = "/aan/img/" + lang -%}
+{%- set a = w.app -%}
+{%- macro shot(img, name, width, height, alt, dark=true, eager=false) -%}
+<picture>{% if dark %}<source srcset="{{ img }}/{{ name }}-dark.webp" media="(prefers-color-scheme: dark)">{% endif %}<img src="{{ img }}/{{ name }}.webp" width="{{ width }}" height="{{ height }}" alt="{{ alt }}"{% if eager %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}></picture>
+{%- endmacro -%}
+{%- macro words(f, color, late=false, mark="") -%}
+{{ ring(color, true) }}<div class="feat-text"><h2>{{ f.title }}</h2><p class="when{{ " late" if late }}">{{ f.when }}{% if mark %}{{ icon(mark, 1.9) }}{% endif %}</p><p>{{ f.text }}</p></div>
+{%- endmacro -%}
+{%- macro row(color, title, time, class="", urgent=false, snooze="") -%}
+<div class="row{{ " " + class if class }}">{{ ring(color) }}<div class="row-text"><div class="row-title">{% if urgent %}<b class="priority">!!!</b> {% endif %}{{ title }}</div><div class="row-time">{{ time }}{% if urgent %}{{ icon("alarm", 1.8, "alarm") }}{% endif %}</div></div>{% if snooze %}<button type="button" class="clock" aria-label="{{ snooze }}">{{ icon("snooze", 1.35) }}</button>{% endif %}</div>
+{%- endmacro -%}
+  <main id="main">
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>{{ w.h1[0] }}<br>{{ w.h1[1] }}</h1>
+          <p class="lede">{{ w.lede }}</p>
+          <div class="get">
+            <a class="badge" href="{{ store }}"><img src="/assets/img/app-store-badge.svg" alt="{{ w.badge }}" width="162" height="54"></a>
+            <span>{{ w.price[0] }}<br>{{ w.price[1] }}</span>
+          </div>
+          <fieldset class="devices">
+            <legend>{{ w.devicesLabel }}</legend>
+            <div class="device-list">
+              {%- for d in w.devices %}
+              <label class="device"><input type="radio" name="device" value="{{ d.id }}"{% if loop.first %} checked{% endif %}><i class="ring" aria-hidden="true"></i><span>{{ d.name }}</span></label>
+              {%- endfor %}
+            </div>
+            {%- for d in w.devices %}
+            <p class="device-text on-{{ d.id }}">{{ d.text }}</p>
+            {%- endfor %}
+          </fieldset>
+        </div>
+        <div class="stage">
+          <div class="on-iphone"><div class="iphone">{{ shot(img, "iphone-today", 603, 1311, w.alt.today, true, true) }}<img class="iphone-frame" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div>
+          <div class="on-ipad"><div class="ipad">{{ shot(img, "ipad-today-upcoming", 1376, 1032, w.alt.ipad, false) }}</div></div>
+          <div class="on-mac"><div class="mac">{{ shot(img, "mac-window", 1600, 948, w.alt.mac, false) }}</div></div>
+          <div class="on-watch"><div class="watch">{{ shot(img, "watch-today", 416, 496, w.alt.watch, false) }}</div></div>
+        </div>
+      </div>
+    </header>
+
+    <div id="features">
+      <section class="part morning">
+        <div class="wrap">
+          <p class="intro"><b>{{ w.intro[0] }}</b> {{ w.intro[1] }}</p>
+          <p class="part-name">{{ w.parts.morning }}</p>
+
+          <article class="feat now" id="snooze">
+            {{ words(w.snooze, "#0088FF", true) }}
+            <div class="feat-pic">
+              <div class="card snooze" data-state="menu">
+                <div class="snooze-list">
+                  <p class="group">{{ w.parts.morning }}</p>
+                  <div class="slot slot-first">{{ row("#0088FF", a.call, a.callAt, "due", false, a.snooze) }}</div>
+                  {{ row("#FF8D28", a.report, a.reportAt, "", true) }}
+                  <div class="slot slot-later">{{ row("#0088FF", a.call, a.menu[3][1]) }}</div>
+                  <p class="group">{{ w.parts.afternoon }}</p>
+                  {{ row("#FF8D28", a.budget, a.budgetAt) }}
+                </div>
+                <div class="menu">
+                  {%- for item in a.menu %}{% if loop.index0 == 4 or loop.index0 == 6 %}<hr>{% endif %}
+                  <button type="button" class="menu-item{{ " picked" if loop.index0 == 3 }}">{{ icon(["clock", "clock", "after", "moon", "sunrise", "sofa", "calendar"][loop.index0]) }}<span>{{ item[0] }}{% if item[1] %}<small>{{ item[1] }}</small>{% endif %}</span></button>
+                  {%- endfor %}
+                </div>
+                <div class="toast" role="status">{{ icon("calendar") }}<span><b>{{ a.snoozedTo }}</b> {{ a.menu[3][1] }}</span><button type="button">{{ a.undo }}</button></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="feat" id="typing">
+            {{ words(w.typing, "#00C3AF") }}
+            <div class="feat-pic">
+              <div class="card typing">
+                {%- for t in a.typed %}
+                <div class="line">{{ ring(["#0088FF", "#CB30E0", "#00C3AF"][loop.index0]) }}<p class="said"><span class="title">{{ t[0] }} </span><mark>{{ t[1] }}</mark><i class="caret" aria-hidden="true"></i></p><p class="date">{{ icon("repeat" if loop.last else "calendar") }}{{ t[2] }}</p></div>
+                {%- endfor %}
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="part afternoon">
+        <div class="wrap">
+          <p class="part-name">{{ w.parts.afternoon }}</p>
+          <article class="feat" id="lists">
+            {{ words(w.lists, "#CB30E0") }}
+            <div class="feat-pic"><div class="card shot shot-list">{{ shot(img, "part-list", 960, 1137, w.alt.list) }}</div></div>
+          </article>
+          <article class="feat" id="upcoming">
+            {{ words(w.upcoming, "#FF8D28") }}
+            <div class="feat-pic"><div class="card shot">{{ shot(img, "part-upcoming", 1146, 1089 if lang == "ar" else 1043, w.alt.upcoming) }}</div></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="part evening">
+        <div class="wrap">
+          <p class="part-name">{{ w.parts.evening }}</p>
+          <article class="feat" id="prayer">
+            {{ words(w.prayer, "#34C759") }}
+            <div class="feat-pic"><div class="card shot">{{ shot(img, "part-prayer", 1146, 1152 if lang == "ar" else 1123, w.alt.prayer, false) }}</div></div>
+          </article>
+          <article class="feat" id="alerts">
+            {{ words(w.alerts, "#00C3AF", false, "repeat") }}
+            <div class="feat-pic">
+              <div class="alerts">
+                {%- for t in a.alerts %}
+                <div class="alert"><time>{{ t[0] }}</time><div class="notice{{ " latest" if loop.last }}"><div class="notice-top"><img src="/assets/apps/aan-256.png" width="48" height="48" alt="" loading="lazy"><p><b>{{ a.alert }}</b><span>{{ t[1] }}</span></p>{% if loop.last %}<em>{{ a.now }}</em>{% endif %}</div>{% if loop.last %}<div class="notice-buttons">{% for b in a.buttons %}<span>{{ b }}</span>{% endfor %}</div>{% endif %}</div></div>
+                {%- endfor %}
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="part anytime">
+        <div class="wrap">
+          <p class="part-name">{{ w.parts.anytime }}</p>
+          <div class="three">
+            <article id="reminders"><header>{{ ring("#0088FF") }}<h2>{{ w.reminders.title }}</h2></header><p>{{ w.reminders.text }}</p><div class="card shot shot-lists">{{ shot(img, "part-my-lists", 760, 725, w.alt.myLists) }}</div></article>
+            <article id="widgets"><header>{{ ring("#34C759") }}<h2>{{ w.widgets.title }}</h2></header><p>{{ w.widgets.text }}</p><div class="card shot shot-widget">{{ shot(img, "part-widget", 800, 796, w.alt.widget, false) }}</div></article>
+            <article id="mac"><header>{{ ring("#FF8D28") }}<h2>{{ w.menuBar.title }}</h2></header><p>{{ w.menuBar.text }}</p><div class="menu-bar">{{ shot(img, "menu-bar", 780, 708, w.alt.menuBar, false) }}</div></article>
+          </div>
+          <div class="more">
+            {%- for m in w.more %}
+            <article>{{ ring(["#0088FF", "#FF8D28", "#CB30E0", "#34C759", "#00C3AF", "#FF383C", "#FF8D28", "#0088FF"][loop.index0]) }}<div><h2>{{ m[0] }}</h2><p>{{ m[1] }}</p></div></article>
+            {%- endfor %}
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="private">
+      <div class="wrap">
+        <h2>{{ w.private.title }}</h2>
+        <div>
+          {%- for f in w.private.facts %}
+          <p class="fact" style="--c:{{ ["#0088FF", "#FF8D28", "#CB30E0"][loop.index0] }}">{{ f }}</p>
+          {%- endfor %}
+          <a href="{{ w.privacy }}">{{ w.private.link }}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="try" id="support">
+      <div class="wrap">
+        <img class="app-icon" src="/assets/apps/aan-256.png" alt="" width="88" height="88" loading="lazy" decoding="async">
+        <h2>{{ w.close.title }}</h2>
+        <p>{{ w.close.text }}</p>
+        <a class="badge" href="{{ store }}"><img src="/assets/img/app-store-badge.svg" alt="{{ w.badge }}" width="162" height="54"></a>
+        <p class="fine">{{ w.close.fine }}</p>
+        <p class="questions"><span>{{ w.close.questions }}</span> <a href="{{ w.help }}">{{ w.close.see }}</a> <a href="mailto:{{ site.email }}" dir="ltr">{{ site.email }}</a></p>
+      </div>
+    </section>
+  </main>

@@ -26,6 +26,7 @@ published and the live site stays as it was.
 | `/apps/` | forwards to the home page's list (`/#apps`); each app is listed once there, as a card (`src/_includes/partials/app-card.njk`), two across: `"status": "live"` apps first, with the App Store badge, then `"soon"` apps, with "coming to the App Store" in its place. The four phones above them are `partials/hero-shots.njk` (Aan's in `src/assets/home/`) |
 | `/<app>/` | `src/<app>/index.njk` |
 | `/<app>/privacy/` | `src/<app>/privacy.njk` |
+| `/aan/help/`, `/ar/aan/help/` | `src/aan/help.njk`, `src/ar/aan-help.njk` |
 | `/thaqib/terms/` | `src/thaqib/terms.njk` |
 | `/privacy/` | `src/privacy.njk`, every app's policy |
 | `/blog/` | `src/blog/index.njk`, posts in `src/blog/posts/` |
@@ -88,22 +89,23 @@ published and the live site stays as it was.
   from `StarRules.swift`/`StarProgress.swift`, and `img/glyphs.svg` holds the
   app's star outline and prayer glyphs. Its `<head>` keeps the script that sends
   the App Store's old `#terms`/`#privacy` links on. Nothing moves with Reduce Motion.
-- **Aan** has its own page too: `src/aan/index.njk` (and `src/ar/aan.njk`), with
-  `src/aan/assets/aan.css`, in Readex Pro (OFL, in `src/aan/assets/fonts/`, one
-  family for English and Arabic) and the app's own colours, light or dark. Its
-  layout is "Pieces" (lab X147 in the Aan design package): enlarged pieces of the
-  App Store screenshots straight on the page, each with the words that explain
-  it, in `src/aan/img/<en|ar>/` as WebP. A part of a page (Today, Upcoming, the
-  lists, a Set, prayer times) is one rounded card (`.pc`); something with its own
-  shape (the Snooze menu, the alert, the opened card, New Reminder's title and
-  its date, the widgets, the Mac's menu bar panel and Quick Add) is cut out on
-  its own edge with a transparent ground (`.co`), so the page draws nothing
-  around it. The devices section puts the Mac's window behind the whole iPad,
-  iPhone and Watch shots. It's
-  published on release day, with Aan's `appStoreId` and `"status": "live"` in
-  `apps.json` (its App Store links fall
-  back to the App Store's home until then). `img/og.jpg` and `img/og-ar.jpg` are
-  its link previews.
+- **Aan** has its own page and a Help page, each in English and Arabic from one
+  template: `src/_includes/layouts/aan.njk` (the head, the bar, the footer) with
+  `partials/aan-day.njk` or `partials/aan-help.njk`. All their words, in both
+  languages, are in `src/_data/aanPage.js`; `src/aan/index.njk`, `src/ar/aan.njk`,
+  `src/aan/help.njk` and `src/ar/aan-help.njk` only say which page and language.
+  Styles in `src/aan/assets/aan.css`, in the system's type and the app's own
+  colours, light or dark; what moves is in `src/aan/assets/aan.js`. The page is "a
+  day in Aan" (lab X167 in the Aan design package): each feature is a reminder with
+  its ring and its time, under Morning, Afternoon and Evening, and what has no hour
+  is under Anytime. The rings follow the scroll. At the top, a ring for each device
+  changes the picture. Snooze, typing and alerts are drawn in the page and play once
+  (never with Reduce Motion); Snooze then works. The rest are parts of the app's
+  screens, `src/aan/img/<en|ar>/part-*.webp`: the `-dark` ones are the light screens
+  in the app's dark colours until real dark ones are taken, except Prayer times',
+  which is a real dark one. The iPad, Mac and Watch pictures are 1.0's. The price is
+  written in `aanPage.js` (the top, the close and Help). `img/og.jpg` and
+  `img/og-ar.jpg` are its link previews.
 - **Policies** were moved from the old one-page sites word for word. When an
   app's policy changes, change it here and in the app (Thaqib also shows its
   terms and policy inside the app, in `LegalDocuments.swift`).

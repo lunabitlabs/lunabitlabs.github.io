@@ -1,0 +1,65 @@
+{#- Aan's own pages, outside the studio layout, like Miqat's, Tiqan's and Thaqib's: its page (src/aan/index.njk, src/ar/aan.njk)
+    and its Help page (src/aan/help.njk, src/ar/aan-help.njk). The words are in src/_data/aanPage.js; styles in src/aan/assets/aan.css. #}
+{%- set app = apps | appBySlug("aan") -%}
+{%- set lightFoot = true -%}
+{%- set w = aanPage[lang] -%}
+{%- set ar = lang == "ar" -%}
+{%- set store = ("https://apps.apple.com/app/id" + app.appStoreId) if app.appStoreId else "https://apps.apple.com/" -%}
+{%- set here = w.help if isHelp else w.page -%}
+{%- set there = w.other.help if isHelp else w.other.url -%}
+<!doctype html>
+<html lang="{{ lang }}"{% if ar %} dir="rtl"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ site.url }}{{ here }}">
+  <link rel="alternate" hreflang="en" href="{{ site.url }}{{ there if ar else here }}">
+  <link rel="alternate" hreflang="ar" href="{{ site.url }}{{ here if ar else there }}">
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ there if ar else here }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lunabit Labs">
+  <meta property="og:locale" content="{{ "ar_BH" if ar else "en_US" }}">
+  <meta property="og:title" content="{{ ogTitle or title }}">
+  <meta property="og:description" content="{{ ogDescription or description }}">
+  <meta property="og:url" content="{{ site.url }}{{ here }}">
+  <meta property="og:image" content="{{ site.url }}/aan/img/{{ "og-ar" if ar else "og" }}.jpg">
+  <meta property="og:image:alt" content="{{ "آن: التذكيرات والمهام" if ar else "Aan: Reminders &amp; To-Do" }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  {%- if app.appStoreId %}
+  <meta name="apple-itunes-app" content="app-id={{ app.appStoreId }}">
+  {%- endif %}
+  <link rel="icon" href="/assets/apps/aan-256.png">
+  <link rel="apple-touch-icon" href="/assets/apps/aan-256.png">
+  <link rel="stylesheet" href="/assets/css/frame.css?v={{ build.version }}">
+  <link rel="stylesheet" href="/assets/css/products.css?v={{ build.version }}">
+  <link rel="stylesheet" href="/aan/assets/aan.css?v={{ build.version }}">
+  {%- if not isHelp %}
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Aan", "url": "https://lunabitlabs.com{{ here }}", "downloadUrl": "{{ store }}", "operatingSystem": "iOS, iPadOS, macOS, watchOS", "publisher": {"@type": "Organization", "name": "Lunabit Labs"}}</script>
+  <script defer src="/aan/assets/aan.js?v={{ build.version }}"></script>
+  {%- endif %}
+</head>
+<body class="product aan">
+  <a class="skip" href="#main">{{ w.skip }}</a>
+
+  <nav class="nav" aria-label="{{ w.name }}">
+    <div class="nav-inner">
+      <a class="brand" href="{{ w.page }}"><img src="/assets/apps/aan-256.png" alt="" width="32" height="32">{{ w.name }}</a>
+      <div class="nav-links">
+        <a class="nav-section" href="{{ w.page if isHelp else "" }}#features">{{ w.nav.features }}</a>
+        <a class="nav-section" href="{{ w.privacy }}">{{ w.nav.privacy }}</a>
+        <a class="nav-section" href="{{ w.help }}"{% if isHelp %} aria-current="page"{% endif %}>{{ w.nav.help }}</a>
+        <a class="nav-lang" href="{{ there }}" lang="{{ w.other.lang }}" hreflang="{{ w.other.lang }}">{{ w.other.name }}</a>
+        <a class="nav-get" href="{{ store }}">{{ w.nav.download }}</a>
+      </div>
+    </div>
+  </nav>
+
+{% if isHelp %}{% include "partials/aan-help.njk" %}{% else %}{% include "partials/aan-day.njk" %}{% endif %}
+
+  {% include "partials/lb-footer.njk" %}
+</body>
+</html>

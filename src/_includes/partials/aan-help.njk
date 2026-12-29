@@ -1,0 +1,21 @@
+{#- Aan's Help page: what buyers ask, and what Apple's Reminders shares with apps. Words: src/_data/aanPage.js. #}
+{%- set h = w.helpPage -%}
+  <main id="main" class="help">
+    <div class="wrap">
+      <h1>{{ h.h1 }}</h1>
+      {%- for group in h.groups %}
+      <section class="help-group">
+        <h2>{{ group[0] }}</h2>
+        <div>
+          {%- for qa in group[1] %}
+          <div class="qa"><h3>{{ qa[0] }}</h3><p>{{ qa[1] }}</p></div>
+          {%- endfor %}
+        </div>
+      </section>
+      {%- endfor %}
+      <section class="help-group" id="support">
+        <h2>{{ h.ask.title }}</h2>
+        <div><div class="qa"><h3>{{ h.ask.q }}</h3><p>{{ h.ask.before }}<a href="mailto:{{ site.email }}" dir="ltr">{{ site.email }}</a>{{ h.ask.after }}</p></div></div>
+      </section>
+    </div>
+  </main>
