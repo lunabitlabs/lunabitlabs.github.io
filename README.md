@@ -101,11 +101,11 @@ published and the live site stays as it was.
   is under Anytime. The rings follow the scroll. At the top, a ring for each device
   changes the picture. Snooze, typing and alerts are drawn in the page and play once
   (never with Reduce Motion); Snooze then works. The rest are parts of the app's
-  screens, `src/aan/img/<en|ar>/part-*.webp`: the `-dark` ones are the light screens
-  in the app's dark colours until real dark ones are taken, except Prayer times',
-  which is a real dark one. The iPad, Mac and Watch pictures are 1.0's. The price is
-  written in `aanPage.js` (the top, the close and Help). `img/og.jpg` and
-  `img/og-ar.jpg` are its link previews.
+  screens, `src/aan/img/<en|ar>/part-*.webp`. Every picture is 1.2's, and the `-dark`
+  ones are the same screens in dark mode (Prayer times' is dark in both, the Watch
+  has only one). The Mac's window and menu bar panel are cut out of the desktop, on a
+  clear ground. The price is written in `aanPage.js` (the top, the close and Help).
+  `img/og.jpg` and `img/og-ar.jpg` are its link previews.
 - **Policies** were moved from the old one-page sites word for word. When an
   app's policy changes, change it here and in the app (Thaqib also shows its
   terms and policy inside the app, in `LegalDocuments.swift`).

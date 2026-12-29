@@ -1,7 +1,7 @@
 {#- Aan's page: a day in Aan (lab X167). Every feature is a reminder, with its ring (its list's color) and its time, under the day's
     parts; what has no hour is under Anytime. Snooze, typing and alerts are drawn in the page and move (assets/aan.js); the
-    rest are parts of the app's real screens (img/<en|ar>/part-*.webp). The `-dark` ones are the light screens in the app's dark
-    colors, until real dark ones are taken; Prayer times' is a real dark one in both. Words: src/_data/aanPage.js. #}
+    rest are parts of the app's real screens (img/<en|ar>/part-*.webp). The `-dark` ones are the same screens in dark mode;
+    Prayer times' is dark in both. All from 1.2 (Aan-Screenshots-1.2). Words: src/_data/aanPage.js. #}
 {%- from "partials/aan-icons.njk" import icon, ring -%}
 {%- set img = "/aan/img/" + lang -%}
 {%- set a = w.app -%}
@@ -38,8 +38,8 @@
         </div>
         <div class="stage">
           <div class="on-iphone"><div class="iphone">{{ shot(img, "iphone-today", 603, 1311, w.alt.today, true, true) }}<img class="iphone-frame" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div>
-          <div class="on-ipad"><div class="ipad">{{ shot(img, "ipad-today-upcoming", 1376, 1032, w.alt.ipad, false) }}</div></div>
-          <div class="on-mac"><div class="mac">{{ shot(img, "mac-window", 1600, 948, w.alt.mac, false) }}</div></div>
+          <div class="on-ipad"><div class="ipad">{{ shot(img, "ipad-today-upcoming", 1376, 1032, w.alt.ipad) }}</div></div>
+          <div class="on-mac"><div class="mac">{{ shot(img, "mac-window", 1600, 949, w.alt.mac) }}</div></div>
           <div class="on-watch"><div class="watch">{{ shot(img, "watch-today", 416, 496, w.alt.watch, false) }}</div></div>
         </div>
       </div>
@@ -125,8 +125,8 @@
           <p class="part-name">{{ w.parts.anytime }}</p>
           <div class="three">
             <article id="reminders"><header>{{ ring("#0088FF") }}<h2>{{ w.reminders.title }}</h2></header><p>{{ w.reminders.text }}</p><div class="card shot shot-lists">{{ shot(img, "part-my-lists", 760, 725, w.alt.myLists) }}</div></article>
-            <article id="widgets"><header>{{ ring("#34C759") }}<h2>{{ w.widgets.title }}</h2></header><p>{{ w.widgets.text }}</p><div class="card shot shot-widget">{{ shot(img, "part-widget", 800, 796, w.alt.widget, false) }}</div></article>
-            <article id="mac"><header>{{ ring("#FF8D28") }}<h2>{{ w.menuBar.title }}</h2></header><p>{{ w.menuBar.text }}</p><div class="menu-bar">{{ shot(img, "menu-bar", 780, 708, w.alt.menuBar, false) }}</div></article>
+            <article id="widgets"><header>{{ ring("#34C759") }}<h2>{{ w.widgets.title }}</h2></header><p>{{ w.widgets.text }}</p><div class="card shot shot-widget">{{ shot(img, "part-widget", 800, 796, w.alt.widget) }}</div></article>
+            <article id="mac"><header>{{ ring("#FF8D28") }}<h2>{{ w.menuBar.title }}</h2></header><p>{{ w.menuBar.text }}</p><div class="menu-bar">{{ shot(img, "menu-bar", 784, 712, w.alt.menuBar) }}</div></article>
           </div>
           <div class="more">
             {%- for m in w.more %}
