@@ -1,12 +1,12 @@
 {#- Aan's page: a day in Aan (lab X167). Every feature is a reminder, with its ring (its list's color) and its time, under the day's
     parts; what has no hour is under Anytime. Snooze, typing and alerts are drawn in the page; Snooze plays once and works (assets/aan.js); the
-    rest are parts of the app's real screens (img/<en|ar>/part-*.webp). The `-dark` ones are the same screens in dark mode;
-    Prayer times' is dark in both. All from 1.2 (Aan-Screenshots-1.2). Words: src/_data/aanPage.js. #}
+    rest are parts of the app's real screens (img/<en|ar>/part-*.webp). They stay as they are in light and dark: all
+    light but Prayer times and the widget, which are dark, so both looks show. All from 1.2 (Aan-Screenshots-1.2). Words: src/_data/aanPage.js. #}
 {%- from "partials/aan-icons.njk" import icon, ring -%}
 {%- set img = "/aan/img/" + lang -%}
 {%- set a = w.app -%}
-{%- macro shot(img, name, width, height, alt, dark=true, eager=false) -%}
-<picture>{% if dark %}<source srcset="{{ img }}/{{ name }}-dark.webp" media="(prefers-color-scheme: dark)">{% endif %}<img src="{{ img }}/{{ name }}.webp" width="{{ width }}" height="{{ height }}" alt="{{ alt }}"{% if eager %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}></picture>
+{%- macro shot(img, name, width, height, alt, first=false) -%}
+<picture><img src="{{ img }}/{{ name }}.webp" width="{{ width }}" height="{{ height }}" alt="{{ alt }}"{% if first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}></picture>
 {%- endmacro -%}
 {%- macro words(f, color, late=false, mark="") -%}
 {{ ring(color, true) }}<div class="feat-text"><h2>{{ f.title }}</h2><p class="when{{ " late" if late }}">{{ f.when }}{% if mark %}{{ icon(mark, 1.9) }}{% endif %}</p><p>{{ f.text }}</p></div>
@@ -37,10 +37,10 @@
           </fieldset>
         </div>
         <div class="stage">
-          <div class="on-iphone"><div class="iphone">{{ shot(img, "iphone-today", 603, 1311, w.alt.today, true, true) }}<img class="iphone-frame" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div>
+          <div class="on-iphone"><div class="iphone">{{ shot(img, "iphone-today", 603, 1311, w.alt.today, true) }}<img class="iphone-frame" src="/assets/img/iphone-18-pro.svg" width="1296" height="2694" alt=""></div></div>
           <div class="on-ipad"><div class="ipad">{{ shot(img, "ipad-today-upcoming", 1376, 1032, w.alt.ipad) }}</div></div>
           <div class="on-mac"><div class="mac">{{ shot(img, "mac-window", 1600, 949, w.alt.mac) }}</div></div>
-          <div class="on-watch"><div class="watch">{{ shot(img, "watch-today", 416, 496, w.alt.watch, false) }}</div></div>
+          <div class="on-watch"><div class="watch">{{ shot(img, "watch-today", 416, 496, w.alt.watch) }}</div></div>
         </div>
       </div>
     </header>
@@ -105,7 +105,7 @@
           <p class="part-name">{{ w.parts.evening }}</p>
           <article class="feat" id="prayer">
             {{ words(w.prayer, "#34C759") }}
-            <div class="feat-pic"><div class="card shot">{{ shot(img, "part-prayer", 1146, 1152 if lang == "ar" else 1123, w.alt.prayer, false) }}</div></div>
+            <div class="feat-pic"><div class="card shot">{{ shot(img, "part-prayer", 1146, 1152 if lang == "ar" else 1123, w.alt.prayer) }}</div></div>
           </article>
           <article class="feat" id="alerts">
             {{ words(w.alerts, "#00C3AF", false, "repeat") }}
