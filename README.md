@@ -105,7 +105,9 @@ published and the live site stays as it was.
   ones are the same screens in dark mode (Prayer times' is dark in both, the Watch
   has only one). The Mac's window and menu bar panel are cut out of the desktop, on a
   clear ground. The price is written in `aanPage.js` (the top, the close and Help).
-  `img/og.jpg` and `img/og-ar.jpg` are its link previews.
+  `img/link-preview.jpg` and `img/link-preview-ar.jpg` are its link previews, with the
+  page's own headline; give them a new name when they change, since apps keep the
+  picture they already have for an address.
 - **Policies** were moved from the old one-page sites word for word. When an
   app's policy changes, change it here and in the app (Thaqib also shows its
   terms and policy inside the app, in `LegalDocuments.swift`).
