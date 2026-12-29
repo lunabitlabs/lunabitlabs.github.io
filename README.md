@@ -99,11 +99,12 @@ published and the live site stays as it was.
   day in Aan" (lab X167 in the Aan design package): each feature is a reminder with
   its ring and its time, under Morning, Afternoon and Evening, and what has no hour
   is under Anytime. The rings follow the scroll. At the top, a ring for each device
-  changes the picture. Snooze, typing and alerts are drawn in the page and play once
-  (never with Reduce Motion); Snooze then works. The rest are parts of the app's
-  screens, `src/aan/img/<en|ar>/part-*.webp`. Every picture is 1.2's, and the `-dark`
-  ones are the same screens in dark mode (Prayer times' is dark in both, the Watch
-  has only one). The Mac's window and menu bar panel are cut out of the desktop, on a
+  changes the picture. Snooze, typing and alerts are drawn in the page. Snooze plays
+  once (never with Reduce Motion), then works. Nothing is hidden until it plays, and the
+  script measures nothing at the start: on a first visit Safari can run it before the
+  styles are in. The rest are parts of the app's screens,
+  `src/aan/img/<en|ar>/part-*.webp`. Every picture is 1.2's, and the `-dark` ones are the
+  same screens in dark mode (Prayer times' is dark in both, the Watch has only one). The Mac's window and menu bar panel are cut out of the desktop, on a
   clear ground. The price is written in `aanPage.js` (the top, the close and Help).
   `img/link-preview.jpg` and `img/link-preview-ar.jpg` are its link previews, with the
   page's own headline; give them a new name when they change, since apps keep the

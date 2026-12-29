@@ -1,5 +1,5 @@
-// Aan's page: its rings follow the scroll, and Snooze, typing and alerts play once, when they come into view. Snooze then works:
-// tap its clock and choose. With Reduce Motion on nothing plays, and Snooze still works. Without this script the page reads the same.
+// Aan's page: its rings follow the scroll, and Snooze plays once, when it comes into view. It then works: tap its clock and choose.
+// With Reduce Motion on nothing plays, and Snooze still works. Without this script the page reads the same.
 (() => {
   const one = (selector, from = document) => from.querySelector(selector);
   const all = (selector, from = document) => [...from.querySelectorAll(selector)];
@@ -97,44 +97,20 @@
     });
   }
 
-  // Typing: each sentence letter by letter, then its date. They stay.
+  // Typing and alerts are all there from the start; when they come into view, each in turn gives a small nudge. Nothing here is
+  // hidden first or measured: on a first visit Safari can run this before the page's styles are in.
   const typing = one('.typing');
-  if (typing && !still) {
-    const lines = all('.line', typing).map((node) => ({ node, title: one('.title', node), mark: one('mark', node), date: one('.date', node) }));
-    for (const line of lines) {
-      line.words = [line.title.textContent, line.mark.textContent];
-      line.node.style.minHeight = line.node.offsetHeight + 'px';
-      line.title.textContent = line.mark.textContent = '';
-      line.mark.classList.add('unread');
-      line.date.classList.add('to-come');
-    }
-    onceSeen(typing, async () => {
-      await wait(350);
-      for (const line of lines) {
-        line.node.classList.add('typed-now');
-        for (const [node, words] of [[line.title, line.words[0]], [line.mark, line.words[1]]]) {
-          for (let i = 1; i <= words.length; i++) { node.textContent = words.slice(0, i); await wait(36 + Math.random() * 34); }
-        }
-        line.mark.classList.remove('unread');
-        line.date.classList.remove('to-come');
-        line.date.animate([{ opacity: 0, transform: 'translateY(-5px) scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'ease-out' });
-        await wait(620);
-        line.node.classList.remove('typed-now');
-      }
-    });
-  }
-
-  // Alerts: one after another.
+  if (typing && !still) onceSeen(typing, () => all('.line', typing).forEach((line, i) => {
+    const delay = 150 + i * 420;
+    one('mark', line).animate([{ boxShadow: '0 0 0 0 var(--chip)' }, { boxShadow: '0 0 0 5px var(--chip)' }, { boxShadow: '0 0 0 0 var(--chip)' }], { duration: 520, delay, easing: 'ease-in-out' });
+    one('.date', line).animate([{ transform: 'none' }, { transform: 'scale(1.05)' }, { transform: 'none' }], { duration: 460, delay: delay + 220, easing: 'ease-in-out' });
+  }));
   const alerts = one('.alerts');
-  if (alerts && !still) {
-    const each = all('.alert', alerts);
-    for (const alert of each) alert.classList.add('to-come');
-    onceSeen(alerts, async () => {
-      for (const alert of each) {
-        alert.classList.remove('to-come');
-        alert.animate([{ opacity: 0, transform: 'translateY(-16px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
-        await wait(850);
-      }
-    });
-  }
+  if (alerts && !still) onceSeen(alerts, () => all('.notice', alerts).forEach((notice, i) => {
+    notice.animate([{ transform: 'none' }, { transform: 'translateY(-6px)' }, { transform: 'none' }], { duration: 460, delay: 150 + i * 320, easing: 'ease-in-out' });
+  }));
+
+  // The pictures further down, and the other devices' at the top, load once the page is in, so none is still coming when it's reached.
+  const ready = () => { rings(); for (const img of all('main img[loading="lazy"]')) img.loading = 'eager'; };
+  if (document.readyState === 'complete') ready(); else addEventListener('load', ready);
 })();
