@@ -125,7 +125,7 @@ function tray(n,k,{visible=n,badges=[],tap=false,enter=false,accent=-1,partial=f
   const badgeArt=badge!=null?`<g transform="translate(${wide+68} 38)"><circle r="32" stroke="#055e59" stroke-width="3" fill="${lit?'#008675':'#fffef4'}"/>${label(0,12,badge,String(badge).length>2?28:36,lit?'white':'#00766b')}</g>`:'';
   return `<g transform="translate(24 ${24+cell*r})" ${props}><rect x="0" class="cue" y="2" rx="14" width="${wide}" height="72" fill="${bg}" ${lit?'stroke="#12957e" stroke-width="3"':glow?'stroke="#ce722d" stroke-width="3" stroke-dasharray="9 6"':''}/><g pointer-events="none">${cookies}</g>${badgeArt}</g>`
  });
- let desc=partial?'Four rows of ten and one row of five':tap?'Tap the rows to count':visible+' rows of '+k+' cookies';
+ let desc=partial?'Four rows of ten and one row of five':tap?'Tap the rows to count':visible+(visible===1?' row of ':' rows of ')+k+' cookies';
  return svg(W,H,`<g transform="translate(${x} ${y})"><g id="pan">${frame+lines}</g></g>`,desc,tap)
 }
 function ticket(title,text,foot){

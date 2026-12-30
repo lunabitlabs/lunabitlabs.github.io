@@ -79,12 +79,14 @@ function preloadVoices(){
 window.addEventListener('online',preloadVoices);
 function voiceStatus(state){
  clearTimeout(waitTimer);clearTimeout(timeoutTimer);
- game.classList.remove('buffering','audio-failed','talking');
+ game.classList.remove('buffering','audio-failed','talking','tap-audio');
  if(state)game.classList.add(state);
+ const tap=state==='tap-audio';
+ $('replay').innerHTML=tap?shapes.on+'<span>Tap to listen</span>':shapes.again;
  const waiting=state==='buffering',failed=state==='audio-failed';
  $('voice-status').textContent=waiting?'Loading voice…':failed?'Voice unavailable. Tap replay to try again.':'';
  $('replay').setAttribute('aria-busy',String(waiting));
- $('replay').setAttribute('aria-label',failed?'Retry voice':'Hear that again');
+ $('replay').setAttribute('aria-label',tap?'Tap to listen':failed?'Retry voice':'Hear that again');
 }
 function hush(){
  voiceRun++;cancelAnimationFrame(cueFrame);
@@ -100,9 +102,9 @@ function say(key){
  if(!voiced||!url){current.cues(key,id);return}
  if(key==='jump')current.cues(key,id);
  let started=false;
- function fail(){
+ function fail(error){
   if(id!==voiceRun)return;
-  hush();voiceStatus('audio-failed');
+  hush();voiceStatus(error?.name==='NotAllowedError'?'tap-audio':'audio-failed');
   if(!started&&key!=='jump')current.cues(key,voiceRun)
  }
  function wait(){
@@ -125,7 +127,7 @@ function say(key){
  player.onended=()=>{if(id===voiceRun)voiceStatus('')};
  player.onerror=()=>{if(player.error)fail()};
  wait();
- try{player.play()?.catch(fail)}catch{fail()}
+ try{player.play()?.catch(fail)}catch(error){fail(error)}
  preloadVoices()
 }
 function volume(){
