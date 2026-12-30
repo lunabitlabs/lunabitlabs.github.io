@@ -10,15 +10,19 @@ const shapes={
  check:icon('<path d="m4 13 5 5L20 6" stroke-width="3.4"/>')
 };
 
-// The five entry pages use one document and one media element. Tapping a
+// All pages share a document and the lesson audio player. Tapping a
 // lesson card can therefore play speech immediately on touch devices.
 const game=$('game'), player=new Audio(), reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 player.setAttribute('playsinline','');
 player.preload='auto';
-const paths=['/cookie-math/','/cookie-math/lesson-1/','/cookie-math/lesson-2/','/cookie-math/lesson-3/','/cookie-math/practice/'];
-const titles=['Learn to multiply','Let’s multiply!','Cookie arrays','Threes and fours','Practice'];
-const counts=[0,12,15,13];
-const practicePage=4;
+const paths=['/cookie-math/','/cookie-math/lesson-1/','/cookie-math/lesson-2/','/cookie-math/lesson-3/','/cookie-math/lesson-4/','/cookie-math/practice/'];
+const titles=['Learn to multiply','Let’s multiply!','Cookie arrays','Threes and fours','Sixes and eights','Practice'];
+const counts=[0,12,15,13,14];
+const practicePage=5;
+const greetings={
+ "greeting": "/assets/cookie-math/sixes-eights/greeting-74ed398946.mp3",
+ "ana": "/assets/cookie-math/sixes-eights/ana-38156aadc3.mp3"
+};
 const prefix='cookie-math.v1.';
 let memory={},persist=true,route=0,engine=null,voiced=true,voiceRun=0,waitTimer=0,timeoutTimer=0,latest='',cueFrame=0;
 function read(name){
@@ -45,7 +49,7 @@ function checkpoint(l,index,extra={}){
 function complete(l){
  write('star'+l,true);write('lesson'+l,null)
 }
-const factors=[2,3,4,5,10],tables=[...factors,0];
+const factors=[2,3,4,5,6,8,10],tables=[...factors,0];
 function round(){
  const s=read('round');
  if(!s||!tables.includes(s.table)||!within(s.cursor,0,9)||!Array.isArray(s.facts)||s.facts.length!==10)return null;
@@ -75,7 +79,7 @@ function preloadVoices(){
  const {clips,order}=engine;
  const i=Math.max(0,order.indexOf(latest));
  queue=order.slice(i).concat(order.slice(0,i)).filter(k=>k!==latest&&clips[k]).map(k=>clips[k]);
- pump()
+ queue.splice(2,0,greetings.ana);pump()
 }
 window.addEventListener('online',preloadVoices);
 function voiceStatus(state){
@@ -85,11 +89,53 @@ function voiceStatus(state){
  const tap=state==='tap-audio';
  $('replay').innerHTML=tap?shapes.on+'<span>Tap to listen</span>':shapes.again;
  const waiting=state==='buffering',failed=state==='audio-failed';
+ if(!route){
+ $('hello').setAttribute('aria-label',tap?'Tap to listen to Hashooma':failed?'Retry greeting':'Hear Hashooma’s greeting');
+ $('hello').innerHTML=(tap||failed?shapes.on:shapes.again)+'<span>'+(tap?'Tap to listen':failed?'Retry greeting':waiting?'Loading voice…':'Hi, I’m Hashooma! Pick a lesson!')+'</span>';
+ }
  $('voice-status').textContent=waiting?'Loading voice…':failed?'Voice unavailable. Tap replay to try again.':'';
  $('replay').setAttribute('aria-busy',String(waiting));
  $('replay').setAttribute('aria-label',tap?'Tap to listen':failed?'Retry voice':'Hear that again');
 }
+// A tap briefly pauses the current line. Keep its playhead and replay key.
+const response=new Audio();
+response.setAttribute('playsinline','');
+let reaction=0,pausedLine=false,reactionTimer=0;
+function stopReaction(){
+ reaction++;clearTimeout(reactionTimer);
+ response.onended=response.onplaying=response.onerror=null;
+ response.pause();game.classList.remove('pointing');pausedLine=false
+}
+function point(){
+ if(!voiced){
+  stopReaction();game.classList.add('pointing');
+  reactionTimer=setTimeout(stopReaction,1100);return
+ }
+ const resume=pausedLine||(!player.paused&&!player.ended);
+ stopReaction();pausedLine=resume;
+ const turn=reaction,line=voiceRun;
+ function finish(){
+  if(turn!==reaction)return;
+  stopReaction();
+  if(resume&&player.paused&&!player.ended&&voiced&&line===voiceRun&&!document.hidden){
+   try{player.play()?.catch(()=>{if(line===voiceRun&&!pausedLine)voiceStatus('tap-audio')})}
+   catch{voiceStatus('tap-audio')}
+  }
+ }
+ const url=cache.get(greetings.ana)||greetings.ana;
+ if(response.getAttribute('src')!==url||response.error)response.src=url;
+ else response.currentTime=0;
+ response.onplaying=()=>{
+  if(turn!==reaction)return;
+  if(resume&&!player.ended)player.pause();
+  game.classList.add('pointing')
+ };
+ response.onended=response.onerror=finish;
+ reactionTimer=setTimeout(finish,4500);
+ try{response.play()?.catch(finish)}catch{finish()}
+}
 function hush(){
+ stopReaction();
  voiceRun++;cancelAnimationFrame(cueFrame);
  $('scene').querySelectorAll('.speakingRow').forEach(r=>r.classList.remove('speakingRow'));
  player.onended=player.onplaying=player.onerror=player.onwaiting=null;
@@ -98,13 +144,13 @@ function hush(){
 
 function say(key){
  hush();latest=key;
- const current=engine,id=voiceRun;
+ const current=engine||{clips:greetings,cues(){}},id=voiceRun;
  const url=current.clips[key];
  if(!voiced||!url){current.cues(key,id);return}
  if(key==='jump')current.cues(key,id);
  let started=false;
  function fail(error){
-  if(id!==voiceRun)return;
+  if(id!==voiceRun||pausedLine&&error?.name==='AbortError')return;
   hush();voiceStatus(error?.name==='NotAllowedError'?'tap-audio':'audio-failed');
   if(!started&&key!=='jump')current.cues(key,voiceRun)
  }
@@ -132,6 +178,7 @@ function say(key){
  preloadVoices()
 }
 function volume(){
+ $('hello').disabled=!voiced;
  $('sound').innerHTML=voiced?shapes.on:shapes.off;
  $('sound').setAttribute('aria-label',voiced?'Mute voice':'Turn on voice');
  $('sound').setAttribute('aria-pressed',String(!voiced));
@@ -160,14 +207,13 @@ function navState(noBack,finished=false){
  $('progress').setAttribute('aria-label',titles[route])
 }
 function home(){
- game.className='lobby';
  $('bakery').hidden=false;$('lesson').hidden=true;
  $('progress').replaceChildren();$('park').hidden=true;
  let last=read('last');
- const lessons=[1,2,3];
+ const lessons=[1,2,3,4];
  for(const l of lessons){
   const s=saved(l),done=read('star'+l)===true;
-  const tile=$(['','one','two','three'][l]);
+  const tile=$(['','one','two','three','four'][l]);
   tile.querySelector('.gold').hidden=!done;
   tile.querySelector('.meter').hidden=!s;
   tile.querySelector('.meter i').style.width=((s?.index||0)/counts[l]*100)+'%';
@@ -182,8 +228,8 @@ function home(){
  $('train').className=next?'alt':'primary practiceOnly';
  $('train').onclick=()=>navigate(practicePage);
  $('noSave').hidden=persist;
- const first=[groupClips[('abcdefghijkl')[saved(1)?.index||0]],arrayClips[secondKeys[saved(2)?.index||0]],thirdClips[thirdStages[saved(3)?.index||0][0]],arrayClips.more];
- if(!navigator.connection?.saveData){queue=first;pump()}
+ const first=[groupClips[('abcdefghijkl')[saved(1)?.index||0]],arrayClips[secondKeys[saved(2)?.index||0]],thirdClips[thirdStages[saved(3)?.index||0][0]],fourthClips[fourthStages[saved(4)?.index||0][0]],arrayClips.more];
+ if(!navigator.connection?.saveData){queue=[greetings.ana,...first];pump()}
 }
 function show(l){
  hush();latest='';queue=[];
@@ -196,7 +242,7 @@ function show(l){
  $('lesson').hidden=!l;$('bakery').hidden=!!l;$('park').hidden=!l;
  $('plates').hidden=l!==1;$('scene').hidden=l===1;
  window.scrollTo(0,0);
- if(!l){home();return}
+ if(!l){game.className='lobby';home();say('greeting');return}
  game.className='playing'+(l===practicePage?' practice':'');
  engine=l===1?groups():arrays();engine.start()
 }
@@ -216,6 +262,8 @@ function locationPage(){
 function boot(){
  try{localStorage.setItem(prefix+'probe','1');localStorage.removeItem(prefix+'probe')}catch{persist=false}
 
+ $('hello').onclick=()=>{if(voiced)say('greeting')};
+ $('mascot').onclick=$('avatar').onclick=point;
  $('homeBtn').onclick=()=>navigate(0);
  volume();$('sound').disabled=false;
  window.addEventListener('popstate',()=>show(locationPage()));

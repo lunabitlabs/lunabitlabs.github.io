@@ -56,7 +56,7 @@
 };
 const secondKeys=["intro", "rows", "total", "turn", "swap", "twos", "six", "fives", "seven", "tens", "nine", "reverse", "missing", "order", "last"];
 function arrays(){
-const stages=(route===3?thirdStages:[
+const stages=(route===4?fourthStages:route===3?thirdStages:[
  ['intro',3,4,'Each <b>row</b> is an equal group. Rows and columns make an <b>array</b>.'],
  ['rows',3,4,'How many <b>rows</b> do you see? Tap each row to count it.',[2,3,4],3,'Start at the top. Count each line across just once.','<b>3 rows!</b> Each row has <strong>4 cookies</strong>.'],
  ['total',3,4,'How many cookies is <b>3</b> × <strong>4</strong>?',[12,7,16],12,'4 + 4 makes 8. Add one more 4.','<b>12 cookies!</b> Now let’s turn the tray.'],
@@ -76,9 +76,9 @@ const stages=(route===3?thirdStages:[
 const finish=stages.length, menu=finish+1, drill=menu+1;
 let step,index=-1,done=false,helped=false,tries=0,filled=0,marks=[],reversed=false,practice=[],cursor=0,table=0,assisted=0,run=0;
 function cueRows(key,id){
- const times={threesY:[.13,1.02,1.97,2.88,3.69],foursY:[.13,1.06,2.01,2.89,3.95],twosY:[.13,1,1.8,2.55,3.35],fivesY:[.13,1.15,2.14,3.28],tensY:[.13,.9,1.93,3]};
+ const times={sixesY:[.13,1.01,1.92,3,4.25],eightsY:[.13,.88,2.07,3.38,4.69],threesY:[.13,1.02,1.97,2.88,3.69],foursY:[.13,1.06,2.01,2.89,3.95],twosY:[.13,1,1.8,2.55,3.35],fivesY:[.13,1.15,2.14,3.28],tensY:[.13,.9,1.93,3]};
  if(!times[key]||reduce()||!done)return;
- const offset={threesY:1.51,foursY:1.48,twosY:1.27,fivesY:1.45,tensY:1.59}[key];
+ const offset={sixesY:1.44,eightsY:1.39,threesY:1.51,foursY:1.48,twosY:1.27,fivesY:1.45,tensY:1.59}[key];
  const nodes=[...$('scene').querySelectorAll('.cue')];
  const start=performance.now();
  let pos=-1;
@@ -101,6 +101,7 @@ const use=(what,x,y,w,attrs='')=>`<use href='#${what}' x="${x}" y="${y}" width="
 const svg=(w,h,content,label,interactive=false)=>`<svg viewBox="0 0 ${w} ${h}" role="${interactive?'group':'img'}" aria-label="${label}">${content}</svg>`;
 const label=(x,y,txt,sz,color='#5d3023')=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${color}" text-anchor="middle">${txt}</text>`;
 function tray(n,k,{visible=n,badges=[],tap=false,enter=false,accent=-1,partial=false,spin=false,glow=false,grow=false,split=false,remove=false}={}){
+ const half=Math.ceil(k/2);
  const cols=k,rows=partial||remove?n+1:n,cell=76,wide=cols*cell,high=rows*cell;
  const width=wide+48,height=high+48;
  const pad=badges.length||(tap&&!grow)?94:24;
@@ -118,16 +119,16 @@ function tray(n,k,{visible=n,badges=[],tap=false,enter=false,accent=-1,partial=f
   const badge=grow?null:marked?marks.indexOf(r)+1:badges[r];
   const cookies=many(count,c=>{
    const angle=(r*79+c*17)%56-28;
-   if(grow&&c>=2&&!marked)return `<circle cx="${c*cell+38}" cy="38" r="29" fill="#d7f6e8" stroke="#00786b" stroke-width="3" stroke-dasharray="7 5"/>${label(c*cell+38,50,'+',38,'#00786b')}`;
+   if(grow&&c>=half&&!marked)return `<circle cx="${c*cell+38}" cy="38" r="29" fill="#d7f6e8" stroke="#00786b" stroke-width="3" stroke-dasharray="7 5"/>${label(c*cell+38,50,'+',38,'#00786b')}`;
    const a=placed?use('cookie',c*cell+5,5,66,`transform="rotate(${angle} ${c*cell+38} 38)"`):`<circle cx="${c*cell+38}" cy="38" r="27" fill="#f5debc" stroke="#c89663" stroke-width="3" stroke-dasharray="7 6"/>`;
-   const animate=grow?c>=2&&r===accent:placed&&(enter||r===accent)&&!spin;
-   const delay=(split&&c>=2?800:0)+(enter?r*Math.min(185,790/rows):0)+c*24;
+   const animate=grow?c>=half&&r===accent:placed&&(enter||r===accent)&&!spin;
+   const delay=(split&&c>=half?800:0)+(enter?r*Math.min(185,790/rows):0)+c*24;
    return animate?`<g class="cookieIn" style="--delay:${delay}ms">${a}</g>`:a
   });
-  const bg=extra?'#ffc3a8':lit?'#a6eed8':r%2?'#ffe5b0':'#fff9e8';
-  const shade=split?`<rect x="152" width="${wide-152}" height="72" y="2" rx="14" fill="#a6eed8"/>`:'';
+  const bg=extra?'#ffc3a8':lit&&!(grow&&k>=6)?'#a6eed8':r%2?'#ffe5b0':'#fff9e8';
+  const shade=split||(grow&&marked&&k>=6)?`<rect x="${half*cell}" width="${wide-half*cell}" height="72" y="2" rx="14" fill="#a6eed8"/>`:'';
   const strike=cut?`<path d="M4 58L${wide-4} 16" stroke="#ad3925" stroke-width="10" stroke-linecap="round"/>`:'';
-  const props=tap?`class="taprow" role="button" data-row="${r}" aria-label="Row ${r+1}${grow?(marked?', filled':', add '+(k-2)):''}" aria-pressed="${marked}" tabindex="0"`:'';
+  const props=tap?`class="taprow" role="button" data-row="${r}" aria-label="Row ${r+1}${grow?(marked?', filled':', add '+(k-half)):''}" aria-pressed="${marked}" tabindex="0"`:'';
   const badgeArt=badge!=null?`<g transform="translate(${wide+68} 38)"><circle r="32" stroke="#055e59" stroke-width="3" fill="${lit?'#008675':'#fffef4'}"/>${label(0,12,badge,String(badge).length>2?28:36,lit?'white':'#00766b')}</g>`:'';
   return `<g transform="translate(24 ${24+cell*r})" ${props}><rect x="0" class="cue" y="2" rx="14" width="${wide}" height="72" fill="${bg}" ${lit?'stroke="#12957e" stroke-width="3"':glow?'stroke="#ce722d" stroke-width="3" stroke-dasharray="9 6"':''}/><g pointer-events="none" opacity="${cut ? 0.28 : 1}">${shade}${cookies}</g>${strike}${badgeArt}</g>`
  });
@@ -152,16 +153,18 @@ function bags(){
 }
 
 function boxes(n,k){
- const across=k?n/2:3;
+ const big=k>=6||!k&&n===7,across=k?n/2:Math.ceil(n/2);
+ const height=big?128:76,dy=height+16;
  const packs=many(n,i=>{
-  const group=k||(i<2?3:4);
-  const x=k?i%across:i<2?i+.5:i-2,y=k?Math.floor(i/across):i<2?0:1;
-  return `<g class="cookieIn" style="--delay:${i*110}ms"><use href='#box${group}' x="${x*210+5}" y="${y*92+8}" width="200" height="76"/></g>`
+  const first=k?across:across-1;
+  const group=k||(i<first?big?6:3:big?8:4);
+  const x=i<first?i+(across-first)/2:i-first,y=i<first?0:1;
+  return `<g class="cookieIn" style="--delay:${i*110}ms"><use href='#box${group}' x="${x*210+5}" y="${y*dy+8}" width="200" height="${height}"/></g>`
  });
- return svg(across*210,184,packs,k?n+' boxes of '+k+' cookies':'Two boxes of three and three boxes of four')
+ return svg(across*210,2*dy,packs,k?n+' boxes of '+k+' cookies':big?'Three boxes of six and four boxes of eight':'Two boxes of three and three boxes of four')
 }
-const grow=()=>['trio','pairs'].includes(step.id);
-const build=(id=step.id)=>['twos','threes','fours','fives','tens'].includes(id);
+const grow=()=>['trio','pairs','double3','double4'].includes(step.id);
+const build=(id=step.id)=>['twos','threes','fours','fives','sixes','eights','tens'].includes(id);
 const arrow=icon('<path d="M4 12h16m-7-7 7 7-7 7"/>');
 const turnIcon=icon('<path d="M20 10a8 8 0 1 0-1 7M14 10h6V4"/>');
 const btn=(id,text,cl='alt',disabled=false)=>`<button id="${id}" class="${cl}" ${disabled?'disabled':''}>${text}</button>`;
@@ -194,26 +197,33 @@ function draw(enter=false){
  case 'swap':
   pic=tray(done?k:n,done?n:k,{spin:true});
   sum=note('5 × 2 = 10')+eq(k,n,answer);break;
- case 'trio':case 'pairs':{
-  const added=marks.length*(k-2);
+ case 'trio':case 'pairs':case 'double3':case 'double4':{
+  const half=Math.ceil(k/2),added=marks.length*(k-half);
   pic=tray(n,k,{grow:true,tap:!done,accent:enter?-1:marks.at(-1)});
-  sum=done?eq(n,k,answer):'<div class="sum"><b class="green">'+2*n+'</b> + <b class="pink">'+added+'</b> = '+(2*n+added)+'</div>';break}
+  sum=done?(k>=6?note(half*n+' + '+added):'')+eq(n,k,answer):'<div class="sum"><b class="green">'+half*n+'</b> + <b class="pink">'+added+'</b> = '+(half*n+added)+'</div>';break}
  case 'sevenThrees':case 'sixFours':case 'eightFours':
   pic=tray(n,k,{enter,split:true});
   sum=note(2*n+' + '+(n*(k-2)))+eq(n,k,answer);break;
- case 'nineThrees':case 'nineFours':
+ case 'sevenSix':case 'nineSix':case 'sixEight':case 'sevenEight':case 'eightEight':{
+  const half=n*k/2,guide=done||helped||id!=='eightEight'&&id!=='sevenEight';
+  pic=guide?tray(n,k,{enter:enter||helped,split:true}):ticket('Quick count',n+' × '+k,'Can you double?');
+  sum=(guide?note(half+' + '+half):'')+eq(n,k,answer);break}
+ case 'nineEight':case 'nineThrees':case 'nineFours':
   pic=tray(n,k,{enter,remove:true,badges:helped||done?badgeList:[]});
   sum=note(10*k+' − '+k)+eq(n,k,answer);break;
- case 'boxesThree':case 'boxesFour':
-  pic=done||helped?boxes(n,k):ticket('My order','24 cookies',k+' in each box');
-  sum=eq(done?n:null,k,24);break;
+ case 'packs6':case 'packs8':case 'boxesThree':case 'boxesFour':
+  pic=done||helped?boxes(n,k):ticket('My order',n*k+' cookies',k+' in each box');
+  sum=eq(done?n:null,k,n*k);break;
+ case 'feast':
+  pic=boxes(n,k);
+  sum='<div class="sum smallmath"><b class="green">'+(done||helped?'18':'(3 × 6)')+'</b> + <b class="pink">'+(done||helped?'32':'(4 × 8)')+'</b> = '+(done?'50':qbox)+'</div>';break;
  case 'party':
   pic=boxes(n,k);
   sum='<div class="sum smallmath"><b class="green">'+(done||helped?'6':'(2 × 3)')+'</b> + <b class="pink">'+(done||helped?'12':'(3 × 4)')+'</b> = '+(done?'18':qbox)+'</div>';break;
- case 'twos':case 'threes':case 'fours':case 'fives':case 'tens':
+ case 'twos':case 'threes':case 'fours':case 'fives':case 'sixes':case 'eights':case 'tens':
   pic=tray(n,k,{visible:filled,accent:filled-1,badges:badgeList.map((v,i)=>i<filled?(i+1)*k:null)});
   sum=strip(n,k,filled)+eq(filled,k,filled*k);break;
- case 'sixThrees':case 'six':case 'seven':case 'nine':
+ case 'sixSix':case 'sixThrees':case 'six':case 'seven':case 'nine':
   pic=tray(n,k,{enter,badges:helped||done?badgeList:[],accent:helped?n-1:-1});
   sum=strip(n,k,done?n:helped?n-1:id==='nine'?4:id==='seven'?4:5,!done)+eq(n,k,answer);break;
  case 'reverse':
@@ -231,7 +241,7 @@ function draw(enter=false){
  case 'practice':{
   let miss=step.kind==='missing',rev=step.kind==='reverse';
   const a=rev?k:n,b=rev?n:k;
-  pic=done||helped||step.kind==='picture'?tray(n,k,{enter,badges:helped||done?badgeList.map((v,i)=>miss?(i+1)*k:v):[]}):ticket(miss?'My order':'Quick count',miss?n*k+' cookies':a+' × '+b,miss?k+' in each row':rev?'Try switching the numbers':'Count by '+k+'s');
+  pic=done||helped||step.kind==='picture'?tray(n,k,{enter,split:helped&&!miss&&(k===6||k===8),badges:helped||done?badgeList.map((v,i)=>miss?(i+1)*k:v):[]}):ticket(miss?'My order':'Quick count',miss?n*k+' cookies':a+' × '+b,miss?k+' in each row':rev?'Try switching the numbers':'Count by '+k+'s');
   sum=(rev&&(helped||done)?note(n+' × '+k+' = '+(answer??'?')):'')+eq(miss&&!done?null:a,b,miss?n*k:answer);break}
  }
  scene.innerHTML=pic;equation.innerHTML=sum
@@ -245,7 +255,7 @@ function controls(){
  }else if(id==='turn'){
   choices=btn('rotate',turnIcon+(done?'Turn again':'Turn tray'),'primary')
  }else if(grow()){
-  choices=btn('pair',done?shapes.check+' '+n*k+' cookies':k===3?'+ Add 1':'+ Add a pair','primary',done)
+  choices=btn('pair',done?shapes.check+' '+n*k+' cookies':k>=6?'Double a row':k===3?'+ Add 1':'+ Add a pair','primary',done)
  }else if(build()){
   choices=btn('add',done?shapes.check+' '+filled*k+' cookies':'+ Add '+k,'primary',done);
  }else choices=cardinal(n,k);
@@ -276,9 +286,14 @@ function reviewTable(k){
 function celebrate(){
  $('scene').innerHTML=index===drill+1&&table?reviewTable(table):'<div class="celebrate">'+art('star')+art('cookie')+art('star')+'</div>';
  $('equation').innerHTML='<div class="green">You did it!</div>';
+ if(index===finish&&route===4){
+  $('choices').innerHTML=caption('<b>6s</b> &nbsp; • &nbsp; <strong>8s</strong>');
+  $('actions').innerHTML=btn('home','Home')+btn('practice','Practice','primary');
+  tell('You doubled 3s to make <b>6s</b> and 4s to make <strong>8s</strong>. High five!','finish4');confetti(66);return
+ }
  if(index===finish&&route===3){
   $('choices').innerHTML=caption('<b>3s</b> &nbsp; • &nbsp; <strong>4s</strong>');
-  $('actions').innerHTML=btn('home','Home')+btn('practice','Practice','primary');
+  $('actions').innerHTML=btn('fourth','Lesson 4')+btn('practice','Practice','primary');
   tell('You turned pairs into <b>3s</b> and doubled pairs to make <strong>4s</strong>. High five!','finish3');confetti(66);return
  }
  $('choices').innerHTML=caption(index===finish?'<b>2s</b> &nbsp; • &nbsp; <strong>5s</strong> &nbsp; • &nbsp; <b>10s</b>':practice.length+' orders filled!<br><b>'+practice.filter(q=>!q.support).length+' without help</b>');
@@ -385,7 +400,7 @@ function beginPractice(t,s=null){
   const ans=miss?n:n*k;
   const options=shuffle([n-2,n-1,n+1,n+2].filter(v=>v>0&&v<=10)).slice(0,2).map(v=>miss?v:v*k);
   const q=miss?'How many <b>rows of '+k+'</b> make '+n*k+'?':rev?'Switch the numbers. What’s <b>'+k+' × '+n+'</b>?':'How many cookies in <b>'+n+(n===1?' row':' rows')+'</b> of <strong>'+k+'</strong>?';
-  const hint=miss?'Count by '+k+'s to '+n*k+'. How many rows?':n===1?'One row! Count the cookies across.':'Count by '+k+'s. Start at '+(n-1)*k+' and add one more '+k+'.';
+  const hint=miss?'Count by '+k+'s to '+n*k+'. How many rows?':k===6||k===8?'Double '+n+' × '+(k/2)+'. Try '+n*k/2+' + '+n*k/2+'.':n===1?'One row! Count the cookies across.':'Count by '+k+'s. Start at '+(n-1)*k+' and add one more '+k+'.';
   const choices=prior?.[3];
   const keep=Array.isArray(choices)&&choices.length===3&&new Set(choices).size===3&&choices.includes(ans)&&choices.every(v=>within(v,1,100));
   return {id:'practice',support:!!prior?.[2],n,k,opts:keep?choices:shuffle([ans,...options]),ans,kind,q,hint,yes:'You got it! <b>'+n+' × '+k+' = '+n*k+'</b>'+(rev?' and <strong>'+k+' × '+n+' = '+n*k+'</strong>.':'.')}
@@ -413,6 +428,7 @@ $('actions').onclick=e=>{
  case 'hint':hint();break;
  case 'show':step.support=true;solve(true);break;
  case 'third':navigate(3);break;
+ case 'fourth':navigate(4);break;
  case 'home':navigate(0);break;
  case 'platesMode':openPlates();break;
  case 'resumeRound':{const s=round();if(s)beginPractice(s.table,s);else go(menu);break}
@@ -425,8 +441,8 @@ $('actions').onclick=e=>{
  const order=route===practicePage?['more','practice','hint','yes']:stages.flatMap(({id:k,n,k:size})=>{
   const counts=build(k);
   return [k,...(counts?Array.from({length:n-1},(_,i)=>'count'+size+'_'+(i+1)):[]),k+'Y',k+'H']
- }).concat(route===3?'finish3':'end');
- return {clips:route===3?thirdClips:arrayClips,order,cues:cueRows,stop(){run++},
+ }).concat(route===4?'finish4':route===3?'finish3':'end');
+ return {clips:route===4?fourthClips:route===3?thirdClips:arrayClips,order,cues:cueRows,stop(){run++},
   start(){const s=saved(route);go(route===practicePage?menu:s?.index||0,s)}}
 }
 function openPlates(){
