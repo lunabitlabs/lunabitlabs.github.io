@@ -10,14 +10,15 @@ const shapes={
  check:icon('<path d="m4 13 5 5L20 6" stroke-width="3.4"/>')
 };
 
-// The four entry pages use one document and one media element. Tapping a
+// The five entry pages use one document and one media element. Tapping a
 // lesson card can therefore play speech immediately on touch devices.
 const game=$('game'), player=new Audio(), reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 player.setAttribute('playsinline','');
 player.preload='auto';
-const paths=['/cookie-math/','/cookie-math/lesson-1/','/cookie-math/lesson-2/','/cookie-math/practice/'];
-const titles=['Learn to multiply','Let’s multiply!','Cookie arrays','Practice'];
-const counts=[0,12,15];
+const paths=['/cookie-math/','/cookie-math/lesson-1/','/cookie-math/lesson-2/','/cookie-math/lesson-3/','/cookie-math/practice/'];
+const titles=['Learn to multiply','Let’s multiply!','Cookie arrays','Threes and fours','Practice'];
+const counts=[0,12,15,13];
+const practicePage=4;
 const prefix='cookie-math.v1.';
 let memory={},persist=true,route=0,engine=null,voiced=true,voiceRun=0,waitTimer=0,timeoutTimer=0,latest='',cueFrame=0;
 function read(name){
@@ -44,11 +45,11 @@ function checkpoint(l,index,extra={}){
 function complete(l){
  write('star'+l,true);write('lesson'+l,null)
 }
-const tables=[2,5,10,0];
+const factors=[2,3,4,5,10],tables=[...factors,0];
 function round(){
  const s=read('round');
  if(!s||!tables.includes(s.table)||!within(s.cursor,0,9)||!Array.isArray(s.facts)||s.facts.length!==10)return null;
- if(!s.facts.every(a=>Array.isArray(a)&&within(a[0],1,10)&&[2,5,10].includes(a[1])&&(!s.table||a[1]===s.table)))return null;
+ if(!s.facts.every(a=>Array.isArray(a)&&within(a[0],1,10)&&factors.includes(a[1])&&(!s.table||a[1]===s.table)))return null;
  return s
 }
 const titleFor=k=>k?'× '+k:'Mix';
@@ -163,24 +164,25 @@ function home(){
  $('bakery').hidden=false;$('lesson').hidden=true;
  $('progress').replaceChildren();$('park').hidden=true;
  let last=read('last');
- for(const l of [1,2]){
+ const lessons=[1,2,3];
+ for(const l of lessons){
   const s=saved(l),done=read('star'+l)===true;
-  const tile=$(l===1?'one':'two');
+  const tile=$(['','one','two','three'][l]);
   tile.querySelector('.gold').hidden=!done;
   tile.querySelector('.meter').hidden=!s;
   tile.querySelector('.meter i').style.width=((s?.index||0)/counts[l]*100)+'%';
   tile.querySelector('.tag').textContent='Lesson '+l+(s?' · '+(s.index+1)+' of '+counts[l]:done?' · Done!':'');
   tile.onclick=()=>navigate(l)
  }
- if(![1,2].includes(last)||!saved(last))last=saved(1)?1:saved(2)?2:0;
- const next=last||((read('star1')===true&&read('star2')!==true)?2:0);
+ if(!lessons.includes(last)||!saved(last))last=lessons.find(saved);
+ const next=last||lessons.find(l=>l>1&&read('star'+(l-1))===true&&read('star'+l)!==true);
  $('resume').hidden=!next;
- $('resume').innerHTML=icon('<path d="M6 4L20 12L6 20Z" fill="currentColor"/>')+(last?'Continue learning':'Start lesson 2');
+ $('resume').innerHTML=icon('<path d="M6 4L20 12L6 20Z" fill="currentColor"/>')+(last||!next?'Continue learning':'Start lesson '+next);
  $('resume').onclick=()=>navigate(next);
  $('train').className=next?'alt':'primary practiceOnly';
- $('train').onclick=()=>navigate(3);
+ $('train').onclick=()=>navigate(practicePage);
  $('noSave').hidden=persist;
- const first=[groupClips[('abcdefghijkl')[saved(1)?.index||0]],arrayClips[secondKeys[saved(2)?.index||0]],arrayClips.more];
+ const first=[groupClips[('abcdefghijkl')[saved(1)?.index||0]],arrayClips[secondKeys[saved(2)?.index||0]],thirdClips[thirdStages[saved(3)?.index||0][0]],arrayClips.more];
  if(!navigator.connection?.saveData){queue=first;pump()}
 }
 function show(l){
@@ -195,7 +197,7 @@ function show(l){
  $('plates').hidden=l!==1;$('scene').hidden=l===1;
  window.scrollTo(0,0);
  if(!l){home();return}
- game.className='playing'+(l===3?' practice':'');
+ game.className='playing'+(l===practicePage?' practice':'');
  engine=l===1?groups():arrays();engine.start()
 }
 function navigate(l){

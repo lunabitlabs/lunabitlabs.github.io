@@ -271,7 +271,7 @@ function go(i,part=0,restore=null){
  if(step.id==='e')tell(demo[phase],['e','e2','e3'][phase]);
  else tell(step.q,step.id)
 }
-$('back').onclick=()=>{if(index===13){show(3);return}if(index===6&&phase)go(6);else if(index===7)go(6,1);else if(index===4&&phase)go(4,phase-1);else if(index===5)go(4,2);else go(index-1)};
+$('back').onclick=()=>{if(index===13){show(practicePage);return}if(index===6&&phase)go(6);else if(index===7)go(6,1);else if(index===4&&phase)go(4,phase-1);else if(index===5)go(4,2);else go(index-1)};
 $('actions').onclick=e=>{
  const a=e.target.closest('button');if(!a||a.disabled||e.detail>1)return;
  switch(a.id){
@@ -280,7 +280,7 @@ $('actions').onclick=e=>{
  case 'ask':helped=false;drawMath();controls();tell(step.q,step.id);break;
  case 'show':correct(true);break;
  case 'second':navigate(2);break;
- case 'practice':navigate(3);break;
+ case 'practice':navigate(practicePage);break;
  case 'free':go(13);break;
  case 'quiz':go(14);break;
  case 'random':{
@@ -293,7 +293,7 @@ $('actions').onclick=e=>{
 
  return {clips:groupClips,order:narrationOrder,cues:animateCues,stop(){run++;jumpRun++},
   start(){
-   if(route===3){go(13);return}
+   if(route===practicePage){go(13);return}
    const s=saved(1),i=s?.index||0;
    go(i,within(s?.part,0,i===4?2:i===6?1:0)?s.part:0,s?.filled)
   }}
