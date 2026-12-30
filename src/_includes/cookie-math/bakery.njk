@@ -497,7 +497,12 @@ button .hashooma{width:100%;height:auto;pointer-events:none}
 .pointArm{display:none;transform-origin:348px 351px}
 .pointing .hashooma .arm{display:none}
 .pointing .pointArm{display:inline;animation:pointIn .22s cubic-bezier(.2,.85,.4,1.25) both}
-.pointing .mouth{animation:talk .23s ease-in-out infinite}
+.pointing .mouth{animation:sayAna .64s ease-in-out both}
+@keyframes sayAna{
+ 0%,34%,69%,100%{transform:scaleY(.15)}
+ 49%{transform:scaleY(1)}
+ 86%{transform:scaleY(.82)}
+}
 @keyframes pointIn{from{transform:rotate(116deg)}to{transform:rotate(0)}}
 @media(max-height:515px) and (orientation:landscape){#hello{font-size:clamp(14px,2.25vw,18px)}}
 @media(max-width:760px) and (min-height:516px){
