@@ -1,0 +1,301 @@
+{% raw %}const groupClips={"a":"/assets/cookie-math/a-eda4d7fb80.mp3","aH":"/assets/cookie-math/aH-74dfd7ecc9.mp3","aY":"/assets/cookie-math/aY-75b704504e.mp3","b":"/assets/cookie-math/b-06296ac297.mp3","bH":"/assets/cookie-math/bH-b6eb7d4563.mp3","bY":"/assets/cookie-math/bY-f561ec3499.mp3","c":"/assets/cookie-math/c-cfb1b16837.mp3","cH":"/assets/cookie-math/cH-bf9bbdb4ed.mp3","cY":"/assets/cookie-math/cY-4470070594.mp3","d":"/assets/cookie-math/d-2d72ee16f2.mp3","dH":"/assets/cookie-math/dH-96feed7ba0.mp3","dY":"/assets/cookie-math/dY-fee80e2164.mp3","e":"/assets/cookie-math/e-b1dc04468d.mp3","e2":"/assets/cookie-math/e2-656a300d9c.mp3","e3":"/assets/cookie-math/e3-5f752ca1d8.mp3","f":"/assets/cookie-math/f-4fee972dd9.mp3","fH":"/assets/cookie-math/fH-3a0c2584b4.mp3","fY":"/assets/cookie-math/fY-f73ca4e339.mp3","g":"/assets/cookie-math/g-bb041d0ac1.mp3","gH":"/assets/cookie-math/gH-844d7eccf7.mp3","gY":"/assets/cookie-math/gY-c1f44d5743.mp3","h":"/assets/cookie-math/h-f030621826.mp3","hH":"/assets/cookie-math/hH-09781ec944.mp3","hY":"/assets/cookie-math/hY-b8ad3ca492.mp3","i":"/assets/cookie-math/i-3d9a6fff14.mp3","iH":"/assets/cookie-math/iH-4992e63860.mp3","iY":"/assets/cookie-math/iY-f071cb9ac4.mp3","j":"/assets/cookie-math/j-7b9dfcb247.mp3","jH":"/assets/cookie-math/jH-7eaa2f8dae.mp3","jY":"/assets/cookie-math/jY-eb0589ebf3.mp3","k":"/assets/cookie-math/k-73e372814d.mp3","kH":"/assets/cookie-math/kH-0f634e72d3.mp3","kY":"/assets/cookie-math/kY-9c96fce6a8.mp3","l":"/assets/cookie-math/l-b75ef4c031.mp3","lH":"/assets/cookie-math/lH-66fb22dfe5.mp3","lY":"/assets/cookie-math/lY-700e094b9d.mp3","end":"/assets/cookie-math/end-ccd0eeb9ce.mp3","free":"/assets/cookie-math/free-1320f6feb8.mp3","p":"/assets/cookie-math/p-40e5589515.mp3","pH":"/assets/cookie-math/pH-fd6c88ca32.mp3","pY":"/assets/cookie-math/pY-79f1e01867.mp3","jump":"/assets/cookie-math/jump-eae72faba4.mp3"};
+function groups(){
+const stages=[
+ {id:'a',n:2,k:2,q:'Hi, I’m Hashooma! How much is <strong>2&nbsp;+&nbsp;2</strong>?',hint:'Tap each cookie as you count it.',yes:'<b>4 cookies!</b> Two plus two makes four.',options:[3,4,5],answer:4},
+ {id:'b',n:3,k:2,q:'One more plate! How many cookies altogether?',hint:'We had 4 cookies. Count 2 more.',yes:'<b>6 cookies!</b> We added the same number over and over.',options:[5,8,6],answer:6},
+ {id:'c',n:3,k:2,q:'Each plate is one group. <b>How many groups</b> do you see?',hint:'Count just the plates. Tap each one.',yes:'One, two, three! We have <b>3 groups</b>.',options:[3,6,2],answer:3},
+ {id:'d',n:3,k:2,q:'How many cookies are in <strong>each group</strong>?',hint:'Count the cookies on the first plate.',yes:'<strong>2 in each!</strong> When groups are equal, we can use <b>multiplication</b>.',options:[6,2,3],answer:2},
+ {id:'e',n:3,k:2,q:'We added <strong>2</strong> three times. That’s <b>3 groups</b> of <strong>2</strong>.'},
+ {id:'f',n:6,k:2,q:'That’s a lot of twos to write! How many twos are we adding?',hint:'Point to each 2 in the sum. Count how many you see.',yes:'<b>6 twos!</b> We can just write <b>6</b> × <strong>2</strong>. Much shorter!',options:[2,12,6],answer:6},
+ {id:'g',n:6,k:2,q:'How many cookies is <b>6</b> × <strong>2</strong>?',hint:'6 cookies on top. Add 6 more on the bottom.',yes:'<b>12 cookies!</b> Six and six make twelve.',options:[12,8,10],answer:12},
+ {id:'h',n:3,k:3,q:'One plate is short a cookie. <b>Tap it</b> to make the groups equal.',hint:'Which plate has fewer cookies than the others?',yes:'You fixed it! Now we have <b>3 groups</b> of <strong>3</strong>.'},
+ {id:'i',n:3,k:3,q:'<b>3</b> × <strong>3</strong> means 3 groups of 3. Which addition matches?',hint:'We need one 3 for each plate.',yes:'<b>3 + 3 + 3.</b> One three for each plate!',options:['3 + 3','3 + 3 + 3','2 + 2 + 2'],answer:'3 + 3 + 3'},
+ {id:'j',n:3,k:3,q:'Your turn! What is <b>3</b> × <strong>3</strong>?',hint:'3 + 3 is 6. Add one more 3.',yes:'<b>9 cookies!</b> Three times three equals nine.',options:[6,12,9],answer:9},
+ {id:'k',n:2,k:4,q:'Make <b>2 groups</b> of <strong>4</strong>. Tap a plate to add a cookie.',hint:'Keep going until both plates have 4 cookies.',yes:'You made <b>2 groups</b> of <strong>4</strong>!'},
+ {id:'l',n:2,k:4,q:'Last order! How many cookies is <b>2</b> × <strong>4</strong>?',hint:'Two groups of four means 4 + 4. Try adding those.',yes:'<b>8 cookies!</b> Four plus four and two times four both make eight.',options:[6,8,10],answer:8}
+];
+const demo=['We added <strong>2</strong> three times. That’s <b>3 groups</b> of <strong>2</strong>.','This says “<b>three</b> times <strong>two</strong>.” The little cross <b>×</b> means “times.”','<b>3</b> tells us how many groups. <strong>2</strong> tells us how many in each. Still 6 cookies!'];
+let index=-1,step=null,phase=0,done=false,helped=false,attempts=0,filled=[],marked=[],run=0,practiceN=4,practiceK=2;
+const after=(delay,work)=>{let id=run;setTimeout(()=>{if(id===run)work()},delay)};
+let jumpRun=0;
+const narrationOrder=[
+ ...stages.flatMap(({id})=>id==='e'?['e','e2','e3']:
+    id==='g'?['g','gY','gH','jump']:[id,id+'Y',id+'H']),
+ 'end','free','p','pY','pH'
+];
+const pulse=(el,delay=0)=>{if(el&&!reduce())el.animate([{transform:'scale(1)'},{transform:'scale(1.16)',offset:.45},{transform:'scale(1)'}],{duration:550,delay:delay,easing:'ease-out'})};
+function animateCues(key){
+ if(key==='jump'){startJump();return}
+ const ds=[...document.querySelectorAll('.backdrop')],nums=[...document.querySelectorAll('.addend')];
+ let timing={a:[6350,7550],b:[2230,2960,3770],cY:[240,1370,2540],e:[170,1490,3190],iY:[130,1020,1810],lY:[380,1240]}[key];
+ if(key==='fH'||key==='fY'||key==='iH'||key==='cH')timing=ds.map((_,i)=>360+540*i);
+ if(key==='gH'||key==='gY')timing=[330,330,330,2860,2860,2860];
+ if(timing) timing.forEach((t,i)=>{let ms=voiced?t:200+i*420;pulse(ds[i],ms);pulse(nums[i],ms)});
+ if(key==='e2'||key==='e3'){
+  const ms=key==='e2'?[2130,2790,3200,5590]:[250,2700,6100];
+  const els=key==='e2'?['.numGr','.times','.numEa','.times']:['.numGr','.numEa','.total'];
+  els.forEach((sel,i)=>pulse(document.querySelector('#equation '+sel),voiced?ms[i]:240+i*550));
+ }
+ if(key==='e3')ds.forEach((el,i)=>pulse(el,500+i*410));
+ if(key==='d'||key==='dH')pulse(ds[0],360);
+}
+function startJump(){
+ const seq=++jumpRun, t0=performance.now(), rid=run;
+ const ds=[...$('plates').children];
+ const times=[6.99,8.25,9.38,10.78,12.02,13.24];
+ const finished='Just <b>6 jumps</b>! Quicker than counting 12 cookies one by one.';
+ $('words').innerHTML='Count one plate at a time. Count by <strong>twos</strong> with me!';
+ $('equation').innerHTML=timesEquation();
+ $('choices').innerHTML='<div class="jumps" aria-label="Counting by twos">'+times.map((_,i)=>'<span>'+(2*i+2)+'</span>').join('')+'</div>';
+ const numbers=[...$('choices').querySelectorAll('.jumps span')];
+ ds.forEach(el=>el.classList.remove('jumping','passed'));
+ let prev=-1,complete=false;
+ function sync(now){
+  if(rid!==run||seq!==jumpRun||latest!=='jump')return;
+  const ms=(now-t0)/1000;
+  const spoken=voiced && !player.error && !game.classList.contains('audio-failed') && (!player.paused || ms<.85 || player.ended);
+  const t=spoken?player.currentTime:(6.7+ms*1.35);
+  const j=times.filter(s=>t>=s).length-1;
+  if(j!==prev){
+   ds.forEach((el,i)=>{el.classList.toggle('jumping',i===j);el.classList.toggle('passed',i<j)});
+   numbers.forEach((el,i)=>{el.classList.toggle('seen',i<=j);el.classList.toggle('here',i===j)});
+   if(j>=0)pulse(ds[j].querySelector('.backdrop'));
+   prev=j;
+  }
+  if(t>=14.95&&!complete){
+   complete=true;$('words').innerHTML=finished;
+   ds.forEach(el=>el.classList.remove('jumping','passed'));
+   numbers.forEach(el=>el.classList.add('seen'));return
+  }
+  requestAnimationFrame(sync)
+ }
+ requestAnimationFrame(sync)
+}
+function timesEquation(){return times(6,2,12)}
+function progress(){
+ const num=Math.min(index+1,12);
+ if(index<0){$('progress').innerHTML='';return}
+ if(index>=12){$('progress').textContent=index===12?'All done!':'Practice';return}
+ if(!$('trackfill'))$('progress').innerHTML='<div class="track"><b id="trackfill">'+art('cookie')+'</b></div><span id="pageNo"></span>';
+ $('trackfill').style.width=(num/12*100)+'%';$('pageNo').textContent=num+' / 12'
+}
+const positions={1:[[50,46]],2:[[32,46],[68,46]],3:[[50,27],[32,62],[68,62]],4:[[34,27],[66,27],[34,63],[66,63]]};
+function place(i,n,instant=false){
+ const type=step.id;
+ const add=type==='k'&&!done,fix=type==='h'&&!done,groups=(type==='c'||type==='f')&&!done;
+ let pos=positions[add?4:n],size=add?28:({1:46,2:35.5,3:30.5,4:28})[n];
+ const selectable=!(type==='d'&&i!==0)&&!done&&!add&&!fix&&!groups&&type!=='free'&&type!=='e'&&type!=='end';
+ let s=art('plate','backdrop');
+ pos.forEach(([x,y],j)=>{
+  let extra='left:'+x+'%;top:'+y+'%;width:'+size+'%;';
+  if(j>=n){s+='<span aria-hidden="true" class="slot" style="'+extra+'">+</span>';return}
+  const id=i+'-'+j, mk=marked.indexOf(id), tag=selectable?'button':'div';
+  let attrs=selectable?' aria-label="Plate '+(i+1)+', cookie '+(j+1)+'" aria-pressed="'+(mk>=0)+'" data-mark="'+id+'"':'';
+  const delay=instant?0:110*i+75*j;
+  s+='<'+tag+' class="piece"'+attrs+' style="'+extra+'--delay:'+delay+'ms;--turn:'+(((i*4+j)*53)%160-65)+'deg">'+art('cookie')+(mk>=0?'<span>'+ (mk+1) +'</span>':'')+'</'+tag+'>'
+ });
+ if(add||fix||groups){
+  let label=add?'Add a cookie to plate '+(i+1)+'. '+n+' of 4.':groups?'Count plate '+(i+1):'Choose plate '+(i+1)+', with '+n+' cookies';
+  s+='<button class="whole" data-plate="'+i+'" aria-label="'+label+'"'+(add&&n===4?' disabled':'')+'></button>'
+ }
+ if(groups&&marked.includes(i))s+='<span class="count">'+(marked.indexOf(i)+1)+'</span>';
+ if(type==='c'&&done)s+='<span class="count">'+(i+1)+'</span>';
+ return s
+}
+function displayPlates(instant=false){
+ let p=$('plates'),n=step.n;const cols=n<=3?n:(n===4?2:3);
+ p.style.setProperty('--cols',cols);
+ p.style.setProperty('--ps','calc(var(--h) * '+(n<4?(n===2?32:29):(step.id==='free'?14.4:15.8))+')');
+ p.innerHTML=filled.map((v,i)=>'<div class="dish'+(step.id==='d'&&!done&&i>0?' dim':'')+'" data-dish="'+i+'">'+place(i,v,instant)+'</div>').join('');
+ if(n===5){p.style.gridTemplateColumns='repeat(6,1fr)';for(const [i,el] of [...p.children].entries()){el.style.gridColumn=(i===3?'2':i===4?'4':'auto')+' / span 2'}}else p.style.gridTemplateColumns='';
+}
+function plateChange(i){
+ const d=$('plates').children[i],focus=d.contains(document.activeElement);
+ d.innerHTML=place(i,filled[i],true);
+ d.querySelectorAll('.piece svg').forEach((x,j)=>{if(j<filled[i]-1)x.style.animation='none'});
+ if(focus)d.querySelector('button:not(:disabled)')?.focus({preventScroll:true})
+}
+function wrong(el){
+ attempts++;helped=true;el?.classList.add('missed');
+ if(el?.classList.contains('dish')){el.classList.add('focus');after(970,()=>el.classList.remove('focus'))}
+ giveHint(true)
+}
+$('plates').onclick=e=>{
+ if(done)return;
+ const cookie=e.target.closest('[data-mark]'),plate=e.target.closest('[data-plate]');
+ if(cookie){
+  const id=cookie.dataset.mark;
+  if(marked.includes(id)){
+   marked=marked.filter(k=>k!==id);
+   cookie.querySelector('span')?.remove();cookie.setAttribute('aria-pressed','false');
+   document.querySelectorAll('[data-mark] span').forEach(s=>s.textContent=marked.indexOf(s.parentElement.dataset.mark)+1);
+  }else{
+   marked.push(id);const tag=document.createElement('span');tag.textContent=marked.length;cookie.appendChild(tag);cookie.setAttribute('aria-pressed','true')
+  }
+  return
+ }
+ if(!plate)return;
+ const i=Number(plate.dataset.plate);
+ if(step.id==='c'||step.id==='f'){
+  if(marked.includes(i))marked=marked.filter(v=>v!==i);else marked.push(i);
+  [...$('plates').children].forEach((el,j)=>{el.querySelector('.count')?.remove();if(marked.includes(j))el.insertAdjacentHTML('beforeend','<span class="count">'+(marked.indexOf(j)+1)+'</span>')});
+ }else if(step.id==='k'){
+  if(filled[i]<4){filled[i]++;checkpoint(1,index,{filled});plateChange(i);drawMath();if(filled.every(n=>n===4))correct(false)}
+ }else if(step.id==='h'){
+  if(filled[i]===2){filled[i]++;correct(false)}else wrong(plate.parentElement)
+ }
+}
+const op=t=>'<span class="op">'+t+'</span>',blank='<span class="q">?</span>';
+function plus(n,k,answer=false,extra=''){
+ const xs=Array.from({length:n},()=>'<span class="pink addend">'+k+'</span>');
+ return '<div class="sum '+(n>4?'long ':'')+extra+'">'+xs.join(op('+'))+(answer===false?'':op('=')+(answer==='?'?blank:'<span class="total">'+answer+'</span>'))+'</div>'
+}
+function times(n,k,answer=false,extra=''){
+ return '<div class="sum '+extra+'">'+(n==='?'?blank:'<span class="green numGr">'+n+'</span>')+'<span class="times">×</span><span class="pink numEa">'+k+'</span>'+(answer===false?'':op('=')+(answer==='?'?blank:'<span class="total">'+answer+'</span>'))+'</div>'
+}
+function words(n,k){return '<div class="bigwords"><b class="green">'+n+' groups</b> of <b class="pink">'+k+'</b></div>'}
+function drawMath(){
+ const {n,k,id}=step;let s='',total=done?n*k:'?';
+ if(id==='a'||id==='b')s=plus(n,k,total);
+ if(id==='c')s='<div class="sum bigwords">'+(done?'<b class="green">3</b>':blank)+' groups</div>';
+ if(id==='d')s=words(3,done?2:blank);
+ if(id==='e')s=plus(3,2,6,phase?'lesser':'')+(phase?times(3,2,6):'');
+ if(id==='f')s=plus(n,k,false,'long')+times(done?n:'?',k);
+ if(['g','j','l','p'].includes(id)){
+  if(done||helped)s+=(id==='g'&&!done?plus(2,6,false,'lesser'):plus(n,k,done?n*k:false,'lesser'));
+  s+=times(n,k,total)
+ }
+ if(id==='h')s=done?words(3,3):'<div class="sum bigwords">Make equal groups</div>';
+ if(id==='i')s=times(n,k)+(done?plus(n,k,false,'lesser'):'');
+ if(id==='k')s=done?times(2,4):words(2,4);
+ if(id==='free')s=plus(n,k,false,'lesser')+times(n,k,'?');
+ $('equation').innerHTML=s;
+}
+function buttons(){
+ const el=$('choices');
+ if(step.options){
+  el.innerHTML=step.options.map((v,i)=>'<button class="answer'+(typeof v==='string'?' expression':'')+'" data-pick="'+i+'">'+v+'</button>').join('');return
+ }
+ let msg='';
+ if(step.id==='e'){
+  msg=phase===0?words(3,2):phase===1?'Say it with Hashooma.<br><b>Three</b> times <strong>two</strong>!':'<div class="caption key"><b class="term"><span>3</span>groups</b><em class="term"><span>×</span>times</em><strong class="term"><span>2</span>in each</strong></div>'
+ }else if(step.id==='h')msg=done?'Every plate has the same number.':'Tap the plate with fewer cookies.';
+ else if(step.id==='k')msg=done?'Each plate has 4 cookies.':'Tap a plate to fill it.';
+ el.innerHTML='<div class="caption">'+msg+'</div>'
+}
+function action(text,id,style='alt'){return '<button class="'+style+'" id="'+id+'">'+text+'</button>'}
+function controls(){
+ let s='';
+ if(step.id==='end')s=action('Practice','practice')+action('Lesson 2','second','primary');
+ else if(step.id==='free')s=action('Try it','quiz','primary');
+ else if(step.id==='p'&&done)s=action('Change plates','free')+action('New one','random','primary');
+ else if(done||step.id==='e')s=action(index===11?'Finish':'Next','next','primary');
+ else{
+  s=helped?action('Question','ask'):action(shapes.bulb+'Hint','hint');
+  if(attempts>0)s+=action('Show me','show');
+ }
+ $('actions').innerHTML=s
+}
+function giveHint(retry=false){
+ helped=true;drawMath();controls();
+ tell((retry?'Try again! ':'')+step.hint,step.id+'H')
+}
+function correct(reveal){
+ if(done)return;
+ done=true;run++;marked=[];
+ if(index===11)complete(1);
+ else if(index<11)checkpoint(1,index===6?6:index+1,{part:index===6?1:0});
+ filled=Array(step.n).fill(step.k);
+ displayPlates(true);drawMath();
+ if(step.options){
+  $('choices').querySelectorAll('button').forEach((b,i)=>{
+    const good=step.options[i]===step.answer;
+    b.classList.remove('missed');b.classList.add(good?'picked':'faded');b.disabled=true;
+    if(good)b.setAttribute('aria-label','Answer, '+step.answer)
+  });
+ }else buttons();
+ controls();tell(step.yes,step.id+'Y');
+ if(!reveal)confetti(17);
+}
+$('choices').onclick=e=>{
+ const a=e.target.closest('[data-pick]'),c=e.target.closest('[data-change]');
+ if(a&&!done){
+  let value=step.options[+a.dataset.pick];
+  if(value===step.answer)correct(false);else wrong(a)
+ }else if(c&&step.id==='free'){
+  const [which,delta]=c.dataset.change.split(' ');
+  if(which==='n')practiceN=Math.max(2,Math.min(6,practiceN+Number(delta)));
+  else practiceK=Math.max(1,Math.min(4,practiceK+Number(delta)));
+  setupPractice();$('choices').querySelector('[data-change="'+c.dataset.change+'"]:not(:disabled)')?.focus({preventScroll:true});
+ }
+}
+function setupPractice(){
+ step={id:'free',n:practiceN,k:practiceK};filled=Array(step.n).fill(step.k);
+ const control=(t,v,w,min,max)=>'<div class="control">'+t+'<div><button aria-label="Fewer '+t+'" data-change="'+w+' -1" '+(v<=min?'disabled':'')+'>−</button><output>'+v+'</output><button aria-label="More '+t+'" data-change="'+w+' 1" '+(v>=max?'disabled':'')+'>+</button></div></div>';
+ $('choices').innerHTML='<div class="builder">'+control('Plates',practiceN,'n',2,6)+control('Cookies per plate',practiceK,'k',1,4)+'</div>';
+ displayPlates(true);drawMath();controls()
+}
+function quiz(){
+ const n=practiceN,k=practiceK,t=n*k;
+ const options=[...new Set([t,n+k,t+k,t-k,t+1,t-1].filter(x=>x>0))].slice(0,3);
+ for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]]}
+ return {id:'p',n,k,q:'Count the groups. How many cookies altogether?',hint:'Add the numbers on the plates. You can tap the cookies, too.',yes:'<b>'+t+' cookies!</b> Same cookies, two ways to count.',options,answer:t}
+}
+function go(i,part=0,restore=null){
+ if(window.scrollY>0)window.scrollTo(0,0);
+ run++;hush();index=i;phase=part;done=false;marked=[];attempts=0;helped=false;
+ $('fx').replaceChildren();
+ progress();navState(i===0||i===12,i===12);
+ if(i<12)checkpoint(1,i,{part});
+ if(i===12)complete(1);
+ if(i===12){
+  step={id:'end'};
+  $('plates').removeAttribute('style');$('plates').style.display='flex';$('plates').style.justifyContent='center';
+  $('plates').innerHTML='<div class="celebrate">'+art('star')+art('cookie')+art('star')+'</div>';
+  $('equation').innerHTML='<div class="green">You did it!</div>';
+  $('choices').innerHTML='<div class="caption"><strong>4 + 4 = 8</strong><br><b>2 × 4 = 8</b></div>';
+  controls();confetti(62);tell('Adding the same number again and again? <b>Multiplication</b> is a shorter way to write it.','end');return
+ }
+ $('plates').removeAttribute('style');
+ if(i===6&&phase===1){
+  step=stages[6];filled=Array(6).fill(2);done=true;
+  displayPlates(true);controls();tell('Count by twos with me!','jump');return
+ }
+ if(i===13){setupPractice();tell('Change the number of plates or the cookies on each plate.','free');return}
+ step=i===14?quiz():stages[i];
+ filled=step.id==='h'?[3,2,3]:Array(step.n).fill(step.id==='k'?0:step.k);
+ if(i===10&&Array.isArray(restore)&&restore.length===2&&restore.every(n=>within(n,0,4))&&restore.some(n=>n<4)){
+  filled=restore;checkpoint(1,index,{filled})
+ }
+ displayPlates();drawMath();buttons();controls();
+ if(step.id==='e')tell(demo[phase],['e','e2','e3'][phase]);
+ else tell(step.q,step.id)
+}
+$('back').onclick=()=>{if(index===13){show(3);return}if(index===6&&phase)go(6);else if(index===7)go(6,1);else if(index===4&&phase)go(4,phase-1);else if(index===5)go(4,2);else go(index-1)};
+$('actions').onclick=e=>{
+ const a=e.target.closest('button');if(!a||a.disabled||e.detail>1)return;
+ switch(a.id){
+ case 'next':if(index===6&&phase===0)go(6,1);else if(index===4&&phase<2)go(4,phase+1);else go(index+1);break;
+ case 'hint':giveHint();break;
+ case 'ask':helped=false;drawMath();controls();tell(step.q,step.id);break;
+ case 'show':correct(true);break;
+ case 'second':navigate(2);break;
+ case 'practice':navigate(3);break;
+ case 'free':go(13);break;
+ case 'quiz':go(14);break;
+ case 'random':{
+  const old=practiceN*10+practiceK;
+  const values=Array.from({length:20},(_,i)=>(2+Math.floor(i/4))*10+(i%4+1)).filter(k=>k!==old);
+  const n=values[Math.floor(Math.random()*values.length)];practiceN=Math.floor(n/10);practiceK=n%10;go(14);break;
+ }
+ }
+}
+
+ return {clips:groupClips,order:narrationOrder,cues:animateCues,stop(){run++;jumpRun++},
+  start(){
+   if(route===3){go(13);return}
+   const s=saved(1),i=s?.index||0;
+   go(i,within(s?.part,0,i===4?2:i===6?1:0)?s.part:0,s?.filled)
+  }}
+}
+{% endraw %}
