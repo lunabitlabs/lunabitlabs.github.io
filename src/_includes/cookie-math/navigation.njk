@@ -23,6 +23,13 @@ const greetings={
  "greeting": "/assets/cookie-math/sixes-eights/greeting-74ed398946.mp3",
  "ana": "/assets/cookie-math/sixes-eights/ana-de70f1167d.mp3"
 };
+const reactions={
+ "ana": "/assets/cookie-math/sixes-eights/ana-de70f1167d.mp3",
+ "hat": "/assets/cookie-math/hashooma/hat-a22b875889.mp3",
+ "laugh": "/assets/cookie-math/hashooma/laugh-6d84761637.mp3",
+ "snack": "/assets/cookie-math/hashooma/snack-feb77ae368.mp3",
+ "yes": "/assets/cookie-math/arrays/yes-a77c741563.mp3"
+};
 const prefix='cookie-math.v1.';
 let memory={},persist=true,route=0,engine=null,voiced=true,voiceRun=0,waitTimer=0,timeoutTimer=0,latest='',cueFrame=0;
 function read(name){
@@ -106,10 +113,34 @@ function stopReaction(){
  response.onended=response.onplaying=response.onerror=null;
  response.pause();game.classList.remove('pointing');pausedLine=false
 }
-function point(){
+let giggles=0;
+function point(event){
+ const home=!route, target=home?$('mascot'):$('avatar');
+ let key='ana',pose='ana';
+ if(!home&&bear.high()){
+  key='yes';pose='slap';confetti(16);
+  target.setAttribute('aria-label','Tap Hashooma')
+ }else if(event?.detail){
+  const rect=target.querySelector("canvas").getBoundingClientRect();
+  const y=(event.clientY-rect.top)/rect.height;
+  const x=(event.clientX-rect.left)/rect.width;
+  if(y<.373){
+   pose='hat';key=giggles++%2?'laugh':'hat'
+  }else if(home&&y>.79&&x>.6){
+   pose=key='snack'
+  }
+ }
+ const clip=reactions[key];
+ let animated=false;
+ function animate(){
+  if(pose==='ana')game.classList.add("pointing");
+  if(!animated){bear.react(pose,clip.slice(-14,-4));animated=true}
+ }
+ animate();
+
  if(!voiced){
-  stopReaction();game.classList.add('pointing');
-  reactionTimer=setTimeout(stopReaction,1100);return
+  stopReaction();animate();
+  reactionTimer=setTimeout(stopReaction,2600);return
  }
  const resume=pausedLine||(!player.paused&&!player.ended);
  stopReaction();pausedLine=resume;
@@ -122,30 +153,32 @@ function point(){
    catch{voiceStatus('tap-audio')}
   }
  }
- const url=cache.get(greetings.ana)||greetings.ana;
+ const url=cache.get(clip)||clip;
  if(response.getAttribute('src')!==url||response.error)response.src=url;
  else response.currentTime=0;
  response.onplaying=()=>{
   if(turn!==reaction)return;
   if(resume&&!player.ended)player.pause();
-  game.classList.add('pointing')
+  bear.syncReaction();
+  animate()
  };
  response.onended=response.onerror=finish;
  reactionTimer=setTimeout(finish,4500);
  try{response.play()?.catch(finish)}catch{finish()}
 }
 function hush(){
- stopReaction();
+ stopReaction();bear.cancel();
  voiceRun++;cancelAnimationFrame(cueFrame);
  $('scene').querySelectorAll('.speakingRow').forEach(r=>r.classList.remove('speakingRow'));
  player.onended=player.onplaying=player.onerror=player.onwaiting=null;
  player.pause();voiceStatus('');
 }
 
-function say(key){
+function say(key,kind){
  hush();latest=key;
  const current=engine||{clips:greetings,cues(){}},id=voiceRun;
  const url=current.clips[key];
+ bear.begin(key,url,kind);
  if(!voiced||!url){current.cues(key,id);return}
  if(key==='jump')current.cues(key,id);
  let started=false;
@@ -186,9 +219,9 @@ function volume(){
 }
 $('sound').onclick=()=>{voiced=!voiced;write("sound",voiced);volume();if(!voiced)hush();else if(latest)say(latest)};
 $('replay').onclick=()=>{if(!voiced){voiced=true;write("sound",true);volume()}say(latest)};
-function tell(content,key){
+function tell(content,key,kind){
  const b=$('words');b.innerHTML=content.replaceAll(' × ','&nbsp;×&nbsp;');b.classList.toggle('small',b.textContent.length>53);
- say(key)
+ say(key,kind)
 }
 
 function confetti(count=50){
@@ -263,6 +296,7 @@ function boot(){
  try{localStorage.setItem(prefix+'probe','1');localStorage.removeItem(prefix+'probe')}catch{persist=false}
 
  $('hello').onclick=()=>{if(voiced)say('greeting')};
+ bear.init();
  $('mascot').onclick=$('avatar').onclick=point;
  $('homeBtn').onclick=()=>navigate(0);
  volume();$('sound').disabled=false;

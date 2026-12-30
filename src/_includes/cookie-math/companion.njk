@@ -1,0 +1,135 @@
+{% raw %}// The home page and the lesson guide share one decoded sprite sheet.
+// The active page is the only one that draws. No audio graph or microphone.
+const bear = (() => {
+ const image = new Image();
+ const motion = matchMedia('(prefers-reduced-motion: reduce)');
+ const clock = () => performance.now()/1000;
+ const targets = [$('mascot'), $('avatar')];
+ const stages = targets.map(button => button.querySelector('canvas'));
+ let line='idle', since=0, spoken='', ready=false, variant=0, mouth=.65;
+ let tap='', tapStart=0, tapKey='', gaze=0, glanceEnd=0, lastTime=0;
+ let raf=0, timer=0, snackAt=0, visible=true;
+ const bits='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+ // Two 3-bit samples per character, measured from each MP3 at 16 Hz.
+ function amplitude(key,seconds){
+  const samples=levels[key]||'';
+  const pos=Math.floor(seconds*16), pair=bits.indexOf(samples[pos>>1]);
+  return pair<0 ? 0 : ((pos%2 ? pair : pair>>3)&7)/7
+ }
+ function schedule(){
+  if(!ready || !visible || document.hidden || raf)return;
+  clearTimeout(timer);
+  raf=requestAnimationFrame(draw)
+ }
+ function pause(){
+  clearTimeout(timer);cancelAnimationFrame(raf);raf=0
+ }
+ function fit(){
+  for(const canvas of stages){
+   const w=Math.round(canvas.clientWidth*Math.min(window.devicePixelRatio||1,2.5));
+   if(!w||canvas.width===w)continue;
+   canvas.width=w;canvas.height=Math.round(w*1180/1100)
+  }
+  schedule()
+ }
+ function poseFor(key){
+  if(game.classList.contains('complete'))return 'win';
+  if(key==='greeting'||key==='a'||key==='intro'||key==='more')return 'hi';
+  if(key==='yes'||key.endsWith('Y'))return 'yes';
+  if(key==='hint'||key.endsWith('H'))return 'hint';
+  return 'idle'
+ }
+ function begin(key,url,kind){
+  line=kind||poseFor(key);
+  spoken=url?.slice(-14,-4)||'';
+  since=clock();snackAt=since+15;
+  gaze=.8;glanceEnd=since+1.3;
+  $('avatar').setAttribute('aria-label',line==='win'?'High five Hashooma':'Tap Hashooma');
+  schedule()
+ }
+ function react(p,key){
+  tap=p;tapKey=key;tapStart=clock();snackAt=tapStart+15;
+  if(p==='ana')variant++;
+  if(p==='slap')line='idle';
+  schedule()
+ }
+ function draw(ms){
+  raf=0;
+  if(document.hidden||!visible)return;
+  const t=ms/1000,low=motion.matches,home=!route;
+  const canvas=stages[home?0:1];
+  const ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  const talking=!!(voiced&&!player.paused&&!player.ended&&!player.error);
+  let age=Math.max(0,t-since), pose=line;
+  if(!tap&&!talking&&!low&&home&&t>snackAt){
+   react('snack','')
+  }
+  if(tap){
+   age=Math.max(0,t-tapStart);
+   if(age<({ana:1.12,hat:1.5,snack:2.68,slap:1.86}[tap]||1.2))pose=tap;
+   else {tap='';age=Math.max(0,t-since)}
+  }
+  if(!tap){
+   if(pose==='win'&&age>3.8)pose='five';
+   if(!['win','five'].includes(pose)&&age>(pose==='hi'?2.6:1.65)){
+    pose=!home&&!talking&&age>3.4&&$('hint')?'think':'idle'
+   }
+  }
+  const responding=tap&&tapKey&&!response.paused&&!response.ended;
+  const reading=responding||talking;
+  const track=responding?tapKey:spoken;
+  const pos=responding?response.currentTime:player.currentTime;
+  const goal=reading?.06+.94*amplitude(track,pos):pose==='think'?0:pose==='snack'?.18:.74;
+  mouth+=(goal-mouth)*.68;
+  let x=low?0:t<glanceEnd?gaze:Math.sin(t*.93)*Math.max(0,Math.cos(.76*t));
+  ctx.setTransform(canvas.width/1100,0,0,canvas.height/1180,0,0);
+  ctx.clearRect(0,0,1100,1180);
+  puppet(ctx,image,{pose,age,t:low?0:t,variant,open:mouth,reduced:low,talking:reading,
+    gx:x,gy:t<glanceEnd&&!home?1:0,lesson:!home});
+  const moving=reading||tap||age<2.7||pose==='win';
+  lastTime=t;
+  if(!low&&moving)raf=requestAnimationFrame(throttle);
+  else timer=setTimeout(schedule,low?(reading?65:320):95)
+ }
+ function throttle(ms){
+  raf=0;
+  if(ms/1000-lastTime>=.031)draw(ms);
+  else schedule()
+ }
+ function look(index,n){
+  gaze=n<=1?.6:Math.min(1,Math.max(-1,2*index/(n-1)-1));
+  glanceEnd=clock()+.87;schedule()
+ }
+ function init(){
+  image.onload=()=>{
+   ready=true;game.parentElement.classList.add('plush');
+   if(typeof ResizeObserver!=='undefined'){
+    const resize=new ResizeObserver(fit);
+    stages.forEach(s=>resize.observe(s))
+   }else window.addEventListener('resize',fit);
+   if(typeof IntersectionObserver!=='undefined'){
+    const onscreen=new Set(), observer=new IntersectionObserver(entries=>{
+     for(const e of entries){
+      if(e.isIntersecting)onscreen.add(e.target);else onscreen.delete(e.target)
+     }
+     visible=onscreen.size>0;
+     if(visible)schedule();else pause()
+    });
+    targets.forEach(button=>observer.observe(button))
+   }
+   fit()
+  };
+  image.src='/assets/cookie-math/hashooma/bear-79e8c8456a.webp';
+  document.addEventListener('visibilitychange',()=>{
+   if(document.hidden)pause();else{snackAt=clock()+15;fit()}
+  });
+  window.addEventListener('pointermove',e=>{
+   if(motion.matches||e.pointerType!=='mouse')return;
+   gaze=2*e.clientX/innerWidth-1;glanceEnd=clock()+.9
+  },{passive:true})
+ }
+ return {begin,react,look,init,syncReaction(){tapStart=clock();schedule()},high:()=>line==='win',cancel(){tap='';schedule()}}
+})();
+
+{% endraw %}

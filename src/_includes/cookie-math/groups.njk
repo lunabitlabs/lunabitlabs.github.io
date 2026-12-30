@@ -59,6 +59,7 @@ function startJump(){
   if(j!==prev){
    ds.forEach((el,i)=>{el.classList.toggle('jumping',i===j);el.classList.toggle('passed',i<j)});
    numbers.forEach((el,i)=>{el.classList.toggle('seen',i<=j);el.classList.toggle('here',i===j)});
+   if(j>=0)bear.look(j,ds.length);
    if(j>=0)pulse(ds[j].querySelector('.backdrop'));
    prev=j;
   }
@@ -136,6 +137,7 @@ $('plates').onclick=e=>{
  }
  if(!plate)return;
  const i=Number(plate.dataset.plate);
+ bear.look(i,step.n);
  if(step.id==='c'||step.id==='f'){
   if(marked.includes(i))marked=marked.filter(v=>v!==i);else marked.push(i);
   [...$('plates').children].forEach((el,j)=>{el.querySelector('.count')?.remove();if(marked.includes(j))el.insertAdjacentHTML('beforeend','<span class="count">'+(marked.indexOf(j)+1)+'</span>')});
@@ -198,7 +200,7 @@ function controls(){
 }
 function giveHint(retry=false){
  helped=true;drawMath();controls();
- tell((retry?'Try again! ':'')+step.hint,step.id+'H')
+ tell((retry?'Try again! ':'')+step.hint,step.id+'H',retry?'again':'hint')
 }
 function correct(reveal){
  if(done)return;
@@ -214,7 +216,7 @@ function correct(reveal){
     if(good)b.setAttribute('aria-label','Answer, '+step.answer)
   });
  }else buttons();
- controls();tell(step.yes,step.id+'Y');
+ controls();tell(step.yes,step.id+'Y',reveal?'hint':'yes');
  if(!reveal)confetti(17);
 }
 $('choices').onclick=e=>{

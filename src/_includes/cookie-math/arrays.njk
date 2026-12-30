@@ -89,6 +89,7 @@ function cueRows(key,id){
   if(pos!==which){
    if(nodes[pos])nodes[pos].classList.remove('speakingRow');
    pos=which;
+   if(pos>=0)bear.look(pos,nodes.length);
    if(nodes[pos])nodes[pos].classList.add('speakingRow');
   }
   if(t<times[key].at(-1)+.85)cueFrame=requestAnimationFrame(update);
@@ -346,11 +347,11 @@ function rotate(){
  if(!was){tell(step.yes,step.id+'Y');confetti(18)}
  else{tell(reversed?step.yes:'<b>3 rows of 4.</b> Still 12 cookies! Turn it again?',reversed?'turnY':'totalY')}
 }
-function hint(){
+function hint(retry=false){
  if(done)return;
  helped=!helped;
  if(helped){step.support=true;if(index===drill)saveRound(cursor)}
- draw();controls();tell(helped?step.hint:step.q,helped?(index===drill?'hint':step.id+'H'):step.id)
+ draw();controls();tell(helped?step.hint:step.q,helped?(index===drill?'hint':step.id+'H'):step.id,retry?'again':undefined)
 }
 function solve(show=false){
  if(done)return;
@@ -360,21 +361,21 @@ function solve(show=false){
  else if(index===finish-1)complete(route);
  else checkpoint(route,index+1);
  if(step.id==='rows')marks=[];
- draw();controls();tell(step.yes,index===drill?'yes':step.id+'Y');
+ draw();controls();tell(step.yes,index===drill?'yes':step.id+'Y',show?'hint':'yes');
  if(!show)confetti(20)
 }
 function choose(i){
  if(done||!step.opts)return;
  if(step.opts[i]===step.ans){solve();return}
  tries++;step.support=true;
- if(!helped)hint();else{controls();tell(step.hint,index===drill?'hint':step.id+'H')}
+ if(!helped)hint(true);else{controls();tell(step.hint,index===drill?'hint':step.id+'H','again')}
  let b=$('choices').children[i];b.classList.add('missed');b.setAttribute('aria-label',step.opts[i]+', try again')
 }
 function tickRow(el){
  if(done||!step||(step.id!=='rows'&&!grow()))return;
  const i=Number(el?.dataset.row);if(!within(i,0,step.n-1)||marks.includes(i))return;
  const focused=document.activeElement===el;
- marks.push(i);
+ marks.push(i);bear.look(i,step.n);
  if(grow()){
   if(marks.length===step.n){solve();if(focused)$('next').focus();return}
   checkpoint(route,index,{marks})
@@ -418,7 +419,7 @@ $('choices').onclick=e=>{
  if(b.id==='rotate'){rotate();return}
  if(b.id==='add'&&!done){
   if(!filled)hush();filled++;checkpoint(route,index,{filled});
-  if(filled===step.n)solve();else{draw();say('count'+step.k+'_'+filled);$('choices').firstElementChild.setAttribute('aria-label','Add '+step.k+' more cookies')}
+  if(filled===step.n)solve();else{draw();say('count'+step.k+'_'+filled);bear.look(filled-1,step.n);$('choices').firstElementChild.setAttribute('aria-label','Add '+step.k+' more cookies')}
  }
 };
 $('actions').onclick=e=>{
